@@ -385,7 +385,7 @@ let yaw=0,pitch=0,zoom=1,gesture=null;
 const trail=[];
 try {
   const anchor=decodeURIComponent(location.hash.slice(1));
-  if(nodes.has(anchor)){selected=anchor;whole=false;}
+  if(nodes.has(anchor))selected=anchor;
 } catch {}
 function label(n) {
   if(n.kind==="Native item") return n.id;
