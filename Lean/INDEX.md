@@ -4,6 +4,10 @@ This index covers 1,278 Lean file paths. It includes theorem modules, statement 
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Divisor-pair identity and square-root bounds
+
+The harmonic Möbius row splits into a short sum, a diagonal, and a signed remainder. Lean bounds the first two at square-root scale at every cutoff. [Lean package and replay](projects/divisor-pair/README.md) · [Open the proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#divisor-pair)
+
 ## What the declarations establish
 
 - Exact conductors · Möbius inversion recovers the conductor contribution from folded sums. [E_full_eq_moebius_F_fold](theorems/FVLTConductorProjectorsV1.lean#L505)
