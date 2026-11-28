@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,278 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,280 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Negative pairs paying the upper-half prime rows
+
+Lean proves eventual payment of every prime row and bounds unpaid prime demand at every cutoff. The exact three-class balance retains unused negative credit. [Lean source](projects/prime-pair-offsets/PrimeOffsets.lean) / [Axiom audit](projects/prime-pair-offsets/PrimeOffsetsAudit.lean) / [Both Sage windows](projects/prime-pair-offsets/README.md) / [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#prime-pair-offsets)
 
 ## Divisor-pair identity and square-root bounds
 
