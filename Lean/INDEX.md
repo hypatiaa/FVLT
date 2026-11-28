@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,282 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,287 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## The signed shell bound and RH
+
+Lean connects one-sided bounds on the full remainder to zero-free half-planes. The new walk gives an equivalent signed estimate for the average over each square shell. [Lean and Sage evidence](projects/hard-pair-bridge/README.md) / [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#hard-pair-bridge)
 
 ## Spending the remaining 5r credit
 
