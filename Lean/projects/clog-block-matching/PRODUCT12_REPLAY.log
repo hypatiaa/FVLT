@@ -1,0 +1,33 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'AtlasLog.ProductTwelve.product_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.chi12_ne_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_nonzero_on_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.prefix_eq_mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductCharacter 6 d9b7895d73f248a1621044ad93ac261fde4a369382b378ad8cb6158b92c87d9a
+'AtlasLog.ProductTwelve.product_completed_selected_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_gamma_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_slope_with_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductSlope 3 7c334dfa1216b87f48b27d2282ce7de41c353304364cfacfa2b263c5bb2eacd1
+'AtlasLog.ProductTwelve.product_slope_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_high_zero_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductZeroFree 2 6e2db976fb0ece674e93cdefa7da871a1614b5fb8c05ec3cf363819acd291f96
+'AtlasLog.ProductTwelve.product_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_nonzero_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductRegion 2 18b8a8bdffbe8667f3ca3a6336577ffc2ff3dd00b95dc994fe4c4ce1511c276e
+'AtlasLog.ProductTwelve.product_euler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_reciprocal_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductReciprocal 2 2ad934779224c0cc23171744f93824096ace2e9cacae382312afc3d959f7153a
+'AtlasLog.ProductTwelve.product_integrand_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_finite_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductRectangle 2 b0c11a8bc9bc985ddd8fa388df59f34ef14f724e76a46d48525987cfae6da8e3
+'AtlasLog.ProductTwelve.product_decay_of_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_quantitative_mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.product_log21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.prefix21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.ProductTwelve.longWindow12_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProductEstimate 5 f4e551f5180abb511ff57c91d22cce2a97fc45a81576d511e6aa0ac0effb655b
+PASS AtlasLog.ProductTwelve.prefix21: 74190 declarations, all four character proofs and all named steps reached.
+No RH, allChi, EveryCharacter or long-window hypothesis in closure. Axioms: [propext, Classical.choice, Quot.sound]
