@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,280 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,282 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Spending the remaining 5r credit
+
+The prime rows pay the 35r and 210r columns in both windows. Lean identifies the exact signed complement and proves the square-root target equivalent to the bound for the original signed row. [Lean and Sage evidence](projects/unused-five-credit/README.md) / [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#unused-five-credit)
 
 ## Negative pairs paying the upper-half prime rows
 
