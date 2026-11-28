@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,287 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,291 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Paying the outer half with proper divisors
+
+The actual Möbius signs complete the upper-half block to two squares at every cutoff with floor square root at least two. [Lean and Sage evidence](projects/mobius-band-payment/README.md) / [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#mobius-band-payment)
 
 ## The signed shell bound and RH
 
