@@ -349,7 +349,7 @@ header{background:#0c0e14;border-bottom:1px solid #242939;padding:13px 20px}.sub
 @media(max-width:820px){header{position:relative}}
 </style></head><body><header><h1>FVLT KERNEL</h1><div class="sub">Robin Miller · Dependency atlas · v3.4.1</div><a id="download" href="" download="FVLT-Kernel-Atlas-v3.4.1.html">Download HTML</a></header>
 <div id="app"><aside id="left" class="panel"><div class="section-label">Graph view</div>
-<button class="mode-btn active" id="local">Selected neighborhood</button><button class="mode-btn" id="overview">Whole kernel</button>
+<button class="mode-btn" id="local">Selected neighborhood</button><button class="mode-btn active" id="overview">Whole kernel</button>
 <div class="section-label">Related proof walk</div><a class="mode-btn" style="display:block" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#divisor-pair">Divisor pairs and common multipliers</a>
 <a class="mode-btn" style="display:block" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#prime-pair-offsets">Negative pairs paying the prime rows</a>
 <a class="mode-btn" style="display:block" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#unused-five-credit">Spending the remaining 5r credit</a>
@@ -380,12 +380,12 @@ const atlas = {
 };
 const enabled = new Set(["DEPENDS","DEPENDENCY_REFERENCE","HAS_WITNESS","MENTIONS_MATHLIB","CANDIDATE"]);
 const canvas=$("c"), ctx=canvas.getContext("2d"), picks=[];
-let selected="RMK-II.5a-ROSETTE-FACTORIAL-ATLAS-MAP", whole=false;
+let selected="RMK-II.5a-ROSETTE-FACTORIAL-ATLAS-MAP", whole=true;
 let yaw=0,pitch=0,zoom=1,gesture=null;
 const trail=[];
 try {
   const anchor=decodeURIComponent(location.hash.slice(1));
-  if(nodes.has(anchor)) selected=anchor;
+  if(nodes.has(anchor)){selected=anchor;whole=false;}
 } catch {}
 function label(n) {
   if(n.kind==="Native item") return n.id;
