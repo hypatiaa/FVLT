@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,390 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,396 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## OpenAI zero-free regions and FVLT
+
+The real-zero estimate specializes to χ₄. The complex half-plane meets the all-character criterion at 7/8 and gives a prime-phase and conductor energy exponent of 7/4+ε. [Source, scope, and Nucleus replays](projects/zero-free-atlas-bridge/README.md) · [Atlas walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#siegel-zeros)
 
 ## Exact-conductor energy of the Mertens comb
 
