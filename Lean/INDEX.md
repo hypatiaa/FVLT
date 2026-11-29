@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,383 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,390 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Exact-conductor energy of the Mertens comb
+
+Seven modules identify the energy on each conductor, sum it, and relate its growth to RH. [Proof and replay](projects/conductor-energy-bridge/README.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#conductor-energy)
 
 ## Kernel-port sources for 15 kernel items
 
