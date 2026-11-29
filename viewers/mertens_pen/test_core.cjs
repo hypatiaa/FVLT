@@ -1,7 +1,7 @@
 // test_core.cjs: runs the viewer's own math core (cut from the HTML between the markers) under node
 // and checks it against independent integer code written here. Usage: node test_core.cjs
 const fs = require("fs"), path = require("path");
-const html = fs.readFileSync(path.join(__dirname, (process.argv[2] || "mertens_pen_viewer_v0_1_1.html")), "utf8");
+const html = fs.readFileSync(path.join(__dirname, (process.argv[2] || "mertens_pen_viewer_v0_2.html")), "utf8");
 const a = html.indexOf("/* MATH-CORE-BEGIN"), b = html.indexOf("/* MATH-CORE-END */");
 if (a < 0 || b < 0) throw new Error("core markers not found");
 const core = new Function(html.slice(a, b) + "; return { buildTower, mobius, wilsonSign, isPrime };")();

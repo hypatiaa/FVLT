@@ -3,7 +3,7 @@
 const path = require("path");
 const { chromium } = require(path.join(__dirname, "..", "node_modules", "playwright"));
 (async () => {
-  const url = "file:///" + path.join(__dirname, (process.argv[2] || "mertens_pen_viewer_v0_1_1.html")).replace(/\\/g, "/");
+  const url = "file:///" + path.join(__dirname, (process.argv[2] || "mertens_pen_viewer_v0_2.html")).replace(/\\/g, "/");
   const browser = await chromium.launch();
   const errors = [];
   let fail = 0;
@@ -39,6 +39,20 @@ const { chromium } = require(path.join(__dirname, "..", "node_modules", "playwri
     await page.screenshot({ path: path.join(__dirname, "shot_" + name + "_N100_turned.png") });
     await page.click("#reset");
     check(await page.evaluate(y => Math.abs(window.__mertens.view.yaw - y) < 1e-12, yaw0), name + " reset restores the view");
+    // fixed views
+    await page.evaluate(() => { const n = document.getElementById("n"); n.value = 146; n.dispatchEvent(new Event("input")); });
+    for (const [btn, yaw, pitch, word] of [["#vSide", -Math.PI / 2, 0, "side"], ["#vTop", 0, Math.PI / 2, "top down"], ["#vFront", 0, 0, "front"]]) {
+      await page.click(btn);
+      const v = await page.evaluate(() => ({ yaw: window.__mertens.view.yaw, pitch: window.__mertens.view.pitch, name: window.__mertens.viewName() }));
+      check(Math.abs(v.yaw - yaw) < 1e-12 && Math.abs(v.pitch - pitch) < 1e-12 && v.name.startsWith(word), name + " view button " + btn + " -> " + v.name.split(":")[0]);
+      await page.screenshot({ path: path.join(__dirname, "shot_" + name + "_N146_" + word.replace(" ", "") + ".png") });
+    }
+    // a drag from a fixed view makes it free; pitch stays within a quarter turn
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 30, box.y + box.height / 2 + 900, { steps: 6 }); await page.mouse.up();
+    check(await page.evaluate(() => window.__mertens.viewName() === "free" && Math.abs(window.__mertens.view.pitch) <= Math.PI / 2 + 1e-12), name + " drag gives a free view, pitch clamped");
+    await page.click("#reset");
+    check(await page.evaluate(() => window.__mertens.viewName().startsWith("tower") && window.__mertens.view.zoom === 1), name + " Tower restores the oblique view");
     // play from the start advances the pen
     await page.evaluate(() => window.__mertens.setK(0));
     check((await page.textContent("#r_c")).includes("start"), name + " rung 0 reads start");
