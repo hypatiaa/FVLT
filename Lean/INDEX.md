@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,327 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,383 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Kernel-port sources for 15 kernel items
+
+Fifty-five October kernel-port modules, previously cited only from local copies, now back 15 kernel v3.4.1 items: the zeta angle and Vernier ratio, the local comb invariant, primorial sampling, the structural unit cover, the FFT/FVLT remark, the fibered decomposition, geometric content, Farey factorial resolution, spinor and tensor sectors, basis-complement congruence, the crystal-graph identification, position awareness, the unit floor and the two-readout remark. The 79-module closure was rebuilt on Lean 4.35, and every linked module was replayed by the kernel checker; 840 constants use only the standard axioms. [Items, declarations and replay](projects/kernel-port/README.md)
 
 ## Huxley’s sixth-power count in the equal-length mixed moment
 
