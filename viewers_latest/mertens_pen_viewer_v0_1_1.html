@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mertens pen viewer v0.1.1</title>
+<title>Mertens pen viewer v0.2</title>
 <style>
   :root { --ink:#111; --grey:#6f6f6f; --line:#d5d5d5; --green:#1f8a4c; --red:#c0392b; --gold:#b7791f; --blue:#6b7a8f; }
   * { box-sizing: border-box; }
@@ -44,7 +44,11 @@
   <div class="row"><label for="n">tower height</label><input id="n" type="range" min="6" max="200" value="30" step="1"><output id="nOut">30</output></div>
   <div class="row">
     <button id="play">Play</button><button id="prev">&minus; rung</button><button id="next">+ rung</button>
-    <button id="reset">Reset view</button><button id="png">Save PNG</button>
+    <button id="png">Save PNG</button>
+  </div>
+  <div class="row" id="views">
+    <label>view</label>
+    <button id="reset">Tower</button><button id="vFront">Front</button><button id="vSide">Side</button><button id="vTop">Top down</button>
   </div>
   <div class="row checks">
     <label><input type="checkbox" id="showWob" checked> clock wobble</label>
@@ -79,7 +83,8 @@
       <li><b>tower height</b>: the largest rung computed, 6 to 200.</li>
       <li><b>Play, &minus; rung, + rung</b>: move the pen one rung at a time.</li>
       <li><b>clock wobble, &radic;c scale, prime rings only, slow spin</b>: display switches. They change nothing computed.</li>
-      <li><b>Drag</b> turns the tower; <b>pinch or wheel</b> zooms; <b>Reset view</b> restores both.</li>
+      <li><b>Drag</b> turns the tower; <b>pinch or wheel</b> zooms.</li>
+      <li><b>view</b>: four fixed views. <b>Tower</b> is the starting oblique view and also resets the zoom. <b>Front</b> faces the plane of the staircase (real part across, rung up). <b>Side</b> looks along the real axis (imaginary part across, rung up): the staircase, the clock wobble and the &radic;c curves all fall onto the axis, and each ring shows only its reach into the imaginary direction. <b>Top down</b> looks down the tower (real part across, imaginary part up): every ring keeps its true shape, the rungs lie on top of each other, and the staircase lies along the real axis.</li>
       <li>Exact (integers): &phi;(c), &mu;(c), M(c), the Wilson product, lcm(1..c), c!.</li>
       <li>Float (drawing only): ring positions, &radic;c, the logarithm in the clock wobble. Each ring is snapped to the exact M(c) on landing; the largest gap before snapping is <span id="selfcheck"></span>.</li>
       <li>Rung 1 is a single step to the right. Rung 2 is a single step to the left. They are rings with one point.</li>
@@ -88,7 +93,7 @@
   </details>
 </div>
 
-<div class="panel legend" id="credit">Mertens pen viewer v0.1.1, 29 November 2026. Idea and factorial-tower layout: saphir (@saphirbijoux). Written by Claude Fable 5.2 (skeleton seat). Part of <a href="https://github.com/hypatiaa/FVLT">FVLT / Ratioque</a>, Apache-2.0. A picture of exact arithmetic for small rungs; it proves nothing about the Riemann hypothesis.</div>
+<div class="panel legend" id="credit">Mertens pen viewer v0.2, 29 November 2026. Idea and factorial-tower layout: saphir (@saphirbijoux). Written by Claude Fable 5.2 (skeleton seat). Part of <a href="https://github.com/hypatiaa/FVLT">FVLT / Ratioque</a>, Apache-2.0. A picture of exact arithmetic for small rungs; it proves nothing about the Riemann hypothesis.</div>
 
 <script>
 /* MATH-CORE-BEGIN  (pure functions; also run under node by test_core.cjs) */
@@ -145,6 +150,17 @@ const $ = id => document.getElementById(id);
 const COL = { 1: "#1f8a4c", "-1": "#c0392b", 0: "#8a8a8a" };
 let T = buildTower(30), k = 30;
 const view0 = { yaw: -0.5, pitch: 0.26, zoom: 1 };
+const PRESETS = {
+  tower: { yaw: -0.5, pitch: 0.26, label: "tower (oblique)" },
+  front: { yaw: 0, pitch: 0, label: "front: real part across, rung up" },
+  side: { yaw: -Math.PI / 2, pitch: 0, label: "side: imaginary part across, rung up; staircase falls on the axis" },
+  top: { yaw: 0, pitch: Math.PI / 2, label: "top down: real part across, imaginary part up; rungs overlap" }
+};
+function viewName() {
+  for (const key in PRESETS) { const p = PRESETS[key]; if (Math.abs(view.yaw - p.yaw) < 1e-9 && Math.abs(view.pitch - p.pitch) < 1e-9) return p.label; }
+  return "free";
+}
+function setView(key) { view.yaw = PRESETS[key].yaw; view.pitch = PRESETS[key].pitch; if (key === "tower") view.zoom = 1; draw(); }
 let view = Object.assign({}, view0);
 let playing = false, timer = null;
 
@@ -167,13 +183,15 @@ function draw() {
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
   const R = extent(), N = T.N, zs = 3.2 * R / N;
   const ca = Math.cos(view.yaw), sa = Math.sin(view.yaw), cb = Math.cos(view.pitch), sb = Math.sin(view.pitch);
-  const top = 64 * dpr, usable = h - top - 14 * dpr;
-  const s = Math.min(w / (2.5 * R), usable / (N * zs * cb + 2.4 * R * Math.abs(sb) + 1e-9)) * view.zoom;
-  const cx = w / 2, cy = top + usable / 2;
-  const P = (x, y, c) => {
-    const x1 = x * ca - y * sa, y1 = x * sa + y * ca, z = (c - N / 2) * zs;
-    return [cx + s * x1, cy - s * (z * cb + y1 * sb)];
-  };
+  const top = 82 * dpr, usable = h - top - 14 * dpr;
+  // fit: project the whole tower (all rungs, so the frame does not jump as the pen moves) and centre its box
+  const U = (x, y, c) => { const x1 = x * ca - y * sa, y1 = x * sa + y * ca, z = (c - N / 2) * zs; return [x1, z * cb + y1 * sb]; };
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  const grow = q => { if (q[0] < u0) u0 = q[0]; if (q[0] > u1) u1 = q[0]; if (q[1] < v0) v0 = q[1]; if (q[1] > v1) v1 = q[1]; };
+  for (const r of T.rings) { for (const p of r.pts) grow(U(p[0], p[1], r.c)); grow(U(r.wob, 0, r.c)); grow(U(Math.sqrt(r.c), 0, r.c)); grow(U(-Math.sqrt(r.c), 0, r.c)); }
+  const s = Math.min(0.9 * w / Math.max(u1 - u0, 1e-9), 0.94 * usable / Math.max(v1 - v0, 1e-9)) * view.zoom;
+  const cx = w / 2 - s * (u0 + u1) / 2, cy = top + usable / 2 + s * (v0 + v1) / 2;
+  const P = (x, y, c) => { const q = U(x, y, c); return [cx + s * q[0], cy - s * q[1]]; };
   const path = (pts, color, width, alpha, dash) => {
     ctx.beginPath();
     pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
@@ -221,6 +239,7 @@ function draw() {
   ctx.fillStyle = "#6f6f6f"; ctx.font = 12 * dpr + "px Segoe UI, system-ui, sans-serif";
   ctx.fillText("black = M(c)   gold = log lcm(1..c) − c", 12 * dpr, 29 * dpr);
   ctx.fillText("dashed = ±√c   top = large rungs", 12 * dpr, 45 * dpr);
+  ctx.fillText("view: " + viewName(), 12 * dpr, 61 * dpr);
 }
 function sgn(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v); }
 function big(x) { const s = x.toString(); return s.length <= 40 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s.slice(0, 12) + "… (" + s.length + " digits)"; }
@@ -244,7 +263,10 @@ $("k").addEventListener("input", e => setK(+e.target.value));
 $("n").addEventListener("input", e => { const was = k === T.N; const v = +e.target.value; T = buildTower(v); $("k").max = v; setK(was ? v : Math.min(k, v)); });
 $("prev").addEventListener("click", () => setK(k - 1));
 $("next").addEventListener("click", () => setK(k + 1));
-$("reset").addEventListener("click", () => { view = Object.assign({}, view0); draw(); });
+$("reset").addEventListener("click", () => setView("tower"));
+$("vFront").addEventListener("click", () => setView("front"));
+$("vSide").addEventListener("click", () => setView("side"));
+$("vTop").addEventListener("click", () => setView("top"));
 for (const id of ["showWob", "showEnv", "primesOnly"]) $(id).addEventListener("change", draw);
 $("play").addEventListener("click", () => {
   playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
@@ -260,14 +282,14 @@ cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptr
 cv.addEventListener("pointermove", e => {
   if (!ptrs.has(e.pointerId)) return;
   const o = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-  if (ptrs.size === 1) { view.yaw += (e.clientX - o[0]) * 0.008; view.pitch = Math.max(-1.5, Math.min(1.5, view.pitch + (e.clientY - o[1]) * 0.006)); draw(); }
+  if (ptrs.size === 1) { view.yaw += (e.clientX - o[0]) * 0.008; view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + (e.clientY - o[1]) * 0.006)); draw(); }
   else if (ptrs.size === 2 && pinch0 > 0) { const a = [...ptrs.values()]; view.zoom = Math.max(0.4, Math.min(8, zoom0 * Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / pinch0)); draw(); }
 });
 for (const ev of ["pointerup", "pointercancel"]) cv.addEventListener(ev, e => { ptrs.delete(e.pointerId); pinch0 = 0; });
 cv.addEventListener("wheel", e => { e.preventDefault(); view.zoom = Math.max(0.4, Math.min(8, view.zoom * Math.exp(-e.deltaY * 0.0012))); draw(); }, { passive: false });
 (function spinLoop() { if ($("spin").checked && ptrs.size === 0) { view.yaw += 0.006; draw(); } requestAnimationFrame(spinLoop); })();
 window.addEventListener("resize", resize);
-window.__mertens = { get T() { return T; }, get k() { return k; }, setK, get view() { return view; } };
+window.__mertens = { get T() { return T; }, get k() { return k; }, setK, get view() { return view; }, viewName };
 readout(); resize();
 </script>
 </body>
