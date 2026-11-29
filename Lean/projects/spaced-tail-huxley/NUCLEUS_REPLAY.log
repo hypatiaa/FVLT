@@ -1,0 +1,81 @@
+Historical objects verified by SHA256: 49
+Fresh source modules: 21
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PASS Gram 6206f9e1a4a601ab15535a0c8e3cc07796760efa042bdf59ba681298b9b6f929
+PASS Localization 3536261235ef071e0679fcfff4b478a7ad3836a202dd38bb37ba18950763ccaf
+Salt/ExpSum/Basic.lean:272:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Salt/ExpSum/Basic.lean:275:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Salt/ExpSum/Basic.lean:286:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Salt/ExpSum/Basic.lean:286:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PASS Salt.ExpSum.Basic abb3da421f264637b6b20417375259be9fb809830ddeac0c597a14d3ce6656b6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PASS Salt.ExpSum.Kusmin cd1a37d0a9dc50574c272a4f10f2c6e781a4a392ae90be079736138f8f6933c6
+PASS Salt.ExpSum.VdCorput2 b16ad7b9a5c55521d76a1507e880ef2d210832a8422863a9801e836987620577
+PASS Salt.ExpSum.DerivTest 89d81ca0f4ae9788b1395f814ec7f3247c2958e86d2cc63330870aaa665a422a
+PASS Salt.ExpSum.DerivTestK 4130ca8784f9911675ac56aedc84f28607e7802dd75ffac69b455bc26c606c69
+PASS Salt.ExpSum.ZetaBlock e1c7ff06a659abde918600d75387b0881f1134e9891ece5504b7a1cf33f495cc
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PASS Salt.ExpSum.ZetaGrowth 434cca77d6048082e729b2f1998b8c552b6603e0eaa5f747aa06ddc159c268b5
+'SpacedTail.logKernel_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpacedTail.logKernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LogKernel 64951a5b91f419ff5124b0a8b82b4e4265397ae5734fa37132b5f012734949e3
+PASS ComparisonWindows b04253daa6760bce1c8545e54c8a297a8f0cf283d2205b66961db2f830ae2d8b
+PASS Trilinear12 a70f2b3334e3ff136caacf97c0667bedf8f5bfcc21a8ea4ece5449036e23639b
+PASS Mass 11049598cf291a28836ea4c7e435ad1f321c3d6d5ab151e7cd8839f805ddf40d
+PASS EqualBudget 5464f951257064d14b5bc9a4dfa87500739fbc958094fefa1b013897c7f4efb8
+PASS Sixth bc0caadb9e4851f76e227abe2e01720aa36213855a0885839775657918f1cca7
+PASS DyadicKernel ad30a6d646fb6e188fddbbf061ffdf26aed294c23810928789e8eaf9d295f119
+PASS DyadicCover e3d0c256e04c0eef407f1ed40f30190844bc59a1a9c3951623cc509a386165d7
+PASS EqualMixed f5505701c501326df9a2bbd27105c05cb093a9cea810f44d3d548ebba7a6f165
+PASS ShiftGrid 2b120c7bce706c5a315dc5eef20999134801a67988ec91669df268ad364bba9f
+PASS GridMixed d9556654fbb0f5f3f732dab08e29169f8da0dd7c59797b95b6cdd77b87d8561c
+PASS CloseTail 61cba8e7cce11ae3da0083fc850da56f0830ef79899fcc99b03f13ca83a06d4e
+Salt.ExpSum.kusmin_landau: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+Salt.ExpSum.vdC_second_derivative: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+Salt.ExpSum.zeta_block_kusmin: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+Salt.ExpSum.zeta_block_vdC: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+SpacedTail.logKernel_near: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+SpacedTail.logKernel_bound: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+'SpacedTail.finite_amplitude_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.reciprocal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpacedTail.logKernel_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpacedTail.logKernel_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpacedTail.logKernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DivisorMass.divisor_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DivisorMass.twisted_dyadic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.count_from_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DyadicKernel.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DyadicKernel.poly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DyadicKernel.gram_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DyadicKernel.gram_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.DyadicKernel.kernel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.height_le_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.spaced_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.uniform_spaced_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasLog.Huxley.equal_mixed_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel-checked 21 modules and audited 19 new theorems.

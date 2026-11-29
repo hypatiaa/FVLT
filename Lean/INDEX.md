@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,305 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,327 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Huxley’s sixth-power count in the equal-length mixed moment
+
+One separated-set estimate handles every character modulo 12. The resulting equal-length integral has an explicit polylogarithmic allowance and retains high-frequency hypothesis (3.7). The package contains the seven upstream Salt modules used for the logarithmic kernel. [Proof and replay](projects/spaced-tail-huxley/REPORT.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#huxley-spaced-tail)
 
 ## Four shell-weighted Möbius correlations
 

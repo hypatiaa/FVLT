@@ -1,0 +1,45 @@
+LICENSE: OK
+Salt/ExpSum/Basic.lean: OK
+Salt/ExpSum/Kusmin.lean: OK
+Salt/ExpSum/VdCorput2.lean: OK
+Salt/ExpSum/DerivTest.lean: OK
+Salt/ExpSum/DerivTestK.lean: OK
+Salt/ExpSum/ZetaBlock.lean: OK
+Salt/ExpSum/ZetaGrowth.lean: OK
+Building the kernel in /tmp/tmp.XgffCZxbIS with Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Salt/ExpSum/Basic.lean:272:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Salt/ExpSum/Basic.lean:275:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Salt/ExpSum/Basic.lean:286:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Salt/ExpSum/Basic.lean:286:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'SpacedTail.logKernel_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpacedTail.logKernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Salt.ExpSum.kusmin_landau: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+Salt.ExpSum.vdC_second_derivative: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+Salt.ExpSum.zeta_block_kusmin: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+Salt.ExpSum.zeta_block_vdC: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+SpacedTail.logKernel_near: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
+SpacedTail.logKernel_bound: transitive axioms [propext, Classical.choice, Quot.sound]; extras []
