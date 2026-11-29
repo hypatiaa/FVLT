@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,396 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,397 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Gearbox Gauss identity
+
+Three Fourier and phase steps give the wheel’s Gauss sum times the identity, with the factor n from Fourier normalization. [Lean source and replay](projects/gearbox-gauss/README.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#gearbox)
 
 ## OpenAI zero-free regions and FVLT
 
