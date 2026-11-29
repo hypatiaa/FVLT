@@ -1,0 +1,13 @@
+import ArcRH
+import HighIndices
+import LowIndices
+
+#print axioms RosetteSmallPrime.Arc.fair_clock_discrepancy_width
+#print axioms RosetteSmallPrime.Arc.fair_clock_width_decay
+#print axioms RosetteSmallPrime.tick_arc_difference
+#print axioms RosetteSmallPrime.core_growth_iff_tick_rarity
+#print axioms RosetteSmallPrime.high_tail_subpower
+#print axioms RosetteSmallPrime.core_growth_iff_RH
+#print axioms RosetteSmallPrime.tick_rarity_iff_RH
+#print axioms RosetteSmallPrime.arc_rarity_iff_RH
+#print axioms RosetteSmallPrime.low_rarity_iff_RH
