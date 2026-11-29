@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mertens pen viewer v0.1.1</title>
+<style>
+  :root { --ink:#111; --grey:#6f6f6f; --line:#d5d5d5; --green:#1f8a4c; --red:#c0392b; --gold:#b7791f; --blue:#6b7a8f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { padding:12px 16px 4px; }
+  h1 { font-size:19px; margin:0 0 2px; }
+  header p { margin:0; color:var(--grey); font-size:13px; }
+  #wrap { padding:0 8px; }
+  canvas { display:block; width:100%; height:66vh; min-height:360px; touch-action:none; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:grab; }
+  .panel { padding:8px 16px; }
+  .row { display:flex; align-items:center; gap:10px; margin:8px 0; flex-wrap:wrap; }
+  .row label { min-width:92px; font-size:13px; color:var(--grey); }
+  .row input[type=range] { flex:1; min-width:150px; height:28px; }
+  .row output { min-width:44px; text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  button { font:inherit; padding:7px 12px; border:1px solid #bbb; border-radius:6px; background:#f6f6f6; color:var(--ink); }
+  button:active { background:#e6e6e6; }
+  .checks label { min-width:0; color:var(--ink); font-size:14px; margin-right:10px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td { padding:3px 6px; border-bottom:1px solid #eee; vertical-align:top; }
+  td:first-child { color:var(--grey); width:46%; }
+  td:last-child { font-variant-numeric:tabular-nums; word-break:break-all; }
+  .legend { font-size:13px; color:var(--grey); }
+  .legend b { color:var(--ink); font-weight:600; }
+  .sw { display:inline-block; width:22px; height:3px; vertical-align:middle; margin-right:5px; }
+  details { margin:8px 0; font-size:13px; color:var(--grey); }
+  details li { margin:3px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mertens pen on the factorial tower</h1>
+  <p>Ring c: one unit step e(a/c) for each a coprime to c. The ring lands at M(c). Drag to turn, pinch or wheel to zoom.</p>
+</header>
+<div id="wrap"><canvas id="cv"></canvas></div>
+
+<div class="panel">
+  <div class="row"><label for="k">pen at rung</label><input id="k" type="range" min="0" max="30" value="30" step="1"><output id="kOut">30</output></div>
+  <div class="row"><label for="n">tower height</label><input id="n" type="range" min="6" max="200" value="30" step="1"><output id="nOut">30</output></div>
+  <div class="row">
+    <button id="play">Play</button><button id="prev">&minus; rung</button><button id="next">+ rung</button>
+    <button id="reset">Reset view</button><button id="png">Save PNG</button>
+  </div>
+  <div class="row checks">
+    <label><input type="checkbox" id="showWob" checked> clock wobble</label>
+    <label><input type="checkbox" id="showEnv" checked> &radic;c scale</label>
+    <label><input type="checkbox" id="primesOnly"> prime rings only</label>
+    <label><input type="checkbox" id="spin"> slow spin</label>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <tr><td>rung c</td><td id="r_c"></td></tr>
+    <tr><td>steps in the ring, &phi;(c)</td><td id="r_phi"></td></tr>
+    <tr><td>adding the ring: &mu;(c)</td><td id="r_mu"></td></tr>
+    <tr><td>multiplying the units mod c (Wilson)</td><td id="r_w"></td></tr>
+    <tr><td>adding and multiplying agree</td><td id="r_ag"></td></tr>
+    <tr><td>pen position M(c)</td><td id="r_M"></td></tr>
+    <tr><td>&radic;c (drawing)</td><td id="r_sq"></td></tr>
+    <tr><td>the tight clock lcm(1..c)</td><td id="r_L"></td></tr>
+    <tr><td>clock wobble log lcm(1..c) &minus; c (float)</td><td id="r_wob"></td></tr>
+    <tr><td>the rung c!</td><td id="r_f"></td></tr>
+  </table>
+</div>
+
+<div class="panel legend">
+  <div><span class="sw" style="background:var(--green)"></span><b>ring adds to +1</b> &nbsp; <span class="sw" style="background:var(--red)"></span><b>adds to &minus;1</b> (every prime ring, drawn heavy) &nbsp; <span class="sw" style="background:#8a8a8a"></span><b>adds to 0</b></div>
+  <div><span class="sw" style="background:var(--ink)"></span><b>Mertens staircase</b> &nbsp; <span class="sw" style="background:var(--gold)"></span><b>clock wobble</b> &nbsp; <span class="sw" style="background:var(--blue)"></span><b>&plusmn;&radic;c</b>, a scale and not a bound</div>
+  <details>
+    <summary>Dials and what is exact</summary>
+    <ul>
+      <li><b>pen at rung</b>: rings 1 to this rung are drawn; the table reads this rung.</li>
+      <li><b>tower height</b>: the largest rung computed, 6 to 200.</li>
+      <li><b>Play, &minus; rung, + rung</b>: move the pen one rung at a time.</li>
+      <li><b>clock wobble, &radic;c scale, prime rings only, slow spin</b>: display switches. They change nothing computed.</li>
+      <li><b>Drag</b> turns the tower; <b>pinch or wheel</b> zooms; <b>Reset view</b> restores both.</li>
+      <li>Exact (integers): &phi;(c), &mu;(c), M(c), the Wilson product, lcm(1..c), c!.</li>
+      <li>Float (drawing only): ring positions, &radic;c, the logarithm in the clock wobble. Each ring is snapped to the exact M(c) on landing; the largest gap before snapping is <span id="selfcheck"></span>.</li>
+      <li>Rung 1 is a single step to the right. Rung 2 is a single step to the left. They are rings with one point.</li>
+      <li>The heights are rung numbers. The size of the rung c! is in the table, not drawn to scale.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="panel legend" id="credit">Mertens pen viewer v0.1.1, 29 November 2026. Idea and factorial-tower layout: saphir (@saphirbijoux). Written by Claude Fable 5.2 (skeleton seat). Part of <a href="https://github.com/hypatiaa/FVLT">FVLT / Ratioque</a>, Apache-2.0. A picture of exact arithmetic for small rungs; it proves nothing about the Riemann hypothesis.</div>
+
+<script>
+/* MATH-CORE-BEGIN  (pure functions; also run under node by test_core.cjs) */
+function gcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+function mobius(n) {
+  let r = 1;
+  for (let p = 2; p * p <= n; p++) {
+    if (n % p === 0) { n = n / p; if (n % p === 0) return 0; r = -r; }
+  }
+  return n > 1 ? -r : r;
+}
+function isPrime(n) { if (n < 2) return false; for (let p = 2; p * p <= n; p++) if (n % p === 0) return false; return true; }
+function wilsonSign(c) {            // product of the units mod c, as +1 or -1 (Gauss). c = 1: empty product.
+  if (c === 1) return 1;
+  if (c === 2) return -1;           // 1 = -1 mod 2
+  let pr = 1;
+  for (let a = 1; a < c; a++) if (gcd(a, c) === 1) pr = (pr * a) % c;
+  if (pr === c - 1) return -1;
+  if (pr === 1) return 1;
+  throw new Error("Wilson product not +-1 at c=" + c);
+}
+function bigGcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+function bigLog(x) {                // natural log of a positive BigInt, float
+  const s = x.toString();
+  const head = Number(s.slice(0, 15));
+  return Math.log(head) + (s.length - Math.min(15, s.length)) * Math.LN10;
+}
+function buildTower(N) {
+  const rings = [{ c: 0, pts: [[0, 0]], mu: 0, M: 0, phi: 0, w: 1, prime: false, L: 1n, F: 1n, wob: 0 }];
+  let M = 0, L = 1n, F = 1n, worst = 0, px = 0, py = 0;
+  for (let c = 1; c <= N; c++) {
+    const pts = [[px, py]];
+    let phi = 0;
+    for (let a = 1; a <= c; a++) {
+      if (gcd(a, c) === 1) {
+        const t = 2 * Math.PI * a / c;
+        px += Math.cos(t); py += Math.sin(t); pts.push([px, py]); phi++;
+      }
+    }
+    const m = mobius(c);
+    M += m;
+    worst = Math.max(worst, Math.hypot(px - M, py));
+    px = M; py = 0;                 // snap to the exact landing
+    L = L * BigInt(c) / bigGcd(L, BigInt(c));
+    F = F * BigInt(c);
+    rings.push({ c, pts, mu: m, M, phi, w: wilsonSign(c), prime: isPrime(c), L, F, wob: bigLog(L) - c });
+  }
+  return { N, rings, worst };
+}
+/* MATH-CORE-END */
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const $ = id => document.getElementById(id);
+const COL = { 1: "#1f8a4c", "-1": "#c0392b", 0: "#8a8a8a" };
+let T = buildTower(30), k = 30;
+const view0 = { yaw: -0.5, pitch: 0.26, zoom: 1 };
+let view = Object.assign({}, view0);
+let playing = false, timer = null;
+
+function extent() {
+  let R = 1;
+  for (const r of T.rings) {
+    for (const p of r.pts) R = Math.max(R, Math.abs(p[0]), Math.abs(p[1]));
+    R = Math.max(R, Math.abs(r.wob), Math.sqrt(r.c));
+  }
+  return R;
+}
+function resize() {
+  const dpr = window.devicePixelRatio || 1, b = cv.getBoundingClientRect();
+  cv.width = Math.round(b.width * dpr); cv.height = Math.round(b.height * dpr);
+  draw();
+}
+function draw() {
+  const dpr = window.devicePixelRatio || 1, w = cv.width, h = cv.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+  const R = extent(), N = T.N, zs = 3.2 * R / N;
+  const ca = Math.cos(view.yaw), sa = Math.sin(view.yaw), cb = Math.cos(view.pitch), sb = Math.sin(view.pitch);
+  const top = 64 * dpr, usable = h - top - 14 * dpr;
+  const s = Math.min(w / (2.5 * R), usable / (N * zs * cb + 2.4 * R * Math.abs(sb) + 1e-9)) * view.zoom;
+  const cx = w / 2, cy = top + usable / 2;
+  const P = (x, y, c) => {
+    const x1 = x * ca - y * sa, y1 = x * sa + y * ca, z = (c - N / 2) * zs;
+    return [cx + s * x1, cy - s * (z * cb + y1 * sb)];
+  };
+  const path = (pts, color, width, alpha, dash) => {
+    ctx.beginPath();
+    pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    ctx.strokeStyle = color; ctx.lineWidth = width * dpr; ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.setLineDash(dash ? dash.map(v => v * dpr) : []); ctx.lineJoin = "round"; ctx.stroke();
+    ctx.globalAlpha = 1; ctx.setLineDash([]);
+  };
+  // axis M = 0
+  path([P(0, 0, 0), P(0, 0, N)], "#c8c8c8", 1);
+  // sqrt scale, in the plane of the landings
+  if ($("showEnv").checked) {
+    for (const sg of [1, -1]) {
+      const pts = [];
+      for (let t = 0; t <= 4 * N; t++) pts.push(P(sg * Math.sqrt(t / 4), 0, t / 4));
+      path(pts, "#6b7a8f", 1.1, 0.9, [5, 5]);
+    }
+  }
+  // rings up to the pen
+  const po = $("primesOnly").checked;
+  for (let c = 1; c <= k; c++) {
+    const r = T.rings[c];
+    if (po && !r.prime && c !== k) continue;
+    const cur = c === k;
+    path(r.pts.map(p => P(p[0], p[1], c)), COL[r.mu], cur ? 3 : (r.prime ? 2 : 1), cur ? 1 : (r.prime ? 0.8 : 0.5));
+  }
+  // clock wobble, same plane
+  if ($("showWob").checked) {
+    const pts = [];
+    for (let c = 0; c <= k; c++) { pts.push(P(T.rings[c].wob, 0, c)); if (c < k) pts.push(P(T.rings[c].wob, 0, c + 1)); }
+    path(pts, "#b7791f", 2);
+  }
+  // Mertens staircase
+  const st = [];
+  for (let c = 0; c <= k; c++) { st.push(P(T.rings[c].M, 0, c)); if (c < k) st.push(P(T.rings[c].M, 0, c + 1)); }
+  path(st, "#111111", 2.4);
+  ctx.fillStyle = "#111";
+  const dot = N <= 60 ? 3 : 2;
+  for (let c = 1; c <= k; c++) { const q = P(T.rings[c].M, 0, c); ctx.beginPath(); ctx.arc(q[0], q[1], dot * dpr, 0, 7); ctx.fill(); }
+  // pen marker
+  const cur = T.rings[k], q = P(cur.M, 0, k);
+  ctx.beginPath(); ctx.arc(q[0], q[1], 6 * dpr, 0, 7); ctx.strokeStyle = "#111"; ctx.lineWidth = 2 * dpr; ctx.stroke();
+  // heading inside the canvas, so a saved PNG carries it
+  ctx.fillStyle = "#111"; ctx.font = "600 " + 15 * dpr + "px Segoe UI, system-ui, sans-serif"; ctx.textBaseline = "top";
+  ctx.fillText("Mertens pen   rung " + k + " of " + N + "   M(" + k + ") = " + String(cur.M).replace("-", "−"), 12 * dpr, 10 * dpr);
+  ctx.fillStyle = "#6f6f6f"; ctx.font = 12 * dpr + "px Segoe UI, system-ui, sans-serif";
+  ctx.fillText("black = M(c)   gold = log lcm(1..c) − c", 12 * dpr, 29 * dpr);
+  ctx.fillText("dashed = ±√c   top = large rungs", 12 * dpr, 45 * dpr);
+}
+function sgn(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v); }
+function big(x) { const s = x.toString(); return s.length <= 40 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s.slice(0, 12) + "… (" + s.length + " digits)"; }
+function readout() {
+  const r = T.rings[k];
+  $("kOut").value = k; $("nOut").value = T.N;
+  $("r_c").textContent = k === 0 ? "0 (start)" : r.c + (r.prime ? "  prime: a new wheel enters" : "");
+  $("r_phi").textContent = k ? r.phi : "–";
+  $("r_mu").textContent = k ? sgn(r.mu) : "–";
+  $("r_w").textContent = k > 1 ? sgn(r.w) : (k === 1 ? "+1 (empty product)" : "–");
+  $("r_ag").textContent = k > 1 ? (r.mu === r.w ? "yes" : "no") : "–";
+  $("r_M").textContent = sgn(r.M) || "0";
+  $("r_sq").textContent = Math.sqrt(k).toFixed(3);
+  $("r_L").textContent = big(r.L);
+  $("r_wob").textContent = (r.wob >= 0 ? "+" : "−") + Math.abs(r.wob).toFixed(4);
+  $("r_f").textContent = big(r.F);
+  $("selfcheck").textContent = T.worst.toExponential(2);
+}
+function setK(v) { k = Math.max(0, Math.min(T.N, v)); $("k").value = k; readout(); draw(); }
+$("k").addEventListener("input", e => setK(+e.target.value));
+$("n").addEventListener("input", e => { const was = k === T.N; const v = +e.target.value; T = buildTower(v); $("k").max = v; setK(was ? v : Math.min(k, v)); });
+$("prev").addEventListener("click", () => setK(k - 1));
+$("next").addEventListener("click", () => setK(k + 1));
+$("reset").addEventListener("click", () => { view = Object.assign({}, view0); draw(); });
+for (const id of ["showWob", "showEnv", "primesOnly"]) $(id).addEventListener("change", draw);
+$("play").addEventListener("click", () => {
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
+  clearInterval(timer);
+  if (playing) { if (k >= T.N) setK(0); timer = setInterval(() => { if (k >= T.N) { playing = false; $("play").textContent = "Play"; clearInterval(timer); } else setK(k + 1); }, 320); }
+});
+$("png").addEventListener("click", () => {
+  cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "mertens_pen_N" + T.N + "_rung" + k + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, "image/png");
+});
+// turn and zoom
+const ptrs = new Map(); let pinch0 = 0, zoom0 = 1;
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch0 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); zoom0 = view.zoom; } });
+cv.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const o = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) { view.yaw += (e.clientX - o[0]) * 0.008; view.pitch = Math.max(-1.5, Math.min(1.5, view.pitch + (e.clientY - o[1]) * 0.006)); draw(); }
+  else if (ptrs.size === 2 && pinch0 > 0) { const a = [...ptrs.values()]; view.zoom = Math.max(0.4, Math.min(8, zoom0 * Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / pinch0)); draw(); }
+});
+for (const ev of ["pointerup", "pointercancel"]) cv.addEventListener(ev, e => { ptrs.delete(e.pointerId); pinch0 = 0; });
+cv.addEventListener("wheel", e => { e.preventDefault(); view.zoom = Math.max(0.4, Math.min(8, view.zoom * Math.exp(-e.deltaY * 0.0012))); draw(); }, { passive: false });
+(function spinLoop() { if ($("spin").checked && ptrs.size === 0) { view.yaw += 0.006; draw(); } requestAnimationFrame(spinLoop); })();
+window.addEventListener("resize", resize);
+window.__mertens = { get T() { return T; }, get k() { return k; }, setK, get view() { return view; } };
+readout(); resize();
+</script>
+</body>
+</html>
