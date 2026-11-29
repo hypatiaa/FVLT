@@ -10,6 +10,6 @@ The seven files in `vendor/salt/Salt/ExpSum/` are unmodified sources from Jason 
 
 ## Offline verification
 
-From Linux, run `bash replay-kernel.sh /path/to/project` with an existing mathlib project whose compiled packages are under `.lake/packages/*/.lake/build/lib/lean`. The tested project on Nucleus is `~/rule30_prize_research_2026_10_26/Rule30PrizeKit`, the default argument. The script checks Lean 4.35.0 and mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Set `LEAN_BIN` to an absolute executable path for an alternate Lean installation.
+From Linux, run `bash replay-kernel.sh /path/to/project` with an existing mathlib project whose compiled packages are under `.lake/packages/*/.lake/build/lib/lean`. The project argument defaults to the caller's current directory. The script checks Lean 4.35.0 and mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Set `LEAN_BIN` to an absolute executable path for an alternate Lean installation.
 
 The script verifies the vendor file hashes, recompiles the seven Salt modules and `LogKernel.lean` in a new temporary directory, and runs `KernelAudit.lean`. The audit calls Lean's transitive axiom collector on both upstream engines, both specialized upstream block bounds, and both final kernel bounds. It fails if any dependency uses an axiom outside `propext`, `Classical.choice`, and `Quot.sound`. The build directory printed by the script contains the resulting modules for downstream imports.

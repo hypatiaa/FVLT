@@ -2,7 +2,7 @@
 set -euo pipefail
 
 packet=$(cd -- "$(dirname -- "$0")" && pwd)
-project=${1:-"$HOME/rule30_prize_research_2026_10_26/Rule30PrizeKit"}
+project=${1:-"$PWD"}
 packages=$(cd -- "$project/.lake/packages" && pwd)
 lean_bin=${LEAN_BIN:-"$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean"}
 mathlib_commit=56a005855ea17e0b0958f73ec801ae140b0a1679
