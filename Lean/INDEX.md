@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,298 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,305 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Four shell-weighted Möbius correlations
+
+The four signed correlations, complement square, and diagonal admit an all-cutoff lower bound. Lean identifies the square-root-scale shell estimate equivalent to RH. [Lean and Sage evidence](projects/four-correlation-shell/README.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#four-correlation-shell)
 
 ## The second proper-divisor transfer
 
