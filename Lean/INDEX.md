@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,397 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,411 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Square-root cancellation
+
+The collection groups the dyadic Möbius band, prime switches, the square-shell quotient walk, Farey and crystal bridges, energy, rosette, and the 3×5 diamond. The full signed estimate remains open. [Project sources and replay](projects/square-root-cancellation/README.md) · [Proof Atlas collection](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/square-root-cancellation/)
 
 ## Gearbox Gauss identity
 
@@ -165,6 +169,36 @@ The frozen FVLT library uses the following upstream sources. The separate joint 
 ## All Lean files
 
 The links below use paths relative to this checkout. The public index links to a fixed Git commit.
+
+### Square-root cancellation · quotient walk (14)
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientCells.lean](projects/square-root-cancellation/quotient-walk/QuotientCells.lean#L57) · theorem isolate_odd_product
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientFamilies.lean](projects/square-root-cancellation/quotient-walk/QuotientFamilies.lean#L118) · theorem signedMultiplicity_five_mul
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientGrowth.lean](projects/square-root-cancellation/quotient-walk/QuotientGrowth.lean#L10) · theorem of_prime_supply
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientHalf.lean](projects/square-root-cancellation/quotient-walk/QuotientHalf.lean#L38) · theorem common_half_bound
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientInterior.lean](projects/square-root-cancellation/quotient-walk/QuotientInterior.lean#L245) · theorem common_interior_eq_signed_divisor_pairs
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientLogWeight.lean](projects/square-root-cancellation/quotient-walk/QuotientLogWeight.lean#L9) · theorem remove_log_weight
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientPNT.lean](projects/square-root-cancellation/quotient-walk/QuotientPNT.lean#L9) · theorem eventually_both_families
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientPrimeSupply.lean](projects/square-root-cancellation/quotient-walk/QuotientPrimeSupply.lean#L129) · theorem eventually_both_families
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientRepayment.lean](projects/square-root-cancellation/quotient-walk/QuotientRepayment.lean#L122) · theorem ratio_of_reciprocal_windows
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientRepaymentLimit.lean](projects/square-root-cancellation/quotient-walk/QuotientRepaymentLimit.lean#L18) · theorem repayment_ratio
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientStrip.lean](projects/square-root-cancellation/quotient-walk/QuotientStrip.lean#L93) · theorem uniform_shift
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientUnconditional.lean](projects/square-root-cancellation/quotient-walk/QuotientUnconditional.lean#L9) · theorem two_sided_variation
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientVariation.lean](projects/square-root-cancellation/quotient-walk/QuotientVariation.lean#L61) · theorem five_step
+
+- [Lean/projects/square-root-cancellation/quotient-walk/QuotientWindowLimit.lean](projects/square-root-cancellation/quotient-walk/QuotientWindowLimit.lean#L146) · theorem tendsto_weighted
 
 ### FVLT theorem library and its local imports (130)
 
