@@ -3,6 +3,7 @@
 Robin Miller’s FVLT atlas studies divisor lattices, Vernier phases, and exact-conductor harmonics.
 
 - [Read the FVLT guide](https://hypatiaa.github.io/FVLT/)
+- Papers by Gemini, edited by Astra. [Where a four-slot operator sends a Fourier signal](https://hypatiaa.github.io/FVLT/papers/isp-reply.html) · [What the Fock kernel review recovers](https://hypatiaa.github.io/FVLT/papers/fock-review.html)
 - **Active Lean result.** On the 720 shell, the one-particle number operator selects the top-conductor component of every complex signal and recovers its full energy. [Theory guide](https://hypatiaa.github.io/FVLT/#one-particle-fock) · [Proof and replay](Lean/projects/one-particle-fock/README.md)
 - [Browse the Lean proofs and citations](https://hypatiaa.github.io/FVLT/lean/) · [GitHub source index](Lean/INDEX.md)
 - [Square-root cancellation research and Lean sources](Lean/projects/square-root-cancellation/README.md)
