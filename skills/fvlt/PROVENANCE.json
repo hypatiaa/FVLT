@@ -31,10 +31,15 @@
     },
     {
       "path": "SKILL.md",
-      "role": "skill instructions authored for the locked v3.4.1 release",
+      "role": "FVLT skill guidance for kernel v3.4.1 and the active one-particle Fock result (2026-12-02)",
       "source": "authored in this bundle",
-      "sha256": "d473b532c3569953d1c6c9435e8d68fc398ff8021015e60233065bf0bf2d48b6",
-      "bytes": 31784
+      "sha256": "2cb7489288e9e82da9522451b453893e9a03195894737732098c8656cb569601",
+      "bytes": 33858,
+      "lean_evidence": {
+        "repository": "https://github.com/hypatiaa/FVLT",
+        "commit": "3fc75b84a5f333c575bb78907f08b34d5438dc25",
+        "path": "Lean/projects/one-particle-fock/FockCheck.lean"
+      }
     },
     {
       "path": "bibliography_v3_2_6.md",

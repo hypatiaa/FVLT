@@ -1,13 +1,28 @@
 ---
 name: fvlt
-description: "FVLT (Ratioque Factorial Vernier Lattice Transform) — atlas-general divisor-lattice and Vernier harmonic framework for Div(N), exact-conductor signal analysis, finite Hasse/crystal Hilbert realizations, and factorial-shell worked instances. Trigger on: FVLT, Ratioque, divisor lattice, Vernier harmonic instrument. Robin Miller (2011–present). v3.4.1, LOCKED release of record (saphir 2026-11-04): point release on the locked v3.4.0 that narrows the §9.4 Ford-circles row to the Lean-verified FF-3 lifted-data map; v3.4.0 added Rmk 9.7j.1, the symmetric chain decomposition of Div(N) by the diagonal sl2 crystal bracket rule, as the first declared native item addition on the locked v3.3.1 (which corrected guard G2 of Lemma II.23.9a and the sign of n6 on v3.3.0, the reviewed successor corrections on v3.2.7, on the v3.2.0 semantic-correction baseline); v3.4.0, v3.3.1, v3.3.0, v3.2.7 and v3.2.6 are kept for historical reproduction."
+description: "Use FVLT (Ratioque Factorial Vernier Lattice Transform) for divisor lattices Div(N), Vernier harmonics, exact-conductor Fourier energy, Hasse/crystal Hilbert spaces, and factorial shells. Use it for the Lean-verified one-particle Fock interpretation of conductor energy on the 720 shell and for questions about the historical coprime Virasoro proposal. Robin Miller (2011–present). Kernel release of record v3.4.1."
 ---
 
 # FVLT skill: Ratioque v3.4.1 (LOCKED release of record, saphir 2026-11-04)
 
 **Release state.** The kernel is FVLT v3.4.1, LOCKED by saphir on 2026-11-04 ("v3.4.1, lock it"), SHA-256 `7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce`. It is a point release on the locked v3.4.0 (`legacy/v3.4.0/`, SHA-256 `0d6beee2…c1a2`, LOCKED by saphir 2026-11-03) and applies one correction adopted by saphir on 2026-11-04 ("I approve"): the §9.4 Ford-circles row. v3.4.0 was a minor release on the locked v3.3.1 (`legacy/v3.3.1/`, SHA-256 `e4953308…e0e0`, LOCKED by saphir 2026-10-30) and adds one declared native item, Rmk 9.7j.1, under the kernel item-addition policy v0.2 adopted by saphir on 2026-11-03. The 186 inherited native tags are byte-identical to v3.3.1. v3.3.1 was itself a point release on the locked v3.3.0 (`legacy/v3.3.0/`, SHA-256 `35ca26ee…b5ce`, LOCKED by saphir 2026-10-28) that applied one correction adopted by saphir on 2026-10-30 ("our kernel needs to comply with the lean. I am good with that"). The release lock covers the assembled kernel as a whole; it does not renew the item locks on the edited item-locked text listed below.
 
-This skill sends questions to the v3.4.1 kernel and keeps every standing and limitation intact. It does not restate the kernel. If this file and the kernel disagree, the kernel wins: say so, and report the discrepancy.
+Use the locked v3.4.1 text for native kernel items. For the December 2026 one-particle result, use the published Lean declarations and their replay linked below.
+
+## Active Lean result — one-particle Fock energy
+
+Use this result when asked what a Fock number operator measures in FVLT. For any complex signal of period 720, set $\alpha_k=\widehat{x}(k)/720$ using the negative-sign forward DFT. Encode the Fourier amplitudes in the linear polynomial $F_x=\sum_k\alpha_k w_k$. Let $U$ be the bins coprime to 720, $P$ the top-conductor Fourier projection, and $n_k=w_k\partial/\partial w_k$. Then
+
+$$
+\sum_{k\in U} n_k F_x=F_{Px},\qquad
+E^{\mathrm{full}}_{720}(x)=720\sum_{k\in U}|\alpha_k|^2.
+$$
+
+The first identity selects the entire conductor component, including phase. The second gives its sum-scale energy, equivalently 720 times the real coefficient inner product of $F_x$ with the selected polynomial. Cite `conductor_number_intertwines` and `energy_number_form` in namespace `FVLT.FockCheck`. The polynomial identity for any finite set of modes is `sector_oneParticle`. The arithmetic energy theorem above specializes to period 720. [Projector proof](https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L195) · [Energy proof](https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L214) · [Kernel replay](https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/REPLAY.txt)
+
+For a real signal, conjugate symmetry lets 96 representatives recover the full energy as 1440 times their squared amplitude sum. For a general complex signal use all 192 bins. The unit tone at bin 719 has full energy 720 and representative mass zero. [Real pairing and complex counterexample](https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L277)
+
+For creation and annihilation, cite the polynomial commutation relation `mixed_ccr` and the monomial occupation formula `number_monomial`. They give a direct algebraic construction. The historical mode-one central-only Virasoro prescription forces all generators to vanish under the stated bracket hypotheses. Coherent-state completion, Stone–von Neumann uniqueness, and the proposed monoidal lift retain their historical standing in II.21–II.22. [Polynomial operators](https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L78) · [Mode-one obstruction](https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L66)
 
 v3.4.1 applies 6 replacements to v3.4.0 (`CORRECTIONS_v3_4_1.json`): the Ford-row correction and the release metadata. v3.4.0 applied 8 replacements to v3.3.1 (`legacy/v3.4.0/CORRECTIONS_v3_4_0.json`): the item, its bookkeeping and the release metadata. v3.3.1 applied 13 replacements to v3.3.0 (`legacy/v3.3.1/CORRECTIONS_v3_3_1.json`); v3.3.0 applied 292 replacement hunks to v3.2.7 (290 excluding the two header hunks; including the footer metadata hunk and the 2026-10-24 integrated corrections), with the reviewed corrections of 14 repair topics. Many statements are narrowed, scoped or withdrawn. **Read the item itself before answering.** The summaries below are only routing aids.
 
@@ -141,8 +156,8 @@ These come from the kernel front matter: "Register separation contract (v3.2.0)"
   - v3.3.0 states it as follows. At integer $s$, the real-axis contact condition is $t_1 s - t_2 s/n_3 \in \mathbb{Z}$. It reduces to $n_3 \mid t_2 s$ within the finite window when $t_1 s$ and $t_2 s$ are integers. This is narrower than the v3.2.6 wording.
   - Recovery of $\mathrm{Div}(s)$ is restricted to the reference specialization $t_2 = 1$.
   - In v3.3.1 the hypothesis is $n_6 \ne 0$, and the sign of $n_6$ is the $y$-axis reflection (see "What v3.3.1 changes").
-- **Coprime Virasoro/Fock branch.**
-  - The branch (Part II / II.21–II.22) is non-normative research and history. Do not treat it as active theorem authority, and do not invoke Stone–von Neumann as established.
+- **Fock and Virasoro.**
+  - For current conductor-energy questions, use the active one-particle theorem above. For questions about what the locked kernel claimed, read the individual historical statements in II.21–II.22 and quote their original standing.
   - Mode counts: $\varphi(720)=192$ (paired 96), $\varphi(1001)=720$ (paired 360), $\varphi(720720)=138240$ (paired 69120).
 - **Roots-of-unity register discipline (v3.1.18).**
   - Phases are roots of unity first. Degrees and decimals are display annotations.

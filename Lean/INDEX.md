@@ -4,6 +4,10 @@ This index covers 1,411 Lean file paths. It includes theorem modules, statement 
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## One-particle Fock conductor energy
+
+For every complex signal of period 720, the sum of the coprime-mode number operators selects the full top-conductor component. With Fourier amplitudes normalized by 1/720, its sum-scale energy is 720 times the sum of the selected squared magnitudes. [Projector](projects/one-particle-fock/FockCheck.lean#L195) · [Energy](projects/one-particle-fock/FockCheck.lean#L214) · [Replay](projects/one-particle-fock/REPLAY.txt)
+
 ## Square-root cancellation
 
 The collection groups the dyadic Möbius band, prime switches, the square-shell quotient walk, Farey and crystal bridges, energy, rosette, and the 3×5 diamond. The full signed estimate remains open. [Project sources and replay](projects/square-root-cancellation/README.md) · [Proof Atlas collection](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/square-root-cancellation/)

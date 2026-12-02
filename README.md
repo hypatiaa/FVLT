@@ -3,7 +3,7 @@
 Robin Miller’s FVLT atlas studies divisor lattices, Vernier phases, and exact-conductor harmonics.
 
 - [Read the FVLT guide](https://hypatiaa.github.io/FVLT/)
-- [FVLT conductor energy as a one-particle number operator · Lean proof for the 720 shell](Lean/projects/one-particle-fock/README.md)
+- **Active Lean result.** On the 720 shell, the one-particle number operator selects the top-conductor component of every complex signal and recovers its full energy. [Theory guide](https://hypatiaa.github.io/FVLT/#one-particle-fock) · [Proof and replay](Lean/projects/one-particle-fock/README.md)
 - [Browse the Lean proofs and citations](https://hypatiaa.github.io/FVLT/lean/) · [GitHub source index](Lean/INDEX.md)
 - [Square-root cancellation research and Lean sources](Lean/projects/square-root-cancellation/README.md)
 - [Explore the 3D Proof Atlas](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/) ([Wilson attachment](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#wilson), [missing bound](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#missing))
