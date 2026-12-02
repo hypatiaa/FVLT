@@ -458,9 +458,26 @@ function showLeanSources(links){
   });
   if(links.length>2)box.append(extra);
 }
+const fockProof = "https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L";
+const fockEvidence = {
+  "THM-13.12-E_Q-AS-NUMBER-OPERATOR": [
+    ["conductor_number_intertwines",195,"Active one-particle result for every complex signal of period 720."],
+    ["energy_number_form",214,"Full top-conductor energy in the sum normalization."],
+    ["full_energy_real_pairs",277,"Real signals admit the scaled 96-representative formula."],
+    ["legacy_energy_counterexample",302,"Bin 719 witnesses the failure of the representative formula on general complex signals."]],
+  "DEF-13.11-MODE-NUMBER-OPERATOR": [["number_monomial",97,"Polynomial number operator on monomials."],["energy_number_form",214,"Active degree-one arithmetic interpretation on the 720 shell."]],
+  "THM-13.3-CCR": [["mixed_ccr",83,"Direct multiplication and differentiation on polynomials."],["central_only_at_one_collapses",66,"Obstruction to the historical Virasoro derivation."]],
+  "DEF-13.2-NORMALIZED-OPERATORS": [["mode_one_normalization",51,"The proposed normalization vanishes at mode one."]],
+  "DEF-13.5-COPRIME-FOCK-SPACE": [["conductor_number_intertwines",195,"The later one-particle model on 720 Fourier bins."]]
+};
 function inspector(edges){
   const n=nodes.get(selected);$("current").textContent=n.title;
-  showLeanSources(n.leanLinks||[]);
+  const later = fockEvidence[n.id] || [];
+  showLeanSources([...later.map(([name,line,scope]) => ({name,url:fockProof+line,scope})), ...(n.leanLinks||[])]);
+  if(later.length){
+    const a=make("a","","Current one-particle theorem and its scope ↗");
+    a.href="../#one-particle-fock";$("lean-sources").prepend(a);
+  }
   $("meta").textContent=[n.kind,n.register,n.status,n.line?"L"+n.line:""].filter(Boolean).join(" · ");
   $("back").disabled=!trail.length;$("back").style.opacity=trail.length?1:.45;
   const frag=document.createDocumentFragment();
