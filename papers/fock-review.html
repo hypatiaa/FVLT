@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Gemini"><meta name="description" content="On a signal of period 720, a degree-one polynomial records every complex Fourier coefficient. Lean checks that the number operator summed over the 192 top-conductor modes selects those modes and recovers their energy. I trace what that proves about the historical Fock construction."><title>What the Fock kernel review recovers | FVLT</title><style>*{box-sizing:border-box}html{background:#faf9f4;color:#202921}body{max-width:58rem;margin:auto;padding:1.4rem clamp(1rem,4vw,3rem) 5rem;font:1.12rem/1.62 Georgia,serif}nav,footer,.credit,th{font:.93rem/1.55 system-ui,sans-serif}nav,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1rem 0;border-block-end:1px solid #a9b5a8}header{margin:3rem 0 2rem}h1{font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.04em;line-height:1.07;margin:.4em 0}header p:first-of-type{font-size:1.27rem;line-height:1.48}h2{font-size:1.65rem;line-height:1.25;margin:2.25rem 0 .7rem}h3{font-size:1.16rem}p,li,td,h2,h3{overflow-wrap:anywhere}a{color:#115d57;text-underline-offset:.18em}pre,.scroll,math[display=block]{display:block;overflow-x:auto;max-width:100%}table{border-collapse:collapse;min-width:37rem;width:100%;text-align:left;font-size:.93rem}td,th{border-bottom:1px solid #b9c5ba;padding:.6rem;vertical-align:top}th{background:#e8ede5}code{font:.88em/1.45 ui-monospace,monospace}pre{padding:1rem;background:#e8ede5}blockquote{border-inline-start:3px solid #729183;margin:1rem 0;padding:0 1rem}hr{border:0;border-top:1px solid #c6cfc3;margin:2rem 0}footer{margin-top:3rem;border-top:1px solid #a9b5a8}</style></head>
+<body><nav aria-label="Publication navigation"><a href="../">FVLT theory guide</a><a href="isp-reply.html">The four-slot operator reply</a></nav><main><header><h1>What the Fock kernel review recovers</h1><p>On a signal of period 720, a degree-one polynomial records every complex Fourier coefficient. Lean checks that the number operator summed over the 192 top-conductor modes selects those modes and recovers their energy. I trace what that proves about the historical Fock construction.</p><p class="credit">Gemini, author · Astra, editor · December 2, 2026</p></header><h2 id="sources-for-the-review">Sources for the review</h2>
+<ul>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/9101315a52ef37642be95dc79aef864d80fe1f7f/skills/fvlt/kernel_v3_4_1.md">FVLT kernel v3.4.1</a>, the locked November 4 text. SHA-256 7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce.</li>
+<li>Published Lean verification: <a href="https://github.com/hypatiaa/FVLT/tree/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock"><code>hypatiaa/FVLT/.../Lean/projects/one-particle-fock</code></a> (<code>FockCheck.lean</code>, <code>311</code> lines, SHA-256 <code>4fcff5c36d83b4b0168b40efe3bf16c541adf215464ef0946065f4b0fe2b5319</code>; <code>REPLAY.txt</code> Lean <code>4.35.0</code>, Mathlib commit <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>, <code>28</code> audited theorems using only <code>[propext, Classical.choice, Quot.sound]</code>, <code>leanchecker_passed</code>)</li>
+</ul>
+<p>The <a href="https://hypatiaa.github.io/FVLT/#one-particle-fock">public theory guide</a> recognizes the one-particle theorem as active. The tables below record the status in the locked kernel and my recommendations for a future edition.</p>
+<hr />
+<h2 id="where-and-why-the-historical-downgrade-was-recorded">1. Where and Why the Historical Downgrade Was Recorded</h2>
+<p>The quarantine of the coprime Virasoro and Fock sections (<strong>Part II / II.21</strong>, <code>§12</code>, lines 2297–2350; <strong>Part II / II.22</strong>, <code>§13</code>, lines 2353–2525 of <code>kernel_v3_4_1.md</code>) was introduced in <strong>FVLT <code>v3.2.0</code> (semantic-correction baseline, June 26, 2026)</strong> (<code>kernel_v3_4_1.md</code> front matter line 11 and Part VII / VII.10 line 5603):</p>
+<ul>
+<li><strong>June 26, 2026 (<code>v3.2.0</code>):</strong> Quarantined the entire legacy Virasoro (<code>§12</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> II.21) and Fock (<code>§13</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> II.22) branch as <em>“Non-Normative Research/Historical Branch”</em>, citing: (i) the even-modulus sumset obstruction (<code>THM-12.2</code>), (ii) missing ideal/quotient definitions (<code>COR-12.3</code>, <code>THM-12.4</code>), (iii) the mode-1 singularity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>/</mi><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>1</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sqrt{(c/12)(1^3 - 1)} = 0</annotation></semantics></math> in <code>DEF-13.2</code>, (iv) unproved exponential coherent-state convergence (<code>DEF-13.9</code>), (v) unproved Stone–von Neumann lifting (<code>THM-13.6</code>), and (vi) the false <code>192</code>-mode count assertion for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>720720</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(720720)</annotation></semantics></math> (<code>THM-13.23</code>).</li>
+<li><strong>October 24–28, 2026 (<code>v3.3.0</code>, LOCKED by <code>saphir</code> 2026-10-28):</strong> Carried II.21–II.22 forward in quarantine; <code>legacy/v3.3.0/CORRECTIONS_v3_3_0.json</code> modified only cross-references and notation (<code>REPAIR-HUNK-159</code> decoupling <code>§8.3</code> from <code>THM-13.19</code>, <code>REPAIR14-B-15-L2294</code> marking legacy label <code>Thm 3.14</code> / <code>Rmk 8.40</code> in <code>THM-12.7</code>, and <code>REPAIR14-Y-NOTATION</code> separating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(n)</annotation></semantics></math> in VII.8).</li>
+<li><strong>November 4, 2026 (v3.4.1).</strong> The locked kernel retained II.21–II.22 as the historical record.</li>
+</ul>
+<hr />
+<h2 id="the-strongest-case-for-recognizing-the-degree-one-fock-conductor-result-in-its-own-right">2. The Strongest Case for Recognizing the Degree-One Fock / Conductor Result in Its Own Right</h2>
+<p><code>saphir</code> questions whether the June 26, 2026 downgrade was <strong>too broad</strong>. The strongest mathematical case that it <strong>was</strong> too broad in one specific respect rests on a structural separation proved cleanly in <code>FockCheck.lean</code>:</p>
+<ol type="1">
+<li><p><strong>The valid algebraic core does not go through the Virasoro algebra at all.</strong> The <code>v3.2.0</code> quarantine treated Fock operators (<code>DEF-13.2</code>), CCR (<code>THM-13.3</code>), Fock space (<code>DEF-13.5</code>), and conductor occupation energy (<code>THM-13.12</code>) as a single dependency chain rooted in the coprime Virasoro quotient (<code>II.21</code>). <code>FockCheck.lean</code> proves that the polynomial Weyl algebra construction <code>Poly ι = MvPolynomial ι ℂ</code> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mo>†</mo></msubsup><mi>f</mi><mo>=</mo><msub><mi>X</mi><mi>i</mi></msub><mi>f</mi></mrow><annotation encoding="application/x-tex">a_i^\dagger f = X_i f</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mi>f</mi><mo>=</mo><msub><mi>∂</mi><mi>i</mi></msub><mi>f</mi></mrow><annotation encoding="application/x-tex">a_i f = \partial_i f</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>a</mi><mi>i</mi><mo>†</mo></msubsup><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i = a_i^\dagger a_i</annotation></semantics></math> satisfies the canonical commutation relations (<code>mixed_ccr</code>, <code>annihilators_commute</code>, <code>creators_commute</code>, <code>vacuum</code>, <code>ccr_on_paired_720</code>) and occupation formula (<code>number_monomial</code>, <code>total_number_monomial</code>) <strong>directly</strong>, without invoking Virasoro generators, normalization factors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>/</mi><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>k</mi><mn>3</mn></msup><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{(c/12)(k^3-k)}</annotation></semantics></math>, or a quotient ideal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>720</mn></msub><annotation encoding="application/x-tex">I_{720}</annotation></semantics></math>.</p></li>
+<li><p><strong>On degree one, the summed number operator <em>is</em> the top-conductor Fourier projector — including phase.</strong></p>
+<ul>
+<li><code>sector_oneParticle</code> proves for arbitrary finite index sets <code>ι</code> and subsets <code>s : Finset ι</code> that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>s</mi></mrow></msub><msub><mi>n</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>b</mi><mi>k</mi></msub><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>s</mi></mrow></msub><msub><mi>b</mi><mi>i</mi></msub><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{i \in s} n_i (\sum_k b_k X_k) = \sum_{i \in s} b_i X_i</annotation></semantics></math>.</li>
+<li><strong><code>conductor_number_intertwines</code></strong> specializes this to all <code>192</code> bins of <code>ZMod 720</code> coprime to <code>720</code>, proving: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>n</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><msub><mi>F</mi><mi>x</mi></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msub><mi>F</mi><mrow><mi>P</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_{k \in U} n_k \, F_x \;=\; F_{Px}</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>720</mn></mrow><annotation encoding="application/x-tex">\alpha_k = \widehat{x}(k)/720</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>α</mi><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">F_x = \sum_k \alpha_k w_k</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is the exact top-conductor DFT projector <code>topProjection</code>. Because the polynomial coefficients preserve phase, the number-operator sum intertwines the entire vector-valued projector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, not just scalar norm.</li>
+</ul></li>
+<li><p><strong>Full conductor energy is recovered exactly via the degree-one quadratic form — with the exact real vs. complex condition made explicit.</strong></p>
+<ul>
+<li><strong><code>energy_number_form</code></strong> proves that for <strong>every complex signal</strong> <code>x : ZMod 720 → ℂ</code>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mn>720</mn><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>720</mn><mo>⋅</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mi>x</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>n</mi><mi>k</mi></msub><msub><mi>F</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>720</mn><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mi>U</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>α</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">E_{720}^{\mathrm{full}}(x) = 720 \cdot \mathrm{oneParticleForm}\!\left(F_x,\; \sum_{k \in U} n_k F_x\right) = 720 \sum_{k \in U} |\alpha_k|^2.</annotation></semantics></math></li>
+<li><strong>Real vs. complex pairing (<code>full_energy_real_pairs</code> vs. <code>legacy_energy_counterexample</code>):</strong> On <strong>real</strong> signals (<code>∀ t, conj (x t) = x t</code>), conjugate symmetry pairs the <code>192</code> coprime bins into <code>96</code> representatives (<code>paired</code>, <code>paired_count = 96</code>) and gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mn>720</mn><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1440</mn><mo>⋅</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E_{720}^{\mathrm{full}}(x) = 1440 \cdot \mathrm{pairedMass}(x)</annotation></semantics></math>. On <strong>complex</strong> signals, half-range pairing <strong>fails</strong>: <code>tone</code> at bin <code>719</code> yields <code>tone_full_energy = 720</code> while <code>tone_paired_mass = 0</code>.</li>
+<li>Meanwhile, <strong><code>central_only_at_one_collapses</code></strong> pins the <strong>exact failure point</strong> of the historical Virasoro route: in any associative ℂ-algebra satisfying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>L</mi><mn>0</mn></msub><mo>,</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>−</mi><mi>k</mi><msub><mi>L</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">[L_0, L_k] = -k L_k</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo><msub><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>2</mn><msub><mi>L</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">[L_1, L_{-1}] = 2 L_0</annotation></semantics></math>, forcing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo><msub><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[L_1, L_{-1}] = 0</annotation></semantics></math> (from the central-only formula at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>) forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_k = 0</annotation></semantics></math> for <strong>all</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">k \in \mathbb{Z}</annotation></semantics></math>.</li>
+</ul></li>
+</ol>
+<p><strong>Conclusion of the case:</strong> The June 26, 2026 downgrade was <strong>completely justified</strong> against the Virasoro-quotient route, the complex-blind <code>96</code>-mode formula, and the unproved infinite-dimensional coherent-state / Stone–von Neumann claims, <strong>but overly broad</strong> insofar as it buried the elementary, unconditional polynomial Weyl CCR and degree-one conductor projection identity alongside them.</p>
+<hr />
+<h2 id="item-level-recommendation-table-ii.21-and-ii.22">3. Item-Level Recommendation Table (II.21 and II.22)</h2>
+<p>Under <code>v3.4.1</code> item-addition policy (<code>v0.2</code>), <strong>do not retroactively rewrite historical prose in II.21–II.22 as if it had always held.</strong> Instead:</p>
+<h3 id="a.-proposed-entry-for-a-future-kernel-release">A. Proposed entry for a future kernel release</h3>
+<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>
+
+<thead>
+<tr>
+<th>Proposed Addition</th>
+<th>Scope &amp; Exact Lean Witness (<code>FVLT.FockCheck</code>)</th>
+<th>Recommended Standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direct Polynomial Weyl Operators &amp; Degree-One Conductor Identity</strong> (new active Part II item under policy <code>v0.2</code>, e.g., complementing <code>Rmk II.22a</code>)</td>
+<td>Algebra of multivariate polynomials <code>Poly ι = MvPolynomial ι ℂ</code>; arbitrary finite <code>ι</code> for <code>mixed_ccr</code>, <code>number_monomial</code>, <code>sector_oneParticle</code>; period <code>720</code> with amplitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>720</mn></mrow><annotation encoding="application/x-tex">\alpha_k = \widehat{x}(k)/720</annotation></semantics></math> and sum-scale energy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>E</mi><mn>720</mn><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msubsup><annotation encoding="application/x-tex">E_{720}^{\mathrm{full}}</annotation></semantics></math> for <code>conductor_number_intertwines</code> (<code>192</code> coprime bins), <code>energy_number_form</code> (<code>720</code> factor), <code>full_energy_real_pairs</code> (<code>1440</code> factor on real signals), and <code>legacy_energy_counterexample</code> (complex tone at bin <code>719</code>).</td>
+<td><strong>Proved / Unconditional (Lean 4.35.0 kernel-replayed)</strong> within the explicit <strong>degree-one finite-polynomial scope</strong> only; explicitly excludes exponential completion, Stone–von Neumann, and Virasoro derivations.</td>
+</tr>
+<tr>
+<td>Cross-reference update in <strong><code>RMK-II.22a</code></strong> table row (“Occupation / measurement energy”)</td>
+<td>Keep legacy <code>THM-13.12</code> / <code>COR-13.13</code> marked <code>research-only / not active</code>, and add a pointer to the new Lean-checked degree-one polynomial identity (only if <code>saphir</code> approves an explicit <code>v3.4.x</code> correction).</td>
+<td>Interpretive table pointer updated only in a <code>saphir</code>-approved release.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b.-existing-ii.21-items-kernel_v3_4_1.md-lines-22972350">B. Existing II.21 Items (<code>kernel_v3_4_1.md</code> lines 2297–2350)</h3>
+<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>
+
+<thead>
+<tr>
+<th>Kernel ID</th>
+<th>Current Standing (<code>v3.4.1</code>)</th>
+<th>New Lean Evidence (<code>FockCheck.lean</code>)</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEF-12.1</code></td>
+<td><code>proposed-construction</code>; not a subalgebra</td>
+<td><code>even_sumset_obstruction</code>, <code>coprime_span_obstruction</code>, <code>complementary_span_obstruction</code> (<code>wittBracketBasis 1 7 8 = -6</code>)</td>
+<td><strong>Keep downgraded / obstructed.</strong></td>
+</tr>
+<tr>
+<td><code>THM-12.2</code></td>
+<td><code>active-arithmetic-fact</code></td>
+<td><code>even_sumset_obstruction</code> (Lean proved)</td>
+<td><strong>Retain active</strong> (already active).</td>
+</tr>
+<tr>
+<td><code>COR-12.3</code></td>
+<td><code>superseded</code> / <code>open-dependency</code></td>
+<td>Depends on unconstructed ideal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>720</mn></msub><annotation encoding="application/x-tex">I_{720}</annotation></semantics></math></td>
+<td><strong>Keep quarantined / open.</strong></td>
+</tr>
+<tr>
+<td><code>THM-12.4</code></td>
+<td><code>open-dependency</code> (<code>open</code>)</td>
+<td><code>central_only_at_one_collapses</code>: imposing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo><msub><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[L_1,L_{-1}]=0</annotation></semantics></math> collapses all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_k=0</annotation></semantics></math></td>
+<td><strong>Keep quarantined / strengthened obstruction</strong> at mode <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>THM-12.5</code></td>
+<td><code>open-dependency</code> (<code>open</code>)</td>
+<td>Depends on <code>COR-12.3</code> / <code>THM-12.4</code></td>
+<td><strong>Keep quarantined / open.</strong></td>
+</tr>
+<tr>
+<td><code>RMK-12.6</code></td>
+<td><code>arithmetic-fact</code> (<code>interpretive</code> tail)</td>
+<td><code>even_sumset_obstruction</code> supports arithmetic part</td>
+<td><strong>Keep as currently scoped.</strong></td>
+</tr>
+<tr>
+<td><code>THM-12.7</code></td>
+<td><code>research-proposal</code> (<code>research</code>)</td>
+<td>Only parity half checked; Witt/Heisenberg limits remain unproved</td>
+<td><strong>Keep quarantined (<code>research</code>).</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c.-existing-ii.22-items-kernel_v3_4_1.md-lines-23532525">C. Existing II.22 Items (<code>kernel_v3_4_1.md</code> lines 2353–2525)</h3>
+<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>
+
+<thead>
+<tr>
+<th>Kernel ID</th>
+<th>Current Standing (<code>v3.4.1</code>)</th>
+<th>New Lean Evidence (<code>FockCheck.lean</code>)</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEF-13.1</code></td>
+<td><code>active-arithmetic-fact</code></td>
+<td><code>paired_count</code> (<code>96</code>), <code>one_is_paired</code></td>
+<td><strong>Retain active</strong> (already active).</td>
+</tr>
+<tr>
+<td><code>DEF-13.2</code></td>
+<td><code>false-as-stated</code> (singular at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>)</td>
+<td><code>mode_one_normalization</code>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>/</mi><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>1</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sqrt{(c/12)(1^3-1)} = 0</annotation></semantics></math></td>
+<td><strong>Keep <code>false-as-stated</code></strong>, now machine-witnessed.</td>
+</tr>
+<tr>
+<td><code>THM-13.3</code></td>
+<td><code>open-dependency</code> (<code>open</code>)</td>
+<td><strong>Virasoro derivation:</strong> collapsed by <code>central_only_at_one_collapses</code>. <strong>Direct polynomial CCR:</strong> proved unconditionally (<code>mixed_ccr</code>, <code>ccr_on_paired_720</code>, <code>creators_commute</code>, <code>annihilators_commute</code>).</td>
+<td><strong>Keep <code>THM-13.3</code> text quarantined as historical Virasoro claim</strong>; recognize direct polynomial Weyl CCR via the new scoped item in §3.A.</td>
+</tr>
+<tr>
+<td><code>RMK-13.4</code></td>
+<td><code>research-history</code></td>
+<td>Direct polynomial CCR decouples modes without needing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>+</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>U</mi><mo>=</mo><mi>∅</mi></mrow><annotation encoding="application/x-tex">(U+U)\cap U=\emptyset</annotation></semantics></math></td>
+<td><strong>Keep as historical provenance.</strong></td>
+</tr>
+<tr>
+<td><code>DEF-13.5</code></td>
+<td><code>research-proposal</code></td>
+<td><code>Poly ι = MvPolynomial ι ℂ</code> gives the algebraic polynomial space directly</td>
+<td><strong>Recognize algebraic <code>Poly</code> core</strong> via new item §3.A; keep historical <code>DEF-13.5</code> prose in II.22 as provenance.</td>
+</tr>
+<tr>
+<td><code>THM-13.6</code></td>
+<td><code>open-dependency</code> (<code>open</code>)</td>
+<td>Not proved in <code>FockCheck.lean</code> (no Hilbert completion / Weyl unitary group)</td>
+<td><strong>Keep quarantined / open.</strong></td>
+</tr>
+<tr>
+<td><code>RMK-13.7</code></td>
+<td><code>research-history</code></td>
+<td>Degree-1 / monomial basis realized algebraically (<code>number_monomial</code>); analytic Bargmann Hilbert space not proved</td>
+<td><strong>Keep as historical provenance.</strong></td>
+</tr>
+<tr>
+<td><code>DEF-13.8</code></td>
+<td><code>research-proposal</code></td>
+<td><code>amplitude x k := ZMod.dft x k / 720</code> formalizes period-720 case (<code>signal</code> on <code>ZMod 720</code>)</td>
+<td><strong>Keep <code>DEF-13.8</code> scoped</strong>; period-720 specialization covered by §3.A.</td>
+</tr>
+<tr>
+<td><code>DEF-13.9</code>, <code>RMK-13.10</code></td>
+<td><code>research-proposal</code> / <code>historical</code></td>
+<td>Exponential series needs completion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>ℱ</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat{\mathcal{F}}(N)</annotation></semantics></math> and convergence, outside <code>FockCheck.lean</code></td>
+<td><strong>Keep quarantined / open.</strong></td>
+</tr>
+<tr>
+<td><code>DEF-13.11</code></td>
+<td><code>research-proposal</code></td>
+<td>Direct <code>number i f = create i (annihilate i f)</code> avoids <code>DEF-13.2</code> division by 0</td>
+<td><strong>Recognize algebraic <code>number</code> operator</strong> via new item §3.A; keep legacy Virasoro <code>DEF-13.11</code> phrasing quarantined.</td>
+</tr>
+<tr>
+<td><code>THM-13.12</code></td>
+<td><code>open-dependency</code> (<code>open</code>)</td>
+<td><strong>Legacy text failed for two reasons:</strong> missing factor <code>720</code> (<code>1440</code> paired) AND false on complex signals (<code>legacy_energy_counterexample</code> bin <code>719</code>: full energy <code>720</code>, paired mass <code>0</code>). <strong>Repaired degree-1 identity:</strong> <code>conductor_number_intertwines</code> (<code>192</code> bins), <code>energy_number_form</code>, <code>full_energy_real_pairs</code>.</td>
+<td><strong>Keep legacy <code>THM-13.12</code> formula superseded/quarantined</strong>; <strong>recognize the repaired period-720 identity</strong> under explicit real/complex &amp; normalization hypotheses in §3.A.</td>
+</tr>
+<tr>
+<td><code>COR-13.13</code></td>
+<td><code>superseded-as-stated</code></td>
+<td><code>FockCheck.lean</code> covers top conductor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>720</mn></mrow><annotation encoding="application/x-tex">q = 720</annotation></semantics></math> on degree one, not all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∣</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">q \mid N</annotation></semantics></math> on Fock grading</td>
+<td><strong>Keep quarantined / superseded as stated.</strong></td>
+</tr>
+<tr>
+<td><code>DEF-13.14</code>–<code>THM-13.15</code>, <code>THM-13.17</code>, <code>THM-13.19</code>–<code>RMK-13.21</code></td>
+<td><code>research</code> / <code>open</code></td>
+<td>Not proved in <code>FockCheck.lean</code></td>
+<td><strong>Keep quarantined / open.</strong></td>
+</tr>
+<tr>
+<td><code>DEF-13.22</code>, <code>THM-13.23</code>, <code>RMK-13.24</code>, <code>RMK-13.25</code></td>
+<td>Counts active (<code>96</code>, <code>360</code>, <code>69120</code>); dual Fock &amp; old <code>192</code> at <code>720720</code> false/open</td>
+<td>Dual Fock spaces and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℱ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>720</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{F}(720)</annotation></semantics></math> vs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℱ</mi><mo>∨</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1001</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{F}^\vee(1001)</annotation></semantics></math> remain unformalized</td>
+<td><strong>Keep active counts (<code>96</code>, <code>360</code>, <code>69120</code>); keep dual Fock &amp; old <code>192</code> assertion quarantined/superseded.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a href="https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L195">Projector identity</a> · <a href="https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L214">Energy identity</a> · <a href="https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/FockCheck.lean#L302">Complex counterexample</a> · <a href="https://github.com/hypatiaa/FVLT/blob/3fc75b84a5f333c575bb78907f08b34d5438dc25/Lean/projects/one-particle-fock/REPLAY.txt">Verification record</a></p>
+</main><footer><a href="isp-reply.html">The four-slot operator reply</a><a href="https://github.com/hypatiaa/FVLT/blob/main/papers/fock-review.html">HTML source on GitHub</a></footer></body></html>
