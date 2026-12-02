@@ -1,0 +1,30 @@
+import FockCheck
+
+#print axioms FVLT.FockCheck.paired_count
+#print axioms FVLT.FockCheck.one_is_paired
+#print axioms FVLT.FockCheck.even_sumset_obstruction
+#print axioms FVLT.FockCheck.coprime_span_obstruction
+#print axioms FVLT.FockCheck.complementary_span_obstruction
+#print axioms FVLT.FockCheck.mode_one_normalization
+#print axioms FVLT.FockCheck.kill_zero_mode
+#print axioms FVLT.FockCheck.central_only_at_one_collapses
+#print axioms FVLT.FockCheck.mixed_ccr
+#print axioms FVLT.FockCheck.annihilators_commute
+#print axioms FVLT.FockCheck.creators_commute
+#print axioms FVLT.FockCheck.vacuum
+#print axioms FVLT.FockCheck.number_monomial
+#print axioms FVLT.FockCheck.total_number_monomial
+#print axioms FVLT.FockCheck.number_oneParticle
+#print axioms FVLT.FockCheck.sector_oneParticle
+#print axioms FVLT.FockCheck.coeff_oneParticle
+#print axioms FVLT.FockCheck.full_energy_all_bins
+#print axioms FVLT.FockCheck.conductor_number_intertwines
+#print axioms FVLT.FockCheck.energy_number_form
+#print axioms FVLT.FockCheck.tone_spectrum
+#print axioms FVLT.FockCheck.tone_projected
+#print axioms FVLT.FockCheck.tone_values
+#print axioms FVLT.FockCheck.tone_full_energy
+#print axioms FVLT.FockCheck.tone_paired_mass
+#print axioms FVLT.FockCheck.full_energy_real_pairs
+#print axioms FVLT.FockCheck.legacy_energy_counterexample
+#print axioms FVLT.FockCheck.ccr_on_paired_720
