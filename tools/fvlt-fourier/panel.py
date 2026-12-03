@@ -2,6 +2,7 @@
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from mcp_server import MAX_LINE_BYTES, TOOLS, load_json, validate_arguments
 from transfer import conductor_transfer
@@ -12,6 +13,11 @@ from gram_pairing import gram_pairing
 from padic_cartan import padic_cartan_coset_probe
 
 PAGE = Path(__file__).with_name("conductor_transfer.html")
+GENESIS_FILES = (
+    "genesis-garcia-.html", "genesis-garcia_sums.html", "genesis-garcia-2_per-orbit.html",
+    "genesis-ramanujan.html", "genesis_fourier_paths_v0_1.html",
+    "genesis_fourier_paths_v0_2.html", "menagerie.html", "garcia_phasors.js",
+)
 ENDPOINTS = {"/garcia-torus": ("GarciaPhaseTorus", garcia_phase_torus),
              "/transfer": ("ConductorTransfer", conductor_transfer),
              "/character-projection": ("AlpogeCharacterProjection", alpoge_example),
@@ -40,9 +46,13 @@ class PanelHandler(BaseHTTPRequestHandler):
                  "/": PAGE, "/conductor_transfer.html": PAGE,
                  "/gram_pairing.html": PAGE.with_name("gram_pairing.html"),
                  "/padic_cartan.html": PAGE.with_name("padic_cartan.html")}
-        if not self.local_request() or self.path not in pages:
+        for name in GENESIS_FILES:
+            pages["/genesis/" + name] = PAGE.parent / "genesis" / name
+        path = urlsplit(self.path).path
+        if not self.local_request() or path not in pages:
             return self.send_error(404)
-        self.respond(200, pages[self.path].read_bytes(), "text/html; charset=utf-8")
+        mime = "text/javascript" if path.endswith(".js") else "text/html"
+        self.respond(200, pages[path].read_bytes(), mime + "; charset=utf-8")
 
     def do_POST(self):
         if not self.local_request() or self.path not in ENDPOINTS:

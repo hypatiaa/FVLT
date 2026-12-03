@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENESIS — Garcia Mode · Generalized Kloosterman Sums</title>
+<style>
+.figure-controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:14px 0 6px;font-size:12px}
+.figure-controls select{background:#13151a;color:#e8ecf2;padding:5px;border:1px solid #46505e;border-radius:5px}
+.figure-controls a{color:#89ddff}
+.figure-help{font-size:11px;color:#a4adbc;line-height:1.6;overflow-wrap:anywhere}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0f12;color:#c9cdd5;font-family:'JetBrains Mono',monospace;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px}
+h1{font-size:17px;font-weight:700;color:#e8ecf2;letter-spacing:.05em}
+.sub{font-size:10px;color:#4b5563;margin-top:4px;letter-spacing:.08em}
+.garcia-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px}
+.garcia-links a{color:#8dc7f4;text-underline-offset:3px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.row-label{font-size:10px;color:#4b5563;margin-right:4px}
+.nbtn{padding:4px 12px;border-radius:6px;font-size:10px;border:1px solid #1e2028;background:transparent;color:#6b7280;cursor:pointer;font-family:inherit}
+.nbtn.active{border-color:#61afef;background:#61afef18;color:#61afef}
+.dbtn{padding:4px 10px;border-radius:6px;font-size:10px;border:1px solid #1e2028;background:transparent;color:#6b7280;cursor:pointer;font-family:inherit}
+.dbtn.active{border-color:#f78c6c;background:#f78c6c15;color:#f78c6c}
+.dbtn.full{border-color:#98c379;background:#98c37915;color:#98c379}
+.canvas-wrap{border:1px solid #1e2028;border-radius:12px;overflow:hidden;position:relative;background:#0d0f12}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair}
+.info-bar{position:absolute;top:10px;left:14px;font-size:9px;color:#4b5563;letter-spacing:.04em}
+.info-bar .val{color:#e5c07b}
+.info-bar .kl{color:#f78c6c}
+.count-badge{position:absolute;top:10px;right:14px;padding:3px 10px;border-radius:10px;font-size:9px;background:#13151a;border:1px solid #1e2028;color:#4b5563}
+.count-badge .n{color:#61afef}
+.color-legend{position:absolute;bottom:10px;left:14px;font-size:8px;color:#3a3f4b}
+.progress{position:absolute;bottom:10px;right:14px;font-size:8px;color:#98c379;display:none}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tbtn{padding:5px 10px;border-radius:6px;font-size:10px;border:1px solid #2a2d35;background:#13151a;color:#8b95a5;cursor:pointer;font-family:inherit}
+.tbtn.active{border-color:#f78c6c;background:#f78c6c15;color:#f78c6c}
+.range-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.range-row span{font-size:10px;color:#4b5563;min-width:70px}
+.range-row .v{color:#e5c07b;min-width:30px;text-align:right}
+.range-row input[type=range]{flex:1;accent-color:#f78c6c}
+.detail{font-size:10.5px;color:#a0a8b8;line-height:1.7;margin-top:14px}
+.detail .sum-box{border-radius:8px;padding:10px 12px;font-size:11px;background:#13151a;line-height:1.8}
+.footer{margin-top:24px;font-size:9px;color:#2a2d35;text-align:center;letter-spacing:.05em}
+.note{font-size:9px;color:#3a3f4b;margin-bottom:10px}
+.band-panel{margin-top:16px;padding:15px;border:1px solid #323946;border-radius:10px;background:#13151a;font-size:12px;line-height:1.6}
+.band-panel h2{color:#e8ecf2;font-size:14px;margin-bottom:6px}
+.band-panel p{color:#b3bdcb;margin:4px 0}
+.band-panel a{color:#8dc7f4;text-underline-offset:3px}
+.band-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.band-controls input,.band-panel button{background:#0d0f12;border:1px solid #46505e;color:#d5dce6;border-radius:5px;padding:6px 9px;font:inherit}
+.band-controls input{width:10ch;box-sizing:content-box}
+.band-panel button{cursor:pointer}
+.band-panel :focus-visible{outline:2px solid #8dc7f4;outline-offset:2px}
+.band-panel .band-result{color:#e5c07b;font-weight:700}
+.band-panel .band-help{font-size:11px;color:#a4adbc}
+.band-dirac{margin-top:12px;padding-top:10px;border-top:1px solid #323946}
+.band-dirac h3{margin-bottom:4px;font-size:13px;color:#e8ecf2}
+.band-dirac table{margin:6px 0;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.band-dirac th,.band-dirac td{padding:2px 8px;text-align:right}
+.band-dirac th:first-child{text-align:left;padding-left:0}
+.band-dirac thead th{color:#a4adbc}
+.band-dirac th[colspan]{text-align:center}
+.coupling-evidence summary{color:#8dc7f4;cursor:pointer}
+@media (max-width:480px){
+  #denominator-coupling table{width:100%}
+  #denominator-coupling th,#denominator-coupling td{padding:3px 2px}
+  #denominator-coupling th{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>GENESIS — GARCIA MODE</h1>
+<p class="sub">GENERALIZED KLOOSTERMAN SUMS K(a,b,q,Λ) · Burkhardt–Chan–Currier–Garcia–Luca–Suh 2016</p>
+<nav class="garcia-links" aria-label="Related Fourier viewers">
+  <a href="./genesis-garcia-2_per-orbit.html?example=q7#ramanujan">Build one denominator from cyclic orbits</a>
+  <a href="./genesis-ramanujan.html?example=q7">See the complete Ramanujan row at q = 7</a>
+  <a href="./genesis-garcia_sums.html">Direct cyclic sums</a>
+  <a href="../garcia_torus.html#genesis">Return to the phase torus</a>
+</nav>
+<div class="figure-controls"><label for="paperFigure">Preprint figure</label><select id="paperFigure"><option value="">Viewer controls</option></select>
+<a id="captionLink" href="https://arxiv.org/pdf/1505.00018#page=2">Figure caption ↗</a></div>
+<p class="figure-help" id="figureNote"></p>
+<p class="figure-help" id="pairNote" aria-live="polite"></p>
+
+<div class="range-row" id="qRow" style="margin-top:20px">
+<span class="row-label" style="min-width:auto">q =</span>
+<input type="range" id="qSlider" min="0" max="0" step="1" value="0" oninput="setQFromSlider(parseInt(this.value))" style="accent-color:#61afef">
+<span class="v" id="qSliderVal" style="color:#61afef;min-width:46px;font-size:13px;font-weight:700">—</span>
+</div>
+<div class="note" id="qNote">q = modulus · (ℤ/qℤ)× has φ(q) units · ← → or ↑ ↓ to step</div>
+
+<div class="row" id="dRow"><span class="row-label">|Λ| = d =</span></div>
+<div class="range-row">
+<span>d sweep</span>
+<input type="range" id="dSlider" min="0" max="10" step="1" value="0" oninput="setDFromSlider(parseInt(this.value))" style="accent-color:#f78c6c">
+<span class="v" id="dSliderVal" style="color:#f78c6c;min-width:50px">—</span>
+<span id="dParity" style="font-size:8px;color:#4b5563;min-width:40px"></span>
+</div>
+<div class="note" id="dNote">Λ = cyclic subgroup of order d · d | φ(q)</div>
+
+<div class="toolbar">
+<span style="font-size:10px;color:#4b5563">COLOR</span>
+<button class="tbtn active" id="colApb" onclick="setColorMode('apb')">a+b mod k</button>
+<button class="tbtn" id="colA" onclick="setColorMode('a')">a mod k</button>
+<button class="tbtn" id="colB" onclick="setColorMode('b')">b mod k</button>
+<button class="tbtn" id="colFlat" onclick="setColorMode('flat')">flat</button>
+</div>
+
+<div class="toolbar">
+<span style="font-size:10px;color:#4b5563">VIEW</span>
+<button class="tbtn active" id="viewValue" onclick="setViewMode('value')">value plane</button>
+<button class="tbtn" id="viewDensity" onclick="setViewMode('density')">density lift</button>
+<button class="tbtn" id="viewParam" onclick="setViewMode('param')">parameter plane</button>
+</div>
+
+<div class="range-row">
+<span>k (color mod)</span>
+<input type="range" id="kSlider" min="2" max="24" step="1" value="6" oninput="setK(parseInt(this.value))">
+<span class="v" id="kVal">6</span>
+</div>
+
+<div class="canvas-wrap">
+<canvas id="garcia"></canvas>
+<div class="info-bar">q = <span class="val" id="infoQ">30</span> · d = <span class="kl" id="infoD">φ(q)</span> · Λ = ⟨<span class="val" id="infoGen">—</span>⟩</div>
+<div class="count-badge"><span class="n" id="dotCount">0</span> sums</div>
+<div class="color-legend" id="colorLeg">color = (a+b) mod 6</div>
+<div class="progress" id="prog">computing...</div>
+</div>
+
+<div class="detail" id="detail"></div>
+<section class="band-panel" id="denominator-band" aria-labelledby="bandTitle">
+<h2 id="bandTitle">Denominator band · V(X)</h2>
+<p id="bandRow"></p>
+<p>Across denominators, V(X) adds the full-unit values K(1, 0;q) = μ(q) for X/2 &lt; q ≤ X with gcd(q, 6) = 1.</p>
+<form class="band-controls" id="bandForm">
+<label for="bandX">Cutoff X</label>
+<input id="bandX" type="number" inputmode="numeric" min="2" max="1000000" step="1" value="31" required aria-describedby="bandRange">
+<button type="submit">Calculate</button>
+<span class="band-help" id="bandRange">Whole numbers from 2 to 1,000,000</span>
+</form>
+<div aria-live="polite" aria-atomic="true">
+<p id="bandValue" class="band-result"></p>
+<p id="bandCounts"></p>
+<p><a id="vernierAtlas" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#vernier">Three-tooth endpoint</a> <span id="bandEndpoint"></span></p>
+</div>
+<p class="band-help">Each count is exact for the selected cutoff. Bounding the signed sum at every cutoff by C<sub>ε</sub>X<sup>1/2+ε</sup> remains open. <a id="bandAtlas" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#garcia">Follow this step in the proof atlas</a></p>
+<section class="band-dirac" id="dirac-band" aria-labelledby="diracTitle">
+<h3 id="diracTitle">Dirac pairing</h3>
+<p>Couple the positive rows to the negative rows by a matrix B. If their counts are P and N, the Dirac operator has P + N − 2 rank(B) zero modes.</p>
+<table aria-label="Exact ranks and zero modes for two couplings at this cutoff">
+<thead><tr><th scope="col">Coupling</th><th scope="col">Rank of B</th><th scope="col">Zero modes</th></tr></thead>
+<tbody>
+<tr><th scope="row">One-to-one until a sign runs out</th><td id="diracPairRank"></td><td id="diracPairNullity"></td></tr>
+<tr><th scope="row">All opposite signs linked equally</th><td id="diracUniformRank"></td><td id="diracUniformNullity"></td></tr>
+</tbody></table>
+<p class="band-help"><span id="diracFloor" aria-live="polite"></span> RH follows if some family of couplings has at most C<sub>ε</sub>X<sup>1/2+ε</sup> zero modes at every sufficiently large cutoff for each ε &gt; 0. That bound remains open. <a id="diracAtlas" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#dirac">Read the Dirac rank theorem</a></p>
+</section>
+<section class="band-dirac" id="denominator-coupling" aria-labelledby="couplingTitle">
+<h3 id="couplingTitle">Pairing by Vernier distance</h3>
+<p>Opposite signs can pair when the denominator distance |q − r|/2 is at most ⌊√X⌋. Each row can pair once. The χ₄ twist reverses the signs at q ≡ 3 modulo 4.</p>
+<table aria-label="Signed sum and minimum unmatched count for each grading">
+<thead><tr><th rowspan="2" scope="col">Grading</th><th colspan="2" id="couplingLiveHeading">Selected cutoff</th><th colspan="2">Sage · X = 100,000,000</th></tr>
+<tr><th scope="col">Signed</th><th scope="col">Unmatched</th><th scope="col">Signed</th><th scope="col">Unmatched</th></tr></thead>
+<tbody><tr><th scope="row">Untwisted</th><td id="couplingPlainV"></td><td id="couplingPlainU"></td><td>726</td><td>726</td></tr>
+<tr><th scope="row">χ₄</th><td id="couplingTwistV"></td><td id="couplingTwistU"></td><td>550</td><td>3,100</td></tr></tbody></table>
+<p>Sage certified fewer than √X unmatched rows at every integer cutoff from 2 through 100,000,000. The largest ratios to √X were <strong>8/√73</strong> untwisted and <strong>6/√85</strong> under χ₄. <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d137b37b2ebac857d776f5afc0794e805a85b301/proof-atlas/evidence/vernier-coupling/REPORT.md">Read the Sage report</a></p>
+<details class="coupling-evidence"><summary>Why the twist leaves 3,100 rows</summary>
+<p>At X = 100,000,000, the radius is 10,000. One interval has 6,107,381 negative rows with only 6,106,106 positive rows in reach. It strands 1,275 negatives. The band already has 550 more positives, leaving 550 + 2 × 1,275 = 3,100 rows. A radius of 14,207 pairs every negative row at this cutoff.</p></details>
+<p class="band-help">For unbounded X, a written argument gives O(X/(log X)<sup>1/200</sup>) unmatched rows. The square-root-scale bound for all sufficiently large X remains open. <a id="couplingAtlas" href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#coupling">Trace the coupling and its certificate</a></p>
+</section>
+</section>
+<div class="footer">GENESIS · Garcia mode · K(a,b,q,Λ) = Σ<sub>u∈Λ</sub> e((au+bu⁻¹)/q) · classical when Λ = (ℤ/qℤ)×</div>
+</div>
+
+<script>
+const TAU=2*Math.PI;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const pmod=(x,m)=>m<=0?0:((x%m)+m)%m;
+function modInverse(a,m){a=pmod(a,m);if(m===1)return 0;if(gcd(a,m)!==1)return null;let[or,r]=[a,m],[os,s]=[1,0];while(r){const q=Math.floor(or/r);[or,r]=[r,or-q*r];[os,s]=[s,os-q*s]}return pmod(os,m)}
+function eulerTotient(n){if(n<=1)return n===1?1:0;let r=n,t=n;for(let p=2;p*p<=t;p++){if(t%p===0){while(t%p===0)t/=p;r-=r/p}}if(t>1)r-=r/t;return Math.round(r)}
+function divisorsOf(n){const d=[];for(let i=1;i*i<=n;i++)if(n%i===0){d.push(i);if(i!==n/i)d.push(n/i)}return d.sort((a,b)=>a-b)}
+function primeFactors(n){const f=[];for(let p=2;p*p<=n;p++){if(n%p===0){f.push(p);while(n%p===0)n/=p}}if(n>1)f.push(n);return f}
+
+/* ── find a primitive root mod q (q must be prime or 2*prime or prime power) ── */
+function primitiveRoot(q){
+  const phi=eulerTotient(q);
+  const factors=primeFactors(phi);
+  for(let g=2;g<q;g++){
+    if(gcd(g,q)!==1)continue;
+    let ok=true;
+    for(const p of factors){
+      if(modPow(g,phi/p,q)===1){ok=false;break}
+    }
+    if(ok)return g;
+  }
+  return null; /* unit group not cyclic */
+}
+
+function modPow(base,exp,mod){
+  if(mod===1)return 0;
+  let result=1;base=pmod(base,mod);
+  while(exp>0){
+    if(exp%2===1)result=(result*base)%mod;
+    exp=Math.floor(exp/2);
+    base=(base*base)%mod;
+  }
+  return result;
+}
+
+/* ── prime power factorization ── */
+function primePowerFactor(n){
+  const factors=[];
+  let temp=n;
+  for(let p=2;p*p<=temp;p++){
+    if(temp%p===0){
+      let e=0,pe=1;
+      while(temp%p===0){temp/=p;e++;pe*=p}
+      factors.push({p,e,pe});
+    }
+  }
+  if(temp>1)factors.push({p:temp,e:1,pe:temp});
+  return factors;
+}
+
+/* ── CRT solver for coprime moduli ── */
+function crtLift(remainders,moduli){
+  let M=1;
+  for(const m of moduli)M*=m;
+  let result=0;
+  for(let i=0;i<moduli.length;i++){
+    const Mi=M/moduli[i];
+    const yi=modInverse(Mi,moduli[i]);
+    result=pmod(result+remainders[i]*Mi*yi,M);
+  }
+  return result;
+}
+
+/* ── build cyclic subgroup of order d_i in (ℤ/p^eℤ)× ── */
+function buildSubgroupPrimePower(pe,di){
+  const phi=eulerTotient(pe);
+  if(di>phi||phi%di!==0)return null;
+  if(di===1)return{units:[1],gen:1};
+
+  /* for prime powers, unit group is cyclic (except 2^e, e>=3) */
+  const g=primitiveRoot(pe);
+  if(g!==null){
+    const omega=modPow(g,phi/di,pe);
+    const U=[];
+    let w=1;
+    for(let k=0;k<di;k++){U.push(w);w=(w*omega)%pe}
+    return{units:U,gen:omega};
+  }
+
+  /* 2^e with e>=3: unit group ≅ ℤ/2 × ℤ/2^(e-2), generated by -1 and 5 */
+  /* enumerate units of desired order directly */
+  const U=[];
+  for(let u=1;u<pe;u++){
+    if(gcd(u,pe)!==1)continue;
+    if(modPow(u,di,pe)===1)U.push(u);
+  }
+  /* find a generator: element whose order is exactly di */
+  let gen=null;
+  for(const u of U){
+    let ord=1,w=u;
+    while(w!==1){w=(w*u)%pe;ord++}
+    if(ord===di){gen=u;break}
+  }
+  /* filter to the cyclic subgroup generated by gen */
+  if(gen!==null){
+    const cyc=[];
+    let w=1;
+    for(let k=0;k<di;k++){cyc.push(w);w=(w*gen)%pe}
+    return{units:cyc,gen};
+  }
+  /* if no single generator of order d, the subgroup of elements
+     with u^d=1 may be non-cyclic; return it with label */
+  return{units:U,gen:'non-cyclic('+U.length+')'};
+}
+
+/* ── factor target d across prime power components ── */
+function factorDacross(d,phiList,idx){
+  if(idx===phiList.length-1){
+    return(phiList[idx]%d===0)?[d]:null;
+  }
+  /* try divisors of gcd(d, phiList[idx]), largest first */
+  const g=gcd(d,phiList[idx]);
+  const gDivs=divisorsOf(g).reverse();
+  for(const di of gDivs){
+    if(d%di!==0)continue;
+    if(phiList[idx]%di!==0)continue;
+    const rest=factorDacross(d/di,phiList,idx+1);
+    if(rest!==null)return[di,...rest];
+  }
+  return null;
+}
+
+/* ── build subgroup of order d in (ℤ/qℤ)× via CRT ── */
+function buildSubgroup(q,d){
+  const phi=eulerTotient(q);
+  if(d>phi||phi%d!==0)return null;
+
+  /* full unit group */
+  if(d===phi){
+    const U=[],I=[];
+    for(let u=1;u<q;u++){if(gcd(u,q)!==1)continue;U.push(u);I.push(modInverse(u,q))}
+    return{units:new Int32Array(U),inverses:new Int32Array(I),size:U.length,generator:'full',method:'full'};
+  }
+
+  const ppf=primePowerFactor(q);
+
+  /* if q is a prime power, use direct construction */
+  if(ppf.length===1){
+    const sub=buildSubgroupPrimePower(q,d);
+    if(!sub)return null;
+    const U=sub.units,I=U.map(u=>modInverse(u,q));
+    return{units:new Int32Array(U),inverses:new Int32Array(I),size:U.length,generator:sub.gen,method:'cyclic'};
+  }
+
+  /* composite: CRT decomposition */
+  const moduli=ppf.map(f=>f.pe);
+  const phis=moduli.map(m=>eulerTotient(m));
+
+  /* factor d across components */
+  const dFactors=factorDacross(d,phis,0);
+  if(!dFactors){
+    /* can't factor d as product of valid component orders — shouldn't happen if d|φ(q) */
+    /* fallback: try d=1 for all but one component */
+    for(let i=0;i<moduli.length;i++){
+      if(phis[i]%d===0){
+        const df=Array(moduli.length).fill(1);
+        df[i]=d;
+        const sub=buildWithFactors(q,moduli,df);
+        if(sub)return sub;
+      }
+    }
+    return null;
+  }
+
+  return buildWithFactors(q,moduli,dFactors);
+}
+
+function buildWithFactors(q,moduli,dFactors){
+  /* build subgroup in each component */
+  const componentSubs=[];
+  const genParts=[];
+  for(let i=0;i<moduli.length;i++){
+    const sub=buildSubgroupPrimePower(moduli[i],dFactors[i]);
+    if(!sub)return null;
+    componentSubs.push(sub.units);
+    genParts.push(sub.gen);
+  }
+
+  /* CRT-lift all combinations */
+  const U=[];
+  const totalSize=componentSubs.reduce((a,s)=>a*s.length,1);
+
+  /* iterate over Cartesian product of component subgroups */
+  const indices=new Array(moduli.length).fill(0);
+  for(let count=0;count<totalSize;count++){
+    const remainders=indices.map((idx,i)=>componentSubs[i][idx]);
+    const u=crtLift(remainders,moduli);
+    U.push(u);
+    /* increment indices (odometer style) */
+    for(let j=moduli.length-1;j>=0;j--){
+      indices[j]++;
+      if(indices[j]<componentSubs[j].length)break;
+      indices[j]=0;
+    }
+  }
+
+  U.sort((a,b)=>a-b);
+  const I=U.map(u=>modInverse(u,q));
+
+  /* build generator label */
+  const genLabel=moduli.length<=3
+    ?'CRT('+genParts.map((g,i)=>g+' mod '+moduli[i]).join(', ')+')'
+    :'CRT['+dFactors.join('×')+']';
+
+  return{
+    units:new Int32Array(U),
+    inverses:new Int32Array(I),
+    size:U.length,
+    generator:genLabel,
+    method:'CRT',
+    factors:dFactors.slice(),
+    moduli:moduli.slice()
+  };
+}
+
+const PAL=['#e06c75','#61afef','#98c379','#e5c07b','#c678dd','#56b6c2','#d19a66','#be5046','#7ec8e3','#c3e88d','#ffcb6b','#f78c6c','#89ddff','#82aaff','#b2ccd6','#ff79c6','#50fa7b','#f1fa8c','#6272a4','#bd93f9','#ff5555','#8be9fd','#ffb86c','#caa9fa'];
+function hexToRGB(h){const v=parseInt(h.slice(1),16);return[(v>>16)&255,(v>>8)&255,v&255]}
+const PAL_RGB=PAL.map(hexToRGB);
+
+/* primes and interesting moduli for q selector */
+const Q_OPTIONS=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,23,29,30,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,
+  120,151,199,210,241,521,719,720,721,1001];
+
+let q=31, d=5, colorMode='apb', kMod=6, viewMode='value';
+let subgroup=null;
+let renderID=0;
+const figures={'1a':[4820,1209],'1b':[9015,596],'1c':[4820,257],'1d':[4820,497],
+  '1e':[3087,1010],'1f':[890,479],'1g':[9015,2284],'1h':[1413,13],'1i':[9015,577],
+  '2a':[199,92],'2b':[22,5],'2c':[4378,291]};
+let generatorChoice=null, selectedPair=null;
+const figureSelect=document.getElementById('paperFigure');
+for(const [id,[modulus,generator]] of Object.entries(figures)){
+  figureSelect.add(new Option(`Fig. ${id} · m=${modulus}, g=${generator}`,id));
+}
+function ensureModulus(modulus){
+  if(!Q_OPTIONS.includes(modulus)){Q_OPTIONS.push(modulus);Q_OPTIONS.sort((a,b)=>a-b)}
+}
+function cyclicPowers(modulus,generator){
+  const units=[];
+  let u=1;
+  do {units.push(u);u=u*generator%modulus} while(u!==1);
+  return {method:'generator',generator,size:units.length,units,inverses:units.map((_,j)=>units[(units.length-j)%units.length])};
+}
+function writeSelection(id){
+  const url=new URL(location.href);
+  for(const key of ['q','g','a','b','figure'])url.searchParams.delete(key);
+  if(id)url.searchParams.set('figure',id);
+  try{history.replaceState(null,'',url)}catch{}
+}
+function clearSelection(){
+  generatorChoice=null;selectedPair=null;figureSelect.value='';writeSelection('');
+}
+function showFigure(id){
+  if(!figures[id]){clearSelection();rebuildAndRender();return}
+  [q,generatorChoice]=figures[id];ensureModulus(q);selectedPair=null;
+  figureSelect.value=id;writeSelection(id);
+  colorMode=id==='2a'||id==='2b'?'flat':'apb';syncColorButtons();
+  viewMode='value';syncViewButtons();
+  if(id==='2c'){
+    kMod=22;document.getElementById('kSlider').value=kMod;document.getElementById('kVal').textContent=kMod;
+  }
+  rebuildAndRender();
+}
+figureSelect.onchange=()=>showFigure(figureSelect.value);
+function updateFigureNote(){
+  const id=figureSelect.value;
+  const text=id==='2c'?'The caption specifies (a+b) mod 22.':
+    id.startsWith('1')?'The caption colors by (a+b) mod k and leaves k unspecified.':
+    id?'The caption gives the modulus and generator.':'';
+  document.getElementById('captionLink').href='https://arxiv.org/pdf/1505.00018#page='+(id.startsWith('2')?3:2);
+  document.getElementById('figureNote').textContent=text+(id?' ':'')+'Viewer color modulus k = '+kMod+'.';
+}
+function selectedSum(){
+  const [a,b]=selectedPair;
+  const teeth=subgroup.units.map((u,i)=>(a*u+b*subgroup.inverses[i])%q);
+  const re=teeth.reduce((s,j)=>s+Math.cos(TAU*j/q),0), im=teeth.reduce((s,j)=>s+Math.sin(TAU*j/q),0);
+  return {teeth,re,im};
+}
+function pairReadout(){
+  const el=document.getElementById('pairNote');
+  if(!selectedPair){el.textContent='';return}
+  const {teeth,re,im}=selectedSum(),counts=new Map();
+  for(const tooth of teeth)counts.set(tooth,(counts.get(tooth)||0)+1);
+  const exact=Array.from(counts,([j,n])=>(n===1?'':n+'·')+'ζ^'+j).join(' + ');
+  el.textContent=`Selected (a,b) = (${selectedPair.join(', ')}), g = ${generatorChoice}. Teeth [${teeth.join(', ')}]. K = ${exact}, ζ = exp(2πi/${q}). K ≈ ${re.toFixed(6)} ${im<0?'−':'+'} ${Math.abs(im).toFixed(6)}i. Ring on value and parameter planes.`;
+}
+function pairRing(ctx,x,y){
+  for(const [radius,color,width] of [[7,'#101319',4],[7,'#fff',2],[3,'#89ddff',1]]){
+    ctx.beginPath();ctx.arc(x,y,radius,0,TAU);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+}
+
+let bandMu = new Int8Array(0);
+function mobiusTable(limit){
+  if(limit < bandMu.length) return bandMu;
+  const mu = new Int8Array(limit+1).fill(1);
+  const composite = new Uint8Array(limit+1);
+  mu[0] = 0;
+  for(let p=2; p<=limit; p++){
+    if(composite[p]) continue;
+    for(let n=p; n<=limit; n+=p) mu[n] = -mu[n];
+    for(let n=p*p; n<=limit; n+=p) composite[n] = 1;
+    for(let n=p*p; n<=limit; n+=p*p) mu[n] = 0;
+  }
+  bandMu = mu;
+  return mu;
+}
+
+const formatBandInt = new Intl.NumberFormat('en-US');
+function showBandRow(){
+  const mu = mobiusTable(q)[q];
+  const row = document.getElementById('bandRow');
+  if(subgroup && subgroup.size === eulerTotient(q)){
+    row.textContent = `Selected plot: full unit group at q = ${q}. Its (1, 0) sum is exactly ${mu}.`;
+  } else {
+    row.textContent = `Selected plot: subgroup of order ${d} at q = ${q}. Choose ${eulerTotient(q)} (full) to see the group whose (1, 0) sum is μ(${q}) = ${mu}.`;
+  }
+}
+
+function vernierBandMatching(mu, cutoff, twist){
+  const radius = 2*Math.floor(Math.sqrt(cutoff));
+  const queue = new Int32Array(radius+1);
+  let head = 0, length = 0, queueSign = 0, signed = 0, unmatched = 0;
+  const lower = Math.floor(cutoff/2);
+  for(let q=lower+1+(lower%2); q<=cutoff; q+=2){
+    if(q%3===0 || !mu[q]) continue;
+    const sign = twist && q%4===3 ? -mu[q] : mu[q];
+    signed += sign;
+    while(length && q-queue[head]>radius){
+      head = (head+1)%queue.length;
+      length--;
+    }
+    // Once too distant to pair, an expired row stays in the unmatched count.
+    if(length && queueSign!==sign){
+      head = (head+1)%queue.length;
+      length--;
+      unmatched--;
+    } else {
+      queue[(head+length)%queue.length] = q;
+      length++;
+      queueSign = sign;
+      unmatched++;
+    }
+  }
+  return {signed,unmatched};
+}
+
+function showBandAtCutoff(event){
+  if(event) event.preventDefault();
+  const input = document.getElementById('bandX');
+  if(!input.reportValidity()) return;
+  const cutoff = input.valueAsNumber;
+  const mu = mobiusTable(cutoff);
+  let positive = 0, negative = 0, zero = 0;
+  const first = Math.floor(cutoff/2)+1;
+  for(let n=first; n<=cutoff; n++){
+    if(n%2===0 || n%3===0) continue;
+    if(mu[n]>0) positive++;
+    else if(mu[n]<0) negative++;
+    else zero++;
+  }
+  const fmt = n => formatBandInt.format(n);
+  const signed = positive-negative;
+  document.getElementById('bandValue').textContent = `V(${fmt(cutoff)}) = ${fmt(signed)}`;
+  document.getElementById('bandCounts').textContent = `q from ${fmt(first)} through ${fmt(cutoff)} · positive ${fmt(positive)} · negative ${fmt(negative)} · zero ${fmt(zero)}`;
+  document.getElementById('bandEndpoint').textContent = `2V(X) = ${fmt(2*signed)}`;
+  const pairRank = Math.min(positive, negative);
+  const uniformRank = pairRank > 0 ? 1 : 0;
+  const activeRows = positive+negative;
+  document.getElementById('diracPairRank').textContent = fmt(pairRank);
+  document.getElementById('diracPairNullity').textContent = fmt(activeRows-2*pairRank);
+  document.getElementById('diracUniformRank').textContent = fmt(uniformRank);
+  document.getElementById('diracUniformNullity').textContent = fmt(activeRows-2*uniformRank);
+  document.getElementById('diracFloor').textContent = `Every coupling here has at least |V(X)| = ${fmt(Math.abs(signed))} zero modes.`;
+  document.getElementById('couplingLiveHeading').textContent = `Live · X = ${fmt(cutoff)}`;
+  for(const [label,twist] of [['Plain',false],['Twist',true]]){
+    const result = vernierBandMatching(mu,cutoff,twist);
+    document.getElementById('coupling'+label+'V').textContent = fmt(result.signed);
+    document.getElementById('coupling'+label+'U').textContent = fmt(result.unmatched);
+  }
+}
+
+function getPhiDivisors(q){
+  const phi=eulerTotient(q);
+  return divisorsOf(phi);
+}
+
+/* ── UI ── */
+function renderQButtons(){
+  const sl=document.getElementById('qSlider');
+  sl.max=Q_OPTIONS.length-1;
+  let idx=Q_OPTIONS.indexOf(q);
+  if(idx<0)idx=0;
+  sl.value=idx;
+  document.getElementById('qSliderVal').textContent=q;
+  const phi=eulerTotient(q);
+  document.getElementById('qNote').textContent=`q = ${q} · φ(q) = ${phi} · (ℤ/${q}ℤ)× has ${phi} units · ← → or ↑ ↓ to step`;
+}
+
+window.setQFromSlider=function(idx){
+  if(idx>=0&&idx<Q_OPTIONS.length){
+    clearSelection();
+    q=Q_OPTIONS[idx];
+    const divsPhi=getPhiDivisors(q);
+    d=findNiceD(divsPhi,q);
+    rebuildAndRender();
+  }
+};
+
+function findNiceD(divsPhi,q){
+  /* pick a small interesting d: prefer small odd primes */
+  const prefs=[3,5,7,4,6,8,11,13];
+  for(const p of prefs){if(divsPhi.includes(p))return p}
+  return divsPhi.length>1?divsPhi[1]:divsPhi[0];
+}
+
+function renderDButtons(){
+  showBandRow();
+  const r=document.getElementById('dRow');
+  r.innerHTML='<span class="row-label">|Λ| = d =</span>';
+  const phi=eulerTotient(q);
+  const divsPhi=getPhiDivisors(q);
+  divsPhi.forEach(dv=>{
+    const b=document.createElement('button');
+    const isFull=dv===phi;
+    b.className=(d===dv?(isFull?'dbtn full':'dbtn active'):'dbtn');
+    b.textContent=isFull?`${dv} (full)`:dv;
+    b.onclick=()=>{clearSelection();d=dv;rebuildAndRender()};
+    r.appendChild(b);
+  });
+  const gen=subgroup?subgroup.generator:'—';
+  const method=subgroup?subgroup.method||'':'';
+  let noteText=`Λ = `;
+  if(method==='CRT'&&subgroup.factors){
+    noteText+=`CRT product: ${subgroup.factors.map((f,i)=>'d₍'+subgroup.moduli[i]+'₎='+f).join(' × ')} · |Λ|=${subgroup.size}`;
+  } else if(method==='cyclic'||method==='generator'){
+    noteText+=`cyclic ⟨${gen}⟩ · |Λ|=${d}`;
+  } else if(method==='full'){
+    noteText+=`full (ℤ/${q}ℤ)×`;
+  } else {
+    noteText+=`order ${d}`;
+  }
+  noteText+=` · ${d} | φ(${q})=${phi}`;
+  document.getElementById('dNote').textContent=noteText;
+
+  /* sync slider */
+  const sl=document.getElementById('dSlider');
+  sl.max=divsPhi.length-1;
+  const idx=divsPhi.indexOf(d);
+  if(idx>=0)sl.value=idx;
+  document.getElementById('dSliderVal').textContent=d+(d===phi?' (full)':'');
+  document.getElementById('dParity').textContent=d%2===0?'EVEN':'ODD';
+  document.getElementById('dParity').style.color=d%2===0?'#61afef':'#f78c6c';
+}
+
+let dDivisorCache=[];
+window.setDFromSlider=function(idx){
+  const divsPhi=getPhiDivisors(q);
+  dDivisorCache=divsPhi;
+  if(idx>=0&&idx<divsPhi.length){
+    clearSelection();
+    d=divsPhi[idx];
+    rebuildAndRender();
+  }
+};
+
+function rebuildAndRender(){
+  subgroup=generatorChoice===null?buildSubgroup(q,d):cyclicPowers(q,generatorChoice);
+  if(generatorChoice!==null)d=subgroup.size;
+  updateFigureNote();
+  pairReadout();
+  renderQButtons();
+  renderDButtons();
+  scheduleGarcia();
+  renderDetail();
+}
+
+function buildTrigTable(q){
+  const cos=new Float64Array(q),sin=new Float64Array(q);
+  for(let k=0;k<q;k++){const a=TAU*k/q;cos[k]=Math.cos(a);sin[k]=Math.sin(a)}
+  return{cos,sin};
+}
+
+function scheduleGarcia(){
+  renderID++;
+  const myID=renderID;
+  const canvas=document.getElementById('garcia');
+  const rect=canvas.parentElement.getBoundingClientRect();
+  const size=Math.min(Math.floor(rect.width),800);
+  canvas.width=size;canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#0d0f12';ctx.fillRect(0,0,size,size);
+
+  if(!subgroup||subgroup.size===0){
+    ctx.fillStyle='#4b5563';ctx.font='11px monospace';ctx.textAlign='center';
+    ctx.fillText('no cyclic subgroup of order '+d+' found',size/2,size/2);
+    document.getElementById('dotCount').textContent='0';
+    document.getElementById('prog').style.display='none';
+    return;
+  }
+
+  document.getElementById('infoQ').textContent=q;
+  document.getElementById('infoD').textContent=d;
+  document.getElementById('infoGen').textContent=subgroup.generator;
+
+  const {cos:cosT,sin:sinT}=buildTrigTable(q);
+  const units=subgroup.units,inverses=subgroup.inverses,nU=subgroup.size;
+
+  const total=q*q;
+  document.getElementById('prog').style.display='block';
+  document.getElementById('prog').textContent='computing...';
+
+  // One reproducible jittered point per parameter rectangle avoids fixed-stride residue aliasing.
+  const sampledQ=Math.min(q,500,Math.max(1,Math.floor(Math.sqrt(8000000/nU))));
+  const sampledTotal=sampledQ*sampledQ;
+  document.getElementById('dotCount').textContent=sampledQ===q?total.toLocaleString()+' (complete grid)':
+    sampledTotal.toLocaleString()+' of '+total.toLocaleString()+' (stratified sample)';
+  let seed=0x9e3779b9^q;
+  function offset(width){
+    seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+    return Math.floor((seed>>>0)/4294967296*width);
+  }
+  const edges=Array.from({length:sampledQ+1},(_,i)=>Math.floor(i*q/sampledQ));
+
+  const reArr=new Float64Array(sampledTotal);
+  const imArr=new Float64Array(sampledTotal);
+  const aArr=new Int32Array(sampledTotal);
+  const bArr=new Int32Array(sampledTotal);
+
+  let idx=0;
+  const CHUNK=Math.min(30000,Math.max(1,Math.floor(350000/nU)));
+  let ai=0,bi=0;
+
+  function computeChunk(){
+    if(myID!==renderID)return;
+    const end=Math.min(idx+CHUNK,sampledTotal);
+    while(idx<end){
+      const jitter=sampledQ!==q&&idx!==0;
+      const a=edges[ai]+(jitter?offset(edges[ai+1]-edges[ai]):0);
+      const b=edges[bi]+(jitter?offset(edges[bi+1]-edges[bi]):0);
+      aArr[idx]=a;bArr[idx]=b;
+      const aq=a%q,bq=b%q;
+      let re=0,im=0;
+      for(let j=0;j<nU;j++){
+        const k=((units[j]*aq+inverses[j]*bq)%q+q)%q;
+        re+=cosT[k];im+=sinT[k];
+      }
+      reArr[idx]=re;imArr[idx]=im;
+      idx++;
+      bi++;if(bi>=sampledQ){bi=0;ai++}
+    }
+    if(idx<sampledTotal){
+      document.getElementById('prog').textContent=`${(idx/sampledTotal*100|0)}%`;
+      requestAnimationFrame(computeChunk);
+    } else {
+      drawResults(ctx,size,q,d,reArr,imArr,aArr,bArr,sampledTotal,myID);
+    }
+  }
+  requestAnimationFrame(computeChunk);
+}
+
+function drawResults(ctx,size,q,d,reArr,imArr,aArr,bArr,total,myID){
+  if(myID!==renderID)return;
+  document.getElementById('prog').style.display='none';
+
+  if(viewMode==='density')return drawDensity(ctx,size,q,d,reArr,imArr,aArr,bArr,total);
+  if(viewMode==='param')return drawParamPlane(ctx,size,q,d,reArr,imArr,aArr,bArr,total);
+
+  /* ── VALUE PLANE (default) ── */
+  let maxMag=0;
+  for(let i=0;i<total;i++){const m=reArr[i]*reArr[i]+imArr[i]*imArr[i];if(m>maxMag)maxMag=m}
+  maxMag=Math.sqrt(maxMag);if(maxMag<.001)maxMag=1;
+
+  const scale=(size*.42)/maxMag;
+  const cx=size/2,cy=size/2;
+
+  ctx.strokeStyle='#1e2028';ctx.lineWidth=.5;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(size,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,size);ctx.stroke();
+  ctx.strokeStyle='#2a2d3580';ctx.lineWidth=.3;
+  ctx.beginPath();ctx.arc(cx,cy,d*scale,0,TAU);ctx.stroke();
+
+  if(d>=3&&d<=19){
+    ctx.strokeStyle='#2a2d3560';ctx.lineWidth=.5;ctx.beginPath();
+    for(let i=0;i<=360;i++){
+      const theta=TAU*i/360;
+      const hx=(d-1)*Math.cos(theta)+Math.cos((d-1)*theta);
+      const hy=(d-1)*Math.sin(theta)+Math.sin((d-1)*theta);
+      const px=cx+hx*scale,py=cy-hy*scale;
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+  }
+
+  if(total>5000){
+    const imgData=ctx.getImageData(0,0,size,size);
+    const px=imgData.data;const w=size;
+    for(let i=0;i<total;i++){
+      const x=Math.round(cx+reArr[i]*scale);
+      const y=Math.round(cy-imArr[i]*scale);
+      if(x<1||x>=w-1||y<1||y>=w-1)continue;
+      const rgb=getColorRGB(aArr[i],bArr[i]);
+      for(let dy=-1;dy<=1;dy++){for(let dx=-1;dx<=1;dx++){
+        const off=((y+dy)*w+(x+dx))*4;const a=0.6;
+        px[off]=Math.min(255,px[off]+(rgb[0]*a)|0);
+        px[off+1]=Math.min(255,px[off+1]+(rgb[1]*a)|0);
+        px[off+2]=Math.min(255,px[off+2]+(rgb[2]*a)|0);
+        px[off+3]=255;
+      }}
+    }
+    ctx.putImageData(imgData,0,0);
+  } else {
+    const dotR=total<=900?3:total<=3600?2:1.5;
+    ctx.globalAlpha=.6;
+    for(let i=0;i<total;i++){
+      const x=cx+reArr[i]*scale,y=cy-imArr[i]*scale;
+      ctx.fillStyle=getColorHex(aArr[i],bArr[i]);
+      ctx.beginPath();ctx.arc(x,y,dotR,0,TAU);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  ctx.fillStyle='#444';ctx.font='10px monospace';
+  ctx.fillText('Re',size-24,cy-5);ctx.fillText('Im',cx+5,14);
+  ctx.fillStyle='#333';ctx.font='8px monospace';
+  ctx.fillText(maxMag.toFixed(1),size-30,cy+12);
+  ctx.fillText('-'+maxMag.toFixed(1),4,cy+12);
+  if(selectedPair){const {re,im}=selectedSum();pairRing(ctx,cx+re*scale,cy-im*scale)}
+  document.getElementById('colorLeg').textContent=
+    colorMode==='flat'?'value plane · flat':
+    'value plane · '+(colorMode==='apb'?'(a+b)':colorMode==='a'?'a':'b')+' mod '+kMod;
+}
+
+/* ── DENSITY LIFT: histogram of K values ── */
+function drawDensity(ctx,size,q,d,reArr,imArr,aArr,bArr,total){
+  const margin=40;
+  const plotW=size-2*margin,plotH=size-2*margin;
+
+  /* find range */
+  let minRe=Infinity,maxRe=-Infinity,minIm=Infinity,maxIm=-Infinity;
+  for(let i=0;i<total;i++){
+    if(reArr[i]<minRe)minRe=reArr[i];if(reArr[i]>maxRe)maxRe=reArr[i];
+    if(imArr[i]<minIm)minIm=imArr[i];if(imArr[i]>maxIm)maxIm=imArr[i];
+  }
+
+  /* check if essentially real */
+  const isReal=Math.abs(maxIm-minIm)<0.1*(maxRe-minRe+0.001);
+
+  if(isReal){
+    /* 1D histogram along Re axis */
+    const nBins=Math.min(200,Math.max(40,Math.floor(size/3)));
+    const bins=new Float64Array(nBins);
+    const binW=(maxRe-minRe+0.001)/nBins;
+    for(let i=0;i<total;i++){
+      const b=Math.floor((reArr[i]-minRe)/binW);
+      if(b>=0&&b<nBins)bins[b]++;
+    }
+    let maxCount=0;
+    for(let i=0;i<nBins;i++)if(bins[i]>maxCount)maxCount=bins[i];
+    if(maxCount<1)maxCount=1;
+
+    /* draw */
+    const barW=plotW/nBins;
+    for(let i=0;i<nBins;i++){
+      const h=bins[i]/maxCount*plotH*0.85;
+      const x=margin+i*barW;
+      const y=margin+plotH-h;
+      const frac=bins[i]/maxCount;
+      const r=Math.round(97+frac*158),g=Math.round(175-frac*80),b_c=Math.round(239-frac*100);
+      ctx.fillStyle=`rgb(${r},${g},${b_c})`;
+      ctx.fillRect(x,y,Math.max(barW-0.5,1),h);
+    }
+
+    /* axes */
+    ctx.strokeStyle='#2a2d35';ctx.lineWidth=.5;
+    ctx.beginPath();ctx.moveTo(margin,margin+plotH);ctx.lineTo(margin+plotW,margin+plotH);ctx.stroke();
+    ctx.fillStyle='#4b5563';ctx.font='9px monospace';
+    ctx.fillText(minRe.toFixed(1),margin,margin+plotH+12);
+    ctx.fillText(maxRe.toFixed(1),margin+plotW-30,margin+plotH+12);
+    ctx.fillText('Re K',margin+plotW/2-10,margin+plotH+12);
+    ctx.fillText('count',margin-2,margin+10);
+    ctx.fillText(maxCount.toFixed(0),margin+4,margin+20);
+    document.getElementById('colorLeg').textContent='density lift · Re(K) histogram · '+nBins+' bins';
+  } else {
+    /* 2D density heatmap */
+    const nBins=Math.min(150,Math.max(30,Math.floor(size/4)));
+    const grid=new Float64Array(nBins*nBins);
+    const reW=(maxRe-minRe+0.001)/nBins;
+    const imW=(maxIm-minIm+0.001)/nBins;
+    for(let i=0;i<total;i++){
+      const bx=Math.floor((reArr[i]-minRe)/reW);
+      const by=Math.floor((imArr[i]-minIm)/imW);
+      if(bx>=0&&bx<nBins&&by>=0&&by<nBins)grid[by*nBins+bx]++;
+    }
+    let maxG=0;
+    for(let i=0;i<nBins*nBins;i++)if(grid[i]>maxG)maxG=grid[i];
+    if(maxG<1)maxG=1;
+
+    const cellW=plotW/nBins,cellH=plotH/nBins;
+    for(let iy=0;iy<nBins;iy++){for(let ix=0;ix<nBins;ix++){
+      const v=grid[iy*nBins+ix];if(v===0)continue;
+      const f=Math.pow(v/maxG,0.5);
+      const r=Math.round(13+f*230),g=Math.round(15+f*160),b_c=Math.round(18+f*200);
+      ctx.fillStyle=`rgb(${r},${g},${b_c})`;
+      ctx.fillRect(margin+ix*cellW,margin+(nBins-1-iy)*cellH,Math.ceil(cellW),Math.ceil(cellH));
+    }}
+
+    ctx.strokeStyle='#2a2d35';ctx.lineWidth=.5;
+    ctx.strokeRect(margin,margin,plotW,plotH);
+    ctx.fillStyle='#4b5563';ctx.font='9px monospace';
+    ctx.fillText('Re',margin+plotW/2,margin+plotH+12);
+    ctx.fillText('Im',margin-12,margin+plotH/2);
+    document.getElementById('colorLeg').textContent='density lift · 2D heatmap · '+nBins+'×'+nBins;
+  }
+}
+
+/* ── PARAMETER PLANE: (a,b) grid colored by K value ── */
+function drawParamPlane(ctx,size,q,d,reArr,imArr,aArr,bArr,total){
+  const margin=30;
+  const plotW=size-2*margin,plotH=size-2*margin;
+
+  /* find value range for coloring */
+  let minRe=Infinity,maxRe=-Infinity,maxMag=0;
+  for(let i=0;i<total;i++){
+    if(reArr[i]<minRe)minRe=reArr[i];
+    if(reArr[i]>maxRe)maxRe=reArr[i];
+    const m=Math.sqrt(reArr[i]*reArr[i]+imArr[i]*imArr[i]);
+    if(m>maxMag)maxMag=m;
+  }
+  if(maxMag<.001)maxMag=1;
+
+  const gridA=q,gridB=q,maxA=q-1,maxB=q-1;
+
+  /* build lookup: (a,b) -> index */
+  const imgData=ctx.getImageData(0,0,size,size);
+  const px=imgData.data;
+
+  const cellW=plotW/gridA,cellH=plotH/gridB;
+
+  for(let i=0;i<total;i++){
+    const a=aArr[i],b=bArr[i];
+    const mag=Math.sqrt(reArr[i]*reArr[i]+imArr[i]*imArr[i]);
+    const phase=Math.atan2(imArr[i],reArr[i]);
+
+    /* color: magnitude as brightness, phase as hue */
+    const bright=mag/maxMag;
+    const hue=(phase/TAU+0.5)*360; /* 0-360 */
+
+    /* HSL to RGB */
+    const h=hue,s=0.7,l=bright*0.45+0.05;
+    const c=(1-Math.abs(2*l-1))*s;
+    const x2=c*(1-Math.abs((h/60)%2-1));
+    const m=l-c/2;
+    let r1,g1,b1;
+    if(h<60){r1=c;g1=x2;b1=0}else if(h<120){r1=x2;g1=c;b1=0}else if(h<180){r1=0;g1=c;b1=x2}
+    else if(h<240){r1=0;g1=x2;b1=c}else if(h<300){r1=x2;g1=0;b1=c}else{r1=c;g1=0;b1=x2}
+    const rr=Math.round((r1+m)*255),gg=Math.round((g1+m)*255),bb=Math.round((b1+m)*255);
+
+    /* fill cell */
+    const x0=Math.floor(margin+a*cellW);
+    const y0=Math.floor(margin+(gridB-1-b)*cellH);
+    const x1=Math.ceil(x0+cellW);
+    const y1=Math.ceil(y0+cellH);
+    for(let py=Math.max(0,y0);py<Math.min(size,y1);py++){
+      for(let px2=Math.max(0,x0);px2<Math.min(size,x1);px2++){
+        const off=(py*size+px2)*4;
+        px[off]=rr;px[off+1]=gg;px[off+2]=bb;px[off+3]=255;
+      }
+    }
+  }
+  ctx.putImageData(imgData,0,0);
+
+  /* grid lines if cells are large enough */
+  if(cellW>3&&cellH>3&&gridA<=100){
+    ctx.strokeStyle='#1a1d2540';ctx.lineWidth=.3;
+    for(let a=0;a<=gridA;a++){const x=margin+a*cellW;ctx.beginPath();ctx.moveTo(x,margin);ctx.lineTo(x,margin+plotH);ctx.stroke()}
+    for(let b=0;b<=gridB;b++){const y=margin+b*cellH;ctx.beginPath();ctx.moveTo(margin,y);ctx.lineTo(margin+plotW,y);ctx.stroke()}
+  }
+
+  /* labels */
+  ctx.fillStyle='#4b5563';ctx.font='9px monospace';
+  ctx.fillText('a →',margin+plotW/2-10,margin+plotH+14);
+  ctx.fillText('b ↑',margin-16,margin+plotH/2);
+  ctx.fillText('0',margin-8,margin+plotH+10);
+  ctx.fillText(maxA+'',margin+plotW-12,margin+plotH+10);
+  ctx.fillText(maxB+'',margin-16,margin+6);
+  if(selectedPair){const [a,b]=selectedPair;pairRing(ctx,margin+(a+.5)*cellW,margin+(q-b-.5)*cellH)}
+
+  document.getElementById('colorLeg').textContent='parameter plane · hue=phase · brightness=|K| · '+gridA+'×'+gridB;
+}
+
+function getColorHex(a,b){
+  if(colorMode==='flat')return '#61afef';
+  if(colorMode==='apb')return PAL[pmod(a+b,kMod)%PAL.length];
+  if(colorMode==='a')return PAL[pmod(a,kMod)%PAL.length];
+  return PAL[pmod(b,kMod)%PAL.length];
+}
+function getColorRGB(a,b){
+  if(colorMode==='flat')return PAL_RGB[1];
+  if(colorMode==='apb')return PAL_RGB[pmod(a+b,kMod)%PAL_RGB.length];
+  if(colorMode==='a')return PAL_RGB[pmod(a,kMod)%PAL_RGB.length];
+  return PAL_RGB[pmod(b,kMod)%PAL_RGB.length];
+}
+
+function renderDetail(){
+  const el=document.getElementById('detail');
+  if(!subgroup||subgroup.size===0){el.innerHTML='';return}
+  const phi=eulerTotient(q);
+  const isFull=d===phi;
+  const method=subgroup.method||'';
+  const realNote=isFull?'<div style="color:#f78c6c;margin-top:6px">⚠ full unit group → classical Kloosterman → always real. Pick d &lt; φ(q) for complex geometry.</div>':'';
+  const evenNote=(!isFull&&subgroup.units.includes(q-1))?'<div style="color:#61afef;margin-top:6px">Λ contains −1, so conjugate terms pair and K(a,b) is real-valued.</div>':'';
+
+  /* show first few units */
+  const uList=Array.from(subgroup.units).slice(0,16).join(', ')+(subgroup.size>16?', …':'');
+
+  /* CRT decomposition info */
+  let crtInfo='';
+  if(method==='CRT'&&subgroup.factors&&subgroup.moduli){
+    const ppf=primePowerFactor(q);
+    crtInfo='<div style="margin-top:6px;font-size:9px;color:#56b6c2">CRT decomposition: '+q+' = '+subgroup.moduli.join(' × ')+'</div>';
+    crtInfo+='<div style="font-size:9px;color:#56b6c2">Λ = '+subgroup.factors.map((f,i)=>'Λ<sub>'+subgroup.moduli[i]+'</sub>(d='+f+')').join(' × ')+'</div>';
+    crtInfo+='<div style="font-size:9px;color:#56b6c2">|Λ| = '+subgroup.factors.join(' × ')+' = '+subgroup.size+'</div>';
+    crtInfo+='<div style="margin-top:4px;font-size:9px;color:#3a3f4b">Garcia eq.(2): K(a,b,q,Λ) = ∏ K(rᵢa, rᵢb, qᵢ, Λᵢ)</div>';
+  }
+
+  /* theorem applicability */
+  let thm='';
+  if(method==='cyclic'||method==='generator'){
+    const ppf=primePowerFactor(q);
+    if(ppf.length===1&&ppf[0].p>2&&d>2&&primeFactors(d)[0]===d&&((ppf[0].p-1)%d===0)){
+      thm=`<div style="margin-top:8px;font-size:9px;color:#a4adbc">Theorem 6 places these sums in the filled ${d}-cusped hypocycloid. Density concerns a family of growing prime powers.</div>`;
+    }
+  } else if(method==='CRT'){
+    thm=`<div style="margin-top:8px;font-size:9px;color:#3a3f4b">Geometry is multiplicative: product of component hypocycloid regions (Garcia eq.2)</div>`;
+  }
+
+  el.innerHTML=`
+    <div class="sum-box">
+      <div><span style="color:#e5c07b">q = ${q}</span> · <span style="color:#f78c6c">d = ${d}</span> · φ(q) = ${phi} · <span style="color:#56b6c2">${method}</span></div>
+      <div style="margin-top:4px">Λ = {${uList}} <span style="color:#4b5563">(${subgroup.size} elements)</span></div>
+      <div style="margin-top:4px;color:#4b5563">K(a,b,${q},Λ) = Σ<sub>u∈Λ</sub> e((au+bu⁻¹)/${q})</div>
+      ${realNote}${evenNote}${crtInfo}${thm}
+    </div>`;
+}
+
+/* ── controls ── */
+function syncColorButtons(){
+  const m=colorMode;
+  document.getElementById('colApb').className='tbtn'+(m==='apb'?' active':'');
+  document.getElementById('colA').className='tbtn'+(m==='a'?' active':'');
+  document.getElementById('colB').className='tbtn'+(m==='b'?' active':'');
+  document.getElementById('colFlat').className='tbtn'+(m==='flat'?' active':'');
+}
+window.setColorMode=m=>{colorMode=m;syncColorButtons();scheduleGarcia()};
+window.setK=v=>{kMod=v;document.getElementById('kVal').textContent=v;updateFigureNote();scheduleGarcia()};
+function syncViewButtons(){
+  const m=viewMode;
+  document.getElementById('viewValue').className='tbtn'+(m==='value'?' active':'');
+  document.getElementById('viewDensity').className='tbtn'+(m==='density'?' active':'');
+  document.getElementById('viewParam').className='tbtn'+(m==='param'?' active':'');
+}
+window.setViewMode=m=>{viewMode=m;syncViewButtons();scheduleGarcia()};
+
+/* ── init ── */
+document.getElementById('bandForm').addEventListener('submit',showBandAtCutoff);
+const initialCutoff = Number(new URLSearchParams(location.search).get('cutoff'));
+const bandInput = document.getElementById('bandX');
+if (Number.isInteger(initialCutoff) && initialCutoff >= Number(bandInput.min) && initialCutoff <= Number(bandInput.max)) {
+  bandInput.value = initialCutoff;
+}
+showBandAtCutoff();
+const initial=new URLSearchParams(location.search);
+const requestedFigure=initial.get('figure');
+if(Object.hasOwn(figures,requestedFigure)){
+  showFigure(requestedFigure);
+} else {
+  const raw=['q','g','a','b'].map(key=>initial.get(key));
+  const [m,g,a,b]=raw.map(Number);
+  if(raw.every(value=>value!==null&&/^\d+$/.test(value))&&m>=2&&m<=61&&g>0&&g<m&&gcd(g,m)===1&&a<m&&b<m){
+    q=m;generatorChoice=g;selectedPair=[a,b];ensureModulus(q);
+  }
+  rebuildAndRender();
+}
+</script>
+</body>
+</html>

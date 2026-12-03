@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gauss’ hidden menagerie · FVLT</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f2e8;--muted:#acbebc;--mint:#93e5c7;--line:#34464b;--paper:#101b20;--bg:#0c1519;font-family:"Source Sans 3",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main,header,footer{width:min(1240px,calc(100% - 48px));margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0;border-bottom:1px solid var(--line)}a{color:var(--mint);text-underline-offset:4px}header a{font-size:.9rem;text-decoration:none}header strong,.mono,output,.readout,.figure{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}header strong{font-size:.88rem;letter-spacing:.05em}h1,h2{font-family:"Baskervville",Georgia,serif;font-weight:400}h1{font-size:clamp(2.2rem,4.8vw,4.1rem);margin:25px 0 5px;letter-spacing:-.045em;line-height:1.09}h2{font-size:2.05rem;margin:0;line-height:1.2}p{color:var(--muted);line-height:1.48;margin:7px 0}.intro{margin-bottom:20px}.toolbar,.topline,.inputs,.actions,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar{justify-content:space-between;border-top:1px solid var(--line);padding:13px 0}.toolbar label,.inputs label{font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center}.figure{color:var(--mint);font-size:.77rem;letter-spacing:.08em}select,button,input{font:inherit;border:1px solid #42585a;background:#19282d;color:var(--ink);border-radius:5px;padding:7px 9px;min-height:35px}button{cursor:pointer}button:hover,a:hover{color:#d0ffe6}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-pressed=true]{background:#293e3d;border-color:#74ad98;color:#c5ffe5}select{max-width:100%}.inputs select{max-width:137px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,290px);gap:16px}.plate,.instrument{border:1px solid var(--line);background:var(--paper);border-radius:10px;overflow:hidden}.platehead{padding:16px 20px 10px}.topline{justify-content:space-between}.params{font-size:.85rem;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.stage{position:relative;height:clamp(350px,51vh,600px);background:#0b141a;cursor:crosshair}.stage canvas{position:absolute;inset:0;width:100%;height:100%}#marker{pointer-events:none}.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 16px;font-size:.77rem;border-top:1px solid var(--line);color:var(--muted)}.instrument{padding:16px}.instrument h2{font-size:1.65rem}.field{display:flex;align-items:center;gap:8px;margin:12px 0}.field input{width:110px}.field label{font-size:.85rem}.wheel{display:block;width:100%;height:auto;aspect-ratio:1.2}.legend{font-size:.75rem;color:var(--muted);gap:12px}.swatch{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle}.readout{font-size:.82rem;margin:10px 0 5px;color:#fff2ae;overflow-wrap:anywhere}.note{font-size:.82rem;margin:5px 0}.inputs{padding:12px 16px;border-top:1px solid var(--line);min-height:56px}.inputs label{flex-wrap:wrap}.about{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:17px 0}.about p{font-size:.87rem}.about strong{font-weight:600;color:var(--ink)}.equation{font-family:Georgia,serif;color:#e4e8d8;font-size:1.18rem}.freqmeta{font-size:.77rem;line-height:1.5;color:var(--muted);margin-top:8px}footer{padding:13px 0 25px;border-bottom:0;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}@media(max-width:760px){main,header,footer{width:calc(100% - 24px)}header{padding:14px 0}.grid{grid-template-columns:1fr}.toolbar{gap:6px}.stage{height:clamp(300px,55vh,490px)}.about{grid-template-columns:1fr;gap:6px}.wheel{max-width:360px;max-height:275px;margin:auto}.instrument{padding:14px}.toolbar select{max-width:210px}.platehead{padding:12px 14px}.inputs{padding:8px 12px}.meta{padding:8px 12px}}@media(max-width:370px){.toolbar select{max-width:170px}.actions{gap:5px}}
+</style>
+</head>
+<body>
+<header><strong>FVLT / GENESIS</strong><a href="../garcia_torus.html#genesis">← García torus</a></header>
+<main>
+<h1>Gauss’ hidden menagerie</h1>
+<p class="intro">Explore the finite Gaussian periods in García, Hyde, and Lutz’s Figures 1–7. Select a point to see the phasors that sum to it.</p>
+<div class="toolbar"><label>Paper figure <select id="specimen" aria-label="Paper figure"></select></label><div class="actions"><button id="prev" aria-label="Previous figure">←</button><button id="next" aria-label="Next figure">→</button></div></div>
+<div class="grid">
+<section class="plate" aria-label="Supercharacter image">
+<div class="platehead"><div class="topline"><h2 id="name">Eye</h2><span class="figure" id="figure">FIG. 1A</span></div><div class="params mono" id="params"></div></div>
+<div class="stage" id="stage"><canvas id="plane" aria-label="Complex plane. Click a point or enter the frequency in the inspector."></canvas><canvas id="marker" aria-hidden="true"></canvas></div>
+<div class="inputs"><label>Residue layer <select id="layer"></select></label><label>gcd(y, n) <select id="gcd"></select></label><button id="frame" aria-pressed="false">Fit all points</button></div>
+<div class="meta"><span id="status" role="status">Computing frequencies…</span><span id="coverage"></span></div>
+</section>
+<aside class="instrument"><h2>Phasor inspector</h2><div class="field"><label for="frequency">Frequency <i>y</i></label><input id="frequency" type="number" min="0" value="1" step="1"><button id="go">Show</button></div>
+<canvas class="wheel" id="wheel" aria-label="Phasors from a common origin and their resultant"></canvas>
+<div class="legend"><span><i class="swatch" style="background:#7fe3cf"></i>unit arrows</span><span><i class="swatch" style="background:#ffc870"></i>sum</span></div>
+<p class="readout" id="sum"></p><div class="freqmeta" id="freqmeta"></div><p class="note" id="collision"></p>
+</aside></div>
+<div class="about"><div><p class="equation">σ<sub>X</sub>(y) = ∑<sub>x∈X</sub> exp(2πi xy/n)</p><p>Multiplying <i>y</i> by ω permutes the arrows. One representative per frequency orbit therefore covers the full image. Residues and orbit counts are exact. The coordinates use double precision.</p></div><div><p id="figNote"></p><p id="colorNote"></p></div></div>
+</main><footer><span>García · Hyde · Lutz, 2015</span><a id="source" href="https://arxiv.org/pdf/1501.07507v3#page=1">View figure in the paper ↗</a></footer>
+<script>
+'use strict';
+const figures = [
+ ['1a','Eye',[29,109,113],8862,113,8.6],
+ ['1b','Jewel',[37,97,113],5507,113,15],
+ ['2a','Disco ball',[3,5,17,29,37],184747,51,6.2],
+ ['2b','Loudspeaker',[13,127,199],6077,13,6.2],
+ ['3a','Mite',[13,127,199],9247,127,11],
+ ['3b','Moth',[3,7,211,223],710216,211,15],
+ ['4a','Atom I',[3,5,7,11,13,17],254,11,7.2],
+ ['4b','Atom II',[9,25,7,289],3599,289,10.5],
+ ['5a','Bird',[31,73,211],2547,31,6.3],
+ ['5b','Spacecraft',[3,31,73,211],1463,73,7],
+ ['6a','Five-point star',[251,281],54184,0,5.2],
+ ['6b','Product stars',[5,251,281],54184,5,10.2],
+ ['7','Nested star',[16129,401],6085605,401,30.5]
+].map(([id,name,factors,w,c,window])=>({id,name,factors,w,c,window,n:factors.reduce((a,b)=>a*b,1)}));
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+const option=(v,label)=>new Option(label,v);
+const palette=['#ffbb70','#74e3dd','#da91f2','#a4e981','#ff888a','#759ff5','#f6df6e','#4bb8ad','#da8e63','#c4b6ff','#e098ca','#81b3be','#d4bb90'];
+const tau=2*Math.PI;
+let figure,orbit,classes,model=null,serial=0,selected=1,all=false,transform=null;
+let drawSerial=0, shown=0;
+function powerOrbit(n,w){let h=1;const H=[];do{H.push(h);h=h*w%n}while(h!==1);return H}
+function residueClasses(c,w){
+ const key=new Int32Array(c||1).fill(-1),ids=[];
+ for(let j=0;j<key.length;j++)if(key[j]<0){ids.push(j);let a=j;do{key[a]=j;a=a*w%key.length}while(a!==j)}
+ return {key,ids,color:new Map(ids.map((v,j)=>[v,palette[j%palette.length]]))};
+}
+// The root of unity with index r is the product of roots with indices
+// r%B and B*floor(r/B). The two short tables also cover the 6.5M shell.
+function roots(n){
+ const B=2048,a=Math.min(n,B),b=Math.ceil(n/B);
+ function table(count,step){const re=new Float64Array(count),im=new Float64Array(count);for(let i=0;i<count;i++){const t=tau*(i*step/n);re[i]=Math.cos(t);im[i]=Math.sin(t)}return [re,im]}
+ const [ar,ai]=table(a,1),[br,bi]=table(b,B);
+ return {sum(H,y){let re=0,im=0;for(const h of H){const r=y*h%n,l=r%B,k=Math.floor(r/B);re+=ar[l]*br[k]-ai[l]*bi[k];im+=ai[l]*br[k]+ar[l]*bi[k]}return [re,im]}};
+}
+function enumerate(f,H,token){
+ const n=f.n, seen=new Uint8Array(n),trig=roots(n);
+ const count=H.reduce((v,h)=>v+gcd(n,h-1),0)/H.length; // Burnside
+ const m={count,x:new Float64Array(count),y:new Float64Array(count),reps:new Uint32Array(count),gcds:new Uint32Array(count),group:new Uint16Array(count),allGcd:new Set()};
+ let y=0,i=0,covered=0;
+ function chunk(){
+  if(token!==serial)return;
+  const stop=performance.now()+8;
+  while(y<n&&performance.now()<stop){
+   const end=Math.min(n,y+128);
+   for(;y<end;y++){if(seen[y])continue;let a=y;
+    do{seen[a]=1;covered++;a=a*f.w%n}while(a!==y);
+    [m.x[i],m.y[i]]=trig.sum(H,y);m.reps[i]=y;m.gcds[i]=gcd(y,n);
+    m.group[i]=classes.key[f.c?y%f.c:0];m.allGcd.add(m.gcds[i]);i++;
+   }
+  }
+  if(y<n){$('status').textContent='Enumerating frequencies · '+Math.floor(100*covered/n)+'%';setTimeout(chunk,0);return}
+  if(i!==count||covered!==n)throw Error('Orbit count mismatch');
+  model=m;$('gcd').replaceChildren(option('*','All'));[...m.allGcd].sort((a,b)=>a-b).forEach(v=>$('gcd').add(option(v,fmt(v))));
+  $('coverage').textContent=fmt(count)+' frequency orbits';draw();
+ }
+ setTimeout(chunk,0);
+}
+function matches(i){
+ const g=$('gcd').value,l=$('layer').value;
+ return (g==='*'||model.gcds[i]===Number(g))&&(l==='*'||model.group[i]===classes.key[Number(l)]);
+}
+function actualFrequency(rep){const l=$('layer').value;if(l==='*')return rep;let a=rep;
+ do{if(a%figure.c===Number(l))return a;a=a*figure.w%figure.n}while(a!==rep);return rep;
+}
+function fit(canvas){
+ const b=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,Math.round(b.width*d));canvas.height=Math.max(1,Math.round(b.height*d));
+ const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);return [c,b.width,b.height];
+}
+function draw(){
+ const token=++drawSerial,[c,w,h]=fit($('plane'));fit($('marker'));
+ const span=all?orbit.length*1.03:figure.window;
+ const sc=Math.min(w-32,h-22)/(2*span),cx=w/2,cy=h/2;
+ transform={sc,cx,cy,w,h};
+ const raw=span/3,pow=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(v=>v*pow).find(v=>v>=raw);
+ c.fillStyle='#0c161d';c.fillRect(0,0,w,h);c.font='10px ui-monospace,monospace';c.lineWidth=1;
+ for(let j=-Math.ceil(cx/(sc*step));j<=Math.ceil(cx/(sc*step));j++){
+  const x=cx+j*step*sc;c.strokeStyle=j===0?'#35474e':'#1c2a32';c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();
+  if(j&&x>12&&x<w-40){c.fillStyle='#809398';c.fillText(j*step,x+3,h-6)}
+ }
+ for(let j=-Math.ceil(cy/(sc*step));j<=Math.ceil(cy/(sc*step));j++){
+  const y=cy-j*step*sc;c.strokeStyle=j===0?'#35474e':'#1c2a32';c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();
+  if(j&&y>13&&y<h-12){c.fillStyle='#809398';c.fillText(j*step,5,y-3)}
+ }
+ c.fillStyle='#93a9ad';c.fillText('Re',w-22,h-6);c.fillText('Im',5,13);
+ if(!model){mark();return}
+ let i=0;shown=0;const m=model,l=$('layer').value,g=$('gcd').value,group=l==='*'?-1:classes.key[Number(l)],div=g==='*'?0:Number(g);
+ const size=Math.max(.7,Math.min(1.45,h/375))*Math.min(1,Math.sqrt(32000/m.count));
+ const pointSize=Math.max(.68,size);
+ function batch(){
+  if(token!==drawSerial)return;
+  const end=Math.min(m.count,i+7500);
+  for(;i<end;i++){
+   if((group!==-1&&m.group[i]!==group)||(div&&m.gcds[i]!==div))continue;
+   shown++;const x=cx+m.x[i]*sc,y=cy-m.y[i]*sc;
+   if(x<0||x>w||y<0||y>h)continue;
+   c.fillStyle=figure.c?classes.color.get(m.group[i]):'#b5dbdf';
+   c.fillRect(x-pointSize/2,y-pointSize/2,pointSize,pointSize);
+  }
+  if(i<m.count){requestAnimationFrame(batch);return}
+  $('status').textContent=group<0&&!div?'All '+fmt(figure.n)+' frequencies represented':fmt(shown)+' frequency orbits in filter';
+  mark();
+ }
+ batch();
+}
+function sample(y){let re=0,im=0;const phases=new Map();for(const v of orbit){
+ const r=(v*y)%figure.n,a=tau*r/figure.n;re+=Math.cos(a);im+=Math.sin(a);
+ phases.set(r,(phases.get(r)||0)+1);
+}return {re,im,phases}}
+function mark(){
+ const c=$('marker').getContext('2d'),{w,h,cx,cy,sc}=transform;c.clearRect(0,0,w,h);
+ if(($('layer').value!=='*'&&selected%figure.c!==Number($('layer').value))||
+    ($('gcd').value!=='*'&&gcd(selected,figure.n)!==Number($('gcd').value)))return;
+ const {re,im}=sample(selected),x=cx+re*sc,y=cy-im*sc;
+ if(x<0||y<0||x>w||y>h)return;
+ c.strokeStyle='#051319';c.lineWidth=3;c.beginPath();c.arc(x,y,6,0,tau);c.stroke();c.lineWidth=1.3;c.strokeStyle='#fff6cc';c.stroke();
+}
+function arrow(c,x,y,dx,dy,color,width){
+ const len=Math.hypot(dx,dy);if(len<.01)return;
+ const u=dx/len,v=dy/len,k=Math.min(7,len*.23);c.strokeStyle=color;c.fillStyle=color;c.lineWidth=width;
+ c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke();c.beginPath();c.moveTo(x+dx,y+dy);c.lineTo(x+dx-k*u-k*v*.46,y+dy-k*v+k*u*.46);c.lineTo(x+dx-k*u+k*v*.46,y+dy-k*v-k*u*.46);c.closePath();c.fill();
+}
+function inspect(){
+ const {re,im,phases}=sample(selected),[c,w,h]=fit($('wheel'));
+ const x=w/2,y=h/2,mag=Math.hypot(re,im),r=(Math.min(w,h)*.43)/Math.max(1,mag);
+ c.strokeStyle='#394f56';c.lineWidth=1;c.beginPath();c.moveTo(6,y);c.lineTo(w-6,y);c.moveTo(x,8);c.lineTo(x,h-8);c.stroke();
+ c.setLineDash([3,3]);c.beginPath();c.arc(x,y,r,0,tau);c.stroke();c.setLineDash([]);
+ arrow(c,x,y,r*re,-r*im,'#ffc870',2.8);
+ for(const [v,m] of phases){const a=tau*v/figure.n;arrow(c,x,y,r*Math.cos(a),-r*Math.sin(a),'#7fe3cf',m>1?2:1.1)}
+ c.fillStyle='#ffc870';c.beginPath();c.arc(x+r*re,y-r*im,2.7,0,tau);c.fill();
+ const num=a=>(Math.abs(a)<.000005?0:a).toFixed(5);
+ $('sum').textContent='σ('+fmt(selected)+') ≈ '+num(re)+(im<-.000005?' − ':' + ')+num(Math.abs(im))+'i';
+ $('freqmeta').textContent='gcd(y, n) = '+fmt(gcd(selected,figure.n))+(figure.c?' · y mod c = '+(selected%figure.c):'')+' · |σ| ≈ '+num(mag);
+ const multiplicity=[...phases.values()].sort((a,b)=>b-a);
+ $('collision').textContent=orbit.length+' unit arrows · '+phases.size+' distinct direction'+(phases.size===1?'':'s')+(phases.size<orbit.length?' · multiplicities '+multiplicity.join(', '):'')+'.';
+ $('frequency').value=selected;
+ if(transform)mark();
+}
+function choose(y,clearConflict=true){
+ if(!Number.isSafeInteger(y))return;
+ selected=((y%figure.n)+figure.n)%figure.n;
+ if(clearConflict){let clear=false;
+  if($('layer').value!=='*'&&selected%figure.c!==Number($('layer').value)){$('layer').value='*';clear=true}
+  if($('gcd').value!=='*'&&gcd(selected,figure.n)!==Number($('gcd').value)){$('gcd').value='*';clear=true}
+  if(clear)draw();
+ }
+ inspect();
+}
+function select(id){
+ figure=figures.find(f=>f.id===id)||figures[0];const f=figure;model=null;serial++;orbit=powerOrbit(f.n,f.w);classes=residueClasses(f.c,f.w);
+ $('specimen').value=f.id;$('name').textContent=f.name;$('figure').textContent='FIG. '+f.id.toUpperCase();
+ document.title=f.name+' · Gauss’ hidden menagerie';$('source').href='https://arxiv.org/pdf/1501.07507v3#page='+parseInt(f.id,10);
+ $('params').textContent='n = '+fmt(f.n)+'   ·   ω = '+fmt(f.w)+'   ·   |X| = '+orbit.length+(f.c?'   ·   c = '+f.c:'');
+ $('figNote').textContent=f.id==='3a'?'Figure 3a prints X = ω = 9247. Starting at ω gives the same orbit X as starting at 1, since ω is a unit generator.':f.id==='6a'||f.id==='6b'?'Figure 6 compares a five-point period image with its CRT product by the two-term periods modulo 5.':f.id==='7'?'Figure 7 uses n = 127² × 401. Every frequency is included through its multiplicative orbit.':'The character orbit is X = ⟨ω⟩·1 modulo '+fmt(f.n)+'.';
+ $('colorNote').textContent=f.c?'Section 3 layers frequencies by y mod c. Residues exchanged by ω have identical image layers and share a color here. Select a residue to isolate its layer.':'Figure 6a specifies no color modulus and is shown as one layer.';
+ $('layer').replaceChildren(option('*',f.c?'All '+f.c:'Unlayered'));for(let j=0;j<f.c;j++)$('layer').add(option(j,'y ≡ '+j));
+ $('layer').disabled=!f.c;$('gcd').replaceChildren(option('*','All'));$('frequency').max=f.n-1;$('coverage').textContent='';
+ $('status').textContent='Enumerating frequencies…';all=false;$('frame').setAttribute('aria-pressed','false');
+ selected=1;draw();inspect();enumerate(f,orbit,serial);
+ try{const u=new URL(location.href);u.searchParams.set('figure',f.id);history.replaceState(null,'',u)}catch{}
+}
+function filtered(){if(model){for(let i=0;i<model.count;i++)if(matches(i)){choose(actualFrequency(model.reps[i]),false);draw();return}}draw()}
+$('plane').addEventListener('click',e=>{
+ if(!model||!transform)return;const box=$('plane').getBoundingClientRect(),{cx,cy,sc}=transform;
+ const tx=(e.clientX-box.left-cx)/sc,ty=(cy-e.clientY+box.top)/sc;
+ let best=Infinity,rep=null;for(let i=0;i<model.count;i++){if(!matches(i))continue;
+  const dx=model.x[i]-tx,dy=model.y[i]-ty,d=dx*dx+dy*dy;if(d<best){best=d;rep=model.reps[i]}}
+ if(rep!==null)choose(actualFrequency(rep),false);
+});
+for(const f of figures)$('specimen').add(option(f.id,f.id.toUpperCase()+' · '+f.name));
+$('specimen').onchange=e=>select(e.target.value);
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>select(figures[(figures.indexOf(figure)+delta+figures.length)%figures.length].id);
+$('layer').onchange=filtered;$('gcd').onchange=filtered;
+$('frame').onclick=()=>{all=!all;$('frame').setAttribute('aria-pressed',String(all));draw()};
+$('go').onclick=()=>choose($('frequency').valueAsNumber);$('frequency').onkeydown=e=>{if(e.key==='Enter')choose(e.target.valueAsNumber)};
+const requested=new URLSearchParams(location.search).get('figure');select(requested==='7a'?'7':requested);
+let resized;window.addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>{draw();inspect()},80)});
+</script>
+</body>
+</html>

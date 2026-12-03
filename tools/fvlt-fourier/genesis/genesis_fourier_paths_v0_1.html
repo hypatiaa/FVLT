@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis · Fourier paths</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1017;color:#e6ecf4;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(15px,4vw,52px)}h1{font:500 clamp(32px,5vw,57px)/1.15 Georgia,serif;margin:5px 0}h2{font-size:17px;margin:0 0 10px}a{color:#8edacc}p{margin:8px 0 16px}.toy-controls,footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.toy-controls,.panel,details{border:1px solid #303946;background:#141c26;border-radius:10px;padding:16px}.toy-controls{margin:24px 0 14px}label{display:flex;align-items:center;gap:7px;font-size:14px}input{accent-color:#79dcca;min-width:0}select{background:#202b38;color:inherit;border:1px solid #526272;padding:5px;border-radius:4px}article{display:grid;grid-template-columns:2fr 3fr;gap:14px}svg{width:100%;display:block}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:7px;border-bottom:1px solid #303946}small,summary{color:#c3ccd9}.panel,details{margin-bottom:14px;min-width:0}.read{font:600 18px ui-monospace,monospace;color:#8ee8d6}output{font-variant-numeric:tabular-nums}footer{margin-top:22px;font-size:14px} #identity,#detail{overflow-wrap:anywhere}@media(max-width:660px){article{grid-template-columns:1fr}.panel,.toy-controls{padding:12px} table{font-size:13px}td,th{padding:4px}}
+</style><main><a href="../garcia_torus.html#genesis" target="_top" style="display:inline-block;padding:.6rem .8rem;color:#86dbc9;font:14px system-ui">← GENESIS gallery</a><h1>Genesis · Fourier paths</h1><p>Follow the roots of unity from a gcd orbit into Alpöge’s weighted path sum.</p><div class="toy-controls">
+<label>Modulus q <select id="toy-q"><option>3</option><option>5</option><option selected>7</option><option>8</option><option>9</option><option>12</option><option>11</option><option>13</option></select></label>
+<label>Tuple length k <select id="toy-k"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+<label>Weights <select id="toy-weight"><option value="uniform">All residues equally</option><option value="div">Div(30) label counts</option><option value="signed">Quadratic character ±1, 0</option></select></label>
+<label>Frequency h <input id="toy-h" type="range" min="0" max="6" value="1"><output id="toy-hval"></output></label>
+<label>Orbit <select id="toy-orbit"></select></label></div>
+<article><section class="panel"><h2>Orbit directions</h2><svg id="wheel" viewBox="-125 -115 250 230" role="img" aria-label="Unit circle showing directions at the selected frequency"></svg></section>
+<section class="panel"><h2>Head-to-tail walk</h2><svg id="walk" viewBox="0 0 420 250" role="img" aria-label="Weighted residue vectors and their running resultant"></svg><label>Steps <input id="toy-prefix" type="range" min="0"><output id="steps"></output></label><div class="read" id="result"></div><small>Dashed line from the origin to the current tip. The full walk sets the scale.</small></section></article>
+<section class="panel"><h2>Orbit contributions</h2><table><thead><tr><th>gcd</th><th>Conductor</th><th>Ramanujan sum</th><th>Weighted contribution</th></tr></thead><tbody id="rows"></tbody></table><p id="total" class="read"></p><small id="identity"></small></section>
+<details><summary>Path formula and exact weights</summary><p>Each of the k entries ranges over every residue modulo q. For Q = x₁x₂ + ⋯ + xₖ₋₁xₖ, Cᵣ sums the tuple weights ∏ t(xⱼ) with Q ≡ r. The pen draws Cᵣ exp(2πihr/q) in ascending residue order. The zero residue has gcd q and conductor 1.</p><p>If Cᵣ is constant on an orbit, its contribution is exactly that weight times the Ramanujan sum. Otherwise the viewer adds the individually weighted arrows and displays a numerical approximation.</p><div id="detail"></div></details>
+<footer><a href="genesis-ramanujan.html">Original Ramanujan Genesis</a><a href="https://alpo.ge/remark.pdf#page=3">Alpöge’s remark · footnote 3</a></footer></main><script>    function toyCoefficients(t, k) {
+      const q = t.length;
+      let end = t.map(weight => [weight, ...Array(q-1).fill(0)]);
+      for (let length = 1; length < k; length++) {
+        const next = t.map(() => Array(q).fill(0));
+        for (let a=0; a<q; a++) for (let b=0; b<q; b++)
+          for (let r=0; r<q; r++) next[b][(r+a*b)%q] += end[a][r]*t[b];
+        end = next;
+      }
+      return t.map((_,r) => end.reduce((total,row) => total+row[r],0));
+    }
+    const toy = id => document.getElementById('toy-'+id);
+    let toyWeights, toyCounts;
+    function rebuildToy() {
+      const q = Number(toy('q').value);
+      const signed=toy('weight').querySelector('[value=signed]');
+      signed.disabled=![3,5,7,11,13].includes(q);
+      if(signed.disabled && toy('weight').value==='signed') toy('weight').value='uniform';
+      toyWeights = Array(q).fill(1);
+      if (toy('weight').value === 'div') {
+        toyWeights.fill(0);
+        for (const d of [1,2,3,5,6,10,15,30]) toyWeights[d%q]++;
+      } else if (toy('weight').value === 'signed') {
+        toyWeights.fill(-1); toyWeights[0]=0;
+        for (let x=1; x<q; x++) toyWeights[x*x%q]=1;
+      }
+      toyCounts = toyCoefficients(toyWeights,Number(toy('k').value));
+      toy('h').max = q-1; toy('prefix').max = q; toy('prefix').value = q;
+      const orbit=toy('orbit'), previous=orbit.value;
+      orbit.replaceChildren(new Option('All orbits','all'));
+      for(let d=q;d>=1;d--) if(q%d===0) orbit.add(new Option('gcd = '+d,d));
+      orbit.value=[...orbit.options].some(o=>o.value===previous)?previous:'all';
+      resetPrefix();
+    }
+
+function gcd(a,b){return b?gcd(b,a%b):a}
+function residues(){return toyCounts.map((_,r)=>r).filter(r=>toy('orbit').value==='all'||gcd(r,toyCounts.length)===Number(toy('orbit').value))}
+function resetPrefix(){toy('prefix').max=residues().length;toy('prefix').value=residues().length;drawToy()}
+function ramanujan(m,h){
+  // The sum of all m-th roots at frequency h partitions by exact conductor.
+  let sum=h%m===0?m:0;
+  for(let d=1;d<m;d++) if(m%d===0) sum-=ramanujan(d,h);
+  return sum;
+}
+const el=id=>document.getElementById(id), colors=['#7fe1ce','#efb86f','#a6a0ff','#f694a8','#92bfdc','#aaca80'];
+const pretty=n=>Math.abs(n)<1e-6?'0':Number(n.toFixed(5)).toLocaleString('en-US',{maximumFractionDigits:5});
+const complex=([x,y])=>pretty(x)+(Math.abs(y)>1e-6?(y<0?' − ':' + ')+pretty(Math.abs(y))+'i':'');
+function drawToy(){
+ const q=toyCounts.length,h=+toy('h').value,rs=residues(),n=+toy('prefix').value;
+ const ds=[...new Set(toyCounts.map((_,r)=>gcd(r,q)))].sort((a,b)=>b-a);
+ const color=r=>colors[ds.indexOf(gcd(r,q))%colors.length];
+ const unit=r=>[Math.cos(2*Math.PI*(h*r%q)/q),Math.sin(2*Math.PI*(h*r%q)/q)];
+ const step=(p,r)=>unit(r).map((v,i)=>p[i]+v*toyCounts[r]);
+ const pts=[[0,0]];for(const r of rs)pts.push(step(pts.at(-1),r));
+ const groups=new Map();
+ for(const r of rs){const phase=h*r%q;if(!groups.has(phase))groups.set(phase,[]);groups.get(phase).push(r)}
+ let wheel='<circle r="82" fill="none" stroke="#657282"/><path d="M-96 0H96 M0 -96V96" stroke="#344150"/>';
+ for(const [phase,group] of groups){
+   const [x,y]=unit(group[0]); const tip=group.join(', ');
+   wheel+='<g><title>Residues '+tip+' · phase '+phase+'/'+q+'</title><path d="M0 0L'+82*x+' '+(-82*y)+'" stroke="'+color(group[0])+'"/><circle cx="'+82*x+'" cy="'+(-82*y)+'" r="4" fill="'+color(group[0])+'"/><text x="'+100*x+'" y="'+(-100*y+4)+'" fill="#dce7f1" font-size="11" text-anchor="middle">'+phase+'/'+q+'</text></g>';
+ }
+ el('wheel').innerHTML=wheel;
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+ const scale=Math.min(362/Math.max(1,xmax-xmin),195/Math.max(1,ymax-ymin));
+ const project=([x,y])=>[210+(x-(xmin+xmax)/2)*scale,125-(y-(ymin+ymax)/2)*scale];
+ const origin=project(pts[0]), tip=project(pts[n]);
+ let path='<path d="M0 '+origin[1]+'H420 M'+origin[0]+' 0V250" stroke="#344150"/>';
+ for(let i=0;i<n;i++){
+  const [x,y]=project(pts[i]),[u,v]=project(pts[i+1]),ink=color(rs[i]),angle=Math.atan2(v-y,u-x)*180/Math.PI;
+  path+='<g><title>Residue '+rs[i]+' · weight '+toyCounts[rs[i]]+'</title><path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+ink+'" stroke-width="2.5"/>';
+  if(Math.hypot(x-u,y-v)>4)path+='<path d="M-6 -3 L0 0 L-6 3" fill="none" stroke="'+ink+'" stroke-width="2" transform="translate('+u+' '+v+') rotate('+angle+')"/>';
+  path+='</g>';
+ }
+ el('walk').innerHTML=path+'<path d="M'+origin.join(' ')+'L'+tip.join(' ')+'" stroke="white" stroke-dasharray="3 4"/><circle cx="'+tip[0]+'" cy="'+tip[1]+'" r="3" fill="white"/>';
+ toy('hval').value=h;el('steps').value=n+'/'+rs.length;el('result').textContent='Running sum ≈ '+complex(pts[n]);
+ let exactTotal=0,allConstant=true;
+ el('rows').innerHTML=ds.map((d,i)=>{
+  const rr=toyCounts.map((_,r)=>r).filter(r=>gcd(r,q)===d),c=ramanujan(q/d,h),w=toyCounts[rr[0]],constant=rr.every(r=>toyCounts[r]===w);
+  allConstant&&=constant;exactTotal+=w*c;
+  return '<tr><td style="color:'+colors[i%colors.length]+'">'+d+'</td><td>'+q/d+'</td><td>'+c+'</td><td>'+(constant?w+' × ('+c+') = '+w*c:'≈ '+complex(rr.reduce(step,[0,0])))+'</td></tr>';
+ }).join('');
+ el('total').textContent='Full S('+h+') '+(allConstant?'= '+exactTotal:'≈ '+complex(toyCounts.map((_,r)=>r).reduce(step,[0,0])));
+ const M=toyWeights.reduce((a,b)=>a+b,0)**Number(toy('k').value),all=q*toyCounts[0];
+ el('identity').textContent='All frequencies · qN = '+all+' = Mᵏ ('+M+') + R ('+(all-M)+')';
+ el('detail').textContent='t = ['+toyWeights.join(', ')+'] · C = ['+toyCounts.join(', ')+']';
+}
+for(const id of ['q','k','weight'])toy(id).onchange=rebuildToy;
+toy('orbit').onchange=resetPrefix;toy('h').oninput=toy('prefix').oninput=drawToy;rebuildToy();
+</script></html>
