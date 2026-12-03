@@ -3,15 +3,35 @@
 <title>García phase torus · FVLT Fourier</title>
 <style>
 :root{color-scheme:dark;--paper:#11191c;--panel:#162125;--line:#324044;--ink:#f3ede0;--muted:#b4c3c2;--mint:#80dfc7;--amber:#ffc271}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Source Sans 3",system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:1rem clamp(1rem,3vw,2.6rem) 3rem}nav{display:flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.85rem}a{color:var(--mint)}h1,h2{font-family:"DM Serif Text",Georgia,serif;font-weight:400}h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.04;margin:1.2rem 0 .45rem;letter-spacing:-.05em}h2{font-size:1.5rem;line-height:1.2;margin:0}.intro{color:var(--muted);margin:.2rem 0 1.35rem;max-width:72ch}.controls,.actions,.sliders{display:flex;align-items:end;gap:.6rem 1rem;flex-wrap:wrap}.controls{padding:.8rem 0;border-block:1px solid var(--line)}label{font-size:.82rem;color:var(--muted);display:grid;gap:.2rem}button,select,input[type=number],.file{background:#203035;color:var(--ink);border:1px solid #4d6062;border-radius:5px;padding:.45rem .65rem;font:inherit}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:var(--mint)}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}input[type=number]{width:4.8rem}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;margin-top:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.head select{max-width:57%;font-size:.82rem}canvas{width:100%;display:block}#torus{aspect-ratio:1.48;touch-action:none;cursor:grab}#plane{aspect-ratio:1.12;cursor:crosshair}.hint,.readout{color:var(--muted);font-size:.88rem}.hint{margin:.45rem 0}.readout{min-height:1.4rem;margin:.5rem 0}.amber,output{color:var(--amber)}.mono,output,td{font-family:"IBM Plex Mono",ui-monospace,monospace}.sliders{align-items:center;margin-top:.7rem}.sliders label{min-width:120px;flex:1;display:block}.sliders input{display:block;width:100%;accent-color:var(--amber)}.actions{align-items:center;margin-top:.7rem}.actions button,.file{font-size:.82rem}details{margin-top:.8rem}summary{cursor:pointer;color:var(--mint)}table{width:100%;border-collapse:collapse;margin-top:.6rem;text-align:left}th,td{padding:.35rem .5rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.8rem}.math{color:var(--mint);font-family:"IBM Plex Mono",monospace}#geometry{margin:.65rem 0 0}#record{width:100%;font:inherit}.status{color:var(--amber)}@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:.8rem}#plane{aspect-ratio:1.55}.controls{gap:.5rem}.intro{margin-bottom:.8rem}}
-</style></head><body><main>
-<nav><a href="conductor_transfer.html">FVLT Fourier tools</a><span>/</span><span>Phase geometry</span></nav>
+#genesis{margin:1rem 0;scroll-margin:1rem}#genesis p{max-width:85ch;color:var(--muted)}.gen-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.gen-tiles a{display:block;background:#10181c;padding:.4rem .65rem .6rem;border:1px solid var(--line);border-radius:.4rem;text-decoration:none}.gen-tiles a:hover{border-color:var(--mint)}.gen-tiles small{display:block;color:var(--muted)}.gen-tiles canvas{height:auto;aspect-ratio:2}#gen-frame{display:block;width:100%;height:min(85vh,820px);background:#0c1114;border:1px solid var(--line);border-radius:.5rem}#gen-frame[hidden]{display:none}@media(max-width:650px){.gen-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#genesis select{max-width:100%}}</style></head><body><main>
+<nav><a href="conductor_transfer.html">FVLT Fourier tools</a><span>/</span><span>Phase geometry</span><span>/</span><a href="#genesis">GENESIS flat views</a></nav>
 <h1>García phase torus</h1><p class="intro">Choose a point on the torus. Follow its arrows into the complex plane and see which ones land on the same tooth.</p>
 <form id="form" class="controls"><label>Orbit preset<select id="preset"><option value="7,2">Seven teeth · three arrows</option><option value="11,3">Eleven teeth · five arrows</option><option value="15,2">Fifteen teeth · repeated tuples</option><option value="custom">Custom cyclic subgroup</option></select></label><label>Modulus q<input type="number" id="q" min="2" max="61" value="7" required></label><label>Generator<input type="number" id="g" min="1" max="60" value="2" required></label><button>Load orbit</button></form>
 <div id="status" class="status" role="status"></div>
 <div class="grid"><section class="card"><div class="head"><h2>Phase torus</h2><select id="coords" aria-label="Torus coordinates"><option value="phases">First two arrow phases</option><option value="inputs">Input pair (a, b)</option></select></div><canvas id="torus" aria-label="Rotatable torus and selectable samples"></canvas><p class="hint">Drag to rotate · tap a dot to select. Use the sliders for keyboard selection.</p>
 <div class="sliders"><label>a <output id="av"></output><input type="range" id="a" min="0" value="1"></label><label>b <output id="bv"></output><input type="range" id="b" min="0" value="1"></label></div><div class="actions"><button id="step">Next sample</button><button id="edge">Next equal-arrow sample</button><button id="camera">Reset view</button></div></section>
-<section class="card"><div class="head"><h2>Complex sum</h2><span class="amber mono">K(a, b)</span></div><canvas id="plane" aria-label="Complex sum cloud and arrows added tip to tail"></canvas><p class="hint">Dots show sums. The gold ring marks the selected endpoint. Tap a dot again to cycle through inputs with the same plotted position.</p><p id="endpoint" class="readout"></p></section></div>
+<section class="card"><div class="head"><h2>Complex sum</h2><select id="arrowMode" aria-label="Phasor drawing"><option value="origin">Common-origin phasors</option><option value="chain">Tip to tail</option></select></div><canvas id="plane" aria-label="Complex sum cloud with a choice of common-origin phasors or a tip-to-tail sum"></canvas><p class="hint">Each dot is a sum. The gold ring marks the selected sum; the arrows show its terms. Tap a dot again to cycle through inputs with the same plotted position.</p><p id="endpoint" class="readout"></p></section></div>
 <div class="grid"><section class="card"><h2>Where the dimensions go</h2><p id="geometry"></p><p id="relation" class="math"></p><p id="counts" class="hint"></p></section><section class="card"><h2>Labelled phase vector</h2><div style="max-height:16rem;overflow:auto"><table><thead><tr><th>Unit u</th><th>Inverse</th><th>Tooth</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
+<section class="card" id="genesis" aria-labelledby="genesis-heading">
+<h2 id="genesis-heading">GENESIS · flat views</h2>
+<p>In a Gaussian-period plot, one dot is the sum of all the phasors at one frequency. Choose a picture to explore its orbit, or send the current torus address to the Kloosterman value plane.</p>
+<div class="gen-tiles">
+<a data-gallery="triangle" href="genesis/genesis-garcia_sums.html?figure=1a"><canvas aria-hidden="true" width="240" height="120"></canvas>Triangle <small>52,059 · Figure 1a</small></a>
+<a data-gallery="flower" href="genesis/genesis-garcia_sums.html?figure=8f"><canvas aria-hidden="true" width="240" height="120"></canvas>Ellipse flower <small>30,030 · Figure 8f</small></a>
+<a data-gallery="eye" href="genesis/menagerie.html?figure=1a"><canvas aria-hidden="true" width="240" height="120"></canvas>Eye <small>Menagerie · Figure 1A</small></a>
+<a data-gallery="atoms" href="genesis/menagerie.html?figure=4a"><canvas aria-hidden="true" width="240" height="120"></canvas>Atoms <small>Menagerie · Figure 4A</small></a>
+</div>
+<details><summary>Why does the ellipse flower repeat?</summary><p>The twelve arrows at modulus 30,030 split into four directions from modulus 770 and three from modulus 39. Their orders, 4 and 3, are coprime, so every pair occurs. Multiplying the two smaller phasor sums gives the full sum. Multiplication by a complex number scales and rotates a picture. This is why the <a href="genesis/genesis-garcia_sums.html?figure=8c">770-point ellipse plot (8c)</a> reappears inside the <a href="genesis/genesis-garcia_sums.html?figure=8f">flower (8f)</a>.</p><p class="math">σ₃₀₀₃₀(y) = σ₇₇₀(79y) · σ₃₉(35y)</p><p>The generators on the right are 153 and 16. At y = 390 the original twelve arrows land six each on two conjugate teeth, giving 12 cos(2π/77). Advancing y by 5,005 turns the sum by one sixth of a turn.</p></details>
+<div class="actions"><label>Instrument<select id="gen-choice">
+<option value="triangle">García · direct cyclic sums</option><option value="flower">García · ellipse flower</option>
+<option value="eye">Gauss’ Hidden Menagerie</option><option value="atoms">Menagerie · atoms</option>
+<option value="orbit">García · per-orbit sums</option><option value="pair">García · Kloosterman planes</option>
+<option value="ram">Ramanujan · gcd shells</option><option value="paths2">Fourier paths · two frequencies (v0.2)</option>
+<option value="paths1">Fourier paths · single frequency (v0.1)</option></select></label>
+<button type="button" id="open-gen">Show instrument</button><a id="gen-full" href="genesis/genesis-garcia_sums.html?figure=1a">Open full page ↗</a></div>
+<p class="hint" id="gen-pair-note"><a id="gen-pair" href="genesis/genesis-garcia-.html">Open the current torus point in the flat value plane</a></p>
+<iframe hidden id="gen-frame" title="Selected GENESIS instrument"></iframe>
+<p class="hint">The small previews sample frequencies. Each instrument reports its own plot or sampling range. <a href="https://arxiv.org/abs/1212.6825">Gaussian periods</a> · <a href="https://arxiv.org/abs/1501.07507v3">Gauss’ Hidden Menagerie</a> · <a href="https://arxiv.org/abs/1505.00018">Generalized Kloosterman sums</a></p></section>
 <details><summary>Use with the Fourier toolkit</summary><p>Call <code>GarciaPhaseTorus</code> with the displayed inputs, or export this point and replay it later. The integer teeth specify the roots exactly. Decimal sums and screen positions are approximate.</p><div class="actions"><button id="save">Export point JSON</button><label>Open tool result <input id="record" type="file" accept=".json,application/json"></label><button id="verify" hidden>Check with local MCP handler</button></div><p id="io" role="status"></p></details>
 </main><script>
 "use strict";
@@ -82,7 +102,7 @@ function drawPlane(){
   }
   sums=points.map(v=>({pos:xy(v.x,v.y),v}));for(const t of sums)dot(c,...t.pos,2.6,"#87b3ae");
   let x=0,y=0;p.teeth.forEach((k,i)=>{
-    const start=xy(x,y),[dx,dy]=m.roots[k];x+=dx;y+=dy;const end=xy(x,y),angle=Math.atan2(end[1]-start[1],end[0]-start[0]),len=Math.min(7,sc*.24),color=colors[i%colors.length];
+    const chain=el("arrowMode").value==="chain",start=chain?xy(x,y):origin,[dx,dy]=m.roots[k];x+=dx;y+=dy;const end=chain?xy(x,y):xy(dx,dy),angle=Math.atan2(end[1]-start[1],end[0]-start[0]),len=Math.min(7,sc*.24),color=colors[i%colors.length];
     stroke(c,[start,end],color,2);stroke(c,[[end[0]-len*Math.cos(angle-.45),end[1]-len*Math.sin(angle-.45)],end,[end[0]-len*Math.cos(angle+.45),end[1]-len*Math.sin(angle+.45)]],color,2);
   });
   const [sx,sy]=xy(p.x,p.y);c.beginPath();c.arc(sx,sy,6,0,tau);c.strokeStyle="#ffc271";c.lineWidth=2;c.stroke();
@@ -94,6 +114,7 @@ function select(v){
   const f=n=>(Math.abs(n)<.00005?0:n).toFixed(4);
   el("endpoint").textContent="K("+p.a+", "+p.b+") ≈ "+f(p.x)+(p.y<-.00005?" − ":" + ")+f(Math.abs(p.y))+"i";
   el("io").textContent="";draw();
+  updateGenesisPair();
 }
 function init(q,g,a=1,b=1){
   const next=model(q,g);point(next,a,b);m=next;points=[];
@@ -114,7 +135,7 @@ function tryLoad(fn){try{fn()}catch(e){el("status").textContent=e.message}}
 el("form").onsubmit=e=>{e.preventDefault();tryLoad(()=>init(Number(el("q").value),Number(el("g").value)))};
 el("preset").onchange=e=>{if(e.target.value!=="custom"){const [q,g]=e.target.value.split(",").map(Number);init(q,g)}else el("q").focus()};
 for(const k of ["a","b"])el(k).oninput=()=>select(points[Number(el("a").value)*m.q+Number(el("b").value)]);
-el("coords").onchange=draw;el("camera").onclick=()=>{yaw=-.52;pitch=.88;draw()};
+el("arrowMode").onchange=drawPlane;el("coords").onchange=draw;el("camera").onclick=()=>{yaw=-.52;pitch=.88;draw()};
 el("step").onclick=()=>select(points[(p.a*m.q+p.b+1)%points.length]);
 el("edge").onclick=()=>{const start=p.a*m.q+p.b;for(let j=1;j<=points.length;j++){const v=points[(start+j)%points.length];if(v.teeth[0]===v.teeth[1]){select(v);break}}};
 function localPos(e,canvas){const rect=canvas.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top]}
@@ -135,5 +156,57 @@ function checked(input){
 el("record").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>500000)throw Error("Choose a single-point JSON result under 500 KB.");const r=checked(JSON.parse(await file.text()));init(r.q,r.generator,r.a,r.b);el("io").textContent="Replayed the labelled phases from the tool result."}catch(err){el("io").textContent=err.message}finally{e.target.value=""}};
 if(["127.0.0.1","localhost"].includes(location.hostname)&&location.protocol==="http:")el("verify").hidden=false;
 el("verify").onclick=async()=>{const args={q:m.q,generator:m.g,a:p.a,b:p.b};try{const response=await fetch("/garcia-torus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(args)});if(!response.ok)throw Error("Start the toolkit with cli.py panel for local verification.");const r=checked(await response.json());if(r.a===p.a&&r.b===p.b&&r.q===m.q&&r.generator===m.g)el("io").textContent="Local tool confirmed every labelled tooth and the finite tuple counts."}catch(e){el("io").textContent=e.message}};
-init(7,2);new ResizeObserver(draw).observe(el("torus"));new ResizeObserver(drawPlane).observe(el("plane"));
+const genesisRoutes={
+  triangle:"genesis-garcia_sums.html?figure=1a",flower:"genesis-garcia_sums.html?figure=8f",
+  eye:"menagerie.html?figure=1a",atoms:"menagerie.html?figure=4a",orbit:"genesis-garcia-2_per-orbit.html?example=q7",
+  pair:"genesis-garcia-.html",ram:"genesis-ramanujan.html?example=q7",
+  paths1:"genesis_fourier_paths_v0_1.html",paths2:"genesis_fourier_paths_v0_2.html"
+};
+function genesisURL(key){
+  if(key==="pair")return "genesis/"+genesisRoutes.pair+"?"+new URLSearchParams({q:m.q,g:m.g,a:p.a,b:p.b});
+  return "genesis/"+genesisRoutes[key];
+}
+function updateGenesisPair(){
+  el("gen-pair").href=genesisURL("pair");
+  el("gen-pair").textContent="Open torus point ("+p.a+", "+p.b+") at q = "+m.q+" in the flat value plane";
+  if(el("gen-choice").value==="pair")el("gen-full").href=genesisURL("pair");
+}
+function showGenesis(key){
+  if(!Object.hasOwn(genesisRoutes,key))return;
+  const url=genesisURL(key);
+  el("gen-choice").value=key;el("gen-full").href=url;
+  const frame=el("gen-frame");frame.hidden=false;frame.title=el("gen-choice").selectedOptions[0].textContent;
+  frame.src=url;
+}
+el("open-gen").onclick=()=>showGenesis(el("gen-choice").value);
+el("gen-choice").onchange=()=>showGenesis(el("gen-choice").value);
+el("gen-pair").onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();showGenesis("pair")}};
+for(const link of document.querySelectorAll("[data-gallery]"))link.onclick=e=>{
+  if(!e.ctrlKey&&!e.metaKey){e.preventDefault();showGenesis(link.dataset.gallery);el("gen-frame").scrollIntoView({block:"nearest"})}
+};
+function drawPreview(canvas,n,g,c){
+  const ctx=canvas.getContext("2d"),orbit=[1];
+  for(let u=g;u!==1;u=u*g%n)orbit.push(u);
+  const palette=["#90ddc7","#f2b267","#b3a6e9","#e3869e","#77a7cc","#9fbb62","#f2db91"];
+  const size=canvas.height*.46/orbit.length,samples=10000;
+  let stride=Math.floor(n*.61803);while(gcd(stride,n)!==1)stride++;
+  ctx.globalAlpha=.7;
+  for(let j=0;j<samples;j++){
+    const y=j*stride%n;let re=0,im=0;
+    for(const x of orbit){const phase=tau*((x*y)%n)/n;re+=Math.cos(phase);im+=Math.sin(phase)}
+    ctx.fillStyle=palette[(y%c)%palette.length];
+    ctx.fillRect(canvas.width/2+re*size,canvas.height/2-im*size,1.15,1.15);
+  }
+}
+const previewParams=[[52059,766,21],[30030,1693,30],[29*109*113,8862,113],[3*5*7*11*13*17,254,11]];
+function renderPreviews(){document.querySelectorAll(".gen-tiles canvas").forEach((canvas,i)=>drawPreview(canvas,...previewParams[i]))}
+if("IntersectionObserver" in window){
+  const previews=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){previews.disconnect();renderPreviews()}});
+  previews.observe(el("genesis"));
+}else renderPreviews();
+
+init(7,2);
+const initialView=new URLSearchParams(location.search).get('genesis');
+if(initialView)showGenesis(initialView);
+new ResizeObserver(draw).observe(el("torus"));new ResizeObserver(drawPlane).observe(el("plane"));
 </script></body></html>
