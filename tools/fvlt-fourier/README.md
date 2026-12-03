@@ -1,6 +1,6 @@
-# FVLT Fourier MCP tools · v0.7.0
+# FVLT Fourier MCP tools · v0.8.0
 
-Nineteen read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
 
@@ -28,7 +28,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.7.0)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.8.0)
 
 ```sh
 python -m pip install numpy
@@ -42,7 +42,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 19 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 20 tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 
@@ -77,6 +77,7 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 
 | MCP tool | A question to start with |
 |---|---|
+| `OperatorSymmetry` | How do shift, chirality, scale, unit multiplication, and spectral tilt change the full conductor and its Ramanujan line? |
 | `PadicCartanCosetProbe` | Which local isometries preserve a residue flag, how much weight hits a conjugacy test, and how does a Cartan diagonal change divisibility? |
 | `GramPairing` | Which changes can my probes detect, and which directions could they miss? |
 | `ConductorTransfer` | Which repeat lengths receive energy when I apply this operator to my signal? |
@@ -125,6 +126,18 @@ Read `residual` for D = Y − F and `pairing_defect` for P*HD, where * means con
 
 **Witt example.** Take the hyperbolic form `[[0,1],[1,0]]` and mark the first coordinate vector. The isometry `diag(2,1/2)` doubles that vector. Using the vector itself as probe yields zero, because it pairs to zero with itself. Switching the probe to the second coordinate detects the change exactly. Liu’s glued basis gives one use for this distinction. The tool does not establish the integrality, proximity, or descending-coordinate argument for an orbital family.
 
+## Operator symmetry
+
+Call `OperatorSymmetry` from an MCP client, or run `python -B cli.py operator_symmetry --json` followed by one request object. In signal mode, supply one complete period. The tool returns exact rational mean-square energies for each conductor before and after the chosen operation. An array entry can be an integer, a quoted rational, or a pair of rational real and imaginary parts. Addresses start at one. In walk mode, it computes the Walk Explorer's two readings from the raw complex envelope increments at zero and selected tilt. The numerical endpoint includes the display amplitude.
+
+| Request JSON | Result to check |
+|---|---|
+| `{"mode":"signal","signal":[2,0,-2,0],"operation":"shift","shift":1}` | Full conductor-4 energy stays 2. The Ramanujan line changes from 0 to 2 with the viewer’s sample origin. |
+| `{"mode":"walk","N":4,"steps":4,"tilt":1,"conductor":4}` | At spin zero, increments change from [2,2,2,2] to [2,4,6,8]. The full reading rises to 4 and the line reading rises to 2. |
+| `{"mode":"walk","N":720,"phi1":-24}` | The effective shell is 696 and the frequency labels are 695 and 697. At the default 200 steps, the full reading at conductor 696 is 6.5792. Setting `phi1` to 24 gives shell 744 and a reading of 6.8352. Both are finite-window scores. |
+
+The `tools/list` schema gives the operation names and arguments. A walk request uses `N` as the focused shell before offsets, `N - phi3 + phi1` as the operating shell, and its absolute value as the default conductor. A zero shell or chirality returns an empty walk; the viewer needs at least two steps for a spectrum.
+
 ## Local Witt cosets and Cartan shifts
 
 Start with a line in a two-dimensional space. Change coordinates in every way that preserves its Hermitian form. How often does the line stay put? How often does the conjugate of a *particular operator* satisfy your test? These are different counts. The default operator is the projector onto the first coordinate. Supply a group element to test an actual group conjugacy class. [Explore the six experiments](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/padic_cartan.html)
@@ -164,7 +177,7 @@ The **Witt bracket · modes 1 and 7** dataset gives a signed example. Generator 
 Open `conductor_transfer.html` in a browser to explore the built-in examples or import a result. For interactive calculations, run `python -B cli.py panel`. To replay the included tests, run
 
 ```sh
-python -B -m unittest padic_cartan_tests padic_lift_tests split_iwahori_tests gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
+python -B -m unittest operator_symmetry_tests walk_symmetry_tests padic_cartan_tests padic_lift_tests split_iwahori_tests gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
 ```
 
 The [four-slot operator paper](https://hypatiaa.github.io/FVLT/papers/isp-reply.html) walks through a finite example from Anthropic’s invariant-subspace construction. The [Fock kernel review](https://hypatiaa.github.io/FVLT/papers/fock-review.html) explains the Lean-verified degree-one projector and energy identity on the 720 shell.

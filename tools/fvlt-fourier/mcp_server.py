@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.7.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.8.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 19 read-only exact computational tools mirroring the FVLT / Fourier /
+Exposes 20 read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -21,10 +21,11 @@ from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
 from gram_pairing import MAX_DIM, gram_pairing
 from padic_cartan import padic_cartan_coset_probe
+from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.7.0"
+SERVER_VERSION = "0.8.0"
 
 
 def _tool_spec(
@@ -58,6 +59,32 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "OperatorSymmetry",
+        "Compare full-conductor and coherent Ramanujan-line mean-square energies. Signal mode "
+        "requires signal and operation. Supply the matching shift, unit, scale or integer tilt "
+        "parameter; mirror takes none. Walk mode requires N and accepts optional steps, tilt "
+        "(-1 to 1), conductor, s, t1, t2, n6, alpha_amp, phi1 and phi3 to compare the "
+        "Walk Explorer's raw increments at zero and selected tilt.",
+        {
+            "mode": {"type": "string", "enum": ["signal", "walk"]},
+            "signal": {"type": "array", "minItems": 1, "maxItems": MAX_PERIOD,
+                       "description": "One-based samples: integers, rational strings, or [real,imaginary]. Maximum 32 digits per input integer and 1024 bits of common denominator.",
+                       "items": {"type": ["integer","string","array"], "minItems": 2, "maxItems": 2,
+                                 "items": {"type": ["integer","string"]}}},
+            "operation": {"type": "string", "enum": list(OPERATIONS)},
+            "shift": {"type": "integer", "description": "Cyclic right shift in samples."},
+            "unit": {"type": "integer", "description": "Coprime address multiplier u, acting by y[u*t]=x[t] modulo the period."},
+            "scale": {"type": ["integer","string"], "description": "Real rational amplitude factor."},
+            "tilt": {"type": "number", "description": "Signal mode uses integer sample weight t^tilt, -8 to 8. Negative tilt allows up to 128 samples. Walk mode uses the selected spectral tilt."},
+            **{key: {"type": "integer","minimum": lo,"maximum": hi} for key,lo,hi in (
+                ("N",1,65536), ("steps",1,1000), ("t1",-5,5), ("t2",-1_000_000,1_000_000),
+                ("n6",-1,1), ("phi1",-24,24), ("phi3",0,65536))},
+            "conductor": {"type": "integer","minimum": 1, "description": "Divisor of the absolute effective shell."},
+            "s": {"type": "number","minimum": -1_000_000,"maximum": 1_000_000, "description": "Walk spin."},
+            "alpha_amp": {"type": "number","minimum": -2,"maximum": 2, "description": "Display amplitude exponent."},
+        }, required=("mode",),
+    ),
     _tool_spec(
         "PadicCartanCosetProbe",
         "Enumerate the rank-two Hermitian isometry group over O_D/(p^k), local residue flag "
@@ -331,6 +358,7 @@ TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "DualFockCRT": dual_fock_crt,
     "GramPairing": gram_pairing,
     "PadicCartanCosetProbe": padic_cartan_coset_probe,
+    "OperatorSymmetry": operator_symmetry,
     "AlpogeCharacterProjection": alpoge_example,
     "ConductorTransfer": conductor_transfer,
     "FourierComb": engine.fourier_comb,
@@ -391,6 +419,7 @@ def validate_arguments(spec: Dict[str, Any], arguments: Dict[str, Any]) -> None:
 class FVLTFourierServer:
     def __init__(self) -> None:
         self.initialized = False
+        self.protocol_version = None
 
     def handle(self, request: Any) -> Optional[Dict[str, Any]]:
         if not isinstance(request, dict) or request.get("jsonrpc") != "2.0" or not isinstance(request.get("method"), str):
@@ -410,13 +439,14 @@ class FVLTFourierServer:
 
         if method == "initialize":
             version = params.get("protocolVersion") if isinstance(params, dict) else None
+            self.protocol_version = version if version in VERSIONS else VERSIONS[0]
             self.initialized = True
             reply["result"] = {
-                "protocolVersion": version if version in VERSIONS else VERSIONS[0],
+                "protocolVersion": self.protocol_version,
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only exact computational workbench (19 tools) for local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only computational workbench (20 tools) for operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "
@@ -454,6 +484,8 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
+                if name == "OperatorSymmetry" and self.protocol_version and self.protocol_version >= "2025-06-18":
+                    reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {
                     "content": [{"type": "text", "text": json.dumps({"error": exc.code, "message": exc.message})}],

@@ -1,4 +1,4 @@
-"""Command-line interface for FVLT Fourier v0.7.0 (19 exact math & pen tools).
+"""Command-line interface for FVLT Fourier v0.8.0 (20 math & pen tools).
 
 Examples:
   python -B cli.py list
@@ -24,8 +24,10 @@ from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
 from gram_pairing import gram_pairing
 from padic_cartan import padic_cartan_coset_probe
+from operator_symmetry import operator_symmetry
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "operator_symmetry": operator_symmetry,
     "padic_cartan_coset_probe": padic_cartan_coset_probe,
     "gram_pairing": gram_pairing,
     "dual_fock_crt": dual_fock_crt,
