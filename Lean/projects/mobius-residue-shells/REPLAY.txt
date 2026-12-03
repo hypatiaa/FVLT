@@ -1,0 +1,25 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib56a005855ea17e0b0958f73ec801ae140b0a1679
+PASS compile and leanchecker MobiusResidueShells
+'FVLT.MobiusResidueShells.signedSum_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.balance_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.cutoff_balance_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.balance_raise_existing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.recover_address' depends on axioms: [propext, Quot.sound]
+'FVLT.MobiusResidueShells.signedSum_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.balance_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.signedSum_new_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.balance_new_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.signedSum_raise_existing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.doubled_720720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.append_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.unmatched_55440_mod29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.unmatched_720720_mod29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.unmatched_1441440_mod29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.support_eq_radical_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.shell_divisor_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.clock_period_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.MobiusResidueShells.shell_support_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile and leanchecker ShellAudit
+4242d96c45d344cc60e6be45c80d9ffa859c00dcf4e9de44958584a010f2f31d  MobiusResidueShells.lean
+7fbbb7e36ec09130dcb23272d3556950ae2094ee0e8a7bc3632b3ca75ee3bf21  ShellAudit.lean

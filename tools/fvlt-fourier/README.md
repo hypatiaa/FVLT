@@ -12,6 +12,8 @@ Call `RosettePickerAutomaton` with `{"W":6,"S":12}` to inspect the ring contacts
 
 ## Index calculus, signed fibres, and the dual shell
 
+The signed residue balances depend only on the primes dividing a shell. Lean verifies this for every positive shell and every wheel, including a cutoff on the divisors. The mod-29 examples give unmatched weights of 24, 36, and 36 for 55440, 720720, and 1441440. [Read the family theorem and kernel replay](../../Lean/projects/mobius-residue-shells/)
+
 Run `python -B cli.py index_calculus --json '{"mode":"dual"}'` in a shell that passes the JSON as one argument, or call the MCP tool `IndexCalculus` with `{"mode":"dual"}`. The default pair is 720 and 1001. Each divisor of 720720 has one factor from each shell. Their residues multiply modulo the selected prime, their unit-wheel indices add modulo its group order, and their Möbius values multiply. The tool convolves both signed tables and independently compares every residue's count and sign masses with direct enumeration. Set `X` to also measure just the divisors at or below a cutoff.
 
 For the Fourier signal, the same call runs `DualFockCRT` with the supplied normalized modes. With the default unit waves the tensor product occupies bin 1721 at conductor 720720; the additive lift occupies bins 1001 and 720. The signed divisor table and the Fourier energies have different domains and units. To sum over **all integers** through a cutoff, use `{"mode":"mertens","X":720720}`.

@@ -4,6 +4,10 @@ This index covers 1,411 Lean file paths. It includes theorem modules, statement 
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Möbius balances on divisor shells
+
+Every positive shell and its squarefree radical have the same signed balance on each residue, including with a divisor cutoff. Coprime shells combine by multiplying their addresses and signs. Lean checks the mod-29 unmatched weights of 55,440, 720,720, and 1,441,440 as 24, 36, and 36. [Theorems and worked examples](projects/mobius-residue-shells/) · [Kernel replay](projects/mobius-residue-shells/REPLAY.txt)
+
 ## Local Witt cosets and Cartan shifts
 
 Diagonal conjugation shifts each matrix entry by the signed difference of its two exponents. The finite orbit formula identifies the probability of a conjugation test with the fraction of accepted orbit points. [Lean statements](projects/local-cartan-probe/LocalCartan.lean) · [Replay](projects/local-cartan-probe/REPLAY.txt)
