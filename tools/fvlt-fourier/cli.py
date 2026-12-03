@@ -1,4 +1,4 @@
-"""Command-line interface for FVLT Fourier v0.10.2 (22 math & pen tools).
+"""Command-line interface for FVLT Fourier v0.12.0 (24 math & pen tools).
 
 Examples:
   python -B cli.py list
@@ -26,9 +26,13 @@ from gram_pairing import gram_pairing
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import operator_symmetry
 from scale_budget import scale_budget_probe
+from index_tool import index_calculus
+from prop5_2_tuple_inspector import prop5_2_tuple_inspector
 from garcia_torus import garcia_phase_torus
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "index_calculus": index_calculus,
+    "prop5_2_tuple_inspector": prop5_2_tuple_inspector,
     "garcia_phase_torus": garcia_phase_torus,
     "scale_budget_probe": scale_budget_probe,
     "operator_symmetry": operator_symmetry,

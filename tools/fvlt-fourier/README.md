@@ -1,8 +1,54 @@
-# FVLT Fourier MCP tools · v0.10.2
+# FVLT Fourier MCP tools · v0.12.0
 
-Twenty-two read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-four read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## The rosette and the next step
+
+Open the [rosette section of the toolkit](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/#rosette) or [step the clock in the Proof Atlas](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#rosette). With a cutoff of 6, the prime-power wheels have periods 4, 3, and 5. At tick 11 the capped exponents are (0, 0, 0). At tick 12 they are (2, 1, 0). The full clock phase determines the next state. A single displayed vector can recur at different phases.
+
+Call `RosettePickerAutomaton` with `{"W":6,"S":12}` to inspect the ring contacts and valuation laws. In the atlas, follow a proposed next step to its source and check which hypotheses and dependencies it uses. The route labels identify the standing of each step.
+
+## Index calculus, signed fibres, and the dual shell
+
+Run `python -B cli.py index_calculus --json '{"mode":"dual"}'` in a shell that passes the JSON as one argument, or call the MCP tool `IndexCalculus` with `{"mode":"dual"}`. The default pair is 720 and 1001. Each divisor of 720720 has one factor from each shell. Their residues multiply modulo the selected prime, their unit-wheel indices add modulo its group order, and their Möbius values multiply. The tool convolves both signed tables and independently compares every residue's count and sign masses with direct enumeration. Set `X` to also measure just the divisors at or below a cutoff.
+
+For the Fourier signal, the same call runs `DualFockCRT` with the supplied normalized modes. With the default unit waves the tensor product occupies bin 1721 at conductor 720720; the additive lift occupies bins 1001 and 720. The signed divisor table and the Fourier energies have different domains and units. To sum over **all integers** through a cutoff, use `{"mode":"mertens","X":720720}`.
+
+| Input | Readout |
+|---|---|
+| `{"N":720,"p":29,"compare":[[2,1,0],[3,2,1]]}` | Smooth modular relations, prime-step logs, residue fibres, and the 12-to-360 address displacement. |
+| `{"factors":[[3,50],[7,5]],"start":51,"limit":20}` | Inspect part of any supplied prime-exponent box in its own seat order. Each page reports its own mass. |
+| `{"mode":"lift","samples":[{"label":"one","u":0,"v":0},{"label":"two","u":"1/2","v":"1/2"}]}` | Two distinct points on the Clifford torus share a Hopf base point. Each phase is in turns. |
+| `{"mode":"lift","spinors":[{"label":"a","z1":[3,4],"z2":[1,0]}]}` | Normalize nonzero rational complex pairs to S³ and compute their exact Cartesian Hopf images. Positive rescaling preserves the S³ point. |
+| `{"mode":"mertens","X":200,"harmonic":true}` | Integer Mertens sum and the exact rational remainder Σ μ(n) H⌊X/n⌋, with opposite signs matched within each residue. |
+
+**Atom calibration.** Use a prime modulus from 2 through 4093. Supply a primitive root or let the tool select the least one. For each unit seat, factor its least positive residue. These primes form the relation base. Scan powers of the generator for smooth representatives, use invertible pivots separately modulo each prime power dividing p−1, then combine the solutions by CRT. Returned certificate rows state the coefficient vector and the exponent. Independent modular exponentiation checks every calibrated seat. Shorten the scan with `relation_steps` to expose insufficient rank. Residue zero has its own fibre and no group logarithm. This finite instrument can scan a complete small wheel.
+
+Direct integer factorization accepts N through 10¹². Factored input accepts up to 64 distinct prime seats, exponent caps up to one million, and decimal primes up to 128 digits. Above 2³²−1 supply the complete Lucas primality certificate in `prime_certificates`. For each such prime q give a witness of order q−1 and the prime-power factorization of q−1, recursively certifying large prime factors. Each call returns at most 512 divisor addresses. A large divisor is exactly specified by its address even when decimal expansion is omitted. `compare` can inspect two addresses anywhere in the box.
+
+**Clifford and sphere maps.** Supply rational phase pairs in turns and optionally a rational height h = |z₁|²−|z₂|² per sample. S³ keeps each noncollapsed coordinate's phase. Hopf keeps h and the relative phase u−v away from the poles. The zero-major-radius torus map uses (cos(2πv) cos(2πu), cos(2πv) sin(2πu), sin(2πv)); its fibre labels account for poles and reflected latitudes. It acts on the supplied phase pair separately. For the comb viewer, pass the complete lift export as `lift_export`: the tool reads its labelled carrier and offset in units of π and converts to turns. The recorded common radius distinguishes a collapsed leaf from an interior leaf; no exact numerical latitude is inferred from a rounded export. For an atom use `phase_steps` (one pair per prime seat), optional `phase_origin` and `height` to specify your lift. For another squeeze with known fibre labels, pass `{"mode":"fibres","samples":[{"label":"source A","key":"image B","weight":1}]}`. The caller supplies the equivalence relation in this last mode.
+
+**What survives a squeeze.** For a projection π and signed weights w, the fibre mass is b(y) = Σ_{π(x)=y} w(x). The report computes the exact signed total and the finite bound |Σ w| ≤ Σ |b(y)|. Sum magnitudes only after opposite signs in a fibre have had a chance to cancel. In Mertens mode each ring contributes μ(n) by the primitive-root sum identity. All n, including multiples of p, enter the sum. Ordinary cutoffs run through one million; the optional exact harmonic readout runs through 2048. To obtain a uniform square-root estimate one would still need a bound on the residual signed mass as the cutoff grows.
+
+## Prop 5.2 tuple inspector
+
+Use `Prop5_2TupleInspector` to follow the same ordered marked columns through the first arrow in Liu v1 §44.1. From this directory on PowerShell, try the included synthetic example:
+
+```powershell
+python -B cli.py prop5_2_tuple_inspector --json (Get-Content -Raw prop5_2_example.json)
+```
+
+Start with just `marked`. Every matrix carries ordered row and column basis labels and a rectangular `values` array. Entries are integers, rational strings such as `"2/3"`, or exact Gaussian pairs such as `[0,"1/2"]`. Each input axis has one to eight coordinates. Source and target labels must match their corresponding axes in order. Supply the maps in those bases, including the paper’s base identifications. Basis labels express the caller’s identification. They cannot detect an incorrectly labelled matrix.
+
+Add `completion_candidates` to extend the tuple in input order with rank-increasing vectors. Add `arrow` and `return_map` to inspect their images and injectivity on the marked span. With the two Hermitian forms, `comparison`, and `normalization`, the weighted check tests **all source rows** against the marked columns. Using the convention ⟨x,y⟩ = x* H y, the identities are
+
+- weighted Gram: w₀ A* G A Y = (C / Bξ) H V Y,
+- adjoint return: A* G A Y = H B Y, with B supplied separately,
+- GC2 kernel implication: ker(X Y) ⊆ ker(X′ B Y), for the two supplied chain maps.
+
+Each failed matrix identity returns its first unequal labelled entry. A failed kernel inclusion gives exact coefficients in the original marked-column order. Missing inputs are named. The tool evaluates supplied finite coordinates over ℚ(i). Identifying them with Liu’s Petersson data, proving the normalization and colength estimates, and covering every twist and cutoff remain mathematical inputs. The example uses synthetic matrices.
 
 ## García phase torus
 
@@ -38,7 +84,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.10.2)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases)
 
 ```sh
 python -m pip install numpy
@@ -52,7 +98,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 22 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 24 tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 

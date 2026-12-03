@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.10.2 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.12.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 22 read-only computational tools mirroring the FVLT / Fourier /
+Exposes 24 read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -23,11 +23,13 @@ from gram_pairing import MAX_DIM, gram_pairing
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 from scale_budget import scale_budget_probe
+from index_tool import PROPERTIES as INDEX_PROPERTIES, index_calculus
+from prop5_2_tuple_inspector import PROPERTIES as TUPLE_PROPERTIES, prop5_2_tuple_inspector
 from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.10.2"
+SERVER_VERSION = "0.12.0"
 
 
 def _tool_spec(
@@ -61,6 +63,16 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "IndexCalculus",
+        "Collect and solve finite factor-base relations for a divisor atom, compare exact Clifford, Hopf and squeezed-sphere phase fibres, or push signed Mobius weights through a projection. See mode and source labels.",
+        INDEX_PROPERTIES,
+    ),
+    _tool_spec(
+        "Prop5_2TupleInspector",
+        "Inspect an ordered marked tuple over Q(i), its first-arrow Gram identity, adjoint return, and GC2 kernel implication. Missing inputs are reported separately.",
+        TUPLE_PROPERTIES, required=("marked",),
+    ),
     _tool_spec(
         "GarciaPhaseTorus",
         "Lift one generalized Kloosterman address to its labelled roots of unity on a cyclic unit subgroup. "
@@ -388,6 +400,8 @@ TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "GramPairing": gram_pairing,
     "PadicCartanCosetProbe": padic_cartan_coset_probe,
     "OperatorSymmetry": operator_symmetry,
+    "IndexCalculus": index_calculus,
+    "Prop5_2TupleInspector": prop5_2_tuple_inspector,
     "GarciaPhaseTorus": garcia_phase_torus,
     "ScaleBudgetProbe": scale_budget_probe,
     "AlpogeCharacterProjection": alpoge_example,
@@ -484,7 +498,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only computational workbench (22 tools) for García phase tori, arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only computational workbench (24 tools) for finite index calculus, Clifford and Hopf fibres, Prop 5.2 tuples, García phase tori, arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "
