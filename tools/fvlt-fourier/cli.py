@@ -1,4 +1,4 @@
-"""Command-line interface for FVLT Fourier v0.6.0 (18 exact math & pen tools).
+"""Command-line interface for FVLT Fourier v0.7.0 (19 exact math & pen tools).
 
 Examples:
   python -B cli.py list
@@ -23,8 +23,10 @@ from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
 from gram_pairing import gram_pairing
+from padic_cartan import padic_cartan_coset_probe
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "padic_cartan_coset_probe": padic_cartan_coset_probe,
     "gram_pairing": gram_pairing,
     "dual_fock_crt": dual_fock_crt,
     "alpoge_character_projection": alpoge_example,

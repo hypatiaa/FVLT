@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Cartan probe · FVLT Fourier</title>
+<style>
+:root{color-scheme:dark;--ink:#eeeae2;--dim:#becacb;--line:#40505a;--accent:#ebc888;--link:#accee9}*{box-sizing:border-box}
+body{margin:0;background:#11171b;color:var(--ink);font:1.05rem/1.55 "Source Sans 3",system-ui,sans-serif}
+main,nav{max-width:61rem;margin:auto;padding:1rem clamp(1rem,5vw,3rem)}nav{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+h1,h2{font:500 clamp(2.2rem,6vw,3.7rem)/1.12 Georgia,serif;letter-spacing:-.035em}h2{font-size:1.65rem}p{max-width:70ch}
+a{color:var(--link)}label{display:block;font-weight:650;margin-bottom:.35rem}select,textarea,button{max-width:100%;font:inherit;border:1px solid var(--line);border-radius:.35rem;padding:.6rem;background:#1d272d;color:var(--ink)}
+textarea,pre{display:block;font:.9rem/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{width:100%}
+button{background:var(--accent);color:#171815;font-weight:650;cursor:pointer;margin-top:.5rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem}dl div{border-top:1px solid var(--line);padding-top:.7rem}dt{color:var(--dim)}dd{margin:0;font:2rem Georgia,serif;color:var(--accent)}
+section,details{margin:1.6rem 0}summary{cursor:pointer}small{color:var(--dim)}[hidden]{display:none}
+</style></head><body><nav><a href="conductor_transfer.html">Fourier viewer</a><a href="https://github.com/hypatiaa/FVLT/tree/main/tools/fvlt-fourier#local-witt-cosets-and-cartan-shifts">Tool guide</a></nav>
+<main><h1>Local Cartan probe</h1>
+<p>Choose a prime and a precision. Count the changes of basis that preserve a form, then count how many also preserve a chosen line. Their ratio gives the line stabilizer’s share of the finite group.</p>
+<label for="example">Experiment</label><select id="example"></select>
+<section aria-live="polite"><h2 id="title"></h2><p id="explanation"></p><dl id="metrics"></dl><p id="detail"></p></section>
+<details open><summary>Replay this input</summary><pre id="command"></pre><p>Run this command in the extracted toolkit. To edit inputs in a browser, run <code>python -B cli.py panel</code> and open the Local Cartan probe there.</p></details>
+<section id="live" hidden><label for="args">Request JSON</label><textarea id="args" rows="6"></textarea><button id="run">Run local probe</button><pre id="response" aria-live="polite"></pre></section>
+<p><a href="https://github.com/hypatiaa/FVLT/tree/main/Lean/projects/local-cartan-probe">Lean statements and replay</a> · <a href="https://arxiv.org/pdf/2611.38136v1#page=70">Liu’s split Cartan calculation</a></p>
+</main><script>
+const cases = [
+  {name:"Gaussian · 2 · modulo 2",args:{p:2,k:1,discriminant:-4}, title:"A ramified line at 2",text:"Use the hyperbolic plane over the Gaussian integers modulo 2. The flag test sees the first coordinate line modulo 1+i, the local uniformizer. Two uniformizer steps make one rational 2-step.",numbers:[["Group size","48"],["Flag stabilizer","16"],["Share","1/3"]],detail:"Keep the same binary matrix in mind when you increase precision. Of these 48 isometries, only 12 occur as reductions of isometries modulo 4."},
+  {name:"Gaussian · 2 · modulo 4",args:{p:2,k:2,discriminant:-4},title:"Increase precision by one rational 2-step",text:"Keep the line test modulo 1+i while computing isometries modulo 4.",numbers:[["Group size","768"],["Flag stabilizer","256"],["Share","1/3"]],detail:"Each of the 12 liftable matrices modulo 2 has 64 lifts modulo 4. The flag’s share stays at one third even though the reduction misses three quarters of the previous group."},
+  {name:"Gaussian · 3 · modulo 3",args:{p:3,k:1,discriminant:-4},title:"An inert prime",text:"At 3 the Gaussian residue field has nine elements. Test the isotropic first coordinate line in the same hyperbolic plane.",numbers:[["Group size","96"],["Flag stabilizer","24"],["Share","1/4"]],detail:"All 96 isometries occur as reductions from the next rational level, modulo 9."},
+  {name:"Odd ramification · 3 · discriminant −3",args:{p:3,k:1,discriminant:-3},title:"Change the field at the same prime",text:"Keep p equal to 3 and change the discriminant from −4 to −3. The prime now ramifies. The tool follows a line over the residue field with three elements.",numbers:[["Group size","108"],["Flag stabilizer","54"],["Share","1/2"]],detail:"Here 27 isometries also act unipotently after reduction. These are finite counts for the supplied hyperbolic form."},
+  {name:"Liu base field · 11 · discriminant −9239",args:{p:11,k:1,discriminant:-9239},title:"A split prime dividing 18480",text:"Take the progression representative d=9239 and work in the quadratic base field. At 11 the two local factors are exchanged by conjugation. On either chosen factor the unitary group has the split GL₂ model.",numbers:[["Group size","13200"],["Flag stabilizer","1100"],["Share","1/12"]],detail:"The twelve residue lines each contribute one coset. Of the 1100 elements preserving the chosen line, eleven act unipotently modulo 11."},
+  {name:"Split GL₂ · 5 · shift (1,0)",args:{mode:"split_gl",p:5,depth:2,exponents:[1,0]},title:"A Cartan shift at 5",text:"Take the compact group GL₂(ℤ₅) to have volume one. Its Iwahori subgroup preserves a line modulo 5. There are six such lines. Asking the diagonal to reduce to 1 as well gives the pro-unipotent Iwahori.",numbers:[["Iwahori volume","1/6"],["Pro-unipotent volume","1/96"],["Intersection volume","1/30"]],detail:"Conjugating by diag(5,1) multiplies an upper-right entry by 5 and divides a lower-left entry by 5. The Iwahori double coset contains five right cosets, each of volume 1/6."}
+];
+const get = id => document.getElementById(id);
+const select = get("example");
+cases.forEach((c,i) => select.add(new Option(c.name,i)));
+const local = location.protocol === "http:" && ["127.0.0.1","localhost"].includes(location.hostname);
+get("live").hidden = !local;
+function show(){
+  const c=cases[select.selectedIndex];
+  get("title").textContent=c.title; get("explanation").textContent=c.text; get("detail").textContent=c.detail;
+  get("metrics").replaceChildren();
+  for(const [label,value] of c.numbers){
+    const entry=document.createElement("div"), term=document.createElement("dt"), number=document.createElement("dd");
+    term.textContent=label; number.textContent=value; entry.append(term,number); get("metrics").append(entry);
+  }
+  get("args").value=JSON.stringify(c.args,null,2);
+  get("command").textContent="python -B cli.py padic_cartan_coset_probe --json '"+JSON.stringify(c.args)+"'";
+  get("response").textContent="";
+}
+select.addEventListener("change",show); show();
+get("run").addEventListener("click",async()=>{
+  const box=get("response"),button=get("run");button.disabled=true;select.disabled=true;
+  try{
+    const args=JSON.parse(get("args").value);box.textContent="Computing…";
+    const result=await fetch("/padic-cartan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(args)});
+    box.textContent=JSON.stringify(await result.json(),null,2);
+  }catch(error){box.textContent=String(error);}finally{button.disabled=false;select.disabled=false;}
+});
+</script></body></html>

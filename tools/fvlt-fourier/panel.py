@@ -8,12 +8,14 @@ from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
 from gram_pairing import gram_pairing
+from padic_cartan import padic_cartan_coset_probe
 
 PAGE = Path(__file__).with_name("conductor_transfer.html")
 ENDPOINTS = {"/transfer": ("ConductorTransfer", conductor_transfer),
              "/character-projection": ("AlpogeCharacterProjection", alpoge_example),
              "/dual-fock": ("DualFockCRT", dual_fock_crt),
-             "/gram-pairing": ("GramPairing", gram_pairing)}
+             "/gram-pairing": ("GramPairing", gram_pairing),
+             "/padic-cartan": ("PadicCartanCosetProbe", padic_cartan_coset_probe)}
 
 
 class PanelHandler(BaseHTTPRequestHandler):
@@ -32,10 +34,12 @@ class PanelHandler(BaseHTTPRequestHandler):
                 self.headers.get("Origin") in {None, f"http://{host}"})
 
     def do_GET(self):
-        if not self.local_request() or self.path not in {"/", "/conductor_transfer.html", "/gram_pairing.html"}:
+        pages = {"/": PAGE, "/conductor_transfer.html": PAGE,
+                 "/gram_pairing.html": PAGE.with_name("gram_pairing.html"),
+                 "/padic_cartan.html": PAGE.with_name("padic_cartan.html")}
+        if not self.local_request() or self.path not in pages:
             return self.send_error(404)
-        page = PAGE.with_name("gram_pairing.html") if self.path == "/gram_pairing.html" else PAGE
-        self.respond(200, page.read_bytes(), "text/html; charset=utf-8")
+        self.respond(200, pages[self.path].read_bytes(), "text/html; charset=utf-8")
 
     def do_POST(self):
         if not self.local_request() or self.path not in ENDPOINTS:

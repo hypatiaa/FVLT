@@ -1,6 +1,6 @@
-# FVLT Fourier MCP tools · v0.6.0
+# FVLT Fourier MCP tools · v0.7.0
 
-Eighteen read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Nineteen read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
 
@@ -28,7 +28,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.6.0)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.7.0)
 
 ```sh
 python -m pip install numpy
@@ -42,7 +42,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 18 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 19 tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 
@@ -77,6 +77,7 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 
 | MCP tool | A question to start with |
 |---|---|
+| `PadicCartanCosetProbe` | Which local isometries preserve a residue flag, how much weight hits a conjugacy test, and how does a Cartan diagonal change divisibility? |
 | `GramPairing` | Which changes can my probes detect, and which directions could they miss? |
 | `ConductorTransfer` | Which repeat lengths receive energy when I apply this operator to my signal? |
 | `DualFockCRT` | What happens to two waves when I multiply or add them on coprime periods? |
@@ -124,6 +125,36 @@ Read `residual` for D = Y − F and `pairing_defect` for P*HD, where * means con
 
 **Witt example.** Take the hyperbolic form `[[0,1],[1,0]]` and mark the first coordinate vector. The isometry `diag(2,1/2)` doubles that vector. Using the vector itself as probe yields zero, because it pairs to zero with itself. Switching the probe to the second coordinate detects the change exactly. Liu’s glued basis gives one use for this distinction. The tool does not establish the integrality, proximity, or descending-coordinate argument for an orbital family.
 
+## Local Witt cosets and Cartan shifts
+
+Start with a line in a two-dimensional space. Change coordinates in every way that preserves its Hermitian form. How often does the line stay put? How often does the conjugate of a *particular operator* satisfy your test? These are different counts. The default operator is the projector onto the first coordinate. Supply a group element to test an actual group conjugacy class. [Explore the six experiments](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/padic_cartan.html)
+
+```sh
+python -B cli.py padic_cartan_coset_probe --json '{"p":2,"k":2,"discriminant":-4}'
+python -B cli.py padic_cartan_coset_probe --json '{"p":5,"operator":[[1,[0,1]],[0,1]],"test_kind":"pro_unipotent"}'
+python -B cli.py padic_cartan_coset_probe --json '{"mode":"split_gl","p":5,"depth":2,"exponents":[1,0]}'
+```
+
+**Finite Hermitian calculation.** The default form is the hyperbolic plane with Gram matrix `[[0,1],[1,0]]` and flag `[1,0]`. Supply a nonsingular two-by-two form and a primitive residue-isotropic flag to change them. An entry `[a,b]` means $a+bw$ in the integral basis of the specified negative fundamental discriminant. The response gives the trace and norm of $w$. For −4, $w=i$. The algorithm enumerates the isometries over the full ring modulo $p^k$, with $p^k\le 11$. At a split prime, choose `split_component` 0 or 1 for the congruence tests. At a ramified prime there are two uniformizer steps per rational $p$-step. The depth fields `flag_depth` and `test_depth` count uniformizer steps. A larger flag depth fixes a line to higher precision.
+
+Read the finite group size from `group_order`, and the stabilizer orders from `iwahori_order` and `pro_unipotent_order`. At a ramified place these names describe the specified finite flag model. For `test_kind` choose `matrix_target`, `iwahori`, or `pro_unipotent`. Each `orbital` row gives the number of accepted conjugators, the averaging subgroup's order, and their exact ratio. Each `flag_cosets` row gives its share of hits as a count, so the total can be reconstructed. In the second example the nonidentity unipotent fixes exactly one of six residue lines. The full-group acceptance probability is 1/6.
+
+| Field discriminant | Rational modulus | Group size | Residue-line stabilizer | Stabilizer share |
+|---:|---:|---:|---:|---:|
+| −4 | 2 | 48 | 16 | 1/3 |
+| −4 | 4 | 768 | 256 | 1/3 |
+| −4 | 3 | 96 | 24 | 1/4 |
+| −3 | 3 | 108 | 54 | 1/2 |
+| −9239 | 11 | 13200 | 1100 | 1/12 |
+
+**What goes wrong with lifting at 2?** The first column $(1,1)$ has hyperbolic norm zero modulo 2. Every lift $(1+2a,1+2b)$ has norm $2\bmod 4$. Thus the lower shear with this column is an isometry modulo 2 and has no isometric lift modulo 4. Only 12 of the 48 matrices lift, with 64 lifts apiece. At the inert prime 3, all 96 lift from modulus 3 to 9. The script `padic_lift_tests.py` computes both images independently. The equality of the first two stabilizer shares alone would miss this distinction.
+
+**Split Cartan calculation.** Use `mode="split_gl"` for the standard complete flag of $K=\mathrm{GL}_r(\mathbb Z_p)$, with $K$ of volume one. Reduction onto the finite general linear group is surjective, and every residue matrix has the same number of lifts. The Iwahori subgroup $I$ is the preimage of the upper triangular matrices. Its pro-unipotent subgroup also requires all diagonal entries to be 1 in the residue field. For $t=\operatorname{diag}(p^{e_i})$, conjugation $tut^{-1}$ shifts the valuation of entry $(a,b)$ by $e_a-e_b$. Indices in JSON start at zero. The opposite root receives the opposite shift, which can move an entry outside the integers.
+
+Write $L=\sum_{a<b}(e_a-e_b)$ for decreasing exponents. In Iwahori triangular coordinates each positive shift costs a factor $p^{e_a-e_b}$ in the index of $I\cap tIt^{-1}$ inside $I$. Thus $ItI$ has $p^L$ right cosets of $I$. For `[1,0]` at 5, their combined volume is 5/6, the intersection has volume 1/30, and the pro-unipotent subgroup has volume 1/96. These compact Haar formulas apply at every supported depth. Finite Hermitian averaging uses uniform counting on the chosen finite group. Identifying a count with a particular orbital integral from Liu additionally requires the correct integral model, liftable classes, test function, centralizer measure, and quotient measure.
+
+**Which local field?** Liu's modulus $18480=2^4\cdot3\cdot5\cdot7\cdot11$ selects a progression. Its prime divisors split in his quadratic base field because $d\equiv9239\pmod{18480}$ makes $-d\equiv1\pmod8$ and $-d\equiv1$ at the odd factors. The Gaussian example at 2 and the odd ramified example of discriminant −3 test how other integral models behave. The paper also uses a larger relative extension and auxiliary split places. [Liu, pp. 24–26, 70, and 246](https://arxiv.org/pdf/2611.38136v1#page=246) · [Lean statements and replay](https://github.com/hypatiaa/FVLT/tree/main/Lean/projects/local-cartan-probe)
+
 ### Fourier transfer
 
 To build your own finite operator in `ConductorTransfer`, choose `"operator":"sparse"` and enter rows in the order `[source bin, target bin, real, imaginary]`. Each row says how much of one input bin to send to one output bin. Repeated entries add. Unlisted entries are zero. The default operator is the identity, which passes each bin through unchanged. The transfer tool accepts periods from 1 through 1024.
@@ -133,7 +164,7 @@ The **Witt bracket · modes 1 and 7** dataset gives a signed example. Generator 
 Open `conductor_transfer.html` in a browser to explore the built-in examples or import a result. For interactive calculations, run `python -B cli.py panel`. To replay the included tests, run
 
 ```sh
-python -B -m unittest gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
+python -B -m unittest padic_cartan_tests padic_lift_tests split_iwahori_tests gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
 ```
 
 The [four-slot operator paper](https://hypatiaa.github.io/FVLT/papers/isp-reply.html) walks through a finite example from Anthropic’s invariant-subspace construction. The [Fock kernel review](https://hypatiaa.github.io/FVLT/papers/fock-review.html) explains the Lean-verified degree-one projector and energy identity on the 720 shell.

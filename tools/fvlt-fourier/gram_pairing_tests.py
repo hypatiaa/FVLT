@@ -8,6 +8,7 @@ import unittest
 
 from engine import ToolError
 from gram_pairing import gram_pairing
+from mcp_server import SERVER_VERSION, TOOLS
 
 
 H = [[0, 1], [1, 0]]
@@ -167,8 +168,8 @@ class GramPairingTests(unittest.TestCase):
                                 input="".join(json.dumps(row)+"\n" for row in requests),
                                 capture_output=True, text=True, check=True)
         init, listing, *replies = [json.loads(line) for line in server.stdout.splitlines()]
-        self.assertEqual(init["result"]["serverInfo"]["version"], "0.6.0")
-        self.assertEqual(len(listing["result"]["tools"]), 18)
+        self.assertEqual(init["result"]["serverInfo"]["version"], SERVER_VERSION)
+        self.assertEqual(len(listing["result"]["tools"]), len(TOOLS))
         self.assertIn("GramPairing", [t["name"] for t in listing["result"]["tools"]])
         for result, (_, wanted) in zip(replies, valid):
             self.assertFalse(result["result"]["isError"])

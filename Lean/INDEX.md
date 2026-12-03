@@ -4,6 +4,10 @@ This index covers 1,411 Lean file paths. It includes theorem modules, statement 
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Local Witt cosets and Cartan shifts
+
+Diagonal conjugation shifts each matrix entry by the signed difference of its two exponents. The finite orbit formula identifies the probability of a conjugation test with the fraction of accepted orbit points. [Lean statements](projects/local-cartan-probe/LocalCartan.lean) · [Replay](projects/local-cartan-probe/REPLAY.txt)
+
 ## Gram pairing and recovery of motion
 
 For any complex starting and ending columns, the change seen by probes P is PᴴH(Y − F). Lean identifies its kernel on a specified space of directions and proves recovery when the probes separate that space. A two-dimensional hyperbolic isometry supplies an explicit invisible motion. [Theorems](projects/gram-pairing/GramPairing.lean) · [Replay](projects/gram-pairing/REPLAY.txt) · [Try the instrument](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/gram_pairing.html)

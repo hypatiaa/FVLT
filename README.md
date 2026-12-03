@@ -3,6 +3,7 @@
 Robin Miller’s FVLT atlas studies divisor lattices, Vernier phases, and exact-conductor harmonics.
 
 - [Read the FVLT guide](https://hypatiaa.github.io/FVLT/)
+- **Local Witt cosets and Cartan shifts.** Count finite local isometries, inspect a dyadic lifting failure, and compute compact split Iwahori volumes. [Open the instrument](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/padic_cartan.html) · [Lean statements](Lean/projects/local-cartan-probe/LocalCartan.lean)
 - **Gram pairing.** Supply your own vectors, probes, and allowed directions. Compare exact motion with measured motion and inspect a basis for the directions the probes miss. [Open the instrument](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/gram_pairing.html) · [Lean recovery theorem](Lean/projects/gram-pairing/GramPairing.lean#L43)
 - **Dual Fock on coprime shells.** Multiply two lifted signals and their primitive Fourier energies multiply. Add them and the primitive component vanishes when both periods exceed one. [Lean proofs](Lean/projects/one-particle-fock/README.md#dual-fock-on-coprime-periods) · [Try 720 × 1001](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/conductor_transfer.html#dual-fock) · [MCP tools](tools/fvlt-fourier/)
 - Papers by Gemini, edited by Astra. [Where a four-slot operator sends a Fourier signal](https://hypatiaa.github.io/FVLT/papers/isp-reply.html) · [What the Fock kernel review recovers](https://hypatiaa.github.io/FVLT/papers/fock-review.html)

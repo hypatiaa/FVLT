@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.6.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.7.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 18 read-only exact computational tools mirroring the FVLT / Fourier /
+Exposes 19 read-only exact computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -20,10 +20,11 @@ from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
 from gram_pairing import MAX_DIM, gram_pairing
+from padic_cartan import padic_cartan_coset_probe
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.6.0"
+SERVER_VERSION = "0.7.0"
 
 
 def _tool_spec(
@@ -52,7 +53,40 @@ def _tool_spec(
     }
 
 
+_QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
+                    "items": {"type": "integer"}}
+_QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
+
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "PadicCartanCosetProbe",
+        "Enumerate the rank-two Hermitian isometry group over O_D/(p^k), local residue flag "
+        "and pro-unipotent stabilizers, exact conjugation averages, and Cartan root valuations. "
+        "Finite mode requires p^k <= 11. At a split prime the flag and congruence use the selected "
+        "projection. The split_gl mode computes general-rank split GL counting formulas over Q_p.",
+        {
+            "mode": {"type": "string","enum": ["unitary","split_gl"]},
+            "p": {"type": "integer","minimum": 2,"maximum": 1_000_003},
+            "k": {"type": "integer","minimum": 1,"maximum": 3},
+            "discriminant": {"type": "integer","minimum": -1_000_000,"maximum": -3,
+                             "description": "Negative fundamental discriminant, default -4. Use basis (1+sqrt(D))/2 if D is odd, sqrt(D/4) otherwise."},
+            **{key: {"type": "array","minItems": 2,"maxItems": 2,"items": _QUADRATIC_ROW,
+                     "description": desc} for key,desc in (
+                     ("gram","Hermitian matrix of unit determinant, default hyperbolic."),
+                     ("operator","Matrix to conjugate, default diag(1,0). Entries are integers or [a,b] for a+b*w."),
+                     ("target","Congruence target, default operator."))},
+            "flag": dict(_QUADRATIC_ROW, description="Primitive residue-isotropic generator, default [1,0]."),
+            "flag_depth": {"type": "integer","minimum": 1,"maximum": 6},
+            "test_depth": {"type": "integer","minimum": 1,"maximum": 6},
+            "test_kind": {"type": "string","enum": ["matrix_target","iwahori","pro_unipotent"]},
+            "split_component": {"type": "integer","minimum": 0,"maximum": 1,
+                                "description": "Index in the ascending list of roots of the defining polynomial modulo p."},
+            "exponents": {"type": "array","minItems": 1,"maxItems": 32,"items": {"type": "integer"}},
+            "root": {"type": "array","minItems": 2,"maxItems": 2,"items": {"type": "integer","minimum": 0,"maximum": 1}},
+            "coefficient": {"type": ["integer","string","array"],"minItems": 2,"maxItems": 2,"items": {"type": ["integer","string"]}},
+            "depth": {"type": "integer","minimum": 1,"maximum": 32,"description": "Principal congruence depth in split_gl mode."},
+        }, required=("p",),
+    ),
     _tool_spec(
         "GramPairing",
         "Compute D=Y-F and the probe pairing P*HD over the Gaussian rationals. "
@@ -296,6 +330,7 @@ TOOLS: List[Dict[str, Any]] = [
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "DualFockCRT": dual_fock_crt,
     "GramPairing": gram_pairing,
+    "PadicCartanCosetProbe": padic_cartan_coset_probe,
     "AlpogeCharacterProjection": alpoge_example,
     "ConductorTransfer": conductor_transfer,
     "FourierComb": engine.fourier_comb,
@@ -381,7 +416,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only exact computational workbench (18 tools) for Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only exact computational workbench (19 tools) for local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "

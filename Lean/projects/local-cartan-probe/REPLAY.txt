@@ -1,0 +1,17 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+PASS lean -j2 -DwarningAsError=true and leanchecker LocalCartan
+PASS lean -j2 -DwarningAsError=true and leanchecker LocalCartanAudit
+
+'FVLT.LocalCartan.progression_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.inverse_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.conjugate_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.elementary_unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.positive_cut_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.cut_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.transporterEquiv' depends on axioms: [propext]
+'FVLT.LocalCartan.acceptedEquiv' does not depend on any axioms
+'FVLT.LocalCartan.accepted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LocalCartan.normalized_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+884cea816b62959c0db40d1fcff42dfd5206d8bd5f9123b0b78c222e740c5f5f  LocalCartanAudit.lean
+687a24e275dae5efe576c20cfb104f3dd58be60e935dac050de36019e76ef7c9  LocalCartan.lean
