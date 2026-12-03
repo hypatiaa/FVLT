@@ -1,0 +1,80 @@
+"""Command-line interface for FVLT Fourier v0.4.0 (16 exact math & pen tools).
+
+Examples:
+  python -B cli.py list
+  python -B cli.py mertens_pen --json '{"N": 30, "include_franel_walk": true}'
+  python -B cli.py gauss_pen --json '{"q": 13, "weight": "leg"}'
+  python -B cli.py atom_coxeter_walk --json '{"N": 30030, "steps": 512}'
+  python -B cli.py curvature_sphere_pen --json '{"p": 5, "q": 3, "steps": 20, "stream": "icosian"}'
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from typing import Any, Callable, Dict
+
+import engine
+import pens
+from mcp_server import TOOLS, TOOL_HANDLERS, load_json, validate_arguments
+from transfer import conductor_transfer
+from alpoge_example import alpoge_example
+
+DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "alpoge_character_projection": alpoge_example,
+    "conductor_transfer": conductor_transfer,
+    "fourier_comb": engine.fourier_comb,
+    "farey_ford_orbit": engine.farey_ford_orbit,
+    "ramanujan_spectrum": engine.ramanujan_spectrum,
+    "divisor_cat0": engine.divisor_cat0,
+    "kashiwara_crystal": engine.kashiwara_crystal,
+    "factor_oracle_walk": engine.factor_oracle_walk,
+    "arithmetic_fourier_energy": engine.arithmetic_fourier_energy,
+    "mertens_pen": pens.mertens_pen,
+    "gauss_pen": pens.gauss_pen,
+    "cayley_horocycle_disk": pens.cayley_horocycle_disk,
+    "fraction_link": pens.fraction_link,
+    "rosette_picker_automaton": pens.rosette_picker_automaton,
+    "atom_coxeter_walk": pens.atom_coxeter_walk,
+    "curvature_sphere_pen": pens.curvature_sphere_pen,
+}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="FVLT Fourier v0.4.0 exact math & pen CLI")
+    parser.add_argument("tool", choices=["list", "panel", *DISPATCH.keys()])
+    parser.add_argument("--port", type=int, default=0, help="Loopback port for the interactive panel (default: auto)")
+    parser.add_argument("--json", dest="json_args", default="{}", help="JSON object of tool arguments")
+    args = parser.parse_args(argv)
+
+    if args.tool == "panel":
+        from panel import serve
+        if not 0 <= args.port <= 65535:
+            parser.error("port must be between 0 and 65535")
+        serve(args.port)
+        return 0
+
+    if args.tool == "list":
+        print(json.dumps({"name": "fvlt-fourier", "title": "FVLT Fourier", "version": "0.4.0", "count": len(DISPATCH), "tools": list(DISPATCH.keys())}, indent=2))
+        return 0
+
+    try:
+        kwargs = load_json(args.json_args)
+        if not isinstance(kwargs, dict):
+            raise engine.ToolError("INVALID_ARGUMENT", "--json must decode to a JSON object")
+        spec = next(item for item in TOOLS if TOOL_HANDLERS[item["name"]] is DISPATCH[args.tool])
+        validate_arguments(spec, kwargs)
+        result = DISPATCH[args.tool](**kwargs)
+        print(json.dumps(result, indent=2, allow_nan=False))
+        return 0
+    except engine.ToolError as exc:
+        print(json.dumps({"error": exc.code, "message": exc.message}, indent=2), file=sys.stderr)
+        return 2
+    except (TypeError, ValueError) as exc:
+        print(json.dumps({"error": "INVALID_ARGUMENTS", "message": str(exc)}, indent=2), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
