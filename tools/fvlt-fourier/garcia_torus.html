@@ -3,7 +3,8 @@
 <title>García phase torus · FVLT Fourier</title>
 <style>
 :root{color-scheme:dark;--paper:#11191c;--panel:#162125;--line:#324044;--ink:#f3ede0;--muted:#b4c3c2;--mint:#80dfc7;--amber:#ffc271}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Source Sans 3",system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:1rem clamp(1rem,3vw,2.6rem) 3rem}nav{display:flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.85rem}a{color:var(--mint)}h1,h2{font-family:"DM Serif Text",Georgia,serif;font-weight:400}h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.04;margin:1.2rem 0 .45rem;letter-spacing:-.05em}h2{font-size:1.5rem;line-height:1.2;margin:0}.intro{color:var(--muted);margin:.2rem 0 1.35rem;max-width:72ch}.controls,.actions,.sliders{display:flex;align-items:end;gap:.6rem 1rem;flex-wrap:wrap}.controls{padding:.8rem 0;border-block:1px solid var(--line)}label{font-size:.82rem;color:var(--muted);display:grid;gap:.2rem}button,select,input[type=number],.file{background:#203035;color:var(--ink);border:1px solid #4d6062;border-radius:5px;padding:.45rem .65rem;font:inherit}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:var(--mint)}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}input[type=number]{width:4.8rem}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;margin-top:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.head select{max-width:57%;font-size:.82rem}canvas{width:100%;display:block}#torus{aspect-ratio:1.48;touch-action:none;cursor:grab}#plane{aspect-ratio:1.12;cursor:crosshair}.hint,.readout{color:var(--muted);font-size:.88rem}.hint{margin:.45rem 0}.readout{min-height:1.4rem;margin:.5rem 0}.amber,output{color:var(--amber)}.mono,output,td{font-family:"IBM Plex Mono",ui-monospace,monospace}.sliders{align-items:center;margin-top:.7rem}.sliders label{min-width:120px;flex:1;display:block}.sliders input{display:block;width:100%;accent-color:var(--amber)}.actions{align-items:center;margin-top:.7rem}.actions button,.file{font-size:.82rem}details{margin-top:.8rem}summary{cursor:pointer;color:var(--mint)}table{width:100%;border-collapse:collapse;margin-top:.6rem;text-align:left}th,td{padding:.35rem .5rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.8rem}.math{color:var(--mint);font-family:"IBM Plex Mono",monospace}#geometry{margin:.65rem 0 0}#record{width:100%;font:inherit}.status{color:var(--amber)}@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:.8rem}#plane{aspect-ratio:1.55}.controls{gap:.5rem}.intro{margin-bottom:.8rem}}
-#genesis{margin:1rem 0;scroll-margin:1rem}#genesis p{max-width:85ch;color:var(--muted)}.gen-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.gen-tiles a{display:block;background:#10181c;padding:.4rem .65rem .6rem;border:1px solid var(--line);border-radius:.4rem;text-decoration:none}.gen-tiles a:hover{border-color:var(--mint)}.gen-tiles small{display:block;color:var(--muted)}.gen-tiles canvas{height:auto;aspect-ratio:2}#gen-frame{display:block;width:100%;height:min(85vh,820px);background:#0c1114;border:1px solid var(--line);border-radius:.5rem}#gen-frame[hidden]{display:none}@media(max-width:650px){.gen-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#genesis select{max-width:100%}}</style></head><body><main>
+#genesis{margin:1rem 0;scroll-margin:1rem}#genesis p{max-width:85ch;color:var(--muted)}.gen-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.gen-tiles a{display:block;background:#10181c;padding:.4rem .65rem .6rem;border:1px solid var(--line);border-radius:.4rem;text-decoration:none}.gen-tiles a:hover{border-color:var(--mint)}.gen-tiles small{display:block;color:var(--muted)}.gen-tiles canvas{height:auto;aspect-ratio:2}#gen-frame{display:block;width:100%;height:min(85vh,820px);background:#0c1114;border:1px solid var(--line);border-radius:.5rem}#gen-frame[hidden]{display:none}@media(max-width:650px){.gen-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#genesis select{max-width:100%}}#paper-index h3{margin:.8rem 0 .1rem;font-size:1rem}#paper-index section>a{font-size:.8rem}.paper-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.4rem;margin:.4rem 0 1rem}.paper-tiles a{display:block;padding:.3rem;background:#10181c;border:1px solid var(--line);border-radius:.3rem;font-size:.8rem;text-align:center;text-decoration:none}.paper-tiles a:hover{border-color:var(--mint)}.paper-tiles canvas{height:auto;aspect-ratio:5/3}
+</style></head><body><main>
 <nav><a href="conductor_transfer.html">FVLT Fourier tools</a><span>/</span><span>Phase geometry</span><span>/</span><a href="#genesis">GENESIS flat views</a></nav>
 <h1>García phase torus</h1><p class="intro">Choose a point on the torus. Follow its arrows into the complex plane and see which ones land on the same tooth.</p>
 <form id="form" class="controls"><label>Orbit preset<select id="preset"><option value="7,2">Seven teeth · three arrows</option><option value="11,3">Eleven teeth · five arrows</option><option value="15,2">Fifteen teeth · repeated tuples</option><option value="custom">Custom cyclic subgroup</option></select></label><label>Modulus q<input type="number" id="q" min="2" max="61" value="7" required></label><label>Generator<input type="number" id="g" min="1" max="60" value="2" required></label><button>Load orbit</button></form>
@@ -15,6 +16,7 @@
 <section class="card" id="genesis" aria-labelledby="genesis-heading">
 <h2 id="genesis-heading">GENESIS · flat views</h2>
 <p>In a Gaussian-period plot, one dot is the sum of all the phasors at one frequency. Choose a picture to explore its orbit, or send the current torus address to the Kloosterman value plane.</p>
+<div class="actions"><a href="#gaussian-figures">Browse all 48 Gaussian-period panels</a><a href="genesis/menagerie.html">Open Gauss’ Hidden Menagerie</a></div>
 <div class="gen-tiles">
 <a data-gallery="triangle" href="genesis/genesis-garcia_sums.html?figure=1a"><canvas aria-hidden="true" width="240" height="120"></canvas>Triangle <small>52,059 · Figure 1a</small></a>
 <a data-gallery="flower" href="genesis/genesis-garcia_sums.html?figure=8f"><canvas aria-hidden="true" width="240" height="120"></canvas>Ellipse flower <small>30,030 · Figure 8f</small></a>
@@ -30,10 +32,11 @@
 <option value="paths1">Fourier paths · single frequency (v0.1)</option></select></label>
 <button type="button" id="open-gen">Show instrument</button><a id="gen-full" href="genesis/genesis-garcia_sums.html?figure=1a">Open full page ↗</a></div>
 <p class="hint" id="gen-pair-note"><a id="gen-pair" href="genesis/genesis-garcia-.html">Open the current torus point in the flat value plane</a></p>
+<details id="gaussian-figures"><summary>The graphic nature of Gaussian periods · Figures 1–9</summary><p>Choose any panel to replay its published modulus, generator, and orbit. The thumbnails sample frequencies. The interactive plots evaluate every frequency for these 48 examples.</p><div id="paper-index"></div></details>
 <iframe hidden id="gen-frame" title="Selected GENESIS instrument"></iframe>
 <p class="hint">The small previews sample frequencies. Each instrument reports its own plot or sampling range. <a href="https://arxiv.org/abs/1212.6825">Gaussian periods</a> · <a href="https://arxiv.org/abs/1501.07507v3">Gauss’ Hidden Menagerie</a> · <a href="https://arxiv.org/abs/1505.00018">Generalized Kloosterman sums</a></p></section>
 <details><summary>Use with the Fourier toolkit</summary><p>Call <code>GarciaPhaseTorus</code> with the displayed inputs, or export this point and replay it later. The integer teeth specify the roots exactly. Decimal sums and screen positions are approximate.</p><div class="actions"><button id="save">Export point JSON</button><label>Open tool result <input id="record" type="file" accept=".json,application/json"></label><button id="verify" hidden>Check with local MCP handler</button></div><p id="io" role="status"></p></details>
-</main><script>
+</main><script src="genesis/gaussian_figures.js"></script><script>
 "use strict";
 const el=id=>document.getElementById(id), tau=2*Math.PI, mod=(x,q)=>(x%q+q)%q;
 function gcd(a,b){while(b){[a,b]=[b,a%b]}return Math.abs(a)}
@@ -184,11 +187,11 @@ el("gen-pair").onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();showGen
 for(const link of document.querySelectorAll("[data-gallery]"))link.onclick=e=>{
   if(!e.ctrlKey&&!e.metaKey){e.preventDefault();showGenesis(link.dataset.gallery);el("gen-frame").scrollIntoView({block:"nearest"})}
 };
-function drawPreview(canvas,n,g,c){
-  const ctx=canvas.getContext("2d"),orbit=[1];
-  for(let u=g;u!==1;u=u*g%n)orbit.push(u);
+function drawPreview(canvas,n,g,c,r=1,limit=10000){
+  const ctx=canvas.getContext("2d"),orbit=[r];
+  for(let u=r*g%n;u!==r;u=u*g%n)orbit.push(u);
   const palette=["#90ddc7","#f2b267","#b3a6e9","#e3869e","#77a7cc","#9fbb62","#f2db91"];
-  const size=canvas.height*.46/orbit.length,samples=10000;
+  const size=canvas.height*.46/orbit.length,samples=Math.min(limit,n);
   let stride=Math.floor(n*.61803);while(gcd(stride,n)!==1)stride++;
   ctx.globalAlpha=.7;
   for(let j=0;j<samples;j++){
@@ -205,6 +208,31 @@ if("IntersectionObserver" in window){
   previews.observe(el("genesis"));
 }else renderPreviews();
 
+const paperIndex=el("gaussian-figures");
+function showPaperIndex(){
+  if(!paperIndex.open || el("paper-index").childElementCount || typeof PAPER==="undefined")return;
+  const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.isIntersecting){e.target.paint();observer.unobserve(e.target)}
+  }):null;
+  for(const [num,page,title] of GAUSSIAN_FIGURES){
+    const group=document.createElement("section"),heading=document.createElement("h3");
+    heading.textContent="Figure "+num+" · "+title;
+    const source=document.createElement("a");source.href="https://arxiv.org/pdf/1212.6825v5#page="+page;source.textContent="Paper, p. "+page;
+    const tiles=document.createElement("div");tiles.className="paper-tiles";group.append(heading,source,tiles);el("paper-index").append(group);
+    for(const [id,n,g,r,label] of PAPER.filter(row=>Number(row[0][0])===num)){
+      const link=document.createElement("a");link.href="genesis/genesis-garcia_sums.html?figure="+id;
+      const canvas=document.createElement("canvas");canvas.width=150;canvas.height=90;canvas.setAttribute("aria-hidden","true");
+      let color=1;for(let k=2;k<=32;k++)if(n%k===0)color=k;
+      if(num===5)color=n/20485;
+      canvas.paint=()=>drawPreview(canvas,n,g,color,r,2500);
+      const text=document.createElement("span");text.textContent=id+" · n = "+n.toLocaleString();
+      link.append(canvas,text);link.title=label+" · generator "+g+" · orbit of "+r;tiles.append(link);
+      if(observer)observer.observe(canvas);else canvas.paint();
+    }
+  }
+}
+function revealPaperIndex(){if(location.hash==="#gaussian-figures"){paperIndex.open=true;showPaperIndex()}}
+paperIndex.addEventListener("toggle",showPaperIndex);window.addEventListener("hashchange",revealPaperIndex);revealPaperIndex();
 init(7,2);
 const initialView=new URLSearchParams(location.search).get('genesis');
 if(initialView)showGenesis(initialView);

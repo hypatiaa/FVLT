@@ -7,6 +7,7 @@
 <title>Gauss’ hidden menagerie · FVLT</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f2e8;--muted:#acbebc;--mint:#93e5c7;--line:#34464b;--paper:#101b20;--bg:#0c1519;font-family:"Source Sans 3",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main,header,footer{width:min(1240px,calc(100% - 48px));margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0;border-bottom:1px solid var(--line)}a{color:var(--mint);text-underline-offset:4px}header a{font-size:.9rem;text-decoration:none}header strong,.mono,output,.readout,.figure{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}header strong{font-size:.88rem;letter-spacing:.05em}h1,h2{font-family:"Baskervville",Georgia,serif;font-weight:400}h1{font-size:clamp(2.2rem,4.8vw,4.1rem);margin:25px 0 5px;letter-spacing:-.045em;line-height:1.09}h2{font-size:2.05rem;margin:0;line-height:1.2}p{color:var(--muted);line-height:1.48;margin:7px 0}.intro{margin-bottom:20px}.toolbar,.topline,.inputs,.actions,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar{justify-content:space-between;border-top:1px solid var(--line);padding:13px 0}.toolbar label,.inputs label{font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center}.figure{color:var(--mint);font-size:.77rem;letter-spacing:.08em}select,button,input{font:inherit;border:1px solid #42585a;background:#19282d;color:var(--ink);border-radius:5px;padding:7px 9px;min-height:35px}button{cursor:pointer}button:hover,a:hover{color:#d0ffe6}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button[aria-pressed=true]{background:#293e3d;border-color:#74ad98;color:#c5ffe5}select{max-width:100%}.inputs select{max-width:137px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,290px);gap:16px}.plate,.instrument{border:1px solid var(--line);background:var(--paper);border-radius:10px;overflow:hidden}.platehead{padding:16px 20px 10px}.topline{justify-content:space-between}.params{font-size:.85rem;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.stage{position:relative;height:clamp(350px,51vh,600px);background:#0b141a;cursor:crosshair}.stage canvas{position:absolute;inset:0;width:100%;height:100%}#marker{pointer-events:none}.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 16px;font-size:.77rem;border-top:1px solid var(--line);color:var(--muted)}.instrument{padding:16px}.instrument h2{font-size:1.65rem}.field{display:flex;align-items:center;gap:8px;margin:12px 0}.field input{width:110px}.field label{font-size:.85rem}.wheel{display:block;width:100%;height:auto;aspect-ratio:1.2}.legend{font-size:.75rem;color:var(--muted);gap:12px}.swatch{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle}.readout{font-size:.82rem;margin:10px 0 5px;color:#fff2ae;overflow-wrap:anywhere}.note{font-size:.82rem;margin:5px 0}.inputs{padding:12px 16px;border-top:1px solid var(--line);min-height:56px}.inputs label{flex-wrap:wrap}.about{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:17px 0}.about p{font-size:.87rem}.about strong{font-weight:600;color:var(--ink)}.equation{font-family:Georgia,serif;color:#e4e8d8;font-size:1.18rem}.freqmeta{font-size:.77rem;line-height:1.5;color:var(--muted);margin-top:8px}footer{padding:13px 0 25px;border-bottom:0;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}@media(max-width:760px){main,header,footer{width:calc(100% - 24px)}header{padding:14px 0}.grid{grid-template-columns:1fr}.toolbar{gap:6px}.stage{height:clamp(300px,55vh,490px)}.about{grid-template-columns:1fr;gap:6px}.wheel{max-width:360px;max-height:275px;margin:auto}.instrument{padding:14px}.toolbar select{max-width:210px}.platehead{padding:12px 14px}.inputs{padding:8px 12px}.meta{padding:8px 12px}}@media(max-width:370px){.toolbar select{max-width:170px}.actions{gap:5px}}
+.navtools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 16px 10px}.navtools button{min-height:38px}.navtools .step{font-size:1.15rem;min-width:38px;padding:2px 8px}.navtools output{min-width:4.5em;text-align:center;font-size:.8rem;color:var(--mint)}.navtools button:disabled{opacity:.45}.gesture-hint{font-size:.78rem;color:var(--muted);margin-left:auto}.stage #plane{touch-action:none;user-select:none}.stage #plane.moving{cursor:grabbing}@media(max-width:760px){.navtools{padding:0 12px 10px}.gesture-hint{flex-basis:100%;margin:0}}
 </style>
 </head>
 <body>
@@ -18,8 +19,9 @@
 <div class="grid">
 <section class="plate" aria-label="Supercharacter image">
 <div class="platehead"><div class="topline"><h2 id="name">Eye</h2><span class="figure" id="figure">FIG. 1A</span></div><div class="params mono" id="params"></div></div>
-<div class="stage" id="stage"><canvas id="plane" aria-label="Complex plane. Click a point or enter the frequency in the inspector."></canvas><canvas id="marker" aria-hidden="true"></canvas></div>
-<div class="inputs"><label>Residue layer <select id="layer"></select></label><label>gcd(y, n) <select id="gcd"></select></label><button id="frame" aria-pressed="false">Fit all points</button></div>
+<div class="navtools" role="group" aria-label="Plot navigation"><button class="step" id="zoomOut" aria-label="Zoom out">−</button><output id="zoomLevel" aria-label="Zoom level">100%</output><button class="step" id="zoomIn" aria-label="Zoom in">+</button><button id="resetView">Reset view</button><button id="frame" aria-pressed="false">Fit all points</button><span class="gesture-hint" id="gestureHint">Drag to pan · Scroll or pinch to zoom</span></div>
+<div class="stage" id="stage"><canvas id="plane" tabindex="0" aria-describedby="gestureHint" aria-label="Complex plane. Tap a point to inspect it. Use arrow keys to pan, plus and minus to zoom, and zero to reset."></canvas><canvas id="marker" aria-hidden="true"></canvas></div>
+<div class="inputs"><label>Residue layer <select id="layer"></select></label><label>gcd(y, n) <select id="gcd"></select></label></div>
 <div class="meta"><span id="status" role="status">Computing frequencies…</span><span id="coverage"></span></div>
 </section>
 <aside class="instrument"><h2>Phasor inspector</h2><div class="field"><label for="frequency">Frequency <i>y</i></label><input id="frequency" type="number" min="0" value="1" step="1"><button id="go">Show</button></div>
@@ -53,6 +55,10 @@ const palette=['#ffbb70','#74e3dd','#da91f2','#a4e981','#ff888a','#759ff5','#f6d
 const tau=2*Math.PI;
 let figure,orbit,classes,model=null,serial=0,selected=1,all=false,transform=null;
 let drawSerial=0, shown=0;
+const minZoom=.25,maxZoom=256;
+let zoom=1,centerRe=0,centerIm=0,preview=null,redrawTimer;
+const pointers=new Map();
+let tap=null;
 function powerOrbit(n,w){let h=1;const H=[];do{H.push(h);h=h*w%n}while(h!==1);return H}
 function residueClasses(c,w){
  const key=new Int32Array(c||1).fill(-1),ids=[];
@@ -102,23 +108,56 @@ function fit(canvas){
  canvas.width=Math.max(1,Math.round(b.width*d));canvas.height=Math.max(1,Math.round(b.height*d));
  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);return [c,b.width,b.height];
 }
+function geometry(w,h){
+ const span=(all?orbit.length*1.03:figure.window)/zoom,sc=Math.min(w-32,h-22)/(2*span);
+ return {w,h,span,sc,cx:w/2-centerRe*sc,cy:h/2+centerIm*sc};
+}
+function updateTools(){
+ $('zoomLevel').textContent=Math.round(zoom*100)+'%';
+ $('zoomIn').disabled=zoom>=maxZoom;$('zoomOut').disabled=zoom<=minZoom;
+ $('frame').setAttribute('aria-pressed',String(all&&zoom===1&&centerRe===0&&centerIm===0));
+}
+function resetCamera(fitAll){
+ all=fitAll;zoom=1;centerRe=0;centerIm=0;updateTools();
+}
+function moveView(from,to,factor=1){
+ if(!transform)return;
+ const old=transform;
+ const anchorRe=(from.x-old.cx)/old.sc,anchorIm=(old.cy-from.y)/old.sc;
+ const next=Math.max(minZoom,Math.min(maxZoom,zoom*factor));
+ if(next===zoom&&from.x===to.x&&from.y===to.y)return;
+ if(!preview){
+  // Reproject the last raster while dragging. Once the gesture settles,
+  // render every matching orbit at its true coordinate and marker size.
+  ++drawSerial;
+  const plane=$('plane'),image=document.createElement('canvas');
+  image.width=plane.width;image.height=plane.height;
+  image.getContext('2d').drawImage(plane,0,0);preview={image,geometry:old};
+ }
+ const sc=old.sc*next/zoom;
+ centerRe=anchorRe-(to.x-old.w/2)/sc;centerIm=anchorIm+(to.y-old.h/2)/sc;zoom=next;
+ transform=geometry(old.w,old.h);updateTools();
+ const c=$('plane').getContext('2d'),base=preview.geometry,ratio=transform.sc/base.sc;
+ c.fillStyle='#0c161d';c.fillRect(0,0,old.w,old.h);
+ c.drawImage(preview.image,transform.cx-base.cx*ratio,transform.cy-base.cy*ratio,base.w*ratio,base.h*ratio);
+ mark();clearTimeout(redrawTimer);redrawTimer=setTimeout(draw,130);
+}
 function draw(){
+ clearTimeout(redrawTimer);preview=null;
  const token=++drawSerial,[c,w,h]=fit($('plane'));fit($('marker'));
- const span=all?orbit.length*1.03:figure.window;
- const sc=Math.min(w-32,h-22)/(2*span),cx=w/2,cy=h/2;
- transform={sc,cx,cy,w,h};
+ transform=geometry(w,h);const {span,sc,cx,cy}=transform;
  const raw=span/3,pow=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(v=>v*pow).find(v=>v>=raw);
  c.fillStyle='#0c161d';c.fillRect(0,0,w,h);c.font='10px ui-monospace,monospace';c.lineWidth=1;
- for(let j=-Math.ceil(cx/(sc*step));j<=Math.ceil(cx/(sc*step));j++){
+ for(let j=Math.ceil(-cx/(sc*step));j<=Math.floor((w-cx)/(sc*step));j++){
   const x=cx+j*step*sc;c.strokeStyle=j===0?'#35474e':'#1c2a32';c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();
-  if(j&&x>12&&x<w-40){c.fillStyle='#809398';c.fillText(j*step,x+3,h-6)}
+  if(j&&x>12&&x<w-40){c.fillStyle='#809398';c.fillText(Number((j*step).toPrecision(9)),x+3,h-6)}
  }
- for(let j=-Math.ceil(cy/(sc*step));j<=Math.ceil(cy/(sc*step));j++){
+ for(let j=Math.ceil((cy-h)/(sc*step));j<=Math.floor(cy/(sc*step));j++){
   const y=cy-j*step*sc;c.strokeStyle=j===0?'#35474e':'#1c2a32';c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();
-  if(j&&y>13&&y<h-12){c.fillStyle='#809398';c.fillText(j*step,5,y-3)}
+  if(j&&y>13&&y<h-12){c.fillStyle='#809398';c.fillText(Number((j*step).toPrecision(9)),5,y-3)}
  }
  c.fillStyle='#93a9ad';c.fillText('Re',w-22,h-6);c.fillText('Im',5,13);
- if(!model){mark();return}
+ mark();if(!model)return;
  let i=0;shown=0;const m=model,l=$('layer').value,g=$('gcd').value,group=l==='*'?-1:classes.key[Number(l)],div=g==='*'?0:Number(g);
  const size=Math.max(.7,Math.min(1.45,h/375))*Math.min(1,Math.sqrt(32000/m.count));
  const pointSize=Math.max(.68,size);
@@ -190,23 +229,72 @@ function select(id){
  $('colorNote').textContent=f.c?'Section 3 layers frequencies by y mod c. Residues exchanged by ω have identical image layers and share a color here. Select a residue to isolate its layer.':'Figure 6a specifies no color modulus and is shown as one layer.';
  $('layer').replaceChildren(option('*',f.c?'All '+f.c:'Unlayered'));for(let j=0;j<f.c;j++)$('layer').add(option(j,'y ≡ '+j));
  $('layer').disabled=!f.c;$('gcd').replaceChildren(option('*','All'));$('frequency').max=f.n-1;$('coverage').textContent='';
- $('status').textContent='Enumerating frequencies…';all=false;$('frame').setAttribute('aria-pressed','false');
+ $('status').textContent='Enumerating frequencies…';pointers.clear();tap=null;$('plane').classList.remove('moving');resetCamera(false);
  selected=1;draw();inspect();enumerate(f,orbit,serial);
  try{const u=new URL(location.href);u.searchParams.set('figure',f.id);history.replaceState(null,'',u)}catch{}
 }
 function filtered(){if(model){for(let i=0;i<model.count;i++)if(matches(i)){choose(actualFrequency(model.reps[i]),false);draw();return}}draw()}
-$('plane').addEventListener('click',e=>{
- if(!model||!transform)return;const box=$('plane').getBoundingClientRect(),{cx,cy,sc}=transform;
- const tx=(e.clientX-box.left-cx)/sc,ty=(cy-e.clientY+box.top)/sc;
- let best=Infinity,rep=null;for(let i=0;i<model.count;i++){if(!matches(i))continue;
+function pickPoint(p){
+ if(!model||!transform)return;const {cx,cy,sc,w,h}=transform;
+ const tx=(p.x-cx)/sc,ty=(cy-p.y)/sc;
+ const layer=$('layer').value,group=layer==='*'?-1:classes.key[Number(layer)],div=Number($('gcd').value)||0;
+ let best=Infinity,rep=null;for(let i=0;i<model.count;i++){
+  if((group!==-1&&model.group[i]!==group)||(div&&model.gcds[i]!==div))continue;
+  const sx=cx+sc*model.x[i],sy=cy-sc*model.y[i];
+  if(sx<0||sx>w||sy<0||sy>h)continue;
   const dx=model.x[i]-tx,dy=model.y[i]-ty,d=dx*dx+dy*dy;if(d<best){best=d;rep=model.reps[i]}}
  if(rep!==null)choose(actualFrequency(rep),false);
+}
+const plane=$('plane');
+function localPoint(e){const b=plane.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}
+function viewCenter(){return {x:transform.w/2,y:transform.h/2}}
+function centeredZoom(factor){const c=viewCenter();moveView(c,c,factor)}
+function gesture(){
+ const [a,b]=pointers.values();
+ if(!b)return {mid:a,distance:0};
+ return {mid:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.hypot(b.x-a.x,b.y-a.y)};
+}
+plane.addEventListener('pointerdown',e=>{
+ if(e.button!==0||pointers.size>=2)return;
+ const p=localPoint(e);pointers.set(e.pointerId,p);plane.setPointerCapture(e.pointerId);
+ tap=pointers.size===1?p:null;
+});
+plane.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const old=gesture(),p=localPoint(e);pointers.set(e.pointerId,p);
+ if(tap&&Math.hypot(p.x-tap.x,p.y-tap.y)<=4)return;
+ const next=gesture(),from=tap||old.mid;tap=null;plane.classList.add('moving');
+ moveView(from,next.mid,old.distance>1&&next.distance>1?next.distance/old.distance:1);
+});
+function endPointer(e){
+ if(!pointers.has(e.pointerId))return;
+ const p=localPoint(e);
+ if(tap&&e.type==='pointerup'&&Math.hypot(p.x-tap.x,p.y-tap.y)<=4)pickPoint(p);
+ tap=null;pointers.delete(e.pointerId);if(!pointers.size)plane.classList.remove('moving');
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])plane.addEventListener(name,endPointer);
+plane.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?transform.h:1),p=localPoint(e);
+ moveView(p,p,Math.exp(-Math.max(-350,Math.min(350,dy))*.002));
+},{passive:false});
+plane.addEventListener('keydown',e=>{
+ const c=viewCenter(),p={...c};
+ if(e.key==='+'||e.key==='=')centeredZoom(1.5);
+ else if(e.key==='-')centeredZoom(1/1.5);
+ else if(e.key==='0'){resetCamera(false);draw()}
+ else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+  if(e.key==='ArrowLeft')p.x+=48;if(e.key==='ArrowRight')p.x-=48;
+  if(e.key==='ArrowUp')p.y+=48;if(e.key==='ArrowDown')p.y-=48;moveView(c,p);
+ }else return;
+ e.preventDefault();
 });
 for(const f of figures)$('specimen').add(option(f.id,f.id.toUpperCase()+' · '+f.name));
 $('specimen').onchange=e=>select(e.target.value);
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>select(figures[(figures.indexOf(figure)+delta+figures.length)%figures.length].id);
 $('layer').onchange=filtered;$('gcd').onchange=filtered;
-$('frame').onclick=()=>{all=!all;$('frame').setAttribute('aria-pressed',String(all));draw()};
+$('zoomIn').onclick=()=>centeredZoom(1.5);$('zoomOut').onclick=()=>centeredZoom(1/1.5);
+$('frame').onclick=()=>{resetCamera(true);draw()};$('resetView').onclick=()=>{resetCamera(false);draw()};
 $('go').onclick=()=>choose($('frequency').valueAsNumber);$('frequency').onkeydown=e=>{if(e.key==='Enter')choose(e.target.valueAsNumber)};
 const requested=new URLSearchParams(location.search).get('figure');select(requested==='7a'?'7':requested);
 let resized;window.addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>{draw();inspect()},80)});

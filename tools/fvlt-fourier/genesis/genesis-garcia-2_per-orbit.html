@@ -156,7 +156,7 @@ h1{font-size:16px;font-weight:700;color:#e8ecf2;letter-spacing:.06em}
 
 <div class="sec">
   <div class="sec-label">PAPER MODULI (Duke · Garcia · Lutz 2013)</div>
-  <div class="row" id="paperRow"></div>
+  <div class="row" id="paperRow"></div><p id="paperCaption" class="small" aria-live="polite"></p>
 </div>
 
 <div class="sec">
@@ -199,6 +199,8 @@ h1{font-size:16px;font-weight:700;color:#e8ecf2;letter-spacing:.06em}
     <span class="v" id="alphaV">0.55</span>
   </div>
 </div>
+
+    <div style="display:flex;gap:6px;align-items:center;justify-content:flex-end;padding:4px 8px"><button type="button" class="tbtn" id="mapSmaller" aria-label="Zoom out">−</button><button type="button" class="tbtn" id="mapLarger" aria-label="Zoom in">+</button><button type="button" class="tbtn" id="mapReset">Reset view</button></div>
 
 <div class="layout">
   <div class="canvas-wrap">
@@ -305,6 +307,7 @@ h1{font-size:16px;font-weight:700;color:#e8ecf2;letter-spacing:.06em}
 <div class="footer">GENESIS · sibling of genesis-1 (Ramanujan) &amp; genesis-3d (ribbons) · A = ⟨a⟩ cyclic ≤ (ℤ/nℤ)<sup>×</sup></div>
 </div>
 
+<script src="gaussian_figures.js"></script>
 <script src="garcia_phasors.js"></script>
 <script>
 /* Global error surfacer — if anything throws anywhere in the code, make it visible
@@ -494,59 +497,6 @@ const PAL = [
 const PAL_RGB = PAL.map(h=>{const v=parseInt(h.slice(1),16);return[(v>>16)&255,(v>>8)&255,v&255]});
 
 /* ───────────────────────────── presets ───────────────────────────── */
-const PAPER = [
-  /* Figure 1 */
-  ['1a', 52059, 766, 1, 'F1a · triangular'],
-  ['1b', 91205, 2337, 1, 'F1b · double-lobed'],
-  ['1c', 70091, 3447, 1, 'F1c · star'],
-  ['1d', 91205, 39626, 1, 'F1d · rose'],
-  ['1e', 91205, 1322, 1, 'F1e · diamond'],
-  ['1f', 95095, 626, 1, 'F1f · cross'],
-  ['1g', 82677, 8147, 1, 'F1g · 6-star'],
-  ['1h', 70091, 21792, 1, 'F1h · 8-ray'],
-  ['1i', 51319, 430, 1, 'F1i · petals'],
-  /* Figure 2 — 5-cusp hypocycloid asymptotic */
-  ['2a', 2791, 800, 1, 'F2a · 5-hypo (sparse)'],
-  ['2b', 27011, 9360, 1, 'F2b · 5-hypo (filling)'],
-  /* 2c removed: n=202231 pushes browser main-thread computation past practical limits */
-  /* Figure 3 — Prop 2.2 nesting, n=62160, a=319, r varies */
-  ['3a', 62160, 319, 37, 'F3a · r=37'],
-  ['3b', 62160, 319, 7,  'F3b · r=7'],
-  ['3c', 62160, 319, 5,  'F3c · r=5'],
-  ['3d', 62160, 319, 3,  'F3d · r=3'],
-  ['3e', 62160, 319, 4,  'F3e · r=4'],
-  ['3f', 62160, 319, 1,  'F3f · r=1 (full nest)'],
-  /* Figure 4 — dihedral */
-  ['4a', 68913, 88, 1, 'F4a'],
-  ['4b', 20485, 4609, 1, 'F4b · asymmetric'],
-  ['4c', 51319, 138, 1, 'F4c'],
-  ['4d', 51319, 27, 1, 'F4d'],
-  ['4e', 44161, 608, 1, 'F4e'],
-  ['4f', 16383, 2, 1, 'F4f'],
-  /* Figure 6 — real axis */
-  ['6a', 855, 164, 1, 'F6a · real'],
-  ['6b', 105, 104, 1, 'F6b · ⟨−1⟩'],
-  ['6c', 121, 94, 1, 'F6c · real'],
-  /* Figure 7 — imaginary axis */
-  ['7a', 912, 71, 1, 'F7a · cross'],
-  ['7b', 400, 39, 1, 'F7b · cross'],
-  ['7c', 552, 275, 1, 'F7c · cross'],
-  /* Figure 8 — ellipses */
-  ['8a', 1535, 613, 1, 'F8a · ellipse'],
-  ['8b', 559, 171, 1, 'F8b · ellipse'],
-  ['8c', 770, 153, 1, 'F8c · ellipse'],
-  ['8d', 65995, 613, 1, 'F8d · ellipse tiled'],
-  ['8e', 19565, 171, 1, 'F8e · ellipse rose'],
-  ['8f', 30030, 1693, 1, 'F8f · ellipse flower'],
-  /* Figure 9 — hypocycloid boundaries */
-  ['9a', 2017, 294, 1, 'F9a · 3-cusp'],
-  ['9b', 32587, 10922, 1, 'F9b · 3-cusp'],
-  ['9c', 200017, 35098, 1, 'F9c · 3-cusp'],
-  ['9d', 4019, 1551, 1, 'F9d · 5-cusp'],
-  ['9e', 32173, 3223, 1, 'F9e · 5-cusp'],
-  ['9f', 200033, 11073, 1, 'F9f · 5-cusp'],
-];
-
 /* FVLT shells — pick generators automatically that give small subgroups */
 const FVLT_SHELLS = [
   [720, 'N₀ = 6!'],
@@ -656,11 +606,13 @@ function findMaxOrderGen(n){
 }
 
 function loadPreset(n,a,r){
-  state.n=n; state.a=a; state.r=r; state.m=0;
+  state.n=n; state.a=a; state.r=r;
+  const rotationFigure=PAPER.find(([id,N,A,R])=>id[0]==='5'&&n===N&&a===A&&r===R);
+  state.m=rotationFigure?n/20485:0;
   document.getElementById('nInp').value=n;
   document.getElementById('aInp').value=a;
   document.getElementById('rInp').value=r;
-  document.getElementById('mInp').value=0;
+  document.getElementById('mInp').value=state.m;
   state.zoom=1; state.panX=0; state.panY=0;
   recompute();
 }
@@ -1214,6 +1166,19 @@ function renderSubgroupCatalog(){
 
 /* ───────────────────────────── recompute ───────────────────────────── */
 function recompute(){
+  const preset=PAPER.find(([,n,a,r])=>n===state.n&&a===state.a&&r===state.r);
+  const caption=document.getElementById('paperCaption');
+  caption.replaceChildren();
+  if(preset){
+    const link=document.createElement('a');link.style.color='#8ed6cc';
+    link.href=gaussianFigureSource(preset[0]);link.textContent='Paper · Figure '+preset[0];
+    caption.append(link, ' · '+preset[4].split(' · ').slice(1).join(' · '));
+    if(preset[0]==='6a')caption.append(' · The figure caption uses r = 1. Example 4.1 discusses r = 3.');
+  }
+  for(const button of document.querySelectorAll('#paperRow button')){
+    button.setAttribute('aria-pressed',String(Boolean(preset&&button.textContent===preset[0])));
+  }
+
   phasors.clear();
   state.bounds = null;
   state.points = null;
@@ -2230,6 +2195,13 @@ function drawCRTProfile(canvasId, n, X){
 }
 
 /* ───────────────────────────── init ───────────────────────────── */
+for(const [id,factor] of [['mapSmaller',1/1.5],['mapLarger',1.5]]){
+  document.getElementById(id).onclick=()=>{
+    const next=Math.max(.1,Math.min(50,state.zoom*factor));
+    state.panX*=next/state.zoom;state.panY*=next/state.zoom;state.zoom=next;redraw();
+  };
+}
+document.getElementById('mapReset').onclick=()=>{state.zoom=1;state.panX=0;state.panY=0;redraw()};
 const phasors = createGarciaPhasors(state, cv, redraw, PAPER);
 buildPaperRow();
 buildFvltRow();
