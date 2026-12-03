@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.9.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.10.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 21 read-only computational tools mirroring the FVLT / Fourier /
+Exposes 22 read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -23,10 +23,11 @@ from gram_pairing import MAX_DIM, gram_pairing
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 from scale_budget import scale_budget_probe
+from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.9.0"
+SERVER_VERSION = "0.10.0"
 
 
 def _tool_spec(
@@ -60,6 +61,15 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "GarciaPhaseTorus",
+        "Lift one generalized Kloosterman address to its labelled roots of unity on a cyclic unit subgroup. "
+        "Returns the exact phase teeth, input fibre size, distinct phase tuple count and approximate complex sum.",
+        {"q": {"type": "integer", "minimum": 2, "maximum": 61, "default": 7},
+         "generator": {"type": "integer", "minimum": 1, "maximum": 60, "default": 2},
+         "a": {"type": "integer", "minimum": 0, "maximum": 60, "default": 1},
+         "b": {"type": "integer", "minimum": 0, "maximum": 60, "default": 1}},
+    ),
     _tool_spec(
         "ScaleBudgetProbe",
         "Check named arithmetic scale inequalities using certified rational intervals. "
@@ -378,6 +388,7 @@ TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "GramPairing": gram_pairing,
     "PadicCartanCosetProbe": padic_cartan_coset_probe,
     "OperatorSymmetry": operator_symmetry,
+    "GarciaPhaseTorus": garcia_phase_torus,
     "ScaleBudgetProbe": scale_budget_probe,
     "AlpogeCharacterProjection": alpoge_example,
     "ConductorTransfer": conductor_transfer,
@@ -473,7 +484,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only computational workbench (21 tools) for arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only computational workbench (22 tools) for García phase tori, arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "
@@ -511,7 +522,7 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
-                if name in ("OperatorSymmetry", "ScaleBudgetProbe") and self.protocol_version and self.protocol_version >= "2025-06-18":
+                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus") and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {

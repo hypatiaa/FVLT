@@ -6,12 +6,14 @@ from pathlib import Path
 from mcp_server import MAX_LINE_BYTES, TOOLS, load_json, validate_arguments
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
+from garcia_torus import garcia_phase_torus
 from dual_fock import dual_fock_crt
 from gram_pairing import gram_pairing
 from padic_cartan import padic_cartan_coset_probe
 
 PAGE = Path(__file__).with_name("conductor_transfer.html")
-ENDPOINTS = {"/transfer": ("ConductorTransfer", conductor_transfer),
+ENDPOINTS = {"/garcia-torus": ("GarciaPhaseTorus", garcia_phase_torus),
+             "/transfer": ("ConductorTransfer", conductor_transfer),
              "/character-projection": ("AlpogeCharacterProjection", alpoge_example),
              "/dual-fock": ("DualFockCRT", dual_fock_crt),
              "/gram-pairing": ("GramPairing", gram_pairing),
@@ -34,7 +36,8 @@ class PanelHandler(BaseHTTPRequestHandler):
                 self.headers.get("Origin") in {None, f"http://{host}"})
 
     def do_GET(self):
-        pages = {"/": PAGE, "/conductor_transfer.html": PAGE,
+        pages = {"/garcia_torus.html": PAGE.with_name("garcia_torus.html"),
+                 "/": PAGE, "/conductor_transfer.html": PAGE,
                  "/gram_pairing.html": PAGE.with_name("gram_pairing.html"),
                  "/padic_cartan.html": PAGE.with_name("padic_cartan.html")}
         if not self.local_request() or self.path not in pages:

@@ -1,8 +1,14 @@
-# FVLT Fourier MCP tools · v0.9.0
+# FVLT Fourier MCP tools · v0.10.0
 
-Twenty-one read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-two read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## García phase torus
+
+Rotate the 3D address torus, tap a sample, and compare its labelled arrows with their sum. The viewer works offline and reads JSON from the MCP or CLI. Start with `q=7, generator=2, a=b=1` to see the two arrows on tooth 6. Try `q=11, generator=3` for a five-arrow orbit. [Open the 3D viewer](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html).
+
+Run `python -B cli.py garcia_phase_torus` or call `GarciaPhaseTorus`. Set `b=0` for the cyclic Gaussian period. The result includes the labelled phase addresses, multiplicities in the exact root sum, and a numerical complex endpoint. The distinct-tuple count refers to labelled vectors across all input pairs. Several vectors can share a sum.
 
 ## Start here in your browser
 
@@ -28,7 +34,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.9.0)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.10.0)
 
 ```sh
 python -m pip install numpy
@@ -42,7 +48,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 21 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 22 tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 
