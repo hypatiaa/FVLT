@@ -1,4 +1,4 @@
-"""FVLT Fourier v0.10.1 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.10.2 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
 Exposes 22 read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
@@ -27,7 +27,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.10.1"
+SERVER_VERSION = "0.10.2"
 
 
 def _tool_spec(

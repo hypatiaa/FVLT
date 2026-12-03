@@ -1,4 +1,4 @@
-# FVLT Fourier MCP tools · v0.10.1
+# FVLT Fourier MCP tools · v0.10.2
 
 Twenty-two read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
@@ -12,7 +12,7 @@ Run `python -B cli.py garcia_phase_torus` or call `GarciaPhaseTorus`. Set `b=0` 
 
 ### GENESIS flat views and Gaussian periods
 
-Open the [GENESIS gallery](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html#genesis) to use the original direct and per-orbit García sums, the Kloosterman value, density and parameter planes, Ramanujan gcd shells, and both Fourier Paths versions. The two Gaussian-period screenshots are Figures 1a and 8f of Duke, García and Lutz. The separate Menagerie gallery follows García, Hyde and Lutz. Choose a frequency to see the common-origin phasors whose sum places that point in the flat image.
+Open the [GENESIS gallery](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html#genesis) to use the original direct and per-orbit García sums, the Kloosterman value, density and parameter planes, Ramanujan gcd shells, and both Fourier Paths versions. The [48-panel index](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html#gaussian-figures) covers every lettered panel in Figures 1–9 of Duke, García, and Lutz. Both Gaussian-period viewers use the same caption parameters. The separate Menagerie gallery follows García, Hyde and Lutz. Choose a frequency to see the common-origin phasors whose sum places that point in the flat image.
 
 ## Start here in your browser
 
@@ -38,7 +38,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.10.1)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.10.2)
 
 ```sh
 python -m pip install numpy

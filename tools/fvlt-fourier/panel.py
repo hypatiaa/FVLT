@@ -16,7 +16,7 @@ PAGE = Path(__file__).with_name("conductor_transfer.html")
 GENESIS_FILES = (
     "genesis-garcia-.html", "genesis-garcia_sums.html", "genesis-garcia-2_per-orbit.html",
     "genesis-ramanujan.html", "genesis_fourier_paths_v0_1.html",
-    "genesis_fourier_paths_v0_2.html", "menagerie.html", "garcia_phasors.js",
+    "genesis_fourier_paths_v0_2.html", "menagerie.html", "garcia_phasors.js", "gaussian_figures.js",
 )
 ENDPOINTS = {"/garcia-torus": ("GarciaPhaseTorus", garcia_phase_torus),
              "/transfer": ("ConductorTransfer", conductor_transfer),
