@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>García phase torus · FVLT Fourier</title>
+<style>
+:root{color-scheme:dark;--paper:#11191c;--panel:#162125;--line:#324044;--ink:#f3ede0;--muted:#b4c3c2;--mint:#80dfc7;--amber:#ffc271}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Source Sans 3",system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:1rem clamp(1rem,3vw,2.6rem) 3rem}nav{display:flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.85rem}a{color:var(--mint)}h1,h2{font-family:"DM Serif Text",Georgia,serif;font-weight:400}h1{font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.04;margin:1.2rem 0 .45rem;letter-spacing:-.05em}h2{font-size:1.5rem;line-height:1.2;margin:0}.intro{color:var(--muted);margin:.2rem 0 1.35rem;max-width:72ch}.controls,.actions,.sliders{display:flex;align-items:end;gap:.6rem 1rem;flex-wrap:wrap}.controls{padding:.8rem 0;border-block:1px solid var(--line)}label{font-size:.82rem;color:var(--muted);display:grid;gap:.2rem}button,select,input[type=number],.file{background:#203035;color:var(--ink);border:1px solid #4d6062;border-radius:5px;padding:.45rem .65rem;font:inherit}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:var(--mint)}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}input[type=number]{width:4.8rem}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;margin-top:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.head select{max-width:57%;font-size:.82rem}canvas{width:100%;display:block}#torus{aspect-ratio:1.48;touch-action:none;cursor:grab}#plane{aspect-ratio:1.12;cursor:crosshair}.hint,.readout{color:var(--muted);font-size:.88rem}.hint{margin:.45rem 0}.readout{min-height:1.4rem;margin:.5rem 0}.amber,output{color:var(--amber)}.mono,output,td{font-family:"IBM Plex Mono",ui-monospace,monospace}.sliders{align-items:center;margin-top:.7rem}.sliders label{min-width:120px;flex:1;display:block}.sliders input{display:block;width:100%;accent-color:var(--amber)}.actions{align-items:center;margin-top:.7rem}.actions button,.file{font-size:.82rem}details{margin-top:.8rem}summary{cursor:pointer;color:var(--mint)}table{width:100%;border-collapse:collapse;margin-top:.6rem;text-align:left}th,td{padding:.35rem .5rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.8rem}.math{color:var(--mint);font-family:"IBM Plex Mono",monospace}#geometry{margin:.65rem 0 0}#record{width:100%;font:inherit}.status{color:var(--amber)}@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:.8rem}#plane{aspect-ratio:1.55}.controls{gap:.5rem}.intro{margin-bottom:.8rem}}
+</style></head><body><main>
+<nav><a href="conductor_transfer.html">FVLT Fourier tools</a><span>/</span><span>Phase geometry</span></nav>
+<h1>García phase torus</h1><p class="intro">Choose a point on the torus. Follow its arrows into the complex plane and see which ones land on the same tooth.</p>
+<form id="form" class="controls"><label>Orbit preset<select id="preset"><option value="7,2">Seven teeth · three arrows</option><option value="11,3">Eleven teeth · five arrows</option><option value="15,2">Fifteen teeth · repeated tuples</option><option value="custom">Custom cyclic subgroup</option></select></label><label>Modulus q<input type="number" id="q" min="2" max="61" value="7" required></label><label>Generator<input type="number" id="g" min="1" max="60" value="2" required></label><button>Load orbit</button></form>
+<div id="status" class="status" role="status"></div>
+<div class="grid"><section class="card"><div class="head"><h2>Phase torus</h2><select id="coords" aria-label="Torus coordinates"><option value="phases">First two arrow phases</option><option value="inputs">Input pair (a, b)</option></select></div><canvas id="torus" aria-label="Rotatable torus and selectable samples"></canvas><p class="hint">Drag to rotate · tap a dot to select. Use the sliders for keyboard selection.</p>
+<div class="sliders"><label>a <output id="av"></output><input type="range" id="a" min="0" value="1"></label><label>b <output id="bv"></output><input type="range" id="b" min="0" value="1"></label></div><div class="actions"><button id="step">Next sample</button><button id="edge">Next equal-arrow sample</button><button id="camera">Reset view</button></div></section>
+<section class="card"><div class="head"><h2>Complex sum</h2><span class="amber mono">K(a, b)</span></div><canvas id="plane" aria-label="Complex sum cloud and arrows added tip to tail"></canvas><p class="hint">Dots show sums. The gold ring marks the selected endpoint. Tap a dot again to cycle through inputs with the same plotted position.</p><p id="endpoint" class="readout"></p></section></div>
+<div class="grid"><section class="card"><h2>Where the dimensions go</h2><p id="geometry"></p><p id="relation" class="math"></p><p id="counts" class="hint"></p></section><section class="card"><h2>Labelled phase vector</h2><div style="max-height:16rem;overflow:auto"><table><thead><tr><th>Unit u</th><th>Inverse</th><th>Tooth</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
+<details><summary>Use with the Fourier toolkit</summary><p>Call <code>GarciaPhaseTorus</code> with the displayed inputs, or export this point and replay it later. The integer teeth specify the roots exactly. Decimal sums and screen positions are approximate.</p><div class="actions"><button id="save">Export point JSON</button><label>Open tool result <input id="record" type="file" accept=".json,application/json"></label><button id="verify" hidden>Check with local MCP handler</button></div><p id="io" role="status"></p></details>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id), tau=2*Math.PI, mod=(x,q)=>(x%q+q)%q;
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return Math.abs(a)}
+function model(q,g){
+  if(!Number.isInteger(q)||q<2||q>61||!Number.isInteger(g)||g<1||g>=q||gcd(q,g)!==1)throw Error("Choose a modulus from 2 to 61 and a generator coprime to it between 1 and q − 1.");
+  const units=[1];for(let u=g;u!==1;u=u*g%q)units.push(u);
+  const inv=units.map((_,i)=>units[(units.length-i)%units.length]);
+  const roots=Array.from({length:q},(_,i)=>[Math.cos(tau*i/q),Math.sin(tau*i/q)]);
+  const fibre=units.reduce((n,u,i)=>gcd(n,Math.abs(inv[i]-u)),q);
+  return {q,g,units,inv,roots,fibre,product:units.reduce((n,u)=>n+u,0)%q===0};
+}
+function point(m,a,b){
+  if(![a,b].every(v=>Number.isInteger(v)&&v>=0&&v<m.q))throw Error("Input pair lies outside this orbit’s grid.");
+  const teeth=m.units.map((u,i)=>(a*u+b*m.inv[i])%m.q);
+  let x=0,y=0;for(const k of teeth){x+=m.roots[k][0];y+=m.roots[k][1]}
+  return {a,b,teeth,x,y};
+}
+function record(m,p){
+  const counts=Array(m.q).fill(0);for(const k of p.teeth)counts[k]++;
+  return {kind:"garcia_phase_torus",q:m.q,generator:m.g,a:p.a,b:p.b,units:m.units,inverses:m.inv,teeth:p.teeth,root_sum_terms:counts.flatMap((n,k)=>n?[[k,n]]:[]),sum_approx:[p.x,p.y],input_pairs:m.q*m.q,distinct_phase_tuples:m.q*m.q/m.fibre,pairs_per_phase_tuple:m.fibre,ambient_phase_circles:m.units.length,product_one_for_all_pairs:m.product};
+}
+const colors=["#85e0c4","#99bff6","#ea9fc0","#c2acff","#f2cb8d"];
+let m,points,p,hits=[],sums=[],yaw=-.52,pitch=.88,drag=null;
+function setupCanvas(id){
+  const canvas=el(id),box=canvas.getBoundingClientRect(),w=box.width,h=box.height,dpr=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return {c,w,h};
+}
+function stroke(c,pts,color,width=1,close=false){
+  c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();
+  c.strokeStyle=color;c.lineWidth=width;c.stroke();
+}
+function dot(c,x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function coords(v){return el("coords").value==="phases"?v.teeth:[v.a,v.b]}
+function drawTorus(){
+  const {c,w,h}=setupCanvas("torus"),scale=Math.min(w/5.7,h/4.7),cos=Math.cos,sin=Math.sin;
+  function project(i,j){
+    const major=1.72+.62*cos(j),x=major*cos(i+yaw),y=major*sin(i+yaw),z=.62*sin(j);
+    return [w/2+scale*x,h/2-scale*(y*cos(pitch)+z*sin(pitch)),z*cos(pitch)-y*sin(pitch)];
+  }
+  const faces=[],rings=40,bands=18;
+  for(let i=0;i<rings;i++)for(let j=0;j<bands;j++){
+    const poly=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>project(tau*a/rings,tau*b/bands));
+    faces.push({z:poly.reduce((s,v)=>s+v[2],0)/4,poly});
+  }
+  const samples=new Map();for(const v of points){
+    const [i,j]=coords(v),key=i*m.q+j;
+    if(!samples.has(key))samples.set(key,{pos:project(tau*i/m.q,tau*j/m.q),group:[]});samples.get(key).group.push(v)
+  }
+  hits=[...samples.values()]; const scene=faces.concat(hits.map(t=>({z:t.pos[2]+.018,sample:t}))).sort((a,b)=>a.z-b.z);
+  for(const e of scene){
+    if(e.poly){const t=(e.z+2.4)/4.8;c.fillStyle='rgb('+[18+12*t,45+35*t,49+35*t].map(Math.round).join(',')+')';c.beginPath();e.poly.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();c.strokeStyle="#406164";c.lineWidth=.55;c.stroke()}
+    else {dot(c,e.sample.pos[0],e.sample.pos[1],m.q>27?1.5:2.7,"#9ce8d3")}
+  }
+  const [i,j]=coords(p),pos=project(tau*i/m.q,tau*j/m.q);
+  c.strokeStyle="#ffc271";c.lineWidth=2;c.beginPath();c.arc(pos[0],pos[1],8,0,tau);c.stroke();dot(c,pos[0],pos[1],3,"#ffc271");
+}
+function drawPlane(){
+  const {c,w,h}=setupCanvas("plane"),d=m.units.length,sc=Math.min(w,h)*.43/d;
+  const xy=(x,y)=>[w/2+sc*x,h/2-sc*y],origin=xy(0,0);
+  stroke(c,[xy(-d,0),xy(d,0)],"#415254");stroke(c,[xy(0,-d),xy(0,d)],"#415254");
+  c.fillStyle="#b4c3c2";c.font="11px system-ui";c.fillText("Re",w-22,origin[1]-4);c.fillText("Im",origin[0]+4,14);
+  if(d===3&&m.product){
+    const curve=Array.from({length:241},(_,i)=>{const t=tau*i/240;return xy(2*Math.cos(t)+Math.cos(2*t),2*Math.sin(t)-Math.sin(2*t))});
+    stroke(c,curve,"#536e71");
+  }
+  sums=points.map(v=>({pos:xy(v.x,v.y),v}));for(const t of sums)dot(c,...t.pos,2.6,"#87b3ae");
+  let x=0,y=0;p.teeth.forEach((k,i)=>{
+    const start=xy(x,y),[dx,dy]=m.roots[k];x+=dx;y+=dy;const end=xy(x,y),angle=Math.atan2(end[1]-start[1],end[0]-start[0]),len=Math.min(7,sc*.24),color=colors[i%colors.length];
+    stroke(c,[start,end],color,2);stroke(c,[[end[0]-len*Math.cos(angle-.45),end[1]-len*Math.sin(angle-.45)],end,[end[0]-len*Math.cos(angle+.45),end[1]-len*Math.sin(angle+.45)]],color,2);
+  });
+  const [sx,sy]=xy(p.x,p.y);c.beginPath();c.arc(sx,sy,6,0,tau);c.strokeStyle="#ffc271";c.lineWidth=2;c.stroke();
+}
+function draw(){drawTorus();drawPlane()}
+function select(v){
+  p=v;for(const k of ["a","b"]){el(k).value=p[k];el(k+"v").textContent=p[k]}
+  el("rows").replaceChildren(...p.teeth.map((k,i)=>{const tr=document.createElement("tr");for(const value of [m.units[i],m.inv[i],k]){const td=document.createElement("td");td.textContent=value;tr.append(td)}return tr}));
+  const f=n=>(Math.abs(n)<.00005?0:n).toFixed(4);
+  el("endpoint").textContent="K("+p.a+", "+p.b+") ≈ "+f(p.x)+(p.y<-.00005?" − ":" + ")+f(Math.abs(p.y))+"i";
+  el("io").textContent="";draw();
+}
+function init(q,g,a=1,b=1){
+  const next=model(q,g);point(next,a,b);m=next;points=[];
+  for(let i=0;i<q;i++)for(let j=0;j<q;j++)points.push(point(m,i,j));
+  el("q").value=q;el("g").value=g;el("preset").value=["7,2","11,3","15,2"].includes(q+","+g)?q+","+g:"custom";
+  el("a").max=el("b").max=q-1;
+  // Offer the phase chart only when its first two teeth recover both input addresses.
+  const chart=m.units.length>1&&gcd(Math.abs(m.inv[1]-m.units[1]),q)===1;
+  el("coords").options[0].disabled=!chart;el("coords").value=chart?"phases":"inputs";
+  el("edge").hidden=m.units.length<2;
+  const d=m.units.length;
+  el("geometry").textContent="Two modular inputs (a, b) choose "+d+" labelled arrow"+(d===1?"":"s")+". The 3D ring embeds two circular coordinates. The "+d+" phase "+(d===1?"entry is":"entries are")+" preserved in the table. Adding the arrows leaves one point in the plane.";
+  el("relation").textContent=m.product?(d===3?"z₁ z₂ z₃ = 1. When the first two arrows agree, the sum follows 2z + z⁻² (grey curve).":"The arrow phases multiply to 1. Imposing only this relation on freely varying phases leaves "+(d-1)+" continuous coordinates. The sampled family still uses just a and b."):"The product of the arrows can vary with the input pair.";
+  el("counts").textContent=(q*q)+" input pairs · "+(q*q/m.fibre)+" distinct labelled tuples · "+m.fibre+" input pair"+(m.fibre===1?"":"s")+" per tuple.";
+  el("status").textContent="";select(points[a*q+b]);
+}
+function tryLoad(fn){try{fn()}catch(e){el("status").textContent=e.message}}
+el("form").onsubmit=e=>{e.preventDefault();tryLoad(()=>init(Number(el("q").value),Number(el("g").value)))};
+el("preset").onchange=e=>{if(e.target.value!=="custom"){const [q,g]=e.target.value.split(",").map(Number);init(q,g)}else el("q").focus()};
+for(const k of ["a","b"])el(k).oninput=()=>select(points[Number(el("a").value)*m.q+Number(el("b").value)]);
+el("coords").onchange=draw;el("camera").onclick=()=>{yaw=-.52;pitch=.88;draw()};
+el("step").onclick=()=>select(points[(p.a*m.q+p.b+1)%points.length]);
+el("edge").onclick=()=>{const start=p.a*m.q+p.b;for(let j=1;j<=points.length;j++){const v=points[(start+j)%points.length];if(v.teeth[0]===v.teeth[1]){select(v);break}}};
+function localPos(e,canvas){const rect=canvas.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top]}
+function cycle(group){const i=group.indexOf(p);select(group[(i+1)%group.length])}
+el("torus").onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};el("torus").setPointerCapture(e.pointerId)};
+el("torus").onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>3)drag.moved=true;if(drag.moved){yaw=drag.yaw+dx*.009;pitch=drag.pitch+dy*.009;drawTorus()}};
+el("torus").onpointercancel=()=>drag=null;
+el("torus").onpointerup=e=>{if(drag&&!drag.moved){const [x,y]=localPos(e,el("torus"));let best=null,dist=13;for(const t of hits){const v=Math.hypot(x-t.pos[0],y-t.pos[1]);if(v<dist-.1||(best&&Math.abs(v-dist)<.1&&t.pos[2]>best.pos[2])){best=t;dist=v}}if(best)cycle(best.group)}drag=null};
+el("plane").onclick=e=>{const [x,y]=localPos(e,el("plane"));let best=null,dist=14;for(const t of sums){const v=Math.hypot(x-t.pos[0],y-t.pos[1]);if(v<dist){dist=v;best=t}}if(best)cycle(sums.filter(t=>Math.hypot(t.pos[0]-best.pos[0],t.pos[1]-best.pos[1])<1e-7).map(t=>t.v))};
+el("save").onclick=()=>{const blob=new Blob([JSON.stringify(record(m,p),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="garcia-q"+m.q+"-a"+p.a+"-b"+p.b+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+function unpack(r){if(r.result)r=r.result;if(r.structuredContent)r=r.structuredContent;else if(r.content)r=JSON.parse(r.content[0].text);return r}
+function checked(input){
+  const r=unpack(input);if(r.kind!=="garcia_phase_torus")throw Error("Choose a GarciaPhaseTorus JSON result.");
+  const next=model(r.q,r.generator),v=point(next,r.a,r.b),expected=record(next,v);
+  for(const field of Object.keys(expected).filter(k=>k!=="sum_approx"))if(JSON.stringify(r[field])!==JSON.stringify(expected[field]))throw Error("Inconsistent tool result in "+field+".");
+  return r;
+}
+el("record").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>500000)throw Error("Choose a single-point JSON result under 500 KB.");const r=checked(JSON.parse(await file.text()));init(r.q,r.generator,r.a,r.b);el("io").textContent="Replayed the labelled phases from the tool result."}catch(err){el("io").textContent=err.message}finally{e.target.value=""}};
+if(["127.0.0.1","localhost"].includes(location.hostname)&&location.protocol==="http:")el("verify").hidden=false;
+el("verify").onclick=async()=>{const args={q:m.q,generator:m.g,a:p.a,b:p.b};try{const response=await fetch("/garcia-torus",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(args)});if(!response.ok)throw Error("Start the toolkit with cli.py panel for local verification.");const r=checked(await response.json());if(r.a===p.a&&r.b===p.b&&r.q===m.q&&r.generator===m.g)el("io").textContent="Local tool confirmed every labelled tooth and the finite tuple counts."}catch(e){el("io").textContent=e.message}};
+init(7,2);new ResizeObserver(draw).observe(el("torus"));new ResizeObserver(drawPlane).observe(el("plane"));
+</script></body></html>
