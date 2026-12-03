@@ -42,7 +42,15 @@ The proposed Virasoro derivation encounters a specific obstruction at mode 1. It
 
 The result established here is the degree-one energy interpretation. Extending it to the historical exponential coherent-state encoding would require a completion, convergence, operator domains, and an energy theorem for those states.
 
-## Reproduce the check
+## Dual Fock on coprime periods
+
+Use the normalized Fourier coefficients $\alpha_i=\widehat a(i)/m$ and $\beta_j=\widehat b(j)/n$. For positive coprime periods $m,n$, a product of the two periodically lifted signals has coefficient $\alpha_i\beta_j$ at $k=ni+mj\pmod{mn}$. This map visits each combined bin exactly once. The output bin is primitive exactly when both input bins are primitive. Summing its squared coefficient magnitudes with the period normalization gives $E_{mn}(ab)=E_m(a)E_n(b)$. Here $E$ denotes the squared norm of the top-conductor projection. For an additive lift the Fourier coefficients lie on the two axes. When $m,n>1$, its entire top-conductor projection is zero. [Product theorem](DualCRT.lean#L115) · [Additive theorem](DualAdditive.lean)
+
+For $720\times1001$, the two factors have 192 and 720 primitive bins. Together they give 138240 bins or 69120 opposite-frequency pairs. Lean also proves the degree-one number-operator energy identity at any positive period, including 1001. These results concern finite signals in the one-particle construction. The historical coherent-state extension would require a separate analytic proof. [Counts](DualCounts.lean) · [1001 specialization](DualFock.lean#L110) · [Interactive example](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/conductor_transfer.html#dual-fock)
+
+Claude Opus proposed the product and additive tests after revisiting Robin’s historical CRT construction. The general Lean proofs and exact MCP implementation formalize what those numerical tests suggested. The [dual-shell audit](DualAudit.lean) and [kernel replay](DUAL_REPLAY.txt) record the new declarations. To replay them in the environment described below, compile `FockCheck`, `DualFock`, `DualCounts`, `DualCRT`, and `DualAdditive` in that order, each with `lean -DwarningAsError=true -o MODULE.olean MODULE.lean`. Then run `lean -DwarningAsError=true DualAudit.lean` and `leanchecker MODULE` for each compiled module.
+
+## Reproduce the original 720 check
 
 Nucleus compiled [FockCheck.lean](FockCheck.lean) with Lean 4.35.0 and Mathlib at commit [56a0058](https://github.com/leanprover-community/mathlib4/commit/56a005855ea17e0b0958f73ec801ae140b0a1679). The [audit](Audit.lean) prints the axioms for all 28 public theorems. Only `propext`, `Classical.choice`, and `Quot.sound` occur across their dependencies. The [receipt](REPLAY.txt) contains both Lean source digests and the successful kernel replay.
 

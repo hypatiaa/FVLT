@@ -1,0 +1,40 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Compilation: lean -j2 -DwarningAsError=true -o MODULE.olean MODULE.lean
+Kernel replay: leanchecker MODULE
+SHA256 4fcff5c36d83b4b0168b40efe3bf16c541adf215464ef0946065f4b0fe2b5319 FockCheck.lean
+PASS compile and leanchecker: FockCheck
+SHA256 daaba6132f38d7c6773d9ec2bcb3efa9a6e8cd21bf7c66d8d025e98b0503c53f DualFock.lean
+PASS compile and leanchecker: DualFock
+SHA256 c82ee2ca1eb0e0013b3b2c5adca73a6227bc9d91dc56802047eadc361c6a6984 DualCounts.lean
+PASS compile and leanchecker: DualCounts
+SHA256 8cccbebb373d1923253e6c1d6b6b2c49dccf5070723f997ade57acf0ad014339 DualCRT.lean
+PASS compile and leanchecker: DualCRT
+SHA256 ec7f7fa0214d2efe7ce8d8b76aa6c7eaddaf90d82614c6be0bda4feee588a38c DualAdditive.lean
+PASS compile and leanchecker: DualAdditive
+SHA256 ac720d355605a43be42e4603af96f2aae61c0b2a0a104e9fc264fc6a0d7a0c88 DualAudit.lean
+'FVLT.DualFock.bin_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.projection_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.sector_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.sector_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.full_energy_all_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.energy_number_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.energy_number_form_1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualFock.product_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCounts.totient720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCounts.totient1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCounts.dual_bin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCounts.opposite_ne' depends on axioms: [propext, Quot.sound]
+'FVLT.DualCounts.half_dual_bin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.dualEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.primitive_dualBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.dft_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.amplitude_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.primitive_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.primitive_count_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.fullEnergy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.dft_additive_off_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.dft_additive_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.topProjection_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DualCRT.fullEnergy_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile and leanchecker: DualAudit

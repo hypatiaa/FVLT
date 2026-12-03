@@ -1,7 +1,8 @@
-"""Command-line interface for FVLT Fourier v0.4.0 (16 exact math & pen tools).
+"""Command-line interface for FVLT Fourier v0.5.0 (17 exact math & pen tools).
 
 Examples:
   python -B cli.py list
+  python -B cli.py dual_fock_crt --json '{"n1":720,"n2":1001,"modes1":[[1,1,0]],"modes2":[[1,1,0]]}'
   python -B cli.py mertens_pen --json '{"N": 30, "include_franel_walk": true}'
   python -B cli.py gauss_pen --json '{"q": 13, "weight": "leg"}'
   python -B cli.py atom_coxeter_walk --json '{"N": 30030, "steps": 512}'
@@ -17,11 +18,13 @@ from typing import Any, Callable, Dict
 
 import engine
 import pens
-from mcp_server import TOOLS, TOOL_HANDLERS, load_json, validate_arguments
+from mcp_server import SERVER_VERSION, TOOLS, TOOL_HANDLERS, load_json, validate_arguments
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
+from dual_fock import dual_fock_crt
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "dual_fock_crt": dual_fock_crt,
     "alpoge_character_projection": alpoge_example,
     "conductor_transfer": conductor_transfer,
     "fourier_comb": engine.fourier_comb,
@@ -42,7 +45,7 @@ DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="FVLT Fourier v0.4.0 exact math & pen CLI")
+    parser = argparse.ArgumentParser(description=f"FVLT Fourier v{SERVER_VERSION} exact math & pen CLI")
     parser.add_argument("tool", choices=["list", "panel", *DISPATCH.keys()])
     parser.add_argument("--port", type=int, default=0, help="Loopback port for the interactive panel (default: auto)")
     parser.add_argument("--json", dest="json_args", default="{}", help="JSON object of tool arguments")
@@ -56,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.tool == "list":
-        print(json.dumps({"name": "fvlt-fourier", "title": "FVLT Fourier", "version": "0.4.0", "count": len(DISPATCH), "tools": list(DISPATCH.keys())}, indent=2))
+        print(json.dumps({"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION, "count": len(DISPATCH), "tools": list(DISPATCH.keys())}, indent=2))
         return 0
 
     try:

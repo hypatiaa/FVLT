@@ -13,10 +13,8 @@ def invalid(message):
     raise ToolError("INVALID_ARGUMENT", message)
 
 
-def conductor_transfer(N, modes, operator="identity", entries=None, generator=None, subgroup_order=None):
-    """Rows are [bin, re, im] or [source bin, target bin, re, im]."""
-    if type(N) is not int or not 1 <= N <= 1024:
-        invalid("N must be an integer from 1 through 1024")
+def gaussian_row_reader():
+    """Share one rational-denominator budget across the rows of a request."""
     denominator = 1
 
     def scalar(value):
@@ -29,7 +27,7 @@ def conductor_transfer(N, modes, operator="identity", entries=None, generator=No
             invalid("The common denominator of this request exceeds 1024 bits")
         return f
 
-    def read_rows(rows, width):
+    def read_rows(rows, width, N):
         if not isinstance(rows, list) or len(rows) > 1024:
             invalid("Expected up to 1024 rows")
         totals = {}
@@ -43,7 +41,15 @@ def conductor_transfer(N, modes, operator="identity", entries=None, generator=No
             totals[indices] = a + scalar(row[-2]), b + scalar(row[-1])
         return {key: z for key, z in totals.items() if any(z)}
 
-    signal = {k: z for (k,), z in read_rows(modes, 3).items()}
+    return read_rows
+
+
+def conductor_transfer(N, modes, operator="identity", entries=None, generator=None, subgroup_order=None):
+    """Rows are [bin, re, im] or [source bin, target bin, re, im]."""
+    if type(N) is not int or not 1 <= N <= 1024:
+        invalid("N must be an integer from 1 through 1024")
+    read_rows = gaussian_row_reader()
+    signal = {k: z for (k,), z in read_rows(modes, 3, N).items()}
     if operator != "sparse" and entries is not None:
         invalid("entries is available for the sparse operator only")
     if operator != "witt" and generator is not None:
@@ -60,7 +66,7 @@ def conductor_transfer(N, modes, operator="identity", entries=None, generator=No
         matrix = {(k, k): (1, 0) for k in projection["surviving_bins"]}
         context = dict(projection["paper"], description="Normalized average of translations by the subgroup, on the cyclic H coordinate. Each surviving Fourier bin has multiplier 1.")
     elif operator == "sparse":
-        matrix = read_rows(entries, 4)
+        matrix = read_rows(entries, 4, N)
     elif operator == "identity":
         matrix = {(k, k): (1, 0) for k in range(N)}
     elif operator == "witt":

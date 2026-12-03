@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.4.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.5.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 16 read-only exact computational tools mirroring the FVLT / Fourier /
+Exposes 17 read-only exact computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -18,9 +18,11 @@ import engine
 import pens
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
+from dual_fock import dual_fock_crt
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
+SERVER_VERSION = "0.5.0"
 
 
 def _tool_spec(
@@ -48,6 +50,22 @@ def _tool_spec(
 
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "DualFockCRT",
+        "Compute exact tensor-product and additive Fourier amplitudes for signals lifted from coprime periods. "
+        "Returns primitive-bin counts, negation-orbit counts, and sum-scale energies for both signals and controls.",
+        {
+            "n1": {"type": "integer", "minimum": 1, "maximum": 1_000_000},
+            "n2": {"type": "integer", "minimum": 1, "maximum": 1_000_000},
+            **{name: {"type": "array", "maxItems": 1024,
+                      "description": "Sparse normalized DFT rows [bin, real, imaginary]. Duplicate bins add. Use integers or rational strings (up to 32 digits per integer and 1024 bits of common denominator).",
+                      "items": {"type": "array", "minItems": 3, "maxItems": 3,
+                                "items": {"type": ["integer", "string"]}}}
+               for name in ("modes1", "modes2")},
+            "mode_limit": {"type": "integer", "minimum": 0, "maximum": 64,
+                           "description": "Maximum number of nonzero sample bins per control. All energies and counts use the complete input. Defaults to 16."},
+        }, required=("n1", "n2", "modes1", "modes2"),
+    ),
     _tool_spec(
         "AlpogeCharacterProjection",
         "Evaluate the exact cyclic specialization of Alpöge's finite character sum (sum_A). Inspect surviving bins and phases with source links.",
@@ -254,6 +272,7 @@ TOOLS: List[Dict[str, Any]] = [
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "DualFockCRT": dual_fock_crt,
     "AlpogeCharacterProjection": alpoge_example,
     "ConductorTransfer": conductor_transfer,
     "FourierComb": engine.fourier_comb,
@@ -337,9 +356,9 @@ class FVLTFourierServer:
             reply["result"] = {
                 "protocolVersion": version if version in VERSIONS else VERSIONS[0],
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": "0.4.0"},
+                "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only exact computational workbench (16 tools) for finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only exact computational workbench (17 tools) for dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "

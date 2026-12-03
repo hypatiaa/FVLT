@@ -6,6 +6,8 @@ This index covers 1,411 Lean file paths. It includes theorem modules, statement 
 
 ## One-particle Fock conductor energy
 
+For any two coprime positive periods, the Chinese remainder theorem identifies their primitive Fourier bins in pairs. The top-conductor energy of a product signal factors exactly. For two periods greater than one, the top-conductor projection of an additive lift vanishes. [Product proof](projects/one-particle-fock/DualCRT.lean#L115) · [Additive proof](projects/one-particle-fock/DualAdditive.lean) · [Exact counts](projects/one-particle-fock/DualCounts.lean) · [Dual-shell replay](projects/one-particle-fock/DUAL_REPLAY.txt)
+
 For every complex signal of period 720, the sum of the coprime-mode number operators selects the full top-conductor component. With Fourier amplitudes normalized by 1/720, its sum-scale energy is 720 times the sum of the selected squared magnitudes. [Projector](projects/one-particle-fock/FockCheck.lean#L195) · [Energy](projects/one-particle-fock/FockCheck.lean#L214) · [Replay](projects/one-particle-fock/REPLAY.txt)
 
 ## Square-root cancellation

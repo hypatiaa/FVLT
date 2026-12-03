@@ -6,10 +6,12 @@ from pathlib import Path
 from mcp_server import MAX_LINE_BYTES, TOOLS, load_json, validate_arguments
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
+from dual_fock import dual_fock_crt
 
 PAGE = Path(__file__).with_name("conductor_transfer.html")
 ENDPOINTS = {"/transfer": ("ConductorTransfer", conductor_transfer),
-             "/character-projection": ("AlpogeCharacterProjection", alpoge_example)}
+             "/character-projection": ("AlpogeCharacterProjection", alpoge_example),
+             "/dual-fock": ("DualFockCRT", dual_fock_crt)}
 
 
 class PanelHandler(BaseHTTPRequestHandler):
