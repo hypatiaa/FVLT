@@ -1,4 +1,4 @@
-# FVLT Fourier MCP tools · v0.12.0
+# FVLT Fourier MCP tools · v0.12.1
 
 Twenty-four read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
@@ -35,6 +35,34 @@ Direct integer factorization accepts N through 10¹². Factored input accepts up
 **What survives a squeeze.** For a projection π and signed weights w, the fibre mass is b(y) = Σ_{π(x)=y} w(x). The report computes the exact signed total and the finite bound |Σ w| ≤ Σ |b(y)|. Sum magnitudes only after opposite signs in a fibre have had a chance to cancel. In Mertens mode each ring contributes μ(n) by the primitive-root sum identity. All n, including multiples of p, enter the sum. Ordinary cutoffs run through one million; the optional exact harmonic readout runs through 2048. To obtain a uniform square-root estimate one would still need a bound on the residual signed mass as the cutoff grows.
 
 ## Prop 5.2 tuple inspector
+
+For Liu's actual first-arrow route, call `Prop5_2TupleInspector` with
+`{"mode":"liu_first_arrow"}`. This prints the open inputs from §44.1 (p. 530)
+and the conditional Lean theorem. No ambient coordinate matrix is required.
+For each ordered pair of vectors with known evaluations, supply
+`target_pair = ⟨Aᵢx,Aᵢy⟩`, `comparison_pair = ⟨x,Vᵢy⟩`, and optionally
+`return_pair = ⟨x,Bᵢy⟩`. Preserve the order of the inner products and use the
+same tuple, base identification, twist, metric, and coefficient embedding.
+The inspector cross-multiplies by the supplied normalizations and reports
+the first disagreement. A batch can contain up to 256 pairs from a space of
+any rank. Its scope is those pairs.
+
+This **synthetic control** exercises exact multiplication in Q(√2):
+
+```json
+{"mode":"liu_first_arrow","context":{"tuple":"control-Y","arrow":"A0","twist":"trivial","embedding":"T = positive sqrt(2)","source":"synthetic arithmetic control"},"minpoly":[-2,0,1],"scale":{"w0":1,"B_xi":1,"C":[0,1]},"pairs":[{"x":"x1","y":"y1","target_pair":2,"comparison_pair":[0,1],"return_pair":2}]}
+```
+
+The default field is Q(i). To use another algebraic field, install `sympy`
+in the server interpreter and provide a monic irreducible polynomial over Q
+(degree at most 32). List its coefficients and each field element's power-basis
+coordinates in ascending order. Integers and quoted rational fractions work as
+scalars. The caller identifies the embedding and supplies the evaluated pairings.
+For abstract complex spaces, the coordinate-free Lean theorem has no number-field
+restriction. Given the adjoint identity it identifies precisely the scaled return
+needed at a marked vector. In §44.1 Liu deduces that return from the Gram identity,
+so deriving Gram in the other direction requires independent evidence.
+[Coordinate-free Lean test](LiuFirstArrowPairing.lean) · [Liu v1, §44.1](https://arxiv.org/pdf/2611.38136v1#page=530)
 
 Use `Prop5_2TupleInspector` to follow the same ordered marked columns through the first arrow in Liu v1 §44.1. From this directory on PowerShell, try the included synthetic example:
 

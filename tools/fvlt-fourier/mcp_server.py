@@ -1,4 +1,4 @@
-"""FVLT Fourier v0.12.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
 Exposes 24 read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
@@ -25,11 +25,12 @@ from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 from scale_budget import scale_budget_probe
 from index_tool import PROPERTIES as INDEX_PROPERTIES, index_calculus
 from prop5_2_tuple_inspector import PROPERTIES as TUPLE_PROPERTIES, prop5_2_tuple_inspector
+from liu_first_arrow import ROUTE_PROPERTIES
 from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.12.0"
+SERVER_VERSION = "0.12.1"
 
 
 def _tool_spec(
@@ -70,8 +71,10 @@ TOOLS: List[Dict[str, Any]] = [
     ),
     _tool_spec(
         "Prop5_2TupleInspector",
-        "Inspect an ordered marked tuple over Q(i), its first-arrow Gram identity, adjoint return, and GC2 kernel implication. Missing inputs are reported separately.",
-        TUPLE_PROPERTIES, required=("marked",),
+        "Inspect marked coordinates, or select liu_first_arrow to test exact Petersson pairing "
+        "observations on Liu's route without ambient coordinates. Omit observations to see missing data.",
+        {**TUPLE_PROPERTIES, **ROUTE_PROPERTIES, "mode": {
+            "type": "string", "enum": ["coordinates", "liu_first_arrow"]}},
     ),
     _tool_spec(
         "GarciaPhaseTorus",

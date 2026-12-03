@@ -3,6 +3,7 @@
 from gram_pairing import (MAX_DIM, MAX_OUTPUT_BYTES, _adjoint, _difference, _encode,
                           _kernel_basis, _product, _read, _reduce)
 from transfer import gaussian_scalar_reader, invalid
+from liu_first_arrow import liu_first_arrow
 import json
 
 
@@ -84,7 +85,13 @@ def scaled(m, factor):
     return [[factor * z for z in row] for row in m]
 
 
-def prop5_2_tuple_inspector(marked, **inputs):
+def prop5_2_tuple_inspector(marked=None, mode="coordinates", **inputs):
+    if mode == "liu_first_arrow":
+        if marked is not None:
+            invalid("liu_first_arrow accepts pairing observations; omit the coordinate matrix marked")
+        return liu_first_arrow(**inputs)
+    if mode != "coordinates" or marked is None:
+        invalid("Supply marked for coordinates, or select mode liu_first_arrow")
     unknown = set(inputs) - (set(PROPERTIES) - {"marked"})
     if unknown:
         invalid(f"Unknown inputs: {sorted(unknown)}")

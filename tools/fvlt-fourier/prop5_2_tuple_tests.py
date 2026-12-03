@@ -1,4 +1,5 @@
 import json
+from importlib.util import find_spec
 import unittest
 from pathlib import Path
 from engine import ToolError
@@ -65,6 +66,58 @@ class TupleInspectorTests(unittest.TestCase):
         self.data["normalization"]["C"] = 0
         with self.assertRaises(ToolError):
             inspect(**self.data)
+
+
+class LiuRouteTests(unittest.TestCase):
+    def setUp(self):
+        self.request = dict(mode="liu_first_arrow", context={
+            "tuple": "control", "arrow": "A0", "twist": "trivial",
+            "embedding": "i", "source": "synthetic control"},
+            scale={"w0": 2, "B_xi": 3, "C": [0, 1]},
+            pairs=[{"x": "x", "y": "y", "target_pair": [0, 1],
+                    "comparison_pair": 6, "return_pair": [0, 1]}])
+
+    def test_actual_route_without_coordinates(self):
+        r = inspect(mode="liu_first_arrow")
+        self.assertEqual(r["actual_first_arrow"], "open")
+        self.assertEqual(r["weighted_gram"]["checked"], 0)
+        self.assertIn("scale.C", r["missing_for_weighted_test"])
+        self.assertEqual(r["weighted_gram"]["pairings_needed"], ["target_pair","comparison_pair"])
+
+    def test_weighted_and_adjoint_scopes(self):
+        self.request["pairs"] *= 12
+        self.request["pairs"] = [dict(pair, x=f"x{i}") for i,pair in enumerate(self.request["pairs"])]
+        self.request["pairs"][-1]["return_pair"] = 1
+        r = inspect(**self.request)
+        self.assertEqual(r["weighted_gram"]["checked"], 12)
+        self.assertEqual(r["weighted_gram"]["status"], "equal_on_supplied_pairs")
+        for key in ["adjoint_return","scaled_return"]:
+            self.assertEqual(r[key]["first_difference"]["x"], "x11")
+        self.assertEqual(r["actual_first_arrow"], "open")
+
+    def test_partial_observations(self):
+        del self.request["pairs"][0]["target_pair"]
+        r = inspect(**self.request)
+        self.assertEqual(r["weighted_gram"]["missing_pairs"][0]["fields"],["target_pair"])
+        self.assertEqual(r["scaled_return"]["status"], "equal_on_supplied_pairs")
+        del self.request["scale"]["C"]
+        self.assertEqual(inspect(**self.request)["scaled_return"]["status"],"missing_inputs")
+
+    @unittest.skipUnless(find_spec("sympy"), "optional number-field backend")
+    def test_quadratic_multiplication_and_reducible_polynomial(self):
+        self.request.update(minpoly=[-2,0,1], scale={"w0":1,"B_xi":1,"C":[0,1]},
+                            pairs=[{"x":"x","y":"y","target_pair":2,"comparison_pair":[0,1]}])
+        self.assertEqual(inspect(**self.request)["weighted_gram"]["status"], "equal_on_supplied_pairs")
+        self.request["minpoly"] = [-1,0,1]
+        with self.assertRaises(ToolError):
+            inspect(**self.request)
+
+    def test_reject_duplicate_pairs_and_mixed_modes(self):
+        self.request["pairs"] *= 2
+        with self.assertRaises(ToolError):
+            inspect(**self.request)
+        with self.assertRaises(ToolError):
+            inspect(mode="liu_first_arrow", marked={})
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Command-line interface for FVLT Fourier v0.12.0 (24 math & pen tools).
+"""Command-line interface for the FVLT Fourier math and pen tools.
 
 Examples:
   python -B cli.py list
