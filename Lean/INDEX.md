@@ -4,6 +4,10 @@ This index covers 1,411 Lean file paths. It includes theorem modules, statement 
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Gram pairing and recovery of motion
+
+For any complex starting and ending columns, the change seen by probes P is PᴴH(Y − F). Lean identifies its kernel on a specified space of directions and proves recovery when the probes separate that space. A two-dimensional hyperbolic isometry supplies an explicit invisible motion. [Theorems](projects/gram-pairing/GramPairing.lean) · [Replay](projects/gram-pairing/REPLAY.txt) · [Try the instrument](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/gram_pairing.html)
+
 ## One-particle Fock conductor energy
 
 For any two coprime positive periods, the Chinese remainder theorem identifies their primitive Fourier bins in pairs. The top-conductor energy of a product signal factors exactly. For two periods greater than one, the top-conductor projection of an additive lift vanishes. [Product proof](projects/one-particle-fock/DualCRT.lean#L115) · [Additive proof](projects/one-particle-fock/DualAdditive.lean) · [Exact counts](projects/one-particle-fock/DualCounts.lean) · [Dual-shell replay](projects/one-particle-fock/DUAL_REPLAY.txt)

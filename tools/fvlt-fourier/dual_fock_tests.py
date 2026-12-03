@@ -11,6 +11,7 @@ import numpy as np
 
 from dual_fock import dual_fock_crt
 from engine import ToolError
+from mcp_server import SERVER_VERSION
 
 
 class DualFockTests(unittest.TestCase):
@@ -101,7 +102,7 @@ class DualFockTests(unittest.TestCase):
                                 input="".join(json.dumps(row)+"\n" for row in requests),
                                 text=True,capture_output=True,check=True)
         init, listed, call = [json.loads(row)["result"] for row in server.stdout.splitlines()]
-        self.assertEqual(init["serverInfo"]["version"],"0.5.0")
+        self.assertEqual(init["serverInfo"]["version"],SERVER_VERSION)
         self.assertIn("DualFockCRT",{t["name"] for t in listed["tools"]})
         self.assertFalse(call["isError"])
         self.assertEqual(json.loads(call["content"][0]["text"]),expected)

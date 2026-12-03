@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.5.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.6.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 17 read-only exact computational tools mirroring the FVLT / Fourier /
+Exposes 18 read-only exact computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -19,10 +19,11 @@ import pens
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
+from gram_pairing import MAX_DIM, gram_pairing
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.5.0"
+SERVER_VERSION = "0.6.0"
 
 
 def _tool_spec(
@@ -30,6 +31,7 @@ def _tool_spec(
     description: str,
     properties: Dict[str, Any],
     required: Tuple[str, ...] = (),
+    **schema_constraints: Any,
 ) -> Dict[str, Any]:
     return {
         "name": name,
@@ -39,6 +41,7 @@ def _tool_spec(
             "properties": properties,
             "required": list(required),
             "additionalProperties": False,
+            **schema_constraints,
         },
         "annotations": {
             "readOnlyHint": True,
@@ -50,6 +53,25 @@ def _tool_spec(
 
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "GramPairing",
+        "Compute D=Y-F and the probe pairing P*HD over the Gaussian rationals. "
+        "Supply exactly one of Y (image) or g (transporter, Y=gF); g also yields g*Hg-H. "
+        "Compute the rank and a kernel basis of P*HS on the supplied independent directions. "
+        "A star denotes conjugate transpose. Matrix and basis coordinates are row-major, indices zero-based.",
+        {name: {"type": "array", "minItems": 1, "maxItems": MAX_DIM, "description": description,
+                "items": {"type": "array", "minItems": minimum_columns, "maxItems": MAX_DIM,
+                          "items": {"type": ["integer", "string", "array"], "minItems": 2, "maxItems": 2,
+                                    "items": {"type": ["integer", "string"]}}}}
+         for name, minimum_columns, description in (
+             ("gram", 1, "Hermitian n by n form H. Entries in all matrices are integers, rational strings, or [real, imaginary]. Use at most 32 digits per input integer and 1024 common-denominator bits."),
+             ("marked", 1, "n by m matrix F of marked columns."),
+             ("transporter", 1, "n by n matrix g acting from the left."),
+             ("image", 1, "n by m endpoint Y with the same shape as marked."),
+             ("probes", 0, "Optional n by p matrix P. Defaults to F."),
+             ("directions", 0, "Optional n by s matrix S with independent columns. Defaults to the identity."))},
+        required=("gram", "marked"), oneOf=[{"required": ["transporter"]}, {"required": ["image"]}],
+    ),
     _tool_spec(
         "DualFockCRT",
         "Compute exact tensor-product and additive Fourier amplitudes for signals lifted from coprime periods. "
@@ -273,6 +295,7 @@ TOOLS: List[Dict[str, Any]] = [
 
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "DualFockCRT": dual_fock_crt,
+    "GramPairing": gram_pairing,
     "AlpogeCharacterProjection": alpoge_example,
     "ConductorTransfer": conductor_transfer,
     "FourierComb": engine.fourier_comb,
@@ -358,7 +381,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only exact computational workbench (17 tools) for dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only exact computational workbench (18 tools) for Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "

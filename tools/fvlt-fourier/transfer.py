@@ -13,19 +13,28 @@ def invalid(message):
     raise ToolError("INVALID_ARGUMENT", message)
 
 
-def gaussian_row_reader():
-    """Share one rational-denominator budget across the rows of a request."""
+def gaussian_scalar_reader():
+    """Share one rational-denominator budget across the scalars of a request."""
     denominator = 1
 
     def scalar(value):
         nonlocal denominator
-        if type(value) not in (str, int) or not re.fullmatch(r"-?[0-9]{1,32}(/[1-9][0-9]{0,31})?", str(value)):
+        if (type(value) not in (str, int) or
+                (type(value) is int and abs(value) >= 10**32) or
+                not re.fullmatch(r"-?[0-9]{1,32}(/[1-9][0-9]{0,31})?", str(value))):
             invalid("Use an integer or a rational string p/q (up to 32 digits per integer)")
         f = Fraction(value)
         denominator = lcm(denominator, f.denominator)
         if denominator.bit_length() > 1024:
             invalid("The common denominator of this request exceeds 1024 bits")
         return f
+
+    return scalar
+
+
+def gaussian_row_reader():
+    """Share one rational-denominator budget across the rows of a request."""
+    scalar = gaussian_scalar_reader()
 
     def read_rows(rows, width, N):
         if not isinstance(rows, list) or len(rows) > 1024:

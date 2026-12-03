@@ -7,11 +7,13 @@ from mcp_server import MAX_LINE_BYTES, TOOLS, load_json, validate_arguments
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
+from gram_pairing import gram_pairing
 
 PAGE = Path(__file__).with_name("conductor_transfer.html")
 ENDPOINTS = {"/transfer": ("ConductorTransfer", conductor_transfer),
              "/character-projection": ("AlpogeCharacterProjection", alpoge_example),
-             "/dual-fock": ("DualFockCRT", dual_fock_crt)}
+             "/dual-fock": ("DualFockCRT", dual_fock_crt),
+             "/gram-pairing": ("GramPairing", gram_pairing)}
 
 
 class PanelHandler(BaseHTTPRequestHandler):
@@ -30,9 +32,10 @@ class PanelHandler(BaseHTTPRequestHandler):
                 self.headers.get("Origin") in {None, f"http://{host}"})
 
     def do_GET(self):
-        if not self.local_request() or self.path not in {"/", "/conductor_transfer.html"}:
+        if not self.local_request() or self.path not in {"/", "/conductor_transfer.html", "/gram_pairing.html"}:
             return self.send_error(404)
-        self.respond(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+        page = PAGE.with_name("gram_pairing.html") if self.path == "/gram_pairing.html" else PAGE
+        self.respond(200, page.read_bytes(), "text/html; charset=utf-8")
 
     def do_POST(self):
         if not self.local_request() or self.path not in ENDPOINTS:

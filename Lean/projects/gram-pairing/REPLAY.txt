@@ -1,0 +1,20 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+PASS lean -j2 -DwarningAsError=true and leanchecker GramPairing
+PASS lean -j2 -DwarningAsError=true and leanchecker GramAudit
+
+'FVLT.GramPairing.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.transport_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.pointwise_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.product_zero_iff_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.residual_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.recover_on_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.coefficient_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.recover_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.Hyperbolic.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.Hyperbolic.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.Hyperbolic.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.Hyperbolic.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GramPairing.Hyperbolic.displaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+128061a6fa7e3eed4a94d3c20548cdafefe830c2e0844900e013fef6a20b55b9  GramAudit.lean
+9ee2d6dccdf224a31085c2f575e50337b0c190601af206b30bd99864b6f28b61  GramPairing.lean

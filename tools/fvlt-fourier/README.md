@@ -1,6 +1,6 @@
-# FVLT Fourier MCP tools · v0.5.0
+# FVLT Fourier MCP tools · v0.6.0
 
-Seventeen read-only instruments for exploring Fourier signals, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. The conductor-transfer tool follows a signal between Fourier sectors. The dual Fock tool measures what happens when signals on two coprime shells are multiplied or added.
+Eighteen read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
 
@@ -28,7 +28,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.5.0)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.6.0)
 
 ```sh
 python -m pip install numpy
@@ -42,7 +42,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 17 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 18 tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 
@@ -71,10 +71,13 @@ The output includes exact total and top-conductor energies and a sample of the n
 
 ## Which tool should I use?
 
+See [Gram pairing](#gram-pairing) for a first example of a measurement that can miss a change.
+
 These names are the ones your MCP client sees. Use `python -B cli.py list` for their command-line spellings, such as `factor_oracle_walk` for `FactorOracleWalk`.
 
 | MCP tool | A question to start with |
 |---|---|
+| `GramPairing` | Which changes can my probes detect, and which directions could they miss? |
 | `ConductorTransfer` | Which repeat lengths receive energy when I apply this operator to my signal? |
 | `DualFockCRT` | What happens to two waves when I multiply or add them on coprime periods? |
 | `AlpogeCharacterProjection` | Which waves survive a subgroup sum, and what phase do they acquire? |
@@ -97,6 +100,32 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 
 ## Explore and replay
 
+### Gram pairing
+
+Imagine tracking a point in a plane with a sensor that measures horizontal position. The point moves from (0,0) to (0,3). It moved three units, yet the sensor reads zero change. **GramPairing** reports the movement, its measured effect, and a basis for all directions invisible to those probes. [Open the instrument](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/gram_pairing.html)
+
+```sh
+python -B cli.py gram_pairing --json '{"gram":[[1,0],[0,1]],"marked":[[0],[0]],"image":[[0],[3]],"probes":[[1],[0]]}'
+```
+
+The result gives a residual column (0,3), a measured change of zero, and an invisible direction (0,1). Add a second probe for vertical position by changing `probes` to `[[1,0],[0,1]]`. Now the measured change is (0,3) and the invisible space has dimension zero.
+
+| Input | Meaning |
+|---|---|
+| `gram` | Hermitian form H. Use the identity for the ordinary complex inner product. Indefinite and degenerate forms are supported. |
+| `marked` | Matrix F of initial vectors. Each column is one vector. |
+| `image` or `transporter` | Supply exactly one. Provide final columns Y directly, or a square matrix g that gives Y = gF. With g supplied, the tool checks both preservation of H and invertibility. |
+| `probes` | Independent choice of test vectors P, supplied as columns. Omit to use F itself. |
+| `directions` | A basis S for the displacements you want to test, supplied as linearly independent columns. Omit to test the whole ambient space. |
+
+Use row-major matrices up to 8 rows and 8 columns. An entry can be an integer, a rational string like `"2/3"`, or a pair like `["1/2","-2/3"]` for a complex number. The output writes each scalar as a pair of exact rational strings. A zero-width basis is written as an empty row for each ambient coordinate, for example `[[],[]]` in the plane.
+
+Read `residual` for D = Y − F and `pairing_defect` for P*HD, where * means conjugate transpose. The columns of `ambient_kernel_basis` span exactly the directions in S that the probes miss. A zero reading certifies that all marked vectors stayed fixed when `separates_directions` and `residual_in_directions` both hold. The tool checks the supplied data. Applying that conclusion to a whole family also requires a proof that every admissible displacement belongs to the stated directions. [General Lean statements and replay](https://github.com/hypatiaa/FVLT/tree/main/Lean/projects/gram-pairing)
+
+**Witt example.** Take the hyperbolic form `[[0,1],[1,0]]` and mark the first coordinate vector. The isometry `diag(2,1/2)` doubles that vector. Using the vector itself as probe yields zero, because it pairs to zero with itself. Switching the probe to the second coordinate detects the change exactly. Liu’s glued basis gives one use for this distinction. The tool does not establish the integrality, proximity, or descending-coordinate argument for an orbital family.
+
+### Fourier transfer
+
 To build your own finite operator in `ConductorTransfer`, choose `"operator":"sparse"` and enter rows in the order `[source bin, target bin, real, imaginary]`. Each row says how much of one input bin to send to one output bin. Repeated entries add. Unlisted entries are zero. The default operator is the identity, which passes each bin through unchanged. The transfer tool accepts periods from 1 through 1024.
 
 The **Witt bracket · modes 1 and 7** dataset gives a signed example. Generator 1 sends mode 7 to bin 8 with amplitude −6. On the 720 shell that bin's conductor is 720 / gcd(8,720) = 90. The negative sign belongs to the amplitude. Squaring its magnitude gives a positive energy contribution.
@@ -104,7 +133,7 @@ The **Witt bracket · modes 1 and 7** dataset gives a signed example. Generator 
 Open `conductor_transfer.html` in a browser to explore the built-in examples or import a result. For interactive calculations, run `python -B cli.py panel`. To replay the included tests, run
 
 ```sh
-python -B -m unittest dual_fock_tests paper_tests transfer_tests regression_tests
+python -B -m unittest gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
 ```
 
 The [four-slot operator paper](https://hypatiaa.github.io/FVLT/papers/isp-reply.html) walks through a finite example from Anthropic’s invariant-subspace construction. The [Fock kernel review](https://hypatiaa.github.io/FVLT/papers/fock-review.html) explains the Lean-verified degree-one projector and energy identity on the 720 shell.
