@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 
 from engine import ToolError
-from mcp_server import FVLTFourierServer
+from mcp_server import FVLTFourierServer, SERVER_VERSION, TOOLS
 from operator_symmetry import _transform, operator_symmetry
 
 
@@ -106,8 +106,8 @@ class OperatorSymmetryTests(unittest.TestCase):
         server = subprocess.run([sys.executable,"-B",str(directory/"mcp_server.py")],input=stream,
                                 capture_output=True,text=True,check=True)
         init,listed,*replies = [json.loads(line)["result"] for line in server.stdout.splitlines()]
-        self.assertEqual(init["serverInfo"]["version"],"0.8.0")
-        self.assertEqual(len(listed["tools"]),20)
+        self.assertEqual(init["serverInfo"]["version"],SERVER_VERSION)
+        self.assertEqual(len(listed["tools"]),len(TOOLS))
         self.assertIn("OperatorSymmetry",[t["name"] for t in listed["tools"]])
         for args,reply in zip(fixtures,replies):
             cli = subprocess.run([sys.executable,"-B",str(directory/"cli.py"),"operator_symmetry",

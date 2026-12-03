@@ -1,6 +1,6 @@
-"""FVLT Fourier v0.8.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
+"""FVLT Fourier v0.9.0 — Stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 20 read-only computational tools mirroring the FVLT / Fourier /
+Exposes 21 read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -22,10 +22,11 @@ from dual_fock import dual_fock_crt
 from gram_pairing import MAX_DIM, gram_pairing
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
+from scale_budget import scale_budget_probe
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.8.0"
+SERVER_VERSION = "0.9.0"
 
 
 def _tool_spec(
@@ -59,6 +60,24 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "ScaleBudgetProbe",
+        "Check named arithmetic scale inequalities using certified rational intervals. "
+        "Supply exact parameters, select optional source constraints, and request named definitions "
+        "with derive. The result records the bounds and status for each constraint.",
+        {
+            "parameters": {"type": "object","maxProperties": 256,
+                           "description": "Named integer or rational/decimal-string values or [lower,upper] intervals. Use strings for nonintegers.",
+                           "additionalProperties": {"type": ["integer","string","array"],"minItems": 2,"maxItems": 2,
+                                                    "items": {"type": ["integer","string"]}}},
+            "constraints": {"type": "array","maxItems": 256,"items": {"type": "string"},
+                            "description": "List of constraint identifiers. Defaults to the catalogue."},
+            "derive": {"type": "array","maxItems": 32,"items": {"type": "string"},
+                       "description": "Named source definitions to evaluate as bindings."},
+            "precision": {"type": "integer","minimum": 12,"maximum": 120,
+                          "description": "Decimal working precision for outward enclosures, default 40."},
+        }, required=("parameters",),
+    ),
     _tool_spec(
         "OperatorSymmetry",
         "Compare full-conductor and coherent Ramanujan-line mean-square energies. Signal mode "
@@ -359,6 +378,7 @@ TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "GramPairing": gram_pairing,
     "PadicCartanCosetProbe": padic_cartan_coset_probe,
     "OperatorSymmetry": operator_symmetry,
+    "ScaleBudgetProbe": scale_budget_probe,
     "AlpogeCharacterProjection": alpoge_example,
     "ConductorTransfer": conductor_transfer,
     "FourierComb": engine.fourier_comb,
@@ -390,13 +410,20 @@ def _validate_value(value: Any, spec: Dict[str, Any], path: str) -> None:
     kinds = spec["type"]
     if isinstance(kinds, str):
         kinds = [kinds]
-    kind = {bool: "boolean", int: "integer", str: "string", list: "array",
+    kind = {bool: "boolean", int: "integer", str: "string", list: "array", dict: "object",
             Decimal: "number", float: "number"}.get(type(value))
     if kind not in kinds and not (kind == "integer" and "number" in kinds):
         raise engine.ToolError("INVALID_ARGUMENT", f"{path} must have type {' or '.join(kinds)}")
     if "enum" in spec and value not in spec["enum"]:
         raise engine.ToolError("INVALID_ARGUMENT", f"{path} must be one of {spec['enum']}")
-    if kind == "array":
+    if kind == "object":
+        if "maxProperties" in spec and len(value) > spec["maxProperties"]:
+            raise engine.ToolError("INVALID_ARGUMENT", f"{path} has too many properties")
+        child = spec.get("additionalProperties")
+        if isinstance(child, dict):
+            for key, item in value.items():
+                _validate_value(item, child, f"{path}.{key}")
+    elif kind == "array":
         if len(value) < spec.get("minItems", 0) or ("maxItems" in spec and len(value) > spec["maxItems"]):
             raise engine.ToolError("INVALID_ARGUMENT", f"{path} has an invalid number of items")
         for i, item in enumerate(value):
@@ -446,7 +473,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only computational workbench (20 tools) for operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    "Read-only computational workbench (21 tools) for arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "
@@ -484,7 +511,7 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
-                if name == "OperatorSymmetry" and self.protocol_version and self.protocol_version >= "2025-06-18":
+                if name in ("OperatorSymmetry", "ScaleBudgetProbe") and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {

@@ -1,6 +1,6 @@
-# FVLT Fourier MCP tools · v0.8.0
+# FVLT Fourier MCP tools · v0.9.0
 
-Twenty read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-one read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
 
@@ -28,7 +28,7 @@ The v0.4.0 transfer examples also include **Alpöge · normalized subgroup avera
 
 ## Run the tools
 
-To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.8.0)
+To work through the built-in examples on a phone, the browser link above is enough. To calculate with your own inputs, download the toolkit ZIP from the release, extract it, and open a terminal in the folder containing `cli.py`. With Python 3.10 or newer, run the following commands. The first installs NumPy, the second lists the instruments, and the third repeats the four-slot experiment. On systems where Python is named `python3`, use that spelling throughout. [Toolkit download and setup](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.9.0)
 
 ```sh
 python -m pip install numpy
@@ -42,7 +42,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 20 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 21 tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 
@@ -77,6 +77,7 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 
 | MCP tool | A question to start with |
 |---|---|
+| `ScaleBudgetProbe` | Can one shared parameter assignment satisfy the selected Liu bounds, and which comparison rules it out? |
 | `OperatorSymmetry` | How do shift, chirality, scale, unit multiplication, and spectral tilt change the full conductor and its Ramanujan line? |
 | `PadicCartanCosetProbe` | Which local isometries preserve a residue flag, how much weight hits a conjugacy test, and how does a Cartan diagonal change divisibility? |
 | `GramPairing` | Which changes can my probes detect, and which directions could they miss? |
@@ -125,6 +126,28 @@ Use row-major matrices up to 8 rows and 8 columns. An entry can be an integer, a
 Read `residual` for D = Y − F and `pairing_defect` for P*HD, where * means conjugate transpose. The columns of `ambient_kernel_basis` span exactly the directions in S that the probes miss. A zero reading certifies that all marked vectors stayed fixed when `separates_directions` and `residual_in_directions` both hold. The tool checks the supplied data. Applying that conclusion to a whole family also requires a proof that every admissible displacement belongs to the stated directions. [General Lean statements and replay](https://github.com/hypatiaa/FVLT/tree/main/Lean/projects/gram-pairing)
 
 **Witt example.** Take the hyperbolic form `[[0,1],[1,0]]` and mark the first coordinate vector. The isometry `diag(2,1/2)` doubles that vector. Using the vector itself as probe yields zero, because it pairs to zero with itself. Switching the probe to the second coordinate detects the change exactly. Liu’s glued basis gives one use for this distinction. The tool does not establish the integrality, proximity, or descending-coordinate argument for an orbital family.
+
+## Shared scale budgets
+
+Call `ScaleBudgetProbe` over MCP, or `scale_budget_probe` through the CLI. Supply a single `parameters` object and an optional list of constraint IDs or block names. With just `{"parameters":{}}`, the tool lists all rows, input names, definitions, and missing values. The catalog follows Liu’s November 27 preprint (v1) and the corresponding Lean interfaces. [Paper](https://arxiv.org/abs/2611.38136v1) · [Source map and quantifiers](liu_budget_constraints.py)
+
+```json
+{"parameters":{"b_p":16,"D":64,"n_d":63,"card_t":8,"dimS":8},"constraints":["p5_1.rank","p16_2.rank","p16_2.cost"]}
+```
+
+This tuple meets both rank floors exactly and passes the cost check. Changing `n_d` to 62 fails both rank rows. Omitting `constraints` selects 180 source comparisons across 12 blocks and a consequence of two shared log bounds. Including both parent rows also includes that consequence.
+
+Give fractions and decimals as strings, or use two endpoints for a closed interval. `derive` opts into named identities on this same assignment, for example `["x","a","B","E0","L"]` with $x=\lfloor y\rfloor$ for positive $y$, $a=xb_p$, and $B=\log b_p$. This lets the checker bind an irrational value such as $B$ exactly by its defining expression. Independent boxes around two equal quantities generally cannot certify equality. The optional `phi` binding requires $q_0=18480$ explicitly.
+
+- **certified** means every selected scalar comparison holds throughout the supplied box under those bindings.
+- **excluded** means a specific comparison fails on the entire box. Read its ID, relation, bounds, and comparison scale. Exponential bounds may use the equivalent logarithmic comparison.
+- **incomplete** lists missing inputs. **undetermined** covers unresolved overlap, domain issues, and resource limits. Nonalgebraic evaluations have outward rational bounds at a selectable 12–120 digits. Large displayed endpoints use a coefficient and a binary exponent.
+
+**Where a shared scale can start.** The interface demands both $128\le\log b_p$ and $\log b_p\le2\lfloor y\rfloor^\varepsilon$. Taking $\varepsilon=1/200$ forces $\lfloor y\rfloor\ge 2^{1200}$. The `coupled.log_floor` row checks even adjacent integer cutoffs without supplying $b_p$.
+
+**A full scalar replay.** The bundled example supplies one assignment with $x=y=10^{500}$, $\varepsilon=99/10000$, $f=3840$, $m=10^{250}$, and $b_p=10^{50000}$. All 181 rows pass. Lowering only $b_p$ to $10^{48000}$ and recomputing the named definitions fails only the §7.10 archimedean allowance. With $b_p=10^k$ and the other independent parameters fixed, the §7.10 allowance and the §47 interface upper scale hold together exactly for integer exponents $48977\le k\le77413$. For the lower endpoint, substitute $a=xb_p$ and divide the allowance by $b_p$: $fxB^3(B-4)\ge2+x^{99}/b_p$. For $B>4$ the left side increases and the right side decreases. For $0<B\le4$ the inequality fails. The upper scale is monotone in $B=k\log 10$. The tests check both sides of each threshold with outward bounds. [Replay the assignment and boundary tests](scale_budget_tests.py)
+
+The observations in this example are synthetic, including its dimensions, local charges, and zero signed remainders. The paper requires actual common vectors, clearing matrices, and arithmetic remainders at every sufficiently large cutoff after the strip parameters have been fixed. The signatures and scope notes in each response distinguish those obligations from the finite scalar checks.
 
 ## Operator symmetry
 
@@ -177,7 +200,7 @@ The **Witt bracket · modes 1 and 7** dataset gives a signed example. Generator 
 Open `conductor_transfer.html` in a browser to explore the built-in examples or import a result. For interactive calculations, run `python -B cli.py panel`. To replay the included tests, run
 
 ```sh
-python -B -m unittest operator_symmetry_tests walk_symmetry_tests padic_cartan_tests padic_lift_tests split_iwahori_tests gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
+python -B -m unittest scale_budget_tests budget_interval_tests operator_symmetry_tests walk_symmetry_tests padic_cartan_tests padic_lift_tests split_iwahori_tests gram_pairing_tests dual_fock_tests paper_tests transfer_tests regression_tests
 ```
 
 The [four-slot operator paper](https://hypatiaa.github.io/FVLT/papers/isp-reply.html) walks through a finite example from Anthropic’s invariant-subspace construction. The [Fock kernel review](https://hypatiaa.github.io/FVLT/papers/fock-review.html) explains the Lean-verified degree-one projector and energy identity on the 720 shell.
