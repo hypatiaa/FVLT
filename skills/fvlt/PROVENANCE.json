@@ -31,14 +31,20 @@
     },
     {
       "path": "SKILL.md",
-      "role": "FVLT skill guidance for kernel v3.4.1 and the active one-particle Fock result (2026-12-02)",
+      "role": "FVLT skill guidance for kernel v3.4.1, one-particle conductor energy, and the ambient polynomial Virasoro commutator",
       "source": "authored in this bundle",
-      "sha256": "2cb7489288e9e82da9522451b453893e9a03195894737732098c8656cb569601",
-      "bytes": 33858,
+      "sha256": "315232de3b30b7f04fdf95e980226b6ef05c9b0e855682d5a1a89a20b2f4ddb1",
+      "bytes": 36208,
       "lean_evidence": {
         "repository": "https://github.com/hypatiaa/FVLT",
         "commit": "3fc75b84a5f333c575bb78907f08b34d5438dc25",
         "path": "Lean/projects/one-particle-fock/FockCheck.lean"
+      },
+      "polynomial_lean_evidence": {
+        "repository": "https://github.com/hypatiaa/FVLT",
+        "commit": "5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953",
+        "path": "Lean/projects/virasoro-polynomial/VirasoroPolynomial.lean",
+        "replay": "Lean/projects/virasoro-polynomial/REPLAY.txt"
       }
     },
     {

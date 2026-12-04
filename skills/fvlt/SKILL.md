@@ -1,13 +1,25 @@
 ---
 name: fvlt
-description: "Use FVLT (Ratioque Factorial Vernier Lattice Transform) for divisor lattices Div(N), Vernier harmonics, exact-conductor Fourier energy, Hasse/crystal Hilbert spaces, and factorial shells. Use it for the Lean-verified one-particle Fock interpretation of conductor energy on the 720 shell and for questions about the historical coprime Virasoro proposal. Robin Miller (2011–present). Kernel release of record v3.4.1."
+description: "Use FVLT (Ratioque Factorial Vernier Lattice Transform) for divisor lattices Div(N), Vernier harmonics, exact-conductor Fourier energy, Hasse/crystal Hilbert spaces, and factorial shells. Use it for the Lean-verified one-particle Fock interpretation of conductor energy on the 720 shell and for the charge-one Virasoro commutator on rational polynomial Fock states, shell readouts, and the historical coprime proposal. Robin Miller (2011–present). Kernel release of record v3.4.1."
 ---
 
 # FVLT skill: Ratioque v3.4.1 (LOCKED release of record, saphir 2026-11-04)
 
 **Release state.** The kernel is FVLT v3.4.1, LOCKED by saphir on 2026-11-04 ("v3.4.1, lock it"), SHA-256 `7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce`. It is a point release on the locked v3.4.0 (`legacy/v3.4.0/`, SHA-256 `0d6beee2…c1a2`, LOCKED by saphir 2026-11-03) and applies one correction adopted by saphir on 2026-11-04 ("I approve"): the §9.4 Ford-circles row. v3.4.0 was a minor release on the locked v3.3.1 (`legacy/v3.3.1/`, SHA-256 `e4953308…e0e0`, LOCKED by saphir 2026-10-30) and adds one declared native item, Rmk 9.7j.1, under the kernel item-addition policy v0.2 adopted by saphir on 2026-11-03. The 186 inherited native tags are byte-identical to v3.3.1. v3.3.1 was itself a point release on the locked v3.3.0 (`legacy/v3.3.0/`, SHA-256 `35ca26ee…b5ce`, LOCKED by saphir 2026-10-28) that applied one correction adopted by saphir on 2026-10-30 ("our kernel needs to comply with the lean. I am good with that"). The release lock covers the assembled kernel as a whole; it does not renew the item locks on the edited item-locked text listed below.
 
-Use the locked v3.4.1 text for native kernel items. For the December 2026 one-particle result, use the published Lean declarations and their replay linked below.
+Use the locked v3.4.1 text for native kernel items. For the December 2026 Fock results, use the published declarations and kernel replays below.
+
+## Active Lean result — ambient polynomial Virasoro commutator
+
+For any integer modes $m,n$ and any rational polynomial state $v$, cite `FVLT.VacuumOperators.polynomial_virasoro_bracket`. FVLT's stabilized ambient modes satisfy the charge-one relation
+
+$$
+[L_m,L_n]v=(m-n)L_{m+n}v+\mathbf 1_{m+n=0}\frac{m^3-m}{12}v.
+$$
+
+The mixed oscillator sums stabilize on each polynomial. Infinite superpositions in completed Hilbert Fock space require a separate common-domain theorem. Filtering the oscillator labels by coprimality before forming the modes is a different construction. For even moduli the filtered vacuum coefficients at modes 2 and 3 rule out one uniform central charge. [Ambient theorem](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/VirasoroPolynomial.lean#L15) · [Stabilization](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/PolynomialModes.lean#L64) · [Kernel replay](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/REPLAY.txt) · [Filtered vacuum obstruction](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-conductor-readout/VirasoroVacuumBridge.lean#L53)
+
+For a worked calculation, call `VirasoroReadout` (FVLT Fourier v0.14.0 or later) with `{"mode":"polynomial","m":1,"n":-1,"N":720,"state":[{"coefficient":1,"labels":[7]},{"coefficient":1,"labels":[3,4]}]}`. The bracket returns $14X_7+14X_3X_4$. Applying the degree-one shell readout last gives 14 in bin 7. If a projection is inserted between the two operators, use `compressed_polynomial_bracket` to account for both ordered paths through its complement. [Shell readout](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/VirasoroPolynomial.lean#L52) · [Compression](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/PolynomialCompression.lean) · [Tool guide](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/tools/fvlt-fourier/README.md#the-full-virasoro-commutator)
 
 ## Active Lean result — one-particle Fock energy
 
@@ -157,7 +169,7 @@ These come from the kernel front matter: "Register separation contract (v3.2.0)"
   - Recovery of $\mathrm{Div}(s)$ is restricted to the reference specialization $t_2 = 1$.
   - In v3.3.1 the hypothesis is $n_6 \ne 0$, and the sign of $n_6$ is the $y$-axis reflection (see "What v3.3.1 changes").
 - **Fock and Virasoro.**
-  - For current conductor-energy questions, use the active one-particle theorem above. For questions about what the locked kernel claimed, read the individual historical statements in II.21–II.22 and quote their original standing.
+  - For commutators on polynomial states, use the ambient Virasoro theorem above. For conductor energy, use the one-particle theorem. For questions about what the locked kernel claimed, read the individual historical statements in II.21–II.22 and quote their original standing.
   - Mode counts: $\varphi(720)=192$ (paired 96), $\varphi(1001)=720$ (paired 360), $\varphi(720720)=138240$ (paired 69120).
 - **Roots-of-unity register discipline (v3.1.18).**
   - Phases are roots of unity first. Degrees and decimals are display annotations.
