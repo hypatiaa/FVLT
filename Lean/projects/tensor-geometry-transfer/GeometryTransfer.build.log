@@ -1,0 +1,9 @@
+'FVLT.GeometryTransfer.exponentBox_add' depends on axioms: [propext, Quot.sound]
+'FVLT.GeometryTransfer.divisorExponentBox_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GeometryTransfer.axisWidthSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GeometryTransfer.divisorAxisWidthSum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GeometryTransfer.abs_signedPrefix_sub_le_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GeometryTransfer.abs_signedPrefix_le_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.GeometryTransfer.exists_signedPrefix_sub_eq_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
