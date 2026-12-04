@@ -34,6 +34,8 @@ The tool accepts $m,n$ from −32 to 32, up to 16 input terms, and up to
 12 labels per term (each from 0 to 1,000,000). Each displayed polynomial
 can contain at most 512 nonzero terms. Oversized traces return an error.
 
+For infinite superpositions, check the energy moments before applying a mode or a product. The [Virasoro readout skill](skills/fvlt-virasoro-readout/SKILL.md) gives the domain criteria, a normalized infinite-state example, and the scope of the Nucleus Lean replay.
+
 ## Virasoro vacuum and conductor readouts
 
 Run `python -B cli.py virasoro_readout` or call `VirasoroReadout`. The default
