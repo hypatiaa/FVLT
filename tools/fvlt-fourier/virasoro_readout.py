@@ -4,20 +4,22 @@ from math import gcd
 
 from parity_ladder import ladder_readout
 from raised_ladder import raised_readout
+from directed_ladder import directed_readout
 from transfer import invalid
 from virasoro_polynomial import MODE_LIMIT, STATE_SCHEMA, polynomial_commutator
 
 
 PROPERTIES = {
-    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial", "parity_ladder", "raised_ladder"], "default": "vacuum"},
+    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial", "parity_ladder", "raised_ladder", "directed_ladder"], "default": "vacuum"},
     "N": {"type": "integer", "minimum": 1, "maximum": 10**9, "default": 720},
     "cutoff": {"type": "integer", "minimum": 0, "maximum": 10**6,
-               "description": "Exclusive oscillator bound in vacuum/first_modes; inclusive top energy 1..128 in parity_ladder or 3..128 in raised_ladder."},
+               "description": "Exclusive oscillator bound in vacuum/first_modes; inclusive top energy 1..128 in parity_ladder or 3..128 in raised_ladder, 6..128 in directed_ladder."},
     "m": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": 512,
           "description": "Vacuum index 0..512 (default 8), or signed polynomial index -32..32 (default 1)."},
     "n": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": MODE_LIMIT,
           "description": "Second polynomial mode index, default -1."},
     "state": STATE_SCHEMA,
+    "shortcut": {"type": ["integer","string"], "description": "Directed two-step coefficient, default 1."},
     "raising": {"type": ["string","integer"], "description": "raised_ladder adjoint coefficient in (0,1], default 1."},
     "even": {"type": ["string","integer"], "description": "Ladder coupling on even input energies; default 1/4."},
     "odd": {"type": ["string","integer"], "description": "Ladder coupling on odd input energies; default 1/8."},
@@ -74,8 +76,14 @@ def first_modes(N, cutoff, k):
             "compression_rhs": projected - up["through_complement"] + down["through_complement"]}
 
 
-def virasoro_readout(mode="vacuum", N=720, cutoff=None, m=None, label=None, n=None, state=None, even=None, odd=None, raising=None):
+def virasoro_readout(mode="vacuum", N=720, cutoff=None, m=None, label=None, n=None, state=None, even=None, odd=None, raising=None, shortcut=None):
     check_bound("N", N)
+    if mode == "directed_ladder":
+        if any(x is not None for x in (label, even, odd, raising, m, n, state)):
+            invalid("directed_ladder compares fixed reciprocal first modes; use cutoff and shortcut")
+        return directed_readout(21 if cutoff is None else cutoff, 1 if shortcut is None else shortcut)
+    if shortcut is not None:
+        invalid("shortcut belongs to directed_ladder")
     if mode == "raised_ladder":
         if any(x is not None for x in (m,n,state,label)):
             invalid("raised_ladder uses cutoff, even, odd, and raising")

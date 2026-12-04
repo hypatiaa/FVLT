@@ -13,6 +13,8 @@ Use `VirasoroReadout` with `{"mode":"parity_ladder","cutoff":6,"label":6,"even":
 
 For an upward move, use `{"mode":"raised_ladder","cutoff":21,"raising":1}`. The tool compresses the lowering move and its weighted adjoint at the same cutoff. Compare the positive cubic 2-to-3 pairing with the all-pairs Reach margin. At odd cutoffs inspect the returned left eigenfunctional, its exact residual, and its normalized mass in the last slot. For Split, report the target and its forward/reverse error floor at the chosen raising strength.
 
+For a one-way two-step move use `{"mode":"directed_ladder","cutoff":21,"shortcut":1}`. Read both placements. Compare the old odd-row residual and energy-2 cyclicity separately from all-pairs Reach. Quote the first-target upper bound, far-target lower bound, and bulk squared-error floor with their placement and strength.
+
 ## Choosing the domain for an infinite state
 
 Use the complexified ambient Fock space with its oscillator norm. The variable $X_0$ is a spectator. Write $v_E$ for the component at energy $E$. Membership in $D_k$ means $\sum_{E\ge0}(1+E)^{2k}\|v_E\|^2<\infty$. Ask which operation the state must support.

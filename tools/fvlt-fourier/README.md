@@ -40,6 +40,8 @@ For energy-dependent one-particle moves, use `VirasoroReadout` with `{"mode":"pa
 
 Use `{"mode":"raised_ladder","cutoff":21,"raising":1}` to add the weighted adjoint, test the 2-to-3 pairing, inspect an exact odd-cutoff witness, and bound Split error across consecutive slots. [Raised ladder and Lean verification](RAISED_LADDER.md)
 
+Use `{"mode":"directed_ladder","cutoff":21,"shortcut":1}` to compare a one-way two-step move in the first triple with the same move repeated at every energy. The readout tests the old odd row, cyclicity from energy 2, and endpoint Split bounds. [Directed ladder results and Lean scope](DIRECTED_LADDER.md)
+
 ## Virasoro vacuum and conductor readouts
 
 Run `python -B cli.py virasoro_readout` or call `VirasoroReadout`. The default
