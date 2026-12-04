@@ -470,13 +470,34 @@ const fockEvidence = {
   "DEF-13.2-NORMALIZED-OPERATORS": [["mode_one_normalization",51,"The proposed normalization vanishes at mode one."]],
   "DEF-13.5-COPRIME-FOCK-SPACE": [["conductor_number_intertwines",195,"The later one-particle model on 720 Fourier bins."]]
 };
+// Companion proofs attached to historical nodes, outside the kernel dependency graph.
+const polynomialSource = "https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/";
+const ambientProof = {name:"polynomial_virasoro_bracket",url:polynomialSource+"VirasoroPolynomial.lean#L15",scope:"Lean verified the ambient charge-one commutator for every integer mode pair and rational polynomial state."};
+const readoutProof = {name:"readout_polynomial_bracket",url:polynomialSource+"VirasoroPolynomial.lean#L52",scope:"Applying the degree-one conductor-720 readout after both operators."};
+const compressionProof = {name:"compressed_polynomial_bracket",url:polynomialSource+"PolynomialCompression.lean#L8",scope:"An intermediate projection adds two signed paths through the complementary sector."};
+const filterProof = {name:"no_uniform_coprime_vacuum_commutator_charge",url:"https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-conductor-readout/VirasoroVacuumBridge.lean#L53",scope:"For even moduli the coprime-filtered modes have incompatible mode-2 and mode-3 vacuum charges."};
+const polynomialEvidence = {
+  "THM-13.3-CCR":[ambientProof,readoutProof],
+  "DEF-13.2-NORMALIZED-OPERATORS":[ambientProof,filterProof],
+  "DEF-13.5-COPRIME-FOCK-SPACE":[readoutProof,filterProof],
+  "DEF-13.14-PINCH-PROJECTION":[compressionProof,readoutProof],
+  "COR-12.3-COPRIME-VIRASORO-QUOTIENT-ABELIAN":[filterProof,ambientProof]
+};
+for (const [id,links] of Object.entries(polynomialEvidence)) {
+  const node=nodes.get(id);
+  node.leanLinks=[...links,...(node.leanLinks||[])];
+}
 function inspector(edges){
   const n=nodes.get(selected);$("current").textContent=n.title;
   const later = fockEvidence[n.id] || [];
-  showLeanSources([...later.map(([name,line,scope]) => ({name,url:fockProof+line,scope})), ...(n.leanLinks||[])]);
+  showLeanSources([...(n.leanLinks||[]), ...later.map(([name,line,scope]) => ({name,url:fockProof+line,scope}))]);
   if(later.length){
     const a=make("a","","Current one-particle theorem and its scope ↗");
     a.href="../#one-particle-fock";$("lean-sources").prepend(a);
+  }
+  if(polynomialEvidence[n.id]){
+    const a=make("a","","Verified companion result · polynomial Virasoro commutator ↗");
+    a.href="../#polynomial-virasoro";$("lean-sources").prepend(a);
   }
   $("meta").textContent=[n.kind,n.register,n.status,n.line?"L"+n.line:""].filter(Boolean).join(" · ");
   $("back").disabled=!trail.length;$("back").style.opacity=trail.length?1:.45;
