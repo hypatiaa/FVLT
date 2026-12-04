@@ -10,15 +10,14 @@ open scoped ENNReal
 namespace LiuFirstArrow
 
 /-- Words of length `n` over the alphabet of local moves. -/
-def MoveWord (A : Type*) : ℕ → Type _
-  | 0 => PUnit
-  | n + 1 => A × MoveWord A n
+def MoveWord (A : Type*) (n : ℕ) : Type _ :=
+  Nat.rec PUnit (fun _ tail => A × tail) n
 
 /-- Multiply the step weights along a word. -/
-noncomputable def wordWeight {A : Type*} (w : A → ℝ≥0∞) :
-    (n : ℕ) → MoveWord A n → ℝ≥0∞
-  | 0, _ => 1
-  | n + 1, p => w p.1 * wordWeight w n p.2
+noncomputable def wordWeight {A : Type*} (w : A → ℝ≥0∞) (n : ℕ) :
+    MoveWord A n → ℝ≥0∞ :=
+  Nat.rec (motive := fun k => MoveWord A k → ℝ≥0∞)
+    (fun _ => 1) (fun _ tail p => w p.1 * tail p.2) n
 
 theorem tsum_wordWeight {A : Type*} (w : A → ℝ≥0∞) (n : ℕ) :
     (∑' p : MoveWord A n, wordWeight w n p) = (∑' a, w a) ^ n := by
