@@ -1,8 +1,40 @@
-# FVLT Fourier MCP tools · v0.12.1
+# FVLT Fourier MCP tools · v0.13.0
 
-Twenty-four read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-five read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Virasoro vacuum and conductor readouts
+
+Run `python -B cli.py virasoro_readout` or call `VirasoroReadout`. The default
+vacuum example uses shell 720 and mode 8. The ordered pairs (1,7) and (7,1)
+survive because both labels are coprime to 720. Each contributes 7 before the
+factor of one half. The filtered constant coefficient is 7 and the ambient
+coefficient is 42. The mixed-term cutoff can be changed without changing either
+vacuum value. For every even shell the filtered mode-2 coefficient is 1/2 and
+the mode-3 coefficient is zero. A single central charge cannot fit both to
+the ambient cubic. The general ambient coefficient is (m³ − m)/12.
+
+Call `VirasoroReadout` with `{"mode":"first_modes","N":720,"label":7,"cutoff":8}`.
+On a single input oscillator, the ambient first modes go up to label 8 or down
+to label 6. Returning through 8 gives 56, and returning through 6 gives 42.
+Reading the bracket at the end gives coefficient 14 in bin 7. Applying the
+coprime mask between operators erases both paths and gives zero. Each path
+reports its contribution through the complement. Subtract the upward-path
+contribution from the projected bracket and add the downward-path contribution
+to recover the compressed bracket. These numbers are polynomial coefficients.
+
+Labels are positive oscillator indices. First-mode edges connect i and i+1
+when 0 < i < cutoff. The two steps use those labels throughout, and the final
+label gives a display bin modulo N. The shell-720 construction is
+the reference for this readout. The tool also computes the same finite rule
+at other supplied moduli. The infinite all-state commutator remains open.
+
+The Lean declarations for the vacuum values are `ambient_vacuum_commutator`
+and `coprime_vacuum_commutator` in `VirasoroVacuumBridge.lean`. The bin-7
+example holds for every cutoff greater than 7 by `seven_leaves_and_returns`
+in `ReadoutExamples.lean`. The projection formula is `compression_bracket`
+in `ConductorReadout.lean`. [Pinned Lean sources and replay receipt](https://github.com/hypatiaa/FVLT/tree/ea8e345b7de62d1e1246776997483ddc0548780c/Lean/projects/virasoro-conductor-readout)
 
 ## The rosette and the next step
 
@@ -182,6 +214,7 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 | `MertensPen` | Where does the pen land after adding the Möbius signs up to my cutoff? |
 | `GaussPen` | Where does the weighted sum of roots of unity land at my chosen frequency? |
 | `RosettePickerAutomaton` | How often does each choice occur during one cycle of the picker? |
+| `VirasoroReadout` | Which oscillator pairs survive, and which paths return through the complement? |
 | `AtomCoxeterWalk` | When a drawing returns to a vertex, has the underlying walk also returned? |
 | `CurvatureSpherePen` | How does the same sequence of turns behave on a sphere, a flat tiling, or a hyperbolic tiling? |
 
