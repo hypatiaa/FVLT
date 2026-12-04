@@ -1,10 +1,12 @@
-# FVLT Fourier MCP tools · v0.14.0
+# FVLT Fourier MCP tools · v0.15.0
 
-Twenty-five read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-six read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
 
 ## The full Virasoro commutator
+
+Call `VirasoroReadout` with `{"mode":"hilbert_example","cutoff":7}` for the normalized geometric one-particle state. It returns exact squared norms for the omitted input and bracket output, the multipliers on the retained energies, and the domain used for the infinite state. The polynomial and ladder modes take their own independent inputs.
 
 Call `VirasoroReadout` with the request below. From the command line, run
 `python -B cli.py virasoro_readout --json '{"mode":"polynomial"}'` to start with bin 7.
@@ -233,6 +235,8 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 
 | MCP tool | A question to start with |
 |---|---|
+| `VirasoroReadout` | What does the commutator return on my polynomial, on the worked infinite state, or on a finite ladder? |
+| `RandomPick` | Draw a uniform integer with `{"mode":"int","low":1,"high":100,"rosette":true}`, or sample distinct positions using `{"mode":"sample","items":["a","b","c"],"k":2}`. Also accepts dice, coins, choices, and shuffles. |
 | `ScaleBudgetProbe` | Can one shared parameter assignment satisfy the selected Liu bounds, and which comparison rules it out? |
 | `OperatorSymmetry` | How do shift, chirality, scale, unit multiplication, and spectral tilt change the full conductor and its Ramanujan line? |
 | `PadicCartanCosetProbe` | Which local isometries preserve a residue flag, how much weight hits a conjugacy test, and how does a Cartan diagonal change divisibility? |

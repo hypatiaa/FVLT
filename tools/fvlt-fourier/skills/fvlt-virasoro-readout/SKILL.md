@@ -29,6 +29,8 @@ The written proof identifies $T_m^*=T_{-m}$ with equality of adjoint domains. Sq
 
 ## Worked infinite state
 
+Call `VirasoroReadout` with `{"mode":"hilbert_example","cutoff":7}` for the exact input and bracket tail energies of the state below.
+
 Set $u_E=X_E/\sqrt E$ for $E\ge1$. These are orthonormal, and $T_0u_E=Eu_E$. For $\psi=\sqrt3\sum_{E\ge1}2^{-E}u_E$, the squared norm is $3\sum_{E\ge1}4^{-E}=1$. Every weighted moment is finite because exponential decay dominates each fixed power of $E$. Thus $\psi\in D_\infty$, and
 
 $$[T_2,T_{-2}]\psi=4T_0\psi+\tfrac12\psi.$$

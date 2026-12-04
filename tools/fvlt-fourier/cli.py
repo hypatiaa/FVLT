@@ -19,6 +19,7 @@ from typing import Any, Callable, Dict
 import engine
 import pens
 from mcp_server import SERVER_VERSION, TOOLS, TOOL_HANDLERS, load_json, validate_arguments
+from random_pick import random_pick
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
@@ -32,6 +33,7 @@ from prop5_2_tuple_inspector import prop5_2_tuple_inspector
 from garcia_torus import garcia_phase_torus
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "random_pick": random_pick,
     "virasoro_readout": virasoro_readout,
     "index_calculus": index_calculus,
     "prop5_2_tuple_inspector": prop5_2_tuple_inspector,

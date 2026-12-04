@@ -1,6 +1,6 @@
 """FVLT Fourier stdio MCP server using Python and NumPy (JSON-RPC 2.0).
 
-Exposes 25 read-only computational tools mirroring the FVLT / Fourier /
+Exposes read-only computational tools mirroring the FVLT / Fourier /
 Pen / Horocycle / Curvature / Crystal / Oracle viewers for all agent seats
 (Antigravity, Claude Code, Codex, and any standard MCP client).
 
@@ -16,6 +16,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import engine
 import pens
+from random_pick import PROPERTIES as RANDOM_PROPERTIES, random_pick
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
 from dual_fock import dual_fock_crt
@@ -31,7 +32,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.14.0"
+SERVER_VERSION = "0.15.0"
 
 
 def _tool_spec(
@@ -39,6 +40,8 @@ def _tool_spec(
     description: str,
     properties: Dict[str, Any],
     required: Tuple[str, ...] = (),
+    *,
+    idempotent: bool = True,
     **schema_constraints: Any,
 ) -> Dict[str, Any]:
     return {
@@ -53,7 +56,7 @@ def _tool_spec(
         },
         "annotations": {
             "readOnlyHint": True,
-            "idempotentHint": True,
+            "idempotentHint": idempotent,
             "destructiveHint": False,
             "openWorldHint": False,
         },
@@ -65,10 +68,11 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec("RandomPick", "Draw uniform OS-backed integers, dice, coins, choices, samples, or shuffles. Integer draws can include FVLT rosette contact rings.", RANDOM_PROPERTIES, idempotent=False),
     _tool_spec(
         "VirasoroReadout",
         "Compute both orders of the full ambient Virasoro commutator on rational polynomial states, "
-        "compare the exact Lean formula, inspect vacuum and first-mode paths, or test parity, raised, and directed two-step ladders against Reach and Split.",
+        "evaluate the geometric Hilbert-state example with exact tails, compare the polynomial Lean formula, inspect vacuum and first-mode paths, or test parity, raised, and directed two-step ladders against Reach and Split.",
         VIRASORO_PROPERTIES,
     ),
     _tool_spec(
@@ -406,6 +410,7 @@ TOOLS: List[Dict[str, Any]] = [
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "RandomPick": random_pick,
     "VirasoroReadout": virasoro_readout,
     "DualFockCRT": dual_fock_crt,
     "GramPairing": gram_pairing,
@@ -509,7 +514,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    "Read-only computational workbench (25 tools) for Virasoro vacuum and conductor readouts, finite index calculus, Clifford and Hopf fibres, Prop 5.2 tuples, García phase tori, arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    f"Read-only computational workbench ({len(TOOLS)} tools) for OS-backed random draws, Virasoro commutators, Hilbert examples and conductor readouts, finite index calculus, Clifford and Hopf fibres, Prop 5.2 tuples, García phase tori, arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "
@@ -547,7 +552,7 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
-                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout") and self.protocol_version and self.protocol_version >= "2025-06-18":
+                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout", "RandomPick") and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {

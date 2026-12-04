@@ -10,10 +10,10 @@ from virasoro_polynomial import MODE_LIMIT, STATE_SCHEMA, polynomial_commutator
 
 
 PROPERTIES = {
-    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial", "parity_ladder", "raised_ladder", "directed_ladder"], "default": "vacuum"},
+    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial", "parity_ladder", "raised_ladder", "directed_ladder", "hilbert_example"], "default": "vacuum"},
     "N": {"type": "integer", "minimum": 1, "maximum": 10**9, "default": 720},
     "cutoff": {"type": "integer", "minimum": 0, "maximum": 10**6,
-               "description": "Exclusive oscillator bound in vacuum/first_modes; inclusive top energy 1..128 in parity_ladder or 3..128 in raised_ladder, 6..128 in directed_ladder."},
+               "description": "Exclusive oscillator bound in vacuum/first_modes; inclusive top energy 1..128 in parity_ladder or 3..128 in raised_ladder, 6..128 in directed_ladder, 0..128 in hilbert_example."},
     "m": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": 512,
           "description": "Vacuum index 0..512 (default 8), or signed polynomial index -32..32 (default 1)."},
     "n": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": MODE_LIMIT,
@@ -78,6 +78,22 @@ def first_modes(N, cutoff, k):
 
 def virasoro_readout(mode="vacuum", N=720, cutoff=None, m=None, label=None, n=None, state=None, even=None, odd=None, raising=None, shortcut=None):
     check_bound("N", N)
+    if mode == "hilbert_example":
+        if any(x is not None for x in (m, n, label, state, even, odd, raising, shortcut)):
+            invalid("hilbert_example uses cutoff and the fixed geometric state and modes 2,-2")
+        k = 7 if cutoff is None else cutoff
+        if type(k) is not int or not 0 <= k <= 128:
+            invalid("hilbert_example cutoff must be an inclusive energy from 0 to 128")
+        # Conditional on E>K, E-K has geometric law with mean 4/3 and variance 4/9.
+        tail = Fraction(1, 4**k)
+        mean_multiplier = 4*k + Fraction(1, 2) + Fraction(16, 3)
+        return {"mode": mode, "cutoff": k, "state": "sqrt(3) sum_{E>=1} 2^(-E) u_E",
+                "domain": "D_infinity by exponential decay", "modes": [2, -2],
+                "bracket": "4 T_0 + I/2", "basis": "u_E = X_E/sqrt(E)",
+                "multipliers_on_prefix": [str(4*e + Fraction(1, 2)) for e in range(1, k+1)],
+                "input_tail_norm_squared": str(tail),
+                "output_tail_norm_squared": str(tail * (mean_multiplier**2 + Fraction(64, 9))),
+                "scope": "Exact tails for this state. The concrete infinite-mode assembly uses the written proof; Lean verifies the abstract transfer under its block hypotheses."}
     if mode == "directed_ladder":
         if any(x is not None for x in (label, even, odd, raising, m, n, state)):
             invalid("directed_ladder compares fixed reciprocal first modes; use cutoff and shortcut")
