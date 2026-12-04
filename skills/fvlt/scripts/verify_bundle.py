@@ -1,4 +1,4 @@
-"""Verify this FVLT v3.4.1 (LOCKED) skill bundle from its own directory (standard library only).
+"""Verify this FVLT v3.5.0 (LOCKED) skill bundle from its own directory (standard library only).
 
   python scripts/verify_bundle.py            # from the bundle root (the folder holding SKILL.md)
 
@@ -15,6 +15,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 PINS = {
+    "kernel_v3_5_0.md": "331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1",
+    "kernel_current.md": "331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1",
     "kernel_v3_4_1.md": "7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce",
     "legacy/v3.4.0/kernel_v3_4_0.md": "0d6beee233602502576c1d0eedfe5a586e66f1b4e4b8a1858c39189d872ec1a2",
     "legacy/v3.4.0/SKILL_v3_4_0.md": "69b3bf048ca32f8cd1ef41094597b342284fe8bc3fc56634cd3ff89f9ed52164",
@@ -91,7 +93,9 @@ def main(root=Path(__file__).resolve().parents[1]):
     for rel, h in PINS.items():
         if listed.get(rel) != h:
             problems.append(f"{rel} does not carry its pinned hash {h[:12]}...")
-    kernel = (root / "kernel_v3_4_1.md").read_text(encoding="utf-8")
+    if prov.get("version") != "v3.5.0" or prov.get("kernel_of_record", {}).get("sha256") != PINS["kernel_v3_5_0.md"]:
+        problems.append("v3.5.0 release provenance does not identify the locked kernel")
+    kernel = (root / "kernel_v3_5_0.md").read_text(encoding="utf-8")
     n = len(re.findall(r"<!-- id: ", kernel))
     if n != NATIVE_IDS:
         problems.append(f"kernel has {n} native-id tags, expected {NATIVE_IDS}")
@@ -103,7 +107,7 @@ def main(root=Path(__file__).resolve().parents[1]):
     for p in problems:
         print(f"FAIL: {p}")
     if not problems:
-        print(f"PASS: {len(listed)} manifest entries verified; pinned v3.4.1 kernel, v3.2.6 bibliography and v3.4.0/v3.3.1/v3.3.0/v3.2.7/v3.2.6/v3.2.5 legacy files intact; "
+        print(f"PASS: {len(listed)} manifest entries verified; pinned v3.5.0 kernel and current-file alias, v3.4.1 predecessor, v3.2.6 bibliography and v3.4.0/v3.3.1/v3.3.0/v3.2.7/v3.2.6/v3.2.5 legacy files intact; "
               f"{n} native-id tags; every bundle path named in SKILL.md exists; current-work advisory boundaries intact")
     return 1 if problems else 0
 

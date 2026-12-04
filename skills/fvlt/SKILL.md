@@ -1,13 +1,15 @@
 ---
 name: fvlt
-description: "Use FVLT (Ratioque Factorial Vernier Lattice Transform) for divisor lattices Div(N), Vernier harmonics, exact-conductor Fourier energy, Hasse/crystal Hilbert spaces, and factorial shells. Use it for the Lean-verified one-particle Fock interpretation of conductor energy on the 720 shell and for the charge-one Virasoro commutator on rational polynomial Fock states, shell readouts, and the historical coprime proposal. Robin Miller (2011–present). Kernel release of record v3.4.1."
+description: "Use FVLT (Ratioque Factorial Vernier Lattice Transform) for divisor lattices Div(N), Vernier harmonics, exact-conductor Fourier energy, Hasse/crystal Hilbert spaces, and factorial shells. Use it for the Lean-verified one-particle Fock interpretation of conductor energy on the 720 shell and for the charge-one Virasoro commutator on rational polynomial Fock states, shell readouts, and the historical coprime proposal. Robin Miller (2011–present). Locked kernel of record v3.5.0 (2026-12-03)."
 ---
 
-# FVLT skill: Ratioque v3.4.1 (LOCKED release of record, saphir 2026-11-04)
+# FVLT skill | Ratioque v3.5.0, locked 3 December 2026
 
-**Release state.** The kernel is FVLT v3.4.1, LOCKED by saphir on 2026-11-04 ("v3.4.1, lock it"), SHA-256 `7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce`. It is a point release on the locked v3.4.0 (`legacy/v3.4.0/`, SHA-256 `0d6beee2…c1a2`, LOCKED by saphir 2026-11-03) and applies one correction adopted by saphir on 2026-11-04 ("I approve"): the §9.4 Ford-circles row. v3.4.0 was a minor release on the locked v3.3.1 (`legacy/v3.3.1/`, SHA-256 `e4953308…e0e0`, LOCKED by saphir 2026-10-30) and adds one declared native item, Rmk 9.7j.1, under the kernel item-addition policy v0.2 adopted by saphir on 2026-11-03. The 186 inherited native tags are byte-identical to v3.3.1. v3.3.1 was itself a point release on the locked v3.3.0 (`legacy/v3.3.0/`, SHA-256 `35ca26ee…b5ce`, LOCKED by saphir 2026-10-28) that applied one correction adopted by saphir on 2026-10-30 ("our kernel needs to comply with the lean. I am good with that"). The release lock covers the assembled kernel as a whole; it does not renew the item locks on the edited item-locked text listed below.
+**Release state.** Robin Miller locked [FVLT v3.5.0](kernel_v3_5_0.md) on 3 December 2026, SHA-256 `331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1`. Use it as the current theory authority. [Lock record](records/KERNEL_LOCK_20261203.md)
 
-Use the locked v3.4.1 text for native kernel items. For the December 2026 Fock results, use the published declarations and kernel replays below.
+**Predecessor.** FVLT v3.4.1 was LOCKED by saphir on 2026-11-04 ("v3.4.1, lock it"), SHA-256 `7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce`. It is a point release on the locked v3.4.0 (`legacy/v3.4.0/`, SHA-256 `0d6beee2…c1a2`, LOCKED by saphir 2026-11-03) and applies one correction adopted by saphir on 2026-11-04 ("I approve"): the §9.4 Ford-circles row. v3.4.0 was a minor release on the locked v3.3.1 (`legacy/v3.3.1/`, SHA-256 `e4953308…e0e0`, LOCKED by saphir 2026-10-30) and adds one declared native item, Rmk 9.7j.1, under the kernel item-addition policy v0.2 adopted by saphir on 2026-11-03. The 186 inherited native tags are byte-identical to v3.3.1. v3.3.1 was itself a point release on the locked v3.3.0 (`legacy/v3.3.0/`, SHA-256 `35ca26ee…b5ce`, LOCKED by saphir 2026-10-28) that applied one correction adopted by saphir on 2026-10-30 ("our kernel needs to comply with the lean. I am good with that"). The release lock covers the assembled kernel as a whole; it does not renew the item locks on the edited item-locked text listed below.
+
+Read [the v3.5.0 kernel theory text](kernel_v3_5_0.md) for Parts II.21–II.22, including the December Virasoro, one-particle, and dual CRT results. Use the locked v3.4.1 text for historical native item standing. For the December 2026 Fock results, use the published declarations and kernel replays below.
 
 ## Active Lean result — ambient polynomial Virasoro commutator
 
@@ -42,7 +44,8 @@ v3.4.1 applies 6 replacements to v3.4.0 (`CORRECTIONS_v3_4_1.json`): the Ford-ro
 
 | File | Role |
 |---|---|
-| `kernel_v3_4_1.md` | **Authority.** The locked v3.4.1 kernel (SHA-256 `7d46a830…57ce`), with its 187 native-id tags and per-item status lines. |
+| `kernel_v3_5_0.md` | **Authority.** Locked kernel of record. The current-file alias `kernel_current.md` has the same bytes. |
+| `kernel_v3_4_1.md` | **Predecessor.** The locked v3.4.1 kernel (SHA-256 `7d46a830…57ce`), with its 187 native-id tags and per-item status lines. |
 | `CORRECTIONS_v3_4_1.json` | Release metadata. The 6 replacements declared against the pinned v3.4.0 bytes (status `LOCKED_RELEASE_v3.4.1`). It is an index, not mathematical authority. |
 | `records/v3.4.1/` | The v3.4.1 lock record (`records/v3.4.1/RELEASE_LOCK.md`), the release candidate record, the script-derived item-lock list (no replacement in any lock span), the plan README, and the FF-3 Ford-row correction record (`records/v3.4.1/FF3_FORD_README.md`, `records/v3.4.1/FF3_FORD_CHANGES.json`, the exact replacement file) with its exact check script `records/v3.4.1/check_ff3_row.py` and output. |
 | `legacy/v3.4.0/` | The superseded v3.4.0 kernel, its `legacy/v3.4.0/CORRECTIONS_v3_4_0.json` (the 8 replacements against v3.3.1), and the v3.4.0 skill instructions, provenance and manifest (`legacy/v3.4.0/SKILL_v3_4_0.md`, renamed so no loader takes it for a second skill). **For historical reproduction only**, except that `legacy/v3.4.0/CORRECTIONS_v3_4_0.json` remains the index for why a v3.4.0-era line changed. |
@@ -247,6 +250,8 @@ This is dated navigation metadata with no mathematical authority. It was built a
 Run `python scripts/verify_bundle.py` from this folder. `PROVENANCE.json` names the source commit and path of every copied file, and the copies are byte-identical to the repository at that commit.
 
 ## Version history
+
+- **v3.5.0 (2026-12-03)** incorporates the Lean-verified ambient polynomial Virasoro action, conductor readout, filtered vacuum obstruction, and dual-shell CRT results in Parts II.21 and II.22. Robin Miller locked the edition.
 
 - **v3.4.1** (LOCKED by saphir 2026-11-04, "v3.4.1, lock it", `7d46a830…`; label assigned by saphir 2026-11-04). Point release on v3.4.0: the §9.4 Ford-circles row narrowed to the Lean-verified FF-3 lifted-data map (short row plus untagged note), adopted by saphir 2026-11-04. The record is in `records/v3.4.1/`; the v3.4.0 kernel, corrections and skill instructions are in `legacy/v3.4.0/`.
 - **v3.4.0** (LOCKED by saphir 2026-11-03, "v3.4.0, lock it", `0d6beee2…`; label assigned by saphir 2026-11-03). Minor release on v3.3.1: the declared native item addition Rmk 9.7j.1 (symmetric chain decomposition of $\mathrm{Div}(N)$ by the diagonal $\mathfrak{sl}_2$ crystal bracket rule), under item-addition policy v0.2, with its bookkeeping; 187 native tags. Open limitation F-3 is carried. The record is in `records/v3.4.0/`; its kernel, corrections and skill instructions are in `legacy/v3.4.0/`, and the v3.3.1 kernel, corrections and skill instructions are in `legacy/v3.3.1/`.

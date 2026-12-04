@@ -1,10 +1,10 @@
 {
   "kind": "fvlt-skill-bundle-provenance",
-  "version": "v3.4.1",
-  "release_status": "LOCKED by saphir 2026-11-04 (\"v3.4.1, lock it\") on kernel 7d46a830eb144cd3ad61e5f2842629e35432a68e56a2351aabe54ab698e157ce",
+  "version": "v3.5.0",
+  "release_status": "LOCKED v3.5.0 by Robin Miller on 2026-12-03",
   "source_commit": "e19caac",
   "source_branch": "main at e19caac7a3c40b6b4d2089d26b8b30cc0ce7b75b (merge of PR #77; PR #76 merged before it)",
-  "predecessor_bundle": "v3.4.0 (installed; moved to legacy/v3.4.0/ unchanged)",
+  "predecessor_bundle": "v3.4.1 (locked 2026-11-04)",
   "bibliography_note": "bibliography_v3_2_6.md is carried over unchanged from the v3.2.6 bundle as the current bibliography; it was not revised for v3.3.0, v3.3.1, v3.4.0 or v3.4.1. The three works cited by Rmk 9.7j.1 are named only in the kernel's VII.9 note, and their bibliographic details are not checked against the papers (open limitation F-3, docs/releases/v3.4.0/RELEASE_LOCK.md). The repository bibliography (kernel/next/bibliography.md) is the same bytes and is out of scope for this release.",
   "references_note": "references/ was built against the v3.2.6 kernel and is carried over unrefreshed.",
   "note": "Copied files are byte-identical to the named path at source_commit. A hash match establishes integrity, not mathematical correctness.",
@@ -31,10 +31,10 @@
     },
     {
       "path": "SKILL.md",
-      "role": "FVLT skill guidance for kernel v3.4.1, one-particle conductor energy, and the ambient polynomial Virasoro commutator",
+      "role": "Skill guidance for the locked December kernel and its v3.4.1 predecessor",
       "source": "authored in this bundle",
-      "sha256": "315232de3b30b7f04fdf95e980226b6ef05c9b0e855682d5a1a89a20b2f4ddb1",
-      "bytes": 36208,
+      "sha256": "2e90f5cf6128ed939ca203a997169dcc6b5724f0144b24983043b073a8247f8d",
+      "bytes": 36960,
       "lean_evidence": {
         "repository": "https://github.com/hypatiaa/FVLT",
         "commit": "3fc75b84a5f333c575bb78907f08b34d5438dc25",
@@ -662,10 +662,38 @@
     },
     {
       "path": "scripts/verify_bundle.py",
-      "role": "standalone bundle verifier (stdlib only), adapted from v3.4.0 for v3.4.1",
-      "source": "authored in this bundle",
-      "sha256": "369ac6e3cc8d1e6d4720d484caa65743e8de9db9f3a7064ee0f1352089e796a7",
-      "bytes": 7221
+      "role": "Verifies the v3.5.0 release pins, alias, provenance and inherited bundle",
+      "source": "Updated in the v3.5.0 bundle",
+      "sha256": "6d19263e9a6b402f81a3e40e606c12a7ea57d5010667d11a2cf6f9e47318ef63",
+      "bytes": 7656
+    },
+    {
+      "path": "kernel_current.md",
+      "role": "Byte-identical alias for the v3.5.0 locked kernel",
+      "source": "kernel_v3_4_1.md plus the pinned December Lean results",
+      "bytes": 611396,
+      "sha256": "331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1"
+    },
+    {
+      "path": "records/KERNEL_LOCK_20261203.md",
+      "role": "Robin Miller's v3.5.0 release lock",
+      "source": "Robin Miller's explicit lock decision, 3 December 2026",
+      "sha256": "058416093c08774c6e83fe4dcd5726d0f814595be74c722a015fe0e77d4625ed",
+      "bytes": 1275
+    },
+    {
+      "path": "kernel_v3_5_0.md",
+      "role": "Locked kernel of record v3.5.0",
+      "source": "December theory revision of v3.4.1",
+      "sha256": "331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1",
+      "bytes": 611396
     }
-  ]
+  ],
+  "kernel_of_record": {
+    "path": "kernel_v3_5_0.md",
+    "sha256": "331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1",
+    "lock_record": "records/KERNEL_LOCK_20261203.md",
+    "predecessor": "v3.4.1",
+    "current_alias": "kernel_current.md"
+  }
 }
