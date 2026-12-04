@@ -1,0 +1,63 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+4fcff5c36d83b4b0168b40efe3bf16c541adf215464ef0946065f4b0fe2b5319 FockCheck.lean
+a89d84af452b9b9e6013b148602908a84ab5f349cbc66ef62dc4df32e3a76f9c ConductorReadout.lean
+1ca337fc690acd749463b9b05fe412afbb15a30613f8ecd3862c2d027dd4af31 VacuumCharge.lean
+f6d4b7a059b62553fefd026b2c432c29b37c8a5d1612871b7032e7c2ccdbef85 VacuumOperators.lean
+9418382eca86645bd082391fd1c7110ce82ea49120bd5fe0f7faaf6ca72a0ca7 VirasoroVacuumBridge.lean
+fa55e6db599c3c7648684f52b02dda1fb1a4e8b9ff59adaee016c87235923e1c ReadoutExamples.lean
+'FVLT.VirasoroReadout.compression_bracket' depends on axioms: [propext]
+'FVLT.VirasoroReadout.compression_bracket_eq_iff' depends on axioms: [propext]
+'FVLT.VirasoroReadout.compressed_virasoro_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coeff_oneParticleMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oneParticleMask_apply_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oneParticleMask_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oneParticleMask_on_oneParticle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oneParticleMask_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oneParticleMask_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oneParticlePower_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.shellProjection_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.shellProjection_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.periodizedReadout_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.periodizedReadout_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.ambientVacuum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprime_pair_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprimeVacuum_eq_zero_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprimeVacuum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprimeVacuum_720_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprimeVacuum_720_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprimeVacuum_720_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.no_uniform_coprime_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.oscillator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.oscillator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.oscillator_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.create_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.annihilate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.annihilate_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.normalOrdered_mixed_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.normalOrdered_mixed_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.double_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.pairRemoval_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.pairRemoval_pairCreation_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.vacuum_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.positiveMode_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.negativeMode_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.positiveMode_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.vacuum_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.positiveMode_one_X_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VacuumOperators.negativeMode_one_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.ambient_vacuum_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.coprime_vacuum_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.no_uniform_coprime_vacuum_commutator_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.VirasoroReadout.oscillatorReadout_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.oscillatorReadout_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroReadout.seven_leaves_and_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 46
+Kernel replay PASS FockCheck
+Kernel replay PASS ConductorReadout
+Kernel replay PASS VacuumCharge
+Kernel replay PASS VacuumOperators
+Kernel replay PASS VirasoroVacuumBridge
+Kernel replay PASS ReadoutExamples
