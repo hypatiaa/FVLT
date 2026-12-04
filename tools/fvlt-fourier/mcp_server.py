@@ -19,6 +19,7 @@ import pens
 from random_pick import PROPERTIES as RANDOM_PROPERTIES, random_pick
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
+from fock_projection import PROPERTIES as FOCK_PROJECTION_PROPERTIES, fock_degreewise_projection
 from dual_fock import dual_fock_crt
 from gram_pairing import MAX_DIM, gram_pairing
 from padic_cartan import padic_cartan_coset_probe
@@ -32,7 +33,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.15.0"
+SERVER_VERSION = "0.16.0"
 
 
 def _tool_spec(
@@ -187,6 +188,11 @@ TOOLS: List[Dict[str, Any]] = [
              ("probes", 0, "Optional n by p matrix P. Defaults to F."),
              ("directions", 0, "Optional n by s matrix S with independent columns. Defaults to the identity."))},
         required=("gram", "marked"), oneOf=[{"required": ["transporter"]}, {"required": ["image"]}],
+    ),
+    _tool_spec(
+        "FockDegreewiseProjection",
+        "Project sparse simultaneous Fock coefficients by independent slot permutations in each factor. Returns exact orbit coefficients, per-degree squared norms, and an optional contractive tail bound.",
+        FOCK_PROJECTION_PROPERTIES, required=("n1", "n2", "terms"),
     ),
     _tool_spec(
         "DualFockCRT",
@@ -413,6 +419,7 @@ TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "RandomPick": random_pick,
     "VirasoroReadout": virasoro_readout,
     "DualFockCRT": dual_fock_crt,
+    "FockDegreewiseProjection": fock_degreewise_projection,
     "GramPairing": gram_pairing,
     "PadicCartanCosetProbe": padic_cartan_coset_probe,
     "OperatorSymmetry": operator_symmetry,

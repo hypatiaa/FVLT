@@ -1,8 +1,22 @@
-# FVLT Fourier MCP tools · v0.15.0
+# FVLT Fourier MCP tools · v0.16.0
 
-Twenty-six read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-seven read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Degreewise Fock projection
+
+Call `FockDegreewiseProjection` on a finite array of ordered primitive Fourier tuples. The length of each tuple is its particle degree. Its amplitude can have rational real and imaginary parts. Include every simultaneous permutation with the same amplitude. An empty tuple represents the vacuum.
+
+For the two-particle state A on periods 720 and 1001, supply:
+
+```json
+{"n1":720,"n2":1001,"terms":[{"labels":[1721,9167],"re":1},{"labels":[9167,1721],"re":1}],"omitted_norm":"1/10"}
+```
+
+The result has one orbit with local labels [1,7] and [1,3]. Its four ordered tuples each receive amplitude 1/2. The input, projected, and removed squared norms are 2, 1, and 1. The optional omitted norm bounds the error in the projected **norm** by 1/10 provided the true input lies within that distance of the supplied state. The tool uses ordered-tuple norms and stores the output by independent permutation orbits. It can mix input degrees in one request while keeping their outputs separate.
+
+The completed projection acts degree by degree on square-summable simultaneous states. The executable readout computes a finite input exactly. [Lean source and kernel receipts](https://github.com/hypatiaa/FVLT/tree/de3eb33e2eb9fe8c04872e907202dcb492f8be8d/Lean/projects/one-particle-fock/degreewise-projection) · [Proof Atlas](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#fock-degreewise)
 
 ## The full Virasoro commutator
 

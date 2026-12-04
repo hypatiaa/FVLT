@@ -22,6 +22,7 @@ from mcp_server import SERVER_VERSION, TOOLS, TOOL_HANDLERS, load_json, validate
 from random_pick import random_pick
 from transfer import conductor_transfer
 from alpoge_example import alpoge_example
+from fock_projection import fock_degreewise_projection
 from dual_fock import dual_fock_crt
 from gram_pairing import gram_pairing
 from padic_cartan import padic_cartan_coset_probe
@@ -43,6 +44,7 @@ DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
     "padic_cartan_coset_probe": padic_cartan_coset_probe,
     "gram_pairing": gram_pairing,
     "dual_fock_crt": dual_fock_crt,
+    "fock_degreewise_projection": fock_degreewise_projection,
     "alpoge_character_projection": alpoge_example,
     "conductor_transfer": conductor_transfer,
     "fourier_comb": engine.fourier_comb,
