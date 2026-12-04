@@ -2,22 +2,25 @@
 from fractions import Fraction
 from math import gcd
 
+from parity_ladder import ladder_readout
 from transfer import invalid
 from virasoro_polynomial import MODE_LIMIT, STATE_SCHEMA, polynomial_commutator
 
 
 PROPERTIES = {
-    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial"], "default": "vacuum"},
+    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial", "parity_ladder"], "default": "vacuum"},
     "N": {"type": "integer", "minimum": 1, "maximum": 10**9, "default": 720},
     "cutoff": {"type": "integer", "minimum": 0, "maximum": 10**6,
-               "description": "Vacuum or first_modes only. Exclusive upper mixed-label bound, default 8."},
+               "description": "Exclusive oscillator bound in vacuum/first_modes; inclusive top energy 1..128 in parity_ladder."},
     "m": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": 512,
           "description": "Vacuum index 0..512 (default 8), or signed polynomial index -32..32 (default 1)."},
     "n": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": MODE_LIMIT,
           "description": "Second polynomial mode index, default -1."},
     "state": STATE_SCHEMA,
+    "even": {"type": ["string","integer"], "description": "Ladder coupling on even input energies; default 1/4."},
+    "odd": {"type": ["string","integer"], "description": "Ladder coupling on odd input energies; default 1/8."},
     "label": {"type": "integer", "minimum": 1, "maximum": 10**6,
-              "description": "Input X_k for the ordered first modes; defaults to 7."},
+              "description": "Input X_k for first_modes (default 7) or parity_ladder (default cutoff)."},
 }
 
 
@@ -69,8 +72,16 @@ def first_modes(N, cutoff, k):
             "compression_rhs": projected - up["through_complement"] + down["through_complement"]}
 
 
-def virasoro_readout(mode="vacuum", N=720, cutoff=None, m=None, label=None, n=None, state=None):
+def virasoro_readout(mode="vacuum", N=720, cutoff=None, m=None, label=None, n=None, state=None, even=None, odd=None):
     check_bound("N", N)
+    if mode == "parity_ladder":
+        if m is not None or n is not None or state is not None:
+            invalid("parity_ladder uses cutoff, label, even, and odd")
+        top = 6 if cutoff is None else cutoff
+        return ladder_readout(top, top if label is None else label,
+                              "1/4" if even is None else even, "1/8" if odd is None else odd)
+    if even is not None or odd is not None:
+        invalid("even and odd belong to parity_ladder mode")
     if mode == "polynomial":
         if cutoff is not None or label is not None:
             invalid("Polynomial mode uses state and evaluates the stabilized operators without a cutoff")

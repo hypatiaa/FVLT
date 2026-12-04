@@ -7,6 +7,10 @@ description: Interpret the FVLT Fourier MCP VirasoroReadout on finite polynomial
 
 For a finite rational polynomial, use `VirasoroReadout` in `polynomial` mode. For example, `{"mode":"polynomial","m":2,"n":-2,"state":[{"coefficient":1,"labels":[7]}]}` evaluates both orders on $X_7$ and gives $57X_7/2$ for their difference. Apply any conductor readout after taking the ambient bracket. Label computations on a finite prefix of an infinite sum with the chosen cutoff. For irrational amplitudes, compute the action on each polynomial basis vector first and then apply its scalar by linearity. [Polynomial theorem](https://github.com/hypatiaa/FVLT/blob/5bcaf13a743b2e73c7acfd4f81ab4a2dd3853953/Lean/projects/virasoro-polynomial/VirasoroPolynomial.lean#L15)
 
+## Testing parity on the one-particle ladder
+
+Use `VirasoroReadout` with `{"mode":"parity_ladder","cutoff":6,"label":6,"even":"1/4","odd":"1/8"}` on a toolkit advertising that mode. Cutoff K includes energies 1 through K. The two- and four-period coupling controls measure the four-step coefficient of the original lowering operator. The selector computation uses a different single generator: an even/odd diagonal sign plus the weighted one-step lowering move. Report the two output labels, the squared finite Hilbert error, and the uniform bound separately. Full cyclic rank from the top is a finite spanning result. The returned even-input, odd-test witness shows why this model fails the paper's endpoint pairing requirement under the parity interpretation.
+
 ## Choosing the domain for an infinite state
 
 Use the complexified ambient Fock space with its oscillator norm. The variable $X_0$ is a spectator. Write $v_E$ for the component at energy $E$. Membership in $D_k$ means $\sum_{E\ge0}(1+E)^{2k}\|v_E\|^2<\infty$. Ask which operation the state must support.

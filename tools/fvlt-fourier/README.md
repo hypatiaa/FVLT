@@ -36,6 +36,8 @@ can contain at most 512 nonzero terms. Oversized traces return an error.
 
 For infinite superpositions, check the energy moments before applying a mode or a product. The [Virasoro readout skill](skills/fvlt-virasoro-readout/SKILL.md) gives the domain criteria, a normalized infinite-state example, and the scope of the Nucleus Lean replay.
 
+For energy-dependent one-particle moves, use `VirasoroReadout` with `{"mode":"parity_ladder","cutoff":6,"even":"1/4","odd":"1/8"}`. The [parity ladder report](PARITY_LADDER.md) gives the four-cycle contrast, single-operator selector polynomials, and the cutoff-independent leakage bound.
+
 ## Virasoro vacuum and conductor readouts
 
 Run `python -B cli.py virasoro_readout` or call `VirasoroReadout`. The default
