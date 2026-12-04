@@ -31,7 +31,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.13.0"
+SERVER_VERSION = "0.14.0"
 
 
 def _tool_spec(
@@ -67,7 +67,8 @@ _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADR
 TOOLS: List[Dict[str, Any]] = [
     _tool_spec(
         "VirasoroReadout",
-        "Read the exact vacuum contraction or trace the two finite first-mode paths through a conductor mask.",
+        "Compute both orders of the full ambient Virasoro commutator on rational polynomial states, "
+        "compare the exact Lean formula, or inspect vacuum contractions and finite first-mode paths.",
         VIRASORO_PROPERTIES,
     ),
     _tool_spec(

@@ -3,15 +3,19 @@ from fractions import Fraction
 from math import gcd
 
 from transfer import invalid
+from virasoro_polynomial import MODE_LIMIT, STATE_SCHEMA, polynomial_commutator
 
 
 PROPERTIES = {
-    "mode": {"type": "string", "enum": ["vacuum", "first_modes"], "default": "vacuum"},
+    "mode": {"type": "string", "enum": ["vacuum", "first_modes", "polynomial"], "default": "vacuum"},
     "N": {"type": "integer", "minimum": 1, "maximum": 10**9, "default": 720},
-    "cutoff": {"type": "integer", "minimum": 0, "maximum": 10**6, "default": 8,
-               "description": "Exclusive upper bound on the smaller mixed-term oscillator label."},
-    "m": {"type": "integer", "minimum": 0, "maximum": 512,
-          "description": "Vacuum mode index; defaults to 8."},
+    "cutoff": {"type": "integer", "minimum": 0, "maximum": 10**6,
+               "description": "Vacuum or first_modes only. Exclusive upper mixed-label bound, default 8."},
+    "m": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": 512,
+          "description": "Vacuum index 0..512 (default 8), or signed polynomial index -32..32 (default 1)."},
+    "n": {"type": "integer", "minimum": -MODE_LIMIT, "maximum": MODE_LIMIT,
+          "description": "Second polynomial mode index, default -1."},
+    "state": STATE_SCHEMA,
     "label": {"type": "integer", "minimum": 1, "maximum": 10**6,
               "description": "Input X_k for the ordered first modes; defaults to 7."},
 }
@@ -65,14 +69,27 @@ def first_modes(N, cutoff, k):
             "compression_rhs": projected - up["through_complement"] + down["through_complement"]}
 
 
-def virasoro_readout(mode="vacuum", N=720, cutoff=8, m=None, label=None):
+def virasoro_readout(mode="vacuum", N=720, cutoff=None, m=None, label=None, n=None, state=None):
     check_bound("N", N)
+    if mode == "polynomial":
+        if cutoff is not None or label is not None:
+            invalid("Polynomial mode uses state and evaluates the stabilized operators without a cutoff")
+        result = polynomial_commutator(N, 1 if m is None else m, -1 if n is None else n,
+                                       [{"coefficient": 1, "labels": [7]}] if state is None else state)
+        return {"mode": mode, "N": N, **result,
+                "scope": "Exact ambient rational polynomial action; conductor readout applied last."}
+    if n is not None or state is not None:
+        invalid("n and state belong to polynomial mode")
+    cutoff = 8 if cutoff is None else cutoff
     check_bound("cutoff", cutoff)
     if mode == "vacuum" and label is None:
-        result = vacuum_readout(N, check_bound("m", 8 if m is None else m))
+        m = check_bound("m", 8 if m is None else m)
+        if m < 0:
+            invalid("Vacuum index m must be nonnegative")
+        result = vacuum_readout(N, m)
     elif mode == "first_modes" and m is None:
         result = first_modes(N, cutoff, check_bound("label", 7 if label is None else label))
     else:
         invalid("Use m with vacuum mode or label with first_modes")
     return {"mode": mode, "N": N, "cutoff": cutoff, **result,
-            "scope": "Exact finite readout. The all-state infinite commutator remains open."}
+            "scope": "Exact finite readout. The stabilized ambient bracket holds on rational polynomials."}

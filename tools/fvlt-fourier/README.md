@@ -1,8 +1,38 @@
-# FVLT Fourier MCP tools · v0.13.0
+# FVLT Fourier MCP tools · v0.14.0
 
 Twenty-five read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## The full Virasoro commutator
+
+Call `VirasoroReadout` with the request below. From the command line, run
+`python -B cli.py virasoro_readout --json '{"mode":"polynomial"}'` to start with bin 7.
+
+```json
+{"mode":"polynomial","m":1,"n":-1,"N":720,
+ "state":[{"coefficient":1,"labels":[7]},{"coefficient":1,"labels":[3,4]}]}
+```
+
+This applies both orders to the state $X_7+X_3 X_4$. The ambient commutator
+returns $14X_7+14X_3 X_4$. The final conductor readout sees coefficient 14
+in bin 7. It reads only single-oscillator terms, so the second term contributes zero.
+
+`L_m_after_L_n` and `L_n_after_L_m` show the two ordered polynomials.
+`commutator` subtracts the second from the first. `virasoro_rhs` evaluates
+$(m-n)L_{m+n}v$ and adds $((m^3-m)/12)v$ when $m+n=0$.
+`agrees` compares the complete polynomials using exact rational coefficients.
+The computation applies mixed terms at the occupied labels and needs no cutoff.
+The proof covers all rational polynomial states. Completed Hilbert-space
+superpositions require separate domain results. [Lean theorem and replay](../../Lean/projects/virasoro-polynomial/README.md)
+
+Use `"coefficient":"2/3"` for a fraction, repeated labels for powers, and
+`"labels":[]` for a constant. An empty state is the zero polynomial.
+Label zero represents the spectator variable $X_0$. The shell modulus affects
+only the final readout. The documented Lean readout is for shell 720.
+The tool accepts $m,n$ from −32 to 32, up to 16 input terms, and up to
+12 labels per term (each from 0 to 1,000,000). Each displayed polynomial
+can contain at most 512 nonzero terms. Oversized traces return an error.
 
 ## Virasoro vacuum and conductor readouts
 
@@ -28,7 +58,7 @@ Labels are positive oscillator indices. First-mode edges connect i and i+1
 when 0 < i < cutoff. The two steps use those labels throughout, and the final
 label gives a display bin modulo N. The shell-720 construction is
 the reference for this readout. The tool also computes the same finite rule
-at other supplied moduli. The infinite all-state commutator remains open.
+at other supplied moduli.
 
 The Lean declarations for the vacuum values are `ambient_vacuum_commutator`
 and `coprime_vacuum_commutator` in `VirasoroVacuumBridge.lean`. The bin-7
@@ -214,7 +244,7 @@ These names are the ones your MCP client sees. Use `python -B cli.py list` for t
 | `MertensPen` | Where does the pen land after adding the Möbius signs up to my cutoff? |
 | `GaussPen` | Where does the weighted sum of roots of unity land at my chosen frequency? |
 | `RosettePickerAutomaton` | How often does each choice occur during one cycle of the picker? |
-| `VirasoroReadout` | Which oscillator pairs survive, and which paths return through the complement? |
+| `VirasoroReadout` | What does the ambient bracket return on a polynomial, and which coefficients reach the conductor readout? |
 | `AtomCoxeterWalk` | When a drawing returns to a vertex, has the underlying walk also returned? |
 | `CurvatureSpherePen` | How does the same sequence of turns behave on a sphere, a flat tiling, or a hyperbolic tiling? |
 
