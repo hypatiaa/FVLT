@@ -68,7 +68,7 @@ TOOLS: List[Dict[str, Any]] = [
     _tool_spec(
         "VirasoroReadout",
         "Compute both orders of the full ambient Virasoro commutator on rational polynomial states, "
-        "compare the exact Lean formula, inspect vacuum and first-mode paths, or test single-operator parity ladder selectors.",
+        "compare the exact Lean formula, inspect vacuum and first-mode paths, or test parity and raised ladders against Reach and Split.",
         VIRASORO_PROPERTIES,
     ),
     _tool_spec(

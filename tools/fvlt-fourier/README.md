@@ -38,6 +38,8 @@ For infinite superpositions, check the energy moments before applying a mode or 
 
 For energy-dependent one-particle moves, use `VirasoroReadout` with `{"mode":"parity_ladder","cutoff":6,"even":"1/4","odd":"1/8"}`. The [parity ladder report](PARITY_LADDER.md) gives the four-cycle contrast, single-operator selector polynomials, and the cutoff-independent leakage bound.
 
+Use `{"mode":"raised_ladder","cutoff":21,"raising":1}` to add the weighted adjoint, test the 2-to-3 pairing, inspect an exact odd-cutoff witness, and bound Split error across consecutive slots. [Raised ladder and Lean verification](RAISED_LADDER.md)
+
 ## Virasoro vacuum and conductor readouts
 
 Run `python -B cli.py virasoro_readout` or call `VirasoroReadout`. The default

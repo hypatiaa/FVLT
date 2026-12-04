@@ -11,6 +11,8 @@ For a finite rational polynomial, use `VirasoroReadout` in `polynomial` mode. Fo
 
 Use `VirasoroReadout` with `{"mode":"parity_ladder","cutoff":6,"label":6,"even":"1/4","odd":"1/8"}` on a toolkit advertising that mode. Cutoff K includes energies 1 through K. The two- and four-period coupling controls measure the four-step coefficient of the original lowering operator. The selector computation uses a different single generator: an even/odd diagonal sign plus the weighted one-step lowering move. Report the two output labels, the squared finite Hilbert error, and the uniform bound separately. Full cyclic rank from the top is a finite spanning result. The returned even-input, odd-test witness shows why this model fails the paper's endpoint pairing requirement under the parity interpretation.
 
+For an upward move, use `{"mode":"raised_ladder","cutoff":21,"raising":1}`. The tool compresses the lowering move and its weighted adjoint at the same cutoff. Compare the positive cubic 2-to-3 pairing with the all-pairs Reach margin. At odd cutoffs inspect the returned left eigenfunctional, its exact residual, and its normalized mass in the last slot. For Split, report the target and its forward/reverse error floor at the chosen raising strength.
+
 ## Choosing the domain for an infinite state
 
 Use the complexified ambient Fock space with its oscillator norm. The variable $X_0$ is a spectator. Write $v_E$ for the component at energy $E$. Membership in $D_k$ means $\sum_{E\ge0}(1+E)^{2k}\|v_E\|^2<\infty$. Ask which operation the state must support.
