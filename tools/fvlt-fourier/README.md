@@ -1,4 +1,4 @@
-# FVLT Fourier MCP tools · v0.18.0-dev
+# FVLT Fourier MCP tools · v0.18.0
 
 Twenty-nine read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
@@ -13,6 +13,8 @@ For each X the tool returns the exact integer `M_chi` = Σ μ(n)χ₄(n) over 1 
 At Re(s) ≤ 1 the tool reports the continued L-value, finite sum, and finite product defect |1−L·sum|. The defect at one cutoff supplies no convergence or zero-free estimate. Inputs support 1–16 cutoffs up to 100,000, 0 ≤ Re(s) ≤ 8, |Im(s)| ≤ 100, and 53–256 bits. Defaults are s=2, cutoffs 10, 100, 1000, and 96 bits.
 
 Run `sage -python cli.py dirichlet_l_function` for the example above. For a standard Python MCP server, put `sage` on PATH or set the server environment variable `FVLT_SAGE_PYTHON` to an executable Python in a Sage installation. Only this tool starts a Sage worker. [Sage Dirichlet character L-functions](https://doc.sagemath.org/html/en/reference/modfrm/sage/modular/dirichlet.html)
+
+A client without local Sage can use a trusted SSH host. Put its SSH alias on one line in `~/.config/fvlt-fourier/sage-ssh-host`. Install an executable `~/.local/bin/fvlt-chi4-sage` on that host that runs its Sage Python on this release’s `dirichlet_l_worker.py`. Configure key-based SSH first. Only the spectral point, cutoffs, and precision are sent as JSON on standard input.
 
 ## Local norm fibres
 

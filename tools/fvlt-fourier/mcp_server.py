@@ -35,7 +35,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.18.0-dev"
+SERVER_VERSION = "0.18.0"
 
 
 def _tool_spec(

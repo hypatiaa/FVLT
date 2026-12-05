@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -32,10 +33,17 @@ class Chi4InputTests(unittest.TestCase):
                 dirichlet_l_function(**kwargs)
 
     def test_missing_backend(self):
-        with patch.dict(os.environ, {"FVLT_SAGE_PYTHON": ""}), patch("dirichlet_l.find_spec", return_value=None), patch("dirichlet_l.shutil.which", return_value=None):
+        with tempfile.TemporaryDirectory() as home, patch("dirichlet_l.Path.home", return_value=Path(home)), patch.dict(os.environ, {"FVLT_SAGE_PYTHON": ""}), patch("dirichlet_l.find_spec", return_value=None), patch("dirichlet_l.shutil.which", return_value=None):
             with self.assertRaises(ToolError) as cm:
                 dirichlet_l_function()
             self.assertEqual(cm.exception.code, "SAGE_UNAVAILABLE")
+            config = Path(home) / ".config/fvlt-fourier/sage-ssh-host"
+            config.parent.mkdir(parents=True)
+            config.write_text("sage-worker\n", encoding="ascii")
+            self.assertEqual(_sage_command()[-2:], ["sage-worker", ".local/bin/fvlt-chi4-sage"])
+            config.write_text("-bad-alias", encoding="ascii")
+            with self.assertRaises(ToolError):
+                _sage_command()
 
 
 @unittest.skipUnless(have_sage(), "requires Sage or FVLT_SAGE_PYTHON")

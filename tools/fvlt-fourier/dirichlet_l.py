@@ -4,6 +4,7 @@ from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -36,14 +37,22 @@ def _coordinate(value, low, high):
 
 
 def _sage_command():
+    worker = ["-B", str(Path(__file__).with_name("dirichlet_l_worker.py"))]
     configured = os.environ.get("FVLT_SAGE_PYTHON")
     if configured:
-        return [configured]
+        return [configured, *worker]
     if find_spec("sage") and find_spec("sage.all"):
-        return [sys.executable]
+        return [sys.executable, *worker]
     sage = shutil.which("sage")
     if sage:
-        return [sage, "-python"]
+        return [sage, "-python", *worker]
+    host_file = Path.home() / ".config/fvlt-fourier/sage-ssh-host"
+    if host_file.is_file():
+        host = host_file.read_text(encoding="ascii").strip()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,252}", host):
+            raise ToolError("SAGE_UNAVAILABLE", "Invalid configured Sage SSH host alias")
+        return ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "--",
+                host, ".local/bin/fvlt-chi4-sage"]
     raise ToolError("SAGE_UNAVAILABLE", "Run the server with Sage Python, install sage on PATH, or set FVLT_SAGE_PYTHON to a Sage Python executable.")
 
 
@@ -59,7 +68,7 @@ def dirichlet_l_function(character="chi4", s_re=2, s_im=0, cutoffs=None, precisi
         raise ToolError("OUT_OF_RANGE", "precision_bits must be an integer from 53 to 256")
     request = {"s_re": _coordinate(s_re, 0, 8), "s_im": _coordinate(s_im, -100, 100),
                "cutoffs": cutoffs, "precision_bits": precision_bits}
-    command = _sage_command() + ["-B", str(Path(__file__).with_name("dirichlet_l_worker.py"))]
+    command = _sage_command()
     try:
         proc = subprocess.run(command, input=json.dumps(request), text=True, capture_output=True, timeout=75)
     except OSError as exc:

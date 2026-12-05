@@ -59,7 +59,7 @@ class ProjectionTests(unittest.TestCase):
         proc = subprocess.run([sys.executable,"-B",str(server)],input="\n".join(lines)+"\n",
                               capture_output=True,text=True,check=True)
         init, listed, called = [json.loads(line)["result"] for line in proc.stdout.splitlines()]
-        self.assertEqual(init["serverInfo"]["version"], "0.18.0-dev")
+        self.assertEqual(init["serverInfo"]["version"], "0.18.0")
         self.assertIn("FockDegreewiseProjection",[tool["name"] for tool in listed["tools"]])
         self.assertFalse(called["isError"])
         self.assertEqual(json.loads(called["content"][0]["text"])["projected_squared_norm"], "1")
