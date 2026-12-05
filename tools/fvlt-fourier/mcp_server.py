@@ -22,6 +22,7 @@ from alpoge_example import alpoge_example
 from fock_projection import PROPERTIES as FOCK_PROJECTION_PROPERTIES, fock_degreewise_projection
 from dual_fock import dual_fock_crt
 from gram_pairing import MAX_DIM, gram_pairing
+from local_norm_fibre import PROPERTIES as NORM_FIBRE_PROPERTIES, local_norm_fibre
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 from scale_budget import scale_budget_probe
@@ -33,7 +34,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.16.0"
+SERVER_VERSION = "0.17.0-dev"
 
 
 def _tool_spec(
@@ -69,6 +70,7 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec("LocalNormFibre", "Push a compact-open test through a local quadratic norm at each residue depth. Returns exact regular and singular masses, vector and frequency Haar scales, and finite densities, including at 2.", NORM_FIBRE_PROPERTIES, ("p", "depth")),
     _tool_spec("RandomPick", "Draw uniform OS-backed integers, dice, coins, choices, samples, or shuffles. Integer draws can include FVLT rosette contact rings.", RANDOM_PROPERTIES, idempotent=False),
     _tool_spec(
         "VirasoroReadout",
@@ -416,6 +418,7 @@ TOOLS: List[Dict[str, Any]] = [
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "LocalNormFibre": local_norm_fibre,
     "RandomPick": random_pick,
     "VirasoroReadout": virasoro_readout,
     "DualFockCRT": dual_fock_crt,
@@ -521,7 +524,7 @@ class FVLTFourierServer:
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "fvlt-fourier", "title": "FVLT Fourier", "version": SERVER_VERSION},
                 "instructions": (
-                    f"Read-only computational workbench ({len(TOOLS)} tools) for OS-backed random draws, Virasoro commutators, Hilbert examples and conductor readouts, finite index calculus, Clifford and Hopf fibres, Prop 5.2 tuples, García phase tori, arithmetic scale budgets, operator symmetries, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
+                    f"Read-only computational workbench ({len(TOOLS)} tools) for OS-backed random draws, Virasoro commutators, Hilbert examples and conductor readouts, finite index calculus, Clifford and Hopf fibres, Prop 5.2 tuples, García phase tori, arithmetic scale budgets, operator symmetries, local norm fibres with Haar scales, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
                     "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "

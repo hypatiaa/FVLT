@@ -1,8 +1,32 @@
-# FVLT Fourier MCP tools · v0.16.0
+# FVLT Fourier MCP tools · v0.17.0-dev
 
-Twenty-seven read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-eight read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Local norm fibres
+
+Call `LocalNormFibre` to measure how much of an integral vector box lands at each value of a Hermitian norm modulo successive powers of a prime. For example, the Gaussian model at 2 uses the norm (x²+y²). Follow the target 1 through moduli 2, 4, and 8 with this call.
+
+```json
+{"p":2,"depth":3,"algebra":"gaussian","beta":1}
+```
+
+| Modulus | Mass above the residue 1 | Finite density | Mass at inputs with zero gradient mod 2 |
+|---:|---:|---:|---:|
+| 2 | 1/2 | 1 | 1/2 |
+| 4 | 1/2 | 2 | 1/2 |
+| 8 | 1/4 | 2 | 1/4 |
+
+At depth two every solution above 1 modulo 2 lands at 1 modulo 4. At depth three half of that mass moves to 5 modulo 8. Omit `beta` to see all occupied children and their `parent` residues. With a target selected, an empty fibre appears explicitly with zero mass. For the CLI use `python -B cli.py local_norm_fibre --json '{"p":2,"depth":3,"algebra":"gaussian","beta":1}'`.
+
+**Measures.** The base is the rational local field with integer ring Z_p. The additive character has conductor Z_p, which is also the inverse different of the base. Set `vector_box_mass` to the mass of the **entire rank-r integral vector lattice** and `frequency_box_mass` to the mass of the integral frequency lattice. Both default to 1 and accept positive integers or exact rational strings. With these masses V and U, a vector residue at the finest modulus m has mass V/m^(2r). At each output modulus t, the frequency cutoff has mass tU, its dual value cylinder has mass 1/(tU), and the reported density is the weighted pushforward mass multiplied by tU. Doubling U doubles density while preserving pushforward mass. A change of vector Haar scales both. Rank-r vector Haar supplied per coordinate must first be raised to the r-th power.
+
+**Forms.** `split` uses pairs with norm xy. `unramified` uses the nonsplit unramified quadratic order (at 2, x²+xy+y²). `gaussian` uses x²+y². For `quadratic_order` give the integral `trace` and `norm` of a generator w with w²=trace·w−norm. Computation uses the supplied order, including nonmaximal orders. The generic split type describes its algebra over Q_p. The output prints the binary norm polynomial. The default diagonal is [1]. To specify a Hermitian matrix, give its integer diagonal and optional upper entries [i,j,u,v] with zero-based i<j. Here (u,v) means u+vw in the generator basis or an ordered pair in the split algebra. The lower entry is its conjugate. Each vector is encoded [x0,y0,x1,y1,…]. For a Gaussian check with `GramPairing`, use the same matrix, zero marked column, and the vector as both image and probe. Reduce the real pairing defect modulo the output modulus.
+
+**Tests and refinement.** The default test is the whole lattice with weight one. A compact-open test is a list of disjoint residue boxes at a common `test_depth` between 0 and the requested depth, with e.g. `"boxes":[{"centre":[1,0],"weight":"3/2"}]`. Outside these boxes the test is zero. Signed weights are supported. Regularity means at least one integral partial derivative of the given norm polynomial is a unit. Singular and regular masses add separately under refinement, including for signed tests. Counts refer to supported **finest-grid** cells even on coarser output levels. This lets a test defined at depth two push back to depth one exactly.
+
+The implementation accepts p^depth up to 256 and rank through 12, subject to a work bound. Diagonal forms use coordinate convolution. Mixed Gram entries use direct enumeration. Output includes finite residue masses and densities. Passing from them to a limiting fibre measure, treating general base-field completions, assembling adelic Haar, and constructing the theta kernel require further mathematics.
 
 ## Degreewise Fock projection
 
