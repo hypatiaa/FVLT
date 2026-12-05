@@ -1,8 +1,18 @@
-# FVLT Fourier MCP tools · v0.17.0-dev
+# FVLT Fourier MCP tools · v0.18.0-dev
 
-Twenty-eight read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Twenty-nine read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Dirichlet L-function and the twisted Möbius sums
+
+Call `DirichletLFunction` with `{"character":"chi4","s_re":2,"s_im":0,"cutoffs":[10,100,1000]}`. The primitive character of conductor 4 has values 0, 1, 0, −1 on residues 0, 1, 2, 3. Sage evaluates its L-function (Dirichlet beta) with PARI at the requested complex point. For comparison, `L(1,χ₄)=π/4` and `L(2,χ₄)` is Catalan’s constant.
+
+For each X the tool returns the exact integer `M_chi` = Σ μ(n)χ₄(n) over 1 ≤ n ≤ X, its value at ⌊X/2⌋, and their difference `betaMertensIncrement`. The weighted sum uses those same signed coefficients multiplied by n^(−s). For Re(s)>1 it tends to **1/L(s,χ₄)**. The absolute truncation error is at most X^(1−Re(s))/(Re(s)−1), by the integral bound for Σ n^(−Re(s)) over n>X. The formula bounds truncation; numerical values use finite precision. The tool returns real and imaginary parts as decimal strings.
+
+At Re(s) ≤ 1 the tool reports the continued L-value, finite sum, and finite product defect |1−L·sum|. The defect at one cutoff supplies no convergence or zero-free estimate. Inputs support 1–16 cutoffs up to 100,000, 0 ≤ Re(s) ≤ 8, |Im(s)| ≤ 100, and 53–256 bits. Defaults are s=2, cutoffs 10, 100, 1000, and 96 bits.
+
+Run `sage -python cli.py dirichlet_l_function` for the example above. For a standard Python MCP server, put `sage` on PATH or set the server environment variable `FVLT_SAGE_PYTHON` to an executable Python in a Sage installation. Only this tool starts a Sage worker. [Sage Dirichlet character L-functions](https://doc.sagemath.org/html/en/reference/modfrm/sage/modular/dirichlet.html)
 
 ## Local norm fibres
 

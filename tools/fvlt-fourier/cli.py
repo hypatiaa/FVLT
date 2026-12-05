@@ -26,6 +26,7 @@ from fock_projection import fock_degreewise_projection
 from dual_fock import dual_fock_crt
 from gram_pairing import gram_pairing
 from local_norm_fibre import local_norm_fibre
+from dirichlet_l import dirichlet_l_function
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import operator_symmetry
 from scale_budget import scale_budget_probe
@@ -35,6 +36,7 @@ from prop5_2_tuple_inspector import prop5_2_tuple_inspector
 from garcia_torus import garcia_phase_torus
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "dirichlet_l_function": dirichlet_l_function,
     "local_norm_fibre": local_norm_fibre,
     "random_pick": random_pick,
     "virasoro_readout": virasoro_readout,

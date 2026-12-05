@@ -1,0 +1,76 @@
+"""Regression checks for the Sage-backed conductor-four tool."""
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+from dirichlet_l import _sage_command, dirichlet_l_function
+from engine import ToolError
+
+
+def have_sage():
+    try:
+        _sage_command()
+        return True
+    except ToolError:
+        return False
+
+
+def value(pair):
+    return complex(float(pair["re"]), float(pair["im"]))
+
+
+class Chi4InputTests(unittest.TestCase):
+    def test_invalid(self):
+        for kwargs in ({"cutoffs": [True]}, {"cutoffs": []}, {"cutoffs": [100001]},
+                       {"precision_bits": 40}, {"s_im": float("nan")}, {"character": "chi3"}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ToolError):
+                dirichlet_l_function(**kwargs)
+
+    def test_missing_backend(self):
+        with patch.dict(os.environ, {"FVLT_SAGE_PYTHON": ""}), patch("dirichlet_l.find_spec", return_value=None), patch("dirichlet_l.shutil.which", return_value=None):
+            with self.assertRaises(ToolError) as cm:
+                dirichlet_l_function()
+            self.assertEqual(cm.exception.code, "SAGE_UNAVAILABLE")
+
+
+@unittest.skipUnless(have_sage(), "requires Sage or FVLT_SAGE_PYTHON")
+class Chi4SageTests(unittest.TestCase):
+    def test_catalan_and_dyadic_convention(self):
+        r = dirichlet_l_function(cutoffs=[10, 1, 3, 10])
+        self.assertEqual(r["values_mod_4"], [0, 1, 0, -1])
+        self.assertAlmostEqual(value(r["L"]).real, 0.915965594177219, places=14)
+        self.assertEqual(r["rows"][0], r["rows"][-1])
+        self.assertEqual([(row["M_chi"], row["betaMertensIncrement"]) for row in r["rows"][:3]],
+                         [(2, 1), (1, 1), (2, 1)])
+        for row in r["rows"]:
+            self.assertLessEqual(float(row["reciprocal_error_abs"]), float(row["tail_bound_approx"]))
+        self.assertAlmostEqual(value(r["rows"][0]["weighted_mobius_sum"]).real,
+                               1 + 1/9 - 1/25 + 1/49, places=14)
+
+    def test_boundary_and_complex_cutoff(self):
+        r = dirichlet_l_function(s_re=1, cutoffs=[1])
+        self.assertAlmostEqual(value(r["L"]).real, math.pi/4, places=14)
+        self.assertIsNone(r["reciprocal_L"])
+        r = dirichlet_l_function(s_re=0.5, s_im=3, cutoffs=[10])
+        row = r["rows"][0]
+        s = 0.5 + 3j
+        self.assertAlmostEqual(abs(value(row["weighted_mobius_sum"]) - (1 + 3**-s - 5**-s + 7**-s)), 0, places=14)
+        self.assertNotIn("tail_bound_approx", row)
+        self.assertEqual(r["comparison"], "finite_diagnostic")
+
+    def test_mcp_stdio(self):
+        messages = [("initialize", {"protocolVersion": "2025-06-18"}), ("tools/list", {}),
+                    ("tools/call", {"name": "DirichletLFunction", "arguments": {"cutoffs": [3]}})]
+        data = "\n".join(json.dumps({"jsonrpc":"2.0", "id":i, "method":m, "params":p})
+                         for i,(m,p) in enumerate(messages,1))+"\n"
+        proc = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("mcp_server.py"))],
+                              input=data, capture_output=True, text=True, check=True)
+        _, listed, called = [json.loads(line)["result"] for line in proc.stdout.splitlines()]
+        self.assertIn("DirichletLFunction", [t["name"] for t in listed["tools"]])
+        self.assertFalse(called["isError"])
+        self.assertEqual(called["structuredContent"]["rows"][0]["M_chi"], 2)
