@@ -28,4 +28,4 @@ with \(G\) entire, and proves the two punctured limits separately. The residues 
 
 ## First-sample continuation
 
-Scout verified the complex functional-equation factor, the two-term short-sum prefixes, and the conditional assembly of the first sample box. The full direct and reflected sums and both grids still need Lean enclosures. [Replay index](FIRST_SAMPLE_EVIDENCE.md) · [Four finite disks](FIRST_SAMPLE_SCOUT_FINITE.md)
+Scout verified the complex functional-equation factor, both 1,537-node contour grids, and the first two terms of each short sum. The first sample box now requires only the full direct and reflected short-sum disks. [Replay index](FIRST_SAMPLE_EVIDENCE.md) · [Grid certificates and two-input theorem](FIRST_SAMPLE_SCOUT_GRIDS.md)

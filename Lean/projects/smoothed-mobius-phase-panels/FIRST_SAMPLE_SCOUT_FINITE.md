@@ -12,6 +12,8 @@ The terms \(n=1,2\) were also certified for each of the actual off-line short su
 
 ## Exact first remaining certificate
 
+The [full grid replay](FIRST_SAMPLE_SCOUT_GRIDS.md) has closed both contour-grid inputs below. The final assembly now takes only the direct and reflected full short-sum disks.
+
 All four missing numerical inputs are now exposed as separate disks of radius \(10^{-13}\):
 
 | Lean input | Finite quantity | Rational center |
