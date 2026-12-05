@@ -71,7 +71,7 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
-    _tool_spec("DirichletLFunction", "Evaluate the primitive conductor-four L-function in Sage. Compare exact twisted Mertens and dyadic sums with weighted Möbius partial sums at real or complex s. Returns a reciprocal tail bound for Re(s)>1.", L_FUNCTION_PROPERTIES),
+    _tool_spec("DirichletLFunction", "Evaluate chi4 or the principal character modulo 3 in Sage. Compare twisted prefixes, dyadic differences and weighted Möbius sums. Reciprocal truncation bounds apply for Re(s)>1. Optional principal3 exponential smoothing encloses the full sum.", L_FUNCTION_PROPERTIES),
     _tool_spec("LocalNormFibre", "Push a compact-open test through a local quadratic norm at each residue depth. Returns exact regular and singular masses, vector and frequency Haar scales, and finite densities, including at 2.", NORM_FIBRE_PROPERTIES, ("p", "depth")),
     _tool_spec("RandomPick", "Draw uniform OS-backed integers, dice, coins, choices, samples, or shuffles. Integer draws can include FVLT rosette contact rings.", RANDOM_PROPERTIES, idempotent=False),
     _tool_spec(

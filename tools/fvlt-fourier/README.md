@@ -16,7 +16,18 @@ Run `sage -python cli.py dirichlet_l_function` for the example above. For a stan
 
 A client without local Sage can use a trusted SSH host. Put its SSH alias on one line in `~/.config/fvlt-fourier/sage-ssh-host`. Install an executable `~/.local/bin/fvlt-chi4-sage` on that host that runs its Sage Python on this release’s `dirichlet_l_worker.py`. Configure key-based SSH first. Only the spectral point, cutoffs, and precision are sent as JSON on standard input.
 
+### Principal character modulo three
+
+Use `{"character":"principal3","s_re":2,"cutoffs":[100,1000,5000],"smooth_scales":[100,1000,5000]}`.
+This character has modulus 3, conductor 1, and residue values [0,1,1]. Its L-function is (1−3^(−s))ζ(s).
+At s=1 the result reports a simple pole with residue 2/3. L, the reciprocal comparison, and the product defect are null there; the finite sums remain available. The absolute Dirichlet-series comparison applies only for Re(s)>1.
+
+For this selector, `M_chi` equals `coprime_six_band_V`, the sum of μ(n) over X/2<n≤X with gcd(n,6)=1. Each even squarefree term in the prefix cancels its odd half. The separate `dyadic_increment` subtracts the half-prefix from the full prefix.
+
+Each optional smoothing scale X gives a finite prefix through N=48X of Σ μ(n)1_(3∤n) exp(−n/X). The returned `finite_prefix_interval` includes numerical rounding, `geometric_tail_upper` bounds the omitted terms by exp(−(N+1)/X)/(1−exp(−1/X)), and `W_interval` includes both. These decimal strings are outward-rounded endpoints. Smoothing is independent of the spectral point s. All these bounds are unconditional.
+
 ## Local norm fibres
+
 
 Call `LocalNormFibre` to measure how much of an integral vector box lands at each value of a Hermitian norm modulo successive powers of a prime. For example, the Gaussian model at 2 uses the norm (x²+y²). Follow the target 1 through moduli 2, 4, and 8 with this call.
 

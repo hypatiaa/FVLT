@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from decimal import Decimal
 from unittest.mock import patch
 
 from dirichlet_l import _sage_command, dirichlet_l_function
@@ -48,6 +49,39 @@ class Chi4InputTests(unittest.TestCase):
 
 @unittest.skipUnless(have_sage(), "requires Sage or FVLT_SAGE_PYTHON")
 class Chi4SageTests(unittest.TestCase):
+    def test_principal3_band_and_pole(self):
+        r = dirichlet_l_function(character="principal3", cutoffs=[100,1000,5000])
+        self.assertEqual((r["modulus"], r["conductor"], r["values_mod_3"]), (3,1,[0,1,1]))
+        self.assertAlmostEqual(value(r["L"]).real, 4*math.pi**2/27, places=14)
+        self.assertEqual([row["M_chi"] for row in r["rows"]], [-4,-6,-13])
+        self.assertEqual([row["coprime_six_band_V"] for row in r["rows"]], [-4,-6,-13])
+        self.assertEqual([row["M_chi_half"] for row in r["rows"]], [-5,-11,-13])
+        self.assertEqual([row["dyadic_increment"] for row in r["rows"]], [1,5,0])
+        at_one = dirichlet_l_function(character="principal3", s_re=1, cutoffs=[3])
+        self.assertEqual(at_one["L_status"], "simple_pole")
+        self.assertEqual(at_one["pole_at_one_residue"], "2/3")
+        for key in ["L","reciprocal_L","tail_bound_formula"]:
+            self.assertIsNone(at_one[key])
+        self.assertIsNone(at_one["rows"][0]["product_defect_abs"])
+        self.assertNotIn("tail_bound_approx", at_one["rows"][0])
+        near = dirichlet_l_function(character="principal3", s_re=Decimal("1.0000000000000000000000000000000000001"), cutoffs=[1])
+        self.assertEqual(near["L_status"], "finite")
+        self.assertAlmostEqual(float(near["L"]["re"])*1e-37, 2/3, places=14)
+
+    def test_smoothed_principal(self):
+        r = dirichlet_l_function(character="principal3", s_re=0.5, cutoffs=[3],
+                                 smooth_scales=[100,1000,5000])
+        self.assertEqual(r["comparison"], "finite_diagnostic")
+        for row, expected in zip(r["smoothed"]["rows"], ["-5.045969148129","-9.184761470561","-12.109896147776"]):
+            lo, hi = map(Decimal, row["W_interval"])
+            pl, ph = map(Decimal, row["finite_prefix_interval"])
+            self.assertLessEqual(lo, pl)
+            self.assertLessEqual(pl, ph)
+            self.assertLessEqual(ph, hi)
+            self.assertEqual(round(lo,12), Decimal(expected))
+            self.assertEqual(round(hi,12), Decimal(expected))
+            self.assertGreater(Decimal(row["geometric_tail_upper"]), 0)
+
     def test_catalan_and_dyadic_convention(self):
         r = dirichlet_l_function(cutoffs=[10, 1, 3, 10])
         self.assertEqual(r["values_mod_4"], [0, 1, 0, -1])

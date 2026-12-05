@@ -14,7 +14,10 @@ from engine import ToolError
 
 MAX_CUTOFF = 100000
 PROPERTIES = {
-    "character": {"type": "string", "enum": ["chi4"], "default": "chi4"},
+    "character": {"type": "string", "enum": ["chi4", "principal3"], "default": "chi4"},
+    "smooth_scales": {"type": "array", "minItems": 1, "maxItems": 8,
+                      "items": {"type": "integer", "minimum": 1, "maximum": 5000},
+                      "description": "For principal3, enclose the exponential sum at each integer scale X (prefix N=48X)."},
     "s_re": {"type": "number", "minimum": 0, "maximum": 8, "default": 2},
     "s_im": {"type": "number", "minimum": -100, "maximum": 100, "default": 0},
     "cutoffs": {"type": "array", "minItems": 1, "maxItems": 16,
@@ -56,9 +59,15 @@ def _sage_command():
     raise ToolError("SAGE_UNAVAILABLE", "Run the server with Sage Python, install sage on PATH, or set FVLT_SAGE_PYTHON to a Sage Python executable.")
 
 
-def dirichlet_l_function(character="chi4", s_re=2, s_im=0, cutoffs=None, precision_bits=96):
-    if character != "chi4":
-        raise ToolError("INVALID_ARGUMENT", "Supported character: chi4")
+def dirichlet_l_function(character="chi4", s_re=2, s_im=0, cutoffs=None, precision_bits=96, smooth_scales=None):
+    if character not in ("chi4", "principal3"):
+        raise ToolError("INVALID_ARGUMENT", "Supported characters: chi4 and principal3")
+    if smooth_scales is not None:
+        if character != "principal3":
+            raise ToolError("INVALID_ARGUMENT", "smooth_scales requires principal3")
+        if (not isinstance(smooth_scales, list) or not 1 <= len(smooth_scales) <= 8
+                or any(type(x) is not int or not 1 <= x <= 5000 for x in smooth_scales)):
+            raise ToolError("OUT_OF_RANGE", "Supply 1 to 8 integer smooth_scales from 1 to 5000")
     if cutoffs is None:
         cutoffs = [10, 100, 1000]
     if (not isinstance(cutoffs, list) or not 1 <= len(cutoffs) <= 16
@@ -67,7 +76,9 @@ def dirichlet_l_function(character="chi4", s_re=2, s_im=0, cutoffs=None, precisi
     if type(precision_bits) is not int or not 53 <= precision_bits <= 256:
         raise ToolError("OUT_OF_RANGE", "precision_bits must be an integer from 53 to 256")
     request = {"s_re": _coordinate(s_re, 0, 8), "s_im": _coordinate(s_im, -100, 100),
-               "cutoffs": cutoffs, "precision_bits": precision_bits}
+               "cutoffs": cutoffs, "precision_bits": precision_bits, "character": character}
+    if smooth_scales is not None:
+        request["smooth_scales"] = smooth_scales
     command = _sage_command()
     try:
         proc = subprocess.run(command, input=json.dumps(request), text=True, capture_output=True, timeout=75)
@@ -79,4 +90,7 @@ def dirichlet_l_function(character="chi4", s_re=2, s_im=0, cutoffs=None, precisi
         if "No module named 'sage" in proc.stderr:
             raise ToolError("SAGE_UNAVAILABLE", "The selected Python has no Sage installation")
         raise ToolError("SAGE_EVALUATION_FAILED", "Sage could not evaluate this input")
-    return json.loads(proc.stdout)
+    result = json.loads(proc.stdout)
+    if result.get("character") != character or (smooth_scales is not None and "smoothed" not in result):
+        raise ToolError("SAGE_WORKER_MISMATCH", "The configured Sage worker does not support this request")
+    return result
