@@ -25,6 +25,8 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 @media(max-width:950px){.card,.card.wide{grid-column:span 6}.pipeline{grid-template-columns:repeat(5,180px)}}
 @media(max-width:650px){.shell{padding:8px}.mast{grid-template-columns:1fr;padding:14px}.seal{display:none}.controls{top:0}.card,.card.wide{grid-column:1/-1;padding:11px}.energy{grid-template-columns:1fr}.address{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr}.formula{padding:10px}.formula .math{font-size:13px}.fiber{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(5,155px)}}
 @media(max-width:650px){.controls{position:static}.camera-tools button{min-height:44px;min-width:44px}}
+@media (pointer:coarse) and (hover:none){.geometry-controls .mouse-drag-option{display:none}}
+@media (any-pointer:fine){.geometry-controls .mouse-drag-option{display:flex}}
 </style>
 </head>
 <body>
@@ -63,10 +65,10 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
    <label>Flat view <select id="flatMode"><option value="paired">Paired-frequency Lissajous</option><option value="quotient">Affine Hopf quotient</option><option value="shadow">Torus side shadow (XZ)</option></select></label>
    <label>Pens <select id="penBranches"><option value="odd">Odd comb (−1, 0, +1)</option><option value="both">Mirrored pair (−1, +1)</option><option value="-1">c = −1</option><option value="0">c = 0 (carrier)</option><option value="1">c = +1</option></select></label>
    <label class="clock-control">Carrier β <input id="carrierBeta" type="range" min="0" max="239" step="1" value="0" aria-describedby="carrierReadout"></label>
-   <label>Drag on graphic <select id="cameraDrag"><option value="auto">Auto (touch rotates)</option><option value="pan">Pan</option><option value="rotate">Rotate</option></select></label>
+   <label class="mouse-drag-option">Left mouse drag <select id="cameraDrag"><option value="rotate">Rotate</option><option value="pan">Pan</option></select></label>
    <button id="penRow">Place pens at s = k</button>
   </div>
-  <p class="sub" id="cameraHelp">On a phone, drag one finger to rotate, slide two fingers together to pan, or pinch to zoom at their midpoint. Drag outside the graphic to scroll the page. With a mouse, drag to pan, Shift-drag to rotate, and use the wheel to zoom. Keyboard: arrows pan, Shift+arrows rotate, +/− zoom, Home resets.</p>
+  <p class="sub" id="cameraHelp">Touch: drag one finger to rotate, slide two to pan, pinch to zoom. Swipe outside a graphic to scroll. Mouse: left-drag to rotate, right-drag to pan, wheel to zoom. With one button, Shift swaps the left-drag action. Keyboard: arrows pan, Shift+arrows rotate, +/− zoom, Home resets.</p>
   <div class="geometry-views">
    <figure><canvas id="penFlat" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Flat Vernier pen trails"></canvas><div id="flatCamera" class="camera-tools" role="group" aria-label="Flat view camera"></div><figcaption id="flatCaption"></figcaption></figure>
    <figure><canvas id="penTorus" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Clifford torus and Vernier pen trails"></canvas><div id="torusCamera" class="camera-tools" role="group" aria-label="Torus camera"></div><figcaption>Clifford torus · stereographic S³ lift with both phases.</figcaption></figure>
@@ -389,11 +391,9 @@ function installCameraControls(){
     renderPens(false,index);
    });
   };
-  const drag=(before,after,touch,shift=false)=>{
+  const drag=(before,after,rotate)=>{
    const dx=after[0]-before[0],dy=after[1]-before[1];
-   const mode=$('#cameraDrag').value;
-   const rotate=mode==='rotate'||(touch&&mode!=='pan');
-   if(rotate!==shift) rotateCamera(camera,index,dx,dy);
+   if(rotate) rotateCamera(camera,index,dx,dy);
    else {camera.x+=dx;camera.y+=dy;}
   };
   const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
@@ -419,8 +419,11 @@ function installCameraControls(){
   if(nativeTouch) for(const type of ['touchstart','touchmove','touchend','touchcancel']){
    canvas.addEventListener(type,handleTouch,{passive:false});
   }
+  canvas.addEventListener('contextmenu',event=>event.preventDefault());
   canvas.addEventListener('pointerdown',event=>{
-   if((nativeTouch&&event.pointerType==='touch')||event.button!==0||pointers.size>=2)return;
+   if(nativeTouch&&event.pointerType==='touch')return;
+   if(event.button!==0&&!(event.pointerType==='mouse'&&event.button===2))return;
+   if(pointers.size>=2)return;
    pointers.set(event.pointerId,position(event));
    canvas.setPointerCapture(event.pointerId);
   });
@@ -431,7 +434,11 @@ function installCameraControls(){
    if(pointers.size===2){
     const [,other]=[...pointers].find(([id])=>id!==event.pointerId);
     pinch(before,other,after,other);
-   }else drag(before,after,event.pointerType==='touch',event.shiftKey);
+   }else{
+    const rotateLeft=($('#cameraDrag').value!=='pan')!==Boolean(event.shiftKey);
+    const rotate=event.pointerType==='touch'||(!(event.buttons&2)&&rotateLeft);
+    drag(before,after,rotate);
+   }
    redraw();
   });
   for(const name of ['pointerup','pointercancel','lostpointercapture']){
