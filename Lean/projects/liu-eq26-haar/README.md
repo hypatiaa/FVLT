@@ -1,5 +1,7 @@
 # Liu’s marked norm fibre and equation (26)
 
+**Start with the [equation (26) integration audit](RH_LIU_FIXED_COMPLETION_EQ26_20261205/INTEGRATION.md).** It follows the imports and identifies the next missing join. Liu’s actual marked glued frame must carry the verified local gauges and Borel lifts together, with his compact stabilizer normalization. The fixed-place field and Haar results and the abstract sections are available. The terminal comparison and global class mean still have their own open inputs.
+
 These Lean sources and Nucleus kernel receipts are preserved from their package manifests. The four new replays establish the real fixed-entry transport, the normalized comparison and inversion interfaces, the weighted Haar charts and terminal modulus, and the split floor and terminal gauge constructions.
 
 Liu’s original ambient step test, semilocal marked-floor assembly, and one-vector Weil mean remain open at the published equation (26) interface. The finite-entry comparison assumes its stated fixed-entry and class formulas.
@@ -16,6 +18,9 @@ Liu’s original ambient step test, semilocal marked-floor assembly, and one-vec
 | Last-vector orbital step test | 5 | 45 | [Report](RH_LIU_ORBITAL_STEP_EQ26_20261204/REPORT.md) · [Receipts](RH_LIU_ORBITAL_STEP_EQ26_20261204/evidence/) · [SHA-256](RH_LIU_ORBITAL_STEP_EQ26_20261204/SHA256SUMS.txt) |
 | Joint orbital Bessel support | 6 | 99 | [Report](RH_LIU_ORBITAL_SUPPORT_EQ26_20261204/REPORT.md) · [Receipts](RH_LIU_ORBITAL_SUPPORT_EQ26_20261204/evidence/) · [SHA-256](RH_LIU_ORBITAL_SUPPORT_EQ26_20261204/SHA256SUMS.txt) |
 | Pivot measure gluing and semilocal invariance | 9 | 132 | [Report](RH_LIU_PIVOT_GLUE_EQ26_20261205/REPORT.md) · [Receipts](RH_LIU_PIVOT_GLUE_EQ26_20261205/evidence/) · [SHA-256](RH_LIU_PIVOT_GLUE_EQ26_20261205/SHA256SUMS.txt) |
+| Actual fixed completions and trace Haar | 8 | 182 | [Report](RH_LIU_FIXED_COMPLETION_EQ26_20261205/REPORT.md) · [Receipts](RH_LIU_FIXED_COMPLETION_EQ26_20261205/evidence/) · [SHA-256](RH_LIU_FIXED_COMPLETION_EQ26_20261205/SHA256SUMS.txt) |
+| Actual top-place floor and gauge specialization | 14 | 254 | [Report](RH_LIU_ACTUAL_TOP_FLOOR_EQ26_20261205/REPORT.md) · [Receipts](RH_LIU_ACTUAL_TOP_FLOOR_EQ26_20261205/evidence/) · [SHA-256](RH_LIU_ACTUAL_TOP_FLOOR_EQ26_20261205/SHA256SUMS.txt) |
+| Nonsplit trace gauge and orbit assembly | 13 | 112 | [Report](RH_LIU_NONSPLIT_TRACE_EQ26_20261205/REPORT.md) · [Receipts](RH_LIU_NONSPLIT_TRACE_EQ26_20261205/evidence/) · [SHA-256](RH_LIU_NONSPLIT_TRACE_EQ26_20261205/SHA256SUMS.txt) |
 
 [Earlier marked-fibre replay](../liu-marked-fibre-eq26/REPORT.md) · [Liu §13.3](https://arxiv.org/pdf/2611.38136v1#page=133)
 
