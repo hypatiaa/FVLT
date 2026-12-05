@@ -25,3 +25,7 @@ Write \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) away from its poles, and use 
 \]
 
 with \(G\) entire, and proves the two punctured limits separately. The residues in the \(u\)-coordinate are \(+2\) at \(u=1\) and \(-2\) at \(u=-1\). These are the completed function’s poles at \(s=1\) and \(s=0\), expressed in the centered coordinate.
+
+## First-sample continuation
+
+Scout verified the complex functional-equation factor, the two-term short-sum prefixes, and the conditional assembly of the first sample box. The full direct and reflected sums and both grids still need Lean enclosures. [Replay index](FIRST_SAMPLE_EVIDENCE.md) · [Four finite disks](FIRST_SAMPLE_SCOUT_FINITE.md)
