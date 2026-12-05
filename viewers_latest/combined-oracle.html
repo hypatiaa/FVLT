@@ -27,6 +27,7 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 @media(max-width:650px){.controls{position:static}.camera-tools button{min-height:44px;min-width:44px}}
 @media (pointer:coarse) and (hover:none){.geometry-controls .mouse-drag-option{display:none}}
 @media (any-pointer:fine){.geometry-controls .mouse-drag-option{display:flex}}
+.playback-speeds{margin:0;padding:0;border:0;display:flex;gap:2px;flex-wrap:wrap}.playback-speeds legend{font-size:12px;color:var(--muted)}.playback-speeds label{position:relative}.playback-speeds input{position:absolute;opacity:0}.playback-speeds span{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:3px;cursor:pointer}.playback-speeds input:checked+span{background:#245b49;color:white}.playback-speeds input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -56,6 +57,13 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
   <p class="sub">The selected Vernier branches run on all three views. The odd comb adds the center pen c = 0. Shell Q defaults to the Farey denominator q.</p>
   <div class="geometry-controls">
    <button id="penPlay" aria-pressed="false">Play pens</button>
+   <fieldset class="playback-speeds"><legend>Playback speed</legend>
+    <label><input type="radio" name="penSpeed" value="0.125"><span>⅛×</span></label>
+    <label><input type="radio" name="penSpeed" value="0.25"><span>¼×</span></label>
+    <label><input type="radio" name="penSpeed" value="0.5" checked><span>½×</span></label>
+    <label><input type="radio" name="penSpeed" value="1"><span>1×</span></label>
+    <label><input type="radio" name="penSpeed" value="2"><span>2×</span></label>
+   </fieldset>
    <button id="penReset">Reset s</button>
    <label class="clock-control">s <input id="penClock" type="range" min="0" max="1" step="any" value="0"></label>
    <label>Shell Q <input id="penShell" type="number" min="1" max="64" step="1" value="8"></label>
@@ -582,7 +590,8 @@ function stopPens(){
 function animatePens(time){
  if(!penGeometry.playing)return;
  if(penGeometry.last!==null){
-  $('#penClock').value=(Number($('#penClock').value)+Math.min(time-penGeometry.last,100)/8500)%1;
+  const speed=Number($('input[name="penSpeed"]:checked').value);
+  $('#penClock').value=(Number($('#penClock').value)+speed*Math.min(time-penGeometry.last,100)/8500)%1;
   renderPens();
  }
  penGeometry.last=time;
