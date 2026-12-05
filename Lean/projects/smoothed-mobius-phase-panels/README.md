@@ -14,7 +14,7 @@ The target-module kernel replay passed against the pinned imports. All 15 public
   when the scaled coefficients satisfy \(\|a_n\|\le Mq^n\), \(0\le q<1\), and the normalized argument has modulus at most one. The proof bounds the missing tail and the coefficients aliased into the retained modes.
 - **principalThree_reciprocal_of_folded_series** combines that error bound with the signed complex projection to prove \(\zeta(s)\ne0\) and \(\bigl|1/((1-3^{-s})\zeta(s))\bigr|\le1/\mathrm{floor}\). The hypotheses explicitly include the Taylor representation, coefficient envelope, and phase inequality.
 
-This module has no RH or GRH hypothesis. The actual Taylor sample enclosures, the rectangle coverage, the Hardy sign bracket, and the assembled Mellin cutoff remain in the separate Sage certificate. An end-to-end Lean proof of the numerical rectangle still needs verified inputs to the panel theorem. The uniform cancellation estimate remains open. [Phase-panel evidence](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/smoothed-mobius-phase-panels/) · [Exact panel data](smoothed-phase-aware-sage.json)
+This module has no RH or GRH hypothesis. The remaining Taylor sample enclosures, rectangle coverage, Hardy sign bracket, and assembled Mellin cutoff remain in the separate Sage certificate. An end-to-end Lean proof of the numerical rectangle still needs verified inputs to the panel theorem. The uniform cancellation estimate remains open. [Phase-panel evidence](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/smoothed-mobius-phase-panels/) · [Exact panel data](smoothed-phase-aware-sage.json)
 
 ## The two poles in centered coordinates
 
@@ -28,4 +28,4 @@ with \(G\) entire, and proves the two punctured limits separately. The residues 
 
 ## First-sample continuation
 
-Scout verified the complex functional-equation factor, both 1,537-node contour grids, and the first two terms of each short sum. The first sample box now requires only the full direct and reflected short-sum disks. [Replay index](FIRST_SAMPLE_EVIDENCE.md) · [Grid certificates and two-input theorem](FIRST_SAMPLE_SCOUT_GRIDS.md)
+Scout verified both complete 691,008-term short sums and both 1,537-node contour grids. `firstSampleBox_certified` supplies the exact original box at one fixed sample point. The other sample enclosures, full Lean panel certificate, and uniform cancellation bound remain open. [Certified theorem](compact-replay/FirstSampleCompactFinal.lean#L5) · [Independent target replay](compact-replay/final-box-kernel-replay.log) · [Exact source and receipt manifest](FIRST_SAMPLE_EXACT_BOX_SHA256.txt) · [Replay index](FIRST_SAMPLE_EVIDENCE.md)
