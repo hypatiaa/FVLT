@@ -6,6 +6,7 @@ from pathlib import Path
 
 from engine import ToolError
 from fock_projection import fock_degreewise_projection
+from mcp_server import SERVER_VERSION
 
 
 def pair(x, y, a):
@@ -59,7 +60,7 @@ class ProjectionTests(unittest.TestCase):
         proc = subprocess.run([sys.executable,"-B",str(server)],input="\n".join(lines)+"\n",
                               capture_output=True,text=True,check=True)
         init, listed, called = [json.loads(line)["result"] for line in proc.stdout.splitlines()]
-        self.assertEqual(init["serverInfo"]["version"], "0.18.0")
+        self.assertEqual(init["serverInfo"]["version"], SERVER_VERSION)
         self.assertIn("FockDegreewiseProjection",[tool["name"] for tool in listed["tools"]])
         self.assertFalse(called["isError"])
         self.assertEqual(json.loads(called["content"][0]["text"])["projected_squared_norm"], "1")
