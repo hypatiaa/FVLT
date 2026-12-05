@@ -7,3 +7,7 @@ Membrane compiled the pinned source with warnings treated as errors and kernel-r
 ## The 720-tooth wheel
 
 A separate exact cyclotomic calculation gives G(720) = 6(1+i)√10. For U = (F/√720)D this gives U³ = exp(πi/4)I and U¹² = −I. The 720 scalar evaluation is an exact computation outside the G1–G3 Lean replay. The walk establishes the finite matrix relation. Its proposed attachment to a global theta lift still requires an intertwining map. [Exact scalar check](check_720.py)
+
+## Checked 720-tooth specialization
+
+Nucleus replay verifies the exact Gauss sum and the normalized 720-tooth operator’s twelfth power. The scalar agrees with the arithmetic sign in FVLT Proposition 8.39. The physical double-cover identification remains open. [Lean package and Nucleus replay](at-720/README.md)
