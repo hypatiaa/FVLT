@@ -2,15 +2,43 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FVLT Fourier MCP tools</title>
-<meta name="description" content="See where a repeating signal sends its energy. Try the four-slot experiment and the 720 × 1001 dual Fock construction in your browser.">
+<meta name="description" content="Explore the FVLT Fourier MCP toolkit, including the Lean theorem translator, Möbius shell matching, and Fourier viewers.">
 <style>
 :root{color-scheme:dark;--bg:#101317;--panel:#171d23;--line:#38434a;--fg:#f2eee4;--sub:#bbc7c9;--gold:#e7c889;--blue:#a9c7ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.57 "Source Sans 3",system-ui,sans-serif}main,nav,footer{max-width:66rem;margin:auto;padding:1.1rem clamp(1rem,5vw,3rem)}nav,footer{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap;margin-top:2rem}a{color:var(--blue);text-underline-offset:.2em}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.11}h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:.25em 0}h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:.2em 0 .45em}header{padding:2rem 0 1.8rem}.version,figcaption,.small{color:var(--sub);font-size:.91rem}p{max-width:68ch}.actions{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin:1.25rem 0}.primary{display:inline-block;background:var(--gold);color:#191912;text-decoration:none;padding:.55rem 1rem;border-radius:.32rem;font-weight:650}section{padding:2rem 0;border-top:1px solid var(--line)}.experiment{display:grid;grid-template-columns:1fr minmax(16rem,.8fr);gap:2rem;align-items:center}figure{background:var(--panel);border:1px solid var(--line);border-radius:.55rem;margin:0;padding:1.1rem}figcaption{margin-bottom:1.2rem}fieldset{min-width:0;border:0;padding:0;margin:0}legend{font-weight:600}label{display:inline-block;padding:.3rem .6rem .3rem 0;cursor:pointer}input{accent-color:var(--gold)}.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0 .5rem;padding:0;list-style:none}.bars li{display:flex;align-items:center;flex-direction:column;gap:.2rem}.track{width:100%;height:5rem;border-bottom:1px solid var(--line);display:flex;align-items:flex-end}.fill{width:100%;height:100%;background:var(--gold)}figure:has(#out:checked) .fill{height:25%;background:var(--blue)}figure:has(#out:checked) li:first-child .fill{height:0}.outval,figure:has(#out:checked) .inval{display:none}figure:has(#out:checked) .outval{display:inline}.bars small{color:var(--sub)}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid var(--line)}code{font:.92em "IBM Plex Mono",monospace;color:var(--gold)}@media(max-width:46rem){.experiment{grid-template-columns:1fr;gap:1rem}th,td{font-size:.89rem;padding:.45rem .25rem}header{padding-top:1rem}}
 .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.5rem 2rem}.module-grid dd{margin:0 0 .8rem;color:var(--sub)}#virasoro pre{overflow-x:auto;padding:1rem;background:var(--panel)}
+
+header{padding-bottom:.8rem}
+.toolkit-actions{margin-bottom:.35rem}
+#latest-tools{padding-top:1.3rem}
+.latest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.latest-grid article{min-width:0;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:.55rem}
+.latest-grid h3{margin:0 0 .5rem;font-size:1.15rem;line-height:1.35}
+.latest-grid pre{overflow:auto;padding:.65rem;background:var(--bg);border-radius:.3rem}
+.latest-grid p:last-child{margin-bottom:0}
 </style></head><body>
 <nav aria-label="Navigation"><a href="../../">FVLT home</a><a href="https://github.com/hypatiaa/FVLT/tree/main/tools/fvlt-fourier">Toolkit on GitHub</a></nav>
 <main><header><span class="version">Stable version <span id="release-version">0.21.0</span></span><h1>FVLT Fourier MCP tools</h1>
 <p>Start with a repeating signal. Change it, then see which waves make up the result and how much energy each carries. You can try the examples in a browser, run the tools in Python, or connect them to an AI application through the Model Context Protocol (MCP).</p>
-<div class="actions"><a class="primary" href="conductor_transfer.html">Open the Fourier viewer</a><a href="garcia_torus.html">Explore the García torus in 3D</a><a href="#virasoro">Try VirasoroReadout</a><a href="#principal3">Smoothed Möbius sums in Sage</a><a href="#chi4">The χ₄ twist</a><a href="#local-norm-fibre">Local norm fibres</a><a href="#mobius-shells">Möbius shell matching</a><a href="#lean-translator">Translate a Lean theorem</a><a href="#modules">All 32 MCP tools</a><a href="#rosette">How the rosette predicts a step</a><a id="release-download" href="https://github.com/hypatiaa/FVLT/releases/download/fvlt-fourier-v0.21.0/fvlt-fourier-0.21.0.zip">Download stable toolkit</a> <a href="https://github.com/hypatiaa/FVLT/releases?q=fvlt-fourier-v">Toolkit releases</a></div></header>
+<div class="actions toolkit-actions"><a class="primary" id="release-download" href="https://github.com/hypatiaa/FVLT/releases/download/fvlt-fourier-v0.21.0/fvlt-fourier-0.21.0.zip">Download stable toolkit</a><a href="#modules">All 32 MCP tools</a><a href="https://github.com/hypatiaa/FVLT/releases?q=fvlt-fourier-v">Toolkit releases</a></div></header>
+<section id="latest-tools" aria-labelledby="latest-tools-heading">
+<h2 id="latest-tools-heading">Latest tools</h2>
+<div class="latest-grid">
+<article id="lean-translator">
+<h3><code>LeanVectorTranslator</code></h3>
+<p>Renders Lean theorem statements in English for Science and Technology (EST). It keeps variables, assumptions, and conclusions in Lean order and includes the formal statement and any recorded kernel replay. Use <code>"register":"ste"</code> for shorter, STE-inspired sentences.</p>
+<pre><code>{"operation":"translate","corpus":"dice","theorem":"FVLT.DiceExactV1.fair_pick_exact"}</code></pre>
+<p>The example gives the modeled probability of face <var>n</var> as 1/<var>M</var> when 0 &lt; <var>n</var> ≤ <var>M</var>. Choose a bundled Init or Dice theorem, or pass declaration packets exported from your own compiled Lean library.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#translate-a-lean-library-into-theorem-prose">Run the translator and export Lean declarations</a></p>
+<p class="examples"><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#est?node=liuEq26Coordinates">Read an example in the full Proof Atlas</a> · <a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/liu-minimal/#node?id=liu_eq26_marked">Minimal Proof Atlas</a></p>
+</article>
+<article id="mobius-shells">
+<h3>Möbius shell matching</h3>
+<p><code>EvenShellImbalance</code> compares the signed remainder with the absolute weight left unmatched. <code>RankShellTransport</code> finds the minimum matching radius for a specified residual budget. The tools report exact finite results for cutoffs up to 80 million. Fresh computations use Node.js.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#even-shell-imbalance">Replay the excursion in EvenShellImbalance</a> · <a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#rank-constrained-transport">Measure the critical distance in RankShellTransport</a></p>
+</article>
+</div>
+<div class="actions" aria-label="Explore more tools"><a href="conductor_transfer.html">Open the Fourier viewer</a><a href="garcia_torus.html">Explore the García torus in 3D</a><a href="#virasoro">Try VirasoroReadout</a><a href="#principal3">Smoothed Möbius sums in Sage</a><a href="#chi4">The χ₄ twist</a><a href="#local-norm-fibre">Local norm fibres</a><a href="#rosette">How the rosette predicts a step</a></div>
+</section>
 <section id="virasoro"><h2>What returns to bin 7?</h2>
 <p>Ask your MCP client to call <code>VirasoroReadout</code> with the request below. Starting at energy 7, one ordering visits 8 and returns 56. Reversing the order visits 6 and returns 42. Their difference is <strong>14</strong>. Filtering after each move would discard both paths.</p>
 <pre><code>{"mode":"first_modes","N":720,"label":7,"cutoff":8}</code></pre>
@@ -59,18 +87,6 @@
 <p>The exact prefixes at those cutoffs are −4, −6, and −13. For a smoother view, give each signed term the weight exp(−<i>n</i>/<i>X</i>). At <i>X</i> = 5,000 the resulting sum rounds to <strong>−12.109896147776</strong>. Sage encloses the first 240,000 terms with outward rounding, then adds a bound for the infinite tail. This calculation uses no RH or GRH assumption.</p>
 <p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#principal-character-modulo-three">Read the formulas and replay the example</a></p></section>
 <section id="local-norm-fibre"><h2>Local norm fibres</h2><p>Track how much of a vector box lands in each norm residue as the depth increases. For the Gaussian norm at 2, the mass above 1 is ½, ½, and ¼ modulo 2, 4, and 8. The readout records both Haar scales and separates regular and singular contributions.</p><div class="actions"><a href="https://github.com/hypatiaa/FVLT/releases/download/fvlt-fourier-v0.21.0/fvlt-fourier-0.21.0.zip">Download v0.21.0</a><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#local-norm-fibres">Run the example</a></div></section>
-<section id="mobius-shells">
-<h2>Möbius shell matching</h2>
-<p>Compare the signed remainder with the absolute weight left unpaid. The tools report exact finite results for cutoffs up to 80 million. Fresh computations use Node.js.</p>
-<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#even-shell-imbalance">Replay the excursion in EvenShellImbalance</a> · <a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#rank-constrained-transport">Measure the critical distance in RankShellTransport</a></p>
-</section>
-<section id="lean-translator">
-<h2>Lean theorem translator</h2>
-<p><code>LeanVectorTranslator</code> renders Lean theorem statements in English for Science and Technology (EST). It keeps variables, assumptions, and conclusions in Lean order and includes the formal statement and any recorded kernel replay. Use <code>"register":"ste"</code> for shorter, STE-inspired sentences.</p>
-<pre><code>{"operation":"translate","corpus":"dice","theorem":"FVLT.DiceExactV1.fair_pick_exact"}</code></pre>
-<p>The example gives the modeled probability of face <var>n</var> as 1/<var>M</var> when 0 &lt; <var>n</var> ≤ <var>M</var>. Choose a bundled Init or Dice theorem, or pass declaration packets exported from your own compiled Lean library.</p>
-<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/README.md#translate-a-lean-library-into-theorem-prose">Run the translator and export Lean declarations</a></p>
-</section>
 <section id="modules" aria-labelledby="module-heading"><h2 id="module-heading">All 32 MCP tools</h2><p>The v0.21.0 toolkit includes these 32 instruments. Each tool name links to its source.</p><div class="module-grid">
 <div><h3>Lean theorem statements</h3><dl>
 <dt><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.21.0/tools/fvlt-fourier/lean_vector_tool.py"><code>LeanVectorTranslator</code></a></dt><dd>Translate exact Lean declaration vectors to EST prose, inspect proof steps, and check a canonical walkthrough.</dd>
