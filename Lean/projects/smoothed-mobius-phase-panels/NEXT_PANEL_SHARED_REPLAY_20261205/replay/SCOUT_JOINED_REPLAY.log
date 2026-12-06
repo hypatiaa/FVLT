@@ -1,0 +1,48 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Building modular copy of NextPanelIntegratedFinal
+'FVLT.PhaseAwarePanels.NextPanel.PanelBatch.everyNextSampleDisk_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.NextPanel.PanelBatch.nextPhasePanel_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.NextPanel.PanelBatch.firstTwoPhasePanels_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel checked 2 target declarations with exported imports
+Target-module kernel replay PASS: PanelIntegratedFinal
+elapsed_seconds=2.39 peak_rss_kib=2907168
+Kernel checked 21 target declarations with exported imports
+Target-module kernel replay PASS: FirstPanelWider
+elapsed_seconds=2.46 peak_rss_kib=2854964
+Kernel checked 42 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelSampleAnchors
+elapsed_seconds=2.75 peak_rss_kib=2898964
+Kernel checked 180 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelComplexFactors
+elapsed_seconds=4.59 peak_rss_kib=3024380
+Kernel checked 4 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridFinal
+elapsed_seconds=2.40 peak_rss_kib=2855100
+Kernel checked 39 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelBatchAssembly
+elapsed_seconds=3.87 peak_rss_kib=2946808
+Kernel checked 55 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelRecordedBudget
+elapsed_seconds=4.10 peak_rss_kib=3095276
+Kernel checked 9 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelWide
+elapsed_seconds=2.20 peak_rss_kib=2622460
+Kernel checked 10 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelJoinedGate
+elapsed_seconds=2.38 peak_rss_kib=2861256
+Kernel checked 34 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelShortFinal
+elapsed_seconds=2.49 peak_rss_kib=2913208
+Kernel checked 5 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelIntegratedFinal
+elapsed_seconds=2.41 peak_rss_kib=2916768
+83561d2030bb957736d620a00268feffec4bff586d6c14132607b78d9a46387c  NextPanelIntegratedFinal.lean
+3c3e7b5f070a42517d6a1265a55290092ef3d4dd3c046b49c32b17bff1aa2673  NextPanelIntegratedFinal.olean
+6bcdab5b5dd2a35c51fb733d5a331fce9916de566feb2e1c33e4899db7c05104  NextPanelIntegratedFinal.olean.private

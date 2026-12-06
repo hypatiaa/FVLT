@@ -1,0 +1,19 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+'FVLT.PhaseAwarePanels.FirstPanel.firstPhasePanel_wider_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.firstPhasePanel_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel checked 56 target declarations with exported imports
+Target-module kernel replay PASS: FirstPanelWiderBudget
+elapsed_seconds=4.31 peak_rss_kib=3308168
+6ab3bbd67a3172b2e3e7d2acb523f8bf78b390f36d3da2d5164dcad86139d5f5  FirstPanelWiderBudget.lean
+6cf32b43e395cc0fac74c2537b37a2c79bb8eabdc9518047eae8ef52c9fc877c  FirstPanelWiderBudget.olean
+63a7aca01cf74adb2d842adcc6919e670ceb539559c795f1f01ba997a1a9b241  FirstPanelWiderBudget.olean.private
+Kernel checked 21 target declarations with exported imports
+Target-module kernel replay PASS: FirstPanelWider
+elapsed_seconds=2.39 peak_rss_kib=2848956
+4466fdc4b939cd00e09e2eef9423a2cf5589e0ff9f9f9e5e62ce8ed78a13fdf0  FirstPanelWider.lean
+8be002b3ea39d3214e01fd337bb97c4b42473d231ffe29f68bedc4302b052e64  FirstPanelWider.olean
+be59460389e7c45e7b04af790caf5edb926505bb46065b730e68b987464d2549  FirstPanelWider.olean.private

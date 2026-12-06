@@ -1,0 +1,44 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Compiling NextPanelGridMoments
+Compiling NextPanelGridModel
+Compiling NextPanelGridGeometry
+Compiling NextPanelGridPoints00
+Compiling NextPanelGridPoints01
+Compiling NextPanelGridPoints03
+Compiling NextPanelGridPoints02
+Compiling NextPanelGridPoints04
+Compiling NextPanelGridPoints05
+Compiling NextPanelGridFinal
+'FVLT.PhaseAwarePanels.NextPanel.Grid.direct_grid_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.NextPanel.Grid.reflected_grid_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.NextPanel.Grid.direct_contour_grid_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.NextPanel.Grid.reflected_contour_grid_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel checked 16 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridMoments
+Kernel checked 8 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridModel
+Kernel checked 5 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridGeometry
+Kernel checked 32 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridPoints00
+Kernel checked 32 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridPoints01
+Kernel checked 32 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridPoints02
+Kernel checked 32 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridPoints03
+Kernel checked 32 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridPoints04
+Kernel checked 32 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridPoints05
+Kernel checked 4 target declarations with exported imports
+Target-module kernel replay PASS: NextPanelGridFinal
+c81dec8cccdeb658b00afc033664b40bf117c2ac0f8249c1927376084ad360e2  NextPanelGridFinal.lean
+37c43764197b531e50b3c28ffc15c54ee33ae7faf3ad4fe02edd41d9f5ba102d  NextPanelGridFinal.olean
+30b1ba5d9a143880c4829425345bad36b79b9006885b94c65a7f58769e3b91d5  NextPanelGridFinal.olean.private
+PASS next-height 36 direct and 36 reflected grid disks and contour residuals
