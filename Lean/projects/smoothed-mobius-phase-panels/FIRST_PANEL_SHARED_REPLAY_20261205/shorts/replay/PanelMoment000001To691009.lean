@@ -1,0 +1,12 @@
+module
+
+public import PanelMomentBuilder
+meta import PanelMomentBuilder
+import PanelMoment000001To524289
+import PanelMoment524289To691009
+
+open FVLT.PhaseAwarePanels.FirstPanel.SharedShorts
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+panel_moment_theorem panelMoment1To691009 := panelMomentJoin% panelMoment1To524289 panelMoment524289To691009

@@ -29,3 +29,7 @@ with \(G\) entire, and proves the two punctured limits separately. The residues 
 ## First-sample continuation
 
 Scout verified both complete 691,008-term short sums and both 1,537-node contour grids. `firstSampleBox_certified` supplies the exact original box at one fixed sample point. The other sample enclosures, full Lean panel certificate, and uniform cancellation bound remain open. [Certified theorem](compact-replay/FirstSampleCompactFinal.lean#L5) · [Independent target replay](compact-replay/final-box-kernel-replay.log) · [Exact source and receipt manifest](FIRST_SAMPLE_EXACT_BOX_SHA256.txt) · [Replay index](FIRST_SAMPLE_EVIDENCE.md)
+
+## Full first rectangle
+
+Scout replayed the integrated theorem for the entire first rectangle and all 36 sample disks. The proof uses the sampled DFT and Cauchy envelope in the companion package. The numerical proof shards are retained on Scout. This package includes build drivers, verified statements, and receipts. [Integrated report](FIRST_PANEL_SHARED_REPLAY_20261205/REPORT.md) · [DFT bridge](FIRST_PANEL_SAMPLE8_20261205/FirstPanelRecordedBudget.lean)

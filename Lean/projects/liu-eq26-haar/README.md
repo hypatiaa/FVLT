@@ -25,3 +25,7 @@ Liu’s original ambient step test, semilocal marked-floor assembly, and one-vec
 [Earlier marked-fibre replay](../liu-marked-fibre-eq26/REPORT.md) · [Liu §13.3](https://arxiv.org/pdf/2611.38136v1#page=133)
 
 The original package reports retain their workspace-relative citations to predecessor work and the manuscript. The paper link above opens the public source.
+
+## Original marked frame
+
+The marked-frame replay constructs the split and fixed local witnesses, with the branch-normalized chart laws, in the original matrix model. The floor adapter takes the mass-one stabilizer Haar. The terminal weighted pushforward and global mean remain open. [Report and receipts](RH_LIU_MARKED_FRAME_EQ26_20261205/REPORT.md)

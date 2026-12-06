@@ -1,0 +1,15 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+00e480c2f0af7b27141482829aedf3167220606fe7d90d8fec55357f5b3554ba  GearboxGauss.lean
+d7c7e916c8e17aabab89fe905deb348ce0b970edbbfe6cab866477c4a8440669  GearboxGauss720.lean
+6443d65a8a75d06fb712788df37bf2c6a3e1f2d68cb85f9d9f8d9541788dc45d  GearboxWeyl720.lean
+'Ratioque.GearboxGauss.gauss720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_pow_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_prop839_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_weyl_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxWeyl720
+replaying GearboxGauss720
+replaying GearboxGauss
+PASS Gearbox Gauss and Weyl 720 source, axioms, and kernel replay

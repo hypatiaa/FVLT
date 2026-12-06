@@ -1,0 +1,15 @@
+Building modular copy of Sample8Final
+'sample8Box_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: ShortSum000001To691009
+elapsed_seconds=2.15 peak_rss_kib=2509444
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: AuditShortSum000001To691009
+elapsed_seconds=1.95 peak_rss_kib=2511572
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: Sample8Final
+elapsed_seconds=2.18 peak_rss_kib=2836452
+f720162a8a8938c61f2f3b00bc80fe374b9267eb0229a94abf28c940bb2e6054  /path/to/scout-stage/first_panel_sample8_20261205.qEAt40Fx.compact/Sample8Final.lean
+376c90ad3fb3b330f578175c74158976b672aa2441d0d7dc140c5843853afa5b  /path/to/scout-stage/first_panel_sample8_20261205.qEAt40Fx.compact/Sample8Final.olean
+eecdaba5a2250f61f0dd07bd9e99bd2ce71d50e6bc63d60e7dc58c5f64853351  /path/to/scout-stage/first_panel_sample8_20261205.qEAt40Fx.compact/Sample8Final.olean.private
+2b77dddd528e78af60b542a89f0d84c36cf50cad7627ae5d74f3932462498a5e  /path/to/scout-stage/first_panel_sample8_20261205.qEAt40Fx/shortsum-full/AuditShortSum000001To691009.olean

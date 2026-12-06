@@ -14,3 +14,7 @@ The proof reindexes $j$ as $45a+80b+144c\pmod{720}$ with $a<16$, $b<9$, and $c<5
 Proposition 8.39 in Part V / V.13 of the locked FVLT v3.5.0 kernel gives the arithmetic sign $\omega^{360}=-1$. The last declaration identifies that scalar with the scalar of the gearbox operator $U^{12}$ on the 720-tooth wheel. The proposition leaves the physical double-cover identification open.
 
 Nucleus compiled both sources with warnings treated as errors and replayed both modules with `leanchecker`. The four declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. [Nucleus transcript](NUCLEUS_REPLAY.log) · [Replay script](replay.sh) · [SHA-256 manifest](SHA256SUMS)
+
+## Weyl covariance
+
+For every integer pair the positive Fourier/chirp Gearbox conjugates the Weyl matrix at (a,b) to the one at (−a−b,a). The proof tracks indices modulo 720 and phases modulo 1440. It verifies the two-sided inverse supplied by the scalar cube. Nucleus compiled and kernel replayed the module. [Lean proof](GearboxWeyl720.lean) · [Nucleus receipt](NUCLEUS_WEYL_REPLAY.log)

@@ -1,0 +1,15 @@
+'panelSharedMomentDisks' depends on axioms: [propext, Classical.choice, Quot.sound]
+seconds=3.56 peak_kib=2506256
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: PanelMoment000001To691009
+seconds=2.80 peak_kib=2795892
+Kernel checked 2 target declarations with exported imports
+Target-module kernel replay PASS: AuditPanelMoment000001To691009
+seconds=2.16 peak_kib=2806200
+Kernel checked 186 target declarations with exported imports
+Target-module kernel replay PASS: PanelSharedMomentDisks
+seconds=3.30 peak_kib=2907660
+d21b0bd5d9119ae7a8c0f81b29ffbd433c27624e3695862c7357b622a9526f5e  PanelSharedMomentDisks.lean
+dc7857ebf34c6236ccbc593046036ef09191e63c485deeac9800c9cefa679919  PanelSharedMomentDisks.olean
+6da6dd6823ecac23769a212cfe52ca9ae46c05be80df32bcb40c811b1986c194  PanelSharedMomentDisks.olean.private
+ad997f6450c87f17c6ff30e510b5367423e93511de132f4562d7d70347c8e466  AuditPanelMoment000001To691009.olean

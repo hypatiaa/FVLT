@@ -1,0 +1,21 @@
+Host: scout
+Scratch: <Scout sample-8 stage>
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+9cb88e700dcc6e9cf1e305a67bbf2c80cc35cb63c97acac4aaf644aa0fb6aa87  FirstPanelCauchyEnvelope.lean
+bded4952eebb776ceb4d170fa3cac534947259d2d5e127cbcf613a5635909734  FirstPanelDFT.lean
+59dff87fe68dcdbc9bc2333c71b08a31039e4665b373a2098645ba38dc37be46  FirstPanelSampleTransfer.lean
+FirstPanelCauchyEnvelope.lean, FirstPanelDFT.lean, and FirstPanelSampleTransfer.lean compiled with -DwarningAsError=true.
+The axiom reports for principalThree_firstPanel_outer_norm, panelCauchyCoeff_bound, panelCauchyCoeff_series, firstPanel_reciprocal_of_coefficient_boxes, sampleDFT_eq_folded, sampleDFT_disk, and firstPanel_reciprocal_of_sample_disks contain only [propext, Classical.choice, Quot.sound].
+replaying FirstPanelCauchyEnvelope
+replaying FirstPanelDFT
+replaying FirstPanelSampleTransfer
+Targeted checker exits: 0, 0, 0.
+
+631c67c1d6807f2c66b1a419d9a6a126d72f73ce98bfd4f5bb9735ead7df4da1  FirstPanelRecordedBudget.lean
+888c855634d4967648f457f18eb72cff93c6eccdcbd90415ce0920b1b2b8d6f4  FirstPanelRemainingSamples.lean
+383b98084c7edf2fa951ccd95e88fd8a0679e90e67122f4b150a452bec62d413  FirstPanelSharedMoments.lean
+Warning-as-error builds passed. `firstPanel_reciprocal_of_recorded_disks`, `firstPanel_reciprocal_of_other_disks`, and `shared_short_sum_error` each use only [propext, Classical.choice, Quot.sound].
+replaying FirstPanelRecordedBudget
+replaying FirstPanelRemainingSamples
+replaying FirstPanelSharedMoments
+Targeted checker exits: 0, 0, 0.

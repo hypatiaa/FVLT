@@ -1,0 +1,28 @@
+{
+  "host": "nucleus",
+  "sage_version": "10.9",
+  "elapsed_seconds": 0.3619,
+  "moments_per_sum": 46,
+  "blocks": [
+    {
+      "half_open": [
+        1,
+        513
+      ],
+      "certified_taylor_bound": "13881976577114112/119608908109625189525383560712890625",
+      "direct_verified_max_error": "1.2679277764163263805583601688413107220879025225e-33",
+      "reflected_verified_max_error": "1.4496354438330635145940280772088990090903450257e-31",
+      "checks": 72
+    },
+    {
+      "half_open": [
+        690497,
+        691009
+      ],
+      "certified_taylor_bound": "13881976577114112/119608908109625189525383560712890625",
+      "direct_verified_max_error": "2.0268103351532014366484196716010468858334450432e-35",
+      "reflected_verified_max_error": "3.6492443473819931001644147306982361052343485126e-30",
+      "checks": 72
+    }
+  ]
+}
