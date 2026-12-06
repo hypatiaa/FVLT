@@ -1,6 +1,6 @@
 # First phase panel and sample 8
 
-Scout replayed the original sample at index 0 in the preceding package. The first sampling point inside the critical strip has index 8. Its real part is approximately \(0.9968850079700712\). The earlier index-0 proof used the exact rational location of that point. Index 8 instead has trigonometric coordinates. [Index-0 replay](../DIRECT_MOBIUS_BAND_20261205/FIRST_SAMPLE_SCOUT_SHORTSUM.md) · [Index-8 anchor](Sample8Anchor.lean)
+Scout replayed the original sample at index 0 in the preceding package. The first sampling point inside the critical strip has index 8. Its real part is approximately \(0.9968850079700712\). The earlier index-0 proof used the exact rational location of that point. Index 8 instead has trigonometric coordinates. [Index-0 replay](../FIRST_SAMPLE_SCOUT_SHORTSUM.md) · [Index-8 anchor](Sample8Anchor.lean)
 
 ## The analytic and discrete Fourier steps
 
@@ -14,7 +14,7 @@ The concrete budget has also passed independent Lean replay. `FirstPanelRecorded
 
 ## Sample 8
 
-`Sample8Anchor.lean` certifies a rational anchor within \(2\times10^{-48}\) of the actual point. A coarse unconditional Euler–Maclaurin estimate and Cauchy's derivative bound transfer a disk at the anchor back to the actual point at a cost of \(10^{-18}\). The exact sample-8 Cauchy–Riemann–Siegel decomposition uses the same 691,008-term cutoff as index 0. Both contour grids have their full finite disks compiled, and the numerical quadrature error is less than \(8\times10^{-18}\) on each integral. [Anchor replay](sample8-scout-audit.log) · [Grid proof log](sample8-scout-grid-final.log)
+`Sample8Anchor.lean` certifies a rational anchor within \(2\times10^{-48}\) of the actual point. A coarse unconditional Euler–Maclaurin estimate and Cauchy's derivative bound transfer a disk at the anchor back to the actual point at a cost of \(10^{-18}\). The exact sample-8 Cauchy–Riemann–Siegel decomposition uses the same 691,008-term cutoff as index 0. Both contour grids have their full finite disks compiled, and the numerical quadrature error is less than \(8\times10^{-18}\) on each integral. [Anchor proof](Sample8Anchor.lean) · [Grid proof](Sample8GridAssembly.lean)
 
 The complex reflection factor \(\chi\) at the anchor was enclosed with disk radius \(3\times10^{-23}\). The stable analytic model uses \(\Re s>0\), \(\Im s\ge10^{12}\), and the proved bound on the exponential of the Stirling model. Both files passed independent target replay. [Exact \(\chi\) disk](Sample8ChiNumeric.lean) · [χ replay](SAMPLE8_CHI_SCOUT_REPLAY.log)
 
