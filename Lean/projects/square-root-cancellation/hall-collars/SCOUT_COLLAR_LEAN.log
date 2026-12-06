@@ -1,0 +1,14 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+ff1cb6acc9d0ee0985e9e6988507b3c72d20c4551544b5c0f3ca33a9ff20c56e  ExclusiveSupply.lean
+'FVLT.HallCollar.deficit_sdiff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallCollar.sum_deficits_le_exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ExclusiveSupply
+1a8023a7b10401fb2f3a3f0da8c4fa81dd8727009ae650228ea612cbd9a71f17  CollarPrefix.lean
+'FVLT.HallCollar.neighborhood_eq_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallCollar.prefix_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallCollar.excess_le_iff_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallCollar.excess_le_iff_reserved_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallCollar.joint_excess_le_exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS CollarPrefix
