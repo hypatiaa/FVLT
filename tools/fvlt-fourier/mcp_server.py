@@ -24,6 +24,8 @@ from dual_fock import dual_fock_crt
 from gram_pairing import MAX_DIM, gram_pairing
 from local_norm_fibre import PROPERTIES as NORM_FIBRE_PROPERTIES, local_norm_fibre
 from dirichlet_l import PROPERTIES as L_FUNCTION_PROPERTIES, dirichlet_l_function
+from even_shell import PROPERTIES as EVEN_SHELL_PROPERTIES, even_shell_imbalance
+from rank_transport import PROPERTIES as TRANSPORT_PROPERTIES, rank_shell_transport
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 from scale_budget import scale_budget_probe
@@ -35,7 +37,7 @@ from garcia_torus import garcia_phase_torus
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.19.0"
+SERVER_VERSION = "0.20.0"
 
 
 def _tool_spec(
@@ -71,6 +73,8 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec("RankShellTransport", "Exact grid-free rank-constrained maximum shell matching, Hall certificate, and critical algebraic distance in the coprime-six Möbius band. Finite arithmetic only.", TRANSPORT_PROPERTIES),
+    _tool_spec("EvenShellImbalance", "Match actual coprime-six Möbius shells at a finite cutoff. Compare fixed and window-optimal matching, signed imbalance, absolute unpaid weight, and exact paired or unpaid centers. Filters affect inspection only.", EVEN_SHELL_PROPERTIES),
     _tool_spec("DirichletLFunction", "Evaluate chi4 or the principal character modulo 3 in Sage. Compare twisted prefixes, dyadic differences and weighted Möbius sums. Reciprocal truncation bounds apply for Re(s)>1. Optional principal3 exponential smoothing encloses the full sum.", L_FUNCTION_PROPERTIES),
     _tool_spec("LocalNormFibre", "Push a compact-open test through a local quadratic norm at each residue depth. Returns exact regular and singular masses, vector and frequency Haar scales, and finite densities, including at 2.", NORM_FIBRE_PROPERTIES, ("p", "depth")),
     _tool_spec("RandomPick", "Draw uniform OS-backed integers, dice, coins, choices, samples, or shuffles. Integer draws can include FVLT rosette contact rings.", RANDOM_PROPERTIES, idempotent=False),
@@ -422,6 +426,8 @@ TOOLS: List[Dict[str, Any]] = [
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "LocalNormFibre": local_norm_fibre,
     "DirichletLFunction": dirichlet_l_function,
+    "EvenShellImbalance": even_shell_imbalance,
+    "RankShellTransport": rank_shell_transport,
     "RandomPick": random_pick,
     "VirasoroReadout": virasoro_readout,
     "DualFockCRT": dual_fock_crt,
@@ -565,7 +571,7 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
-                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout", "RandomPick", "DirichletLFunction") and self.protocol_version and self.protocol_version >= "2025-06-18":
+                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout", "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport") and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Even-shell imbalance · FVLT</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#1e3437;--teal:#006761;--red:#95391f;--grid:#cbd7ce}*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif}main{max-width:1090px;margin:0 auto;padding:32px clamp(14px,4vw,54px) 55px}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.12;margin:0 0 12px}h1{font-size:clamp(34px,6vw,62px)}h2{font-size:28px}section{margin:24px 0;padding:22px 0;border-top:1px solid var(--grid)}p{max-width:82ch}.controls,.metrics{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}label{display:grid;gap:4px;font-size:.86rem}select,input,button{font:inherit;color:inherit;border:1px solid #889d93;border-radius:5px;background:#fff;padding:6px 9px}input[type=number]{width:12ch}input[type=range]{width:100%;padding:0;accent-color:var(--teal)}button{cursor:pointer}button:disabled{opacity:.45}output,.num,td{font-variant-numeric:tabular-nums}.metrics{align-items:stretch;margin:22px 0}.metrics div{flex:1 1 180px;border-top:3px solid #758d89;background:#fff;padding:12px}.metrics b{display:block;font-size:1.65em}.metrics div:first-child{border-color:var(--red)}.metrics div:nth-child(2){border-color:var(--teal)}#state{min-height:1.4em;color:var(--teal)}table{border-collapse:collapse;width:100%;font-size:.90rem}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--grid);white-space:nowrap}.scroll{overflow:auto}canvas{width:100%;height:100px;display:block;background:#fff;margin-top:14px}.hint{font-size:.9em}details{margin:12px 0}small{display:block}tr[aria-selected=true]{background:#dbece5}input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d78a28}
+</style><main>
+<h1>Even-shell imbalance</h1>
+<p>Follow the signed Möbius sum over squarefree denominators between X/2 and X that are coprime to six. Each active shell with two equal signs pays +2 or −2. Pair opposite shells by the distance between their centers.</p>
+<section aria-label="Matching controls"><div class="controls">
+<label>Cutoff X<input id="x" type="number" min="1" max="80000000" value="73791943"></label>
+<label>Center radius D<input id="radius" type="number" min="0" max="80000000" value="12288"></label>
+<label>Radius rule<select id="radiusMode"><option value="integer">Use integer D</option><option value="sqrt_cutoff">Exact √X</option></select></label>
+<label>Matching<select id="mode"><option value="fixed">Fixed, clipped to band</option><option value="optimal">Window-optimal greedy</option></select></label>
+<button id="peak">Return to −2,739</button></div>
+<label style="margin-top:14px">Scrub the excursion <select id="zoom" style="max-width:27em"><option value="near">21 cutoffs around the minimum</option><option value="full">Whole recorded excursion</option></select><input id="scrub" type="range" min="73791933" max="73791953" value="73791943" aria-label="Excursion cutoff"></label>
+<div id="state" role="status">Preparing exact counts…</div>
+<label>Recorded fixed matching across the whole excursion<select id="traceRadius"><option value="9000">Radius 9,000</option><option value="8192">Radius 8,192</option></select></label>
+<canvas id="overview" style="height:165px;cursor:crosshair" aria-label="Whole-excursion min/max envelope. Use the scrub slider or click to inspect a cutoff."></canvas>
+<small>Red shows the signed remainder divided by √X. Teal shows the absolute weight divided by √X. Each column spans the minimum and maximum across its cutoffs. Click to inspect the fixed matching there.</small>
+<div class="metrics"><div>Signed remainder<b id="signed">…</b></div><div>Absolute unmatched weight<b id="absolute">…</b></div><div>√X reference<b id="sqrt">…</b></div></div>
+<p id="account" class="num"></p><p id="comparison"></p>
+<label>Compare matching within arithmetic groups, with no radius restriction
+<select id="stratum"><option value="none">Off</option><option value="gcd">gcd(q,r)</option><option value="gap">Gap</option><option value="kernel">Primitive squarefree kernel</option><option value="rank">Primitive prime-factor rank</option><option value="total_rank">Total endpoint rank</option></select></label><p id="groupResult"></p></section>
+<section><h2>Inspect shell centers</h2>
+<div class="controls"><label>Show<select id="show"><option value="pairs">Paired centers</option><option value="positive">Unpaid +2 shells</option><option value="negative">Unpaid −2 shells</option></select></label>
+<label>gcd(q,r)<input type="number" min="1" id="gcd_value" placeholder="Any"></label>
+<label>Gap r − q<input type="number" min="1" id="gap" placeholder="Any"></label>
+<label>Primitive kernel<input type="number" min="1" id="kernel" placeholder="Any"></label>
+<label>Prime-factor rank<input type="number" min="0" id="rank" placeholder="Any"></label></div>
+<p class="hint">All selected filters must hold on one shell. In the paired view either partner may qualify. The totals above always cover the whole band.</p>
+<div class="scroll"><table><thead><tr><th>Inspect</th><th>+2 endpoints</th><th>−2 endpoints</th><th>Center distance ≈</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="controls"><button id="prev">Previous</button><output id="count"></output><button id="next">Next</button></div>
+<canvas id="plot" aria-label="Selected shell center or centers on a common number line"></canvas><p id="detail" class="num"></p></section>
+<section><h2>What the finite scan established</h2><p>Scout checked the fixed matching at every integer cutoff from 68,226,537 through 77,774,198. At radius 8,192 the absolute weight exceeded √X at 1,315,226 of 9,547,662 cutoffs. Radius 9,000 cleared every recorded cutoff. Comparable scaled radii failed in the earlier control windows. At radius 12,288 there were also zero exceedances. The largest ratio there was 4,199 / √68,733,517. A uniform estimate beyond this range remains open.</p>
+<details><summary>How the counts work</summary><p>Pair the ordered squarefree coprime-six list from its beginning, two rows at a time. A shell (q,r) is active for r ≤ X &lt; 2q. Opposite signs inside a shell cancel immediately. The remaining shell centers are √(qr). Fixed matching chooses pairs globally and charges any partner lost at a band edge. Window-optimal matching chooses the largest possible number of disjoint opposite pairs in the active window.</p><p>Write P and N for the two shell populations, k for matched pairs of shells, and b for the signed sum of unpaired boundary rows. The signed remainder is 2(P − N) + b. The absolute payment is 2(P + N − 2k) + |b|. The radius decision and the comparison of this payment squared with X use integer arithmetic. Displayed square roots are approximate.</p></details></section>
+</main><script src="even_shell_data/overview.js"></script><script src="even_shell.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US"), peak=73791943;
+const workerSource=shellInstrument.toString()+";const engine=shellInstrument();onmessage=e=>{try{if(e.data.prepare) engine.prepare(e.data.prepare);postMessage({id:e.data.id,data:engine.read(e.data.args)})}catch(err){postMessage({id:e.data.id,error:err.message})}}";
+const worker=new Worker(URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"})));
+let offset=0,last=null,seq=0,busy=false,pending=null,selected=null;
+function dispatch(){if(busy||!pending)return;busy=true;worker.postMessage(pending);pending=null;}
+function update(reset=true){
+ if(reset)offset=0;
+ const token=++seq;pending=null;
+ const fields=["x","radius","gcd_value","gap","kernel","rank"];
+ if(fields.some(id=>!$(id).validity.valid)||!$("x").value||!$("radius").value){$("state").textContent="Enter valid integer controls.";return;}
+ $("radius").disabled=$("radiusMode").value==="sqrt_cutoff";
+ const cutoff=+$("x").value, args={cutoff,radius:+$("radius").value,radius_mode:$("radiusMode").value,mode:$("mode").value,stratum:$("stratum").value,offset,limit:6};
+ for(const k of fields.slice(2))if($(k).value!=="")args[k]=+$(k).value;
+ $("scrub").value=cutoff;
+ $("state").textContent="Computing X = "+fmt(cutoff)+"…";
+ pending={id:token,args,prepare:cutoff>=68226537&&cutoff<=77774198?77774198:cutoff};dispatch();
+}
+worker.onerror=e=>{$("state").textContent="Worker failed: "+e.message;};
+worker.onmessage=e=>{busy=false;if(e.data.id===seq){if(e.data.error)$("state").textContent=e.data.error;else {last=e.data.data;render();}}dispatch();};
+function render(){
+ const s=last;$("state").textContent="Exact counts at X = "+fmt(s.cutoff)+" · D = "+fmt(s.radius)+" · "+(s.mode==="fixed"?"fixed matching":"window-optimal matching");
+ $("signed").textContent=fmt(s.signed_remainder);$("absolute").textContent=fmt(s.absolute_unmatched);$("sqrt").textContent="≈ "+s.sqrt_reference.toFixed(3);
+ $("account").textContent=fmt(s.positive)+" positive shells · "+fmt(s.negative)+" negative shells · "+fmt(s.paired_shell_pairs)+" opposite pairs · signed boundary "+s.boundary+(s.boundary_rows.length?" (rows "+s.boundary_rows.map(fmt).join(", ")+")":"");
+ $("comparison").textContent=fmt(s.absolute_unmatched)+"² "+(s.within_sqrt?"≤":" >")+" "+fmt(s.cutoff)+".";
+ $("groupResult").textContent=s.groups?fmt(s.groups.absolute_unmatched)+" absolute units across "+fmt(s.groups.groups)+" groups, including the boundary. Displayed group keys and signed weights: "+s.groups.sample.map(row=>row.key+" → "+row.signed_weight).join(", "):"";
+ overview(s.cutoff);
+ const side=$("show").value,paired=side==="pairs",data=paired?s.examples:s.unmatched[side].examples, total=paired?s.filtered_pairs:s.unmatched[side].count;
+ $("count").textContent=data.length?(offset+1)+"–"+(offset+data.length)+" of "+fmt(total):"0 displayed of "+fmt(total);
+ $("prev").disabled=!offset;$("next").disabled=offset+data.length>=total;
+ const rows=$("rows");rows.replaceChildren();selected=null;
+ data.forEach((item,i)=>{const a=paired?item.positive:side==="positive"?item:null,b=paired?item.negative:side==="negative"?item:null;
+ const tr=rows.insertRow(),btn=document.createElement("button");btn.textContent=String(offset+i+1);tr.insertCell().append(btn);
+ for(const value of [a,b])tr.insertCell().textContent=value?fmt(value.q)+", "+fmt(value.r):"—";
+ tr.insertCell().textContent=a&&b?Math.abs(Math.sqrt(a.center_squared)-Math.sqrt(b.center_squared)).toFixed(4):"—";
+ const choose=()=>{for(const row of rows.rows)row.removeAttribute("aria-selected");tr.setAttribute("aria-selected","true");selected={a,b};draw();};
+ btn.onclick=choose;if(i===0)choose();});if(!data.length)draw();
+}
+function draw(){
+ const canvas=$("plot"),ctx=canvas.getContext("2d"),w=canvas.clientWidth,h=100,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ if(!selected){$("detail").textContent="No shells satisfy these filters on this page.";return;}
+ const entries=[[selected.a,"+2","#006761"],[selected.b,"−2","#95391f"]].filter(e=>e[0]);
+ let low=Math.min(...entries.map(e=>e[0].q)),high=Math.max(...entries.map(e=>e[0].r));
+ const pos=v=>32+(w-64)*(v-low)/Math.max(1,high-low);
+ ctx.strokeStyle="#bac7c2";ctx.beginPath();ctx.moveTo(20,50);ctx.lineTo(w-20,50);ctx.stroke();
+ for(const [s,label,color] of entries){const mid=pos(Math.sqrt(s.center_squared));ctx.fillStyle=color;ctx.fillRect(pos(s.q),47,Math.max(1,pos(s.r)-pos(s.q)),6);ctx.beginPath();ctx.arc(mid,50,5,0,2*Math.PI);ctx.fill();ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillText(label,mid,label==="+2"?29:77);}
+ $("detail").textContent=entries.map(([s,l])=>l+" center √"+s.center_squared+" · gcd "+s.gcd+" · gap "+s.gap+" · primitive kernel "+s.kernel+" · rank "+s.rank).join("  /  ");
+}
+for(const id of ["x","radius","radiusMode","mode","stratum","gcd_value","gap","kernel","rank","show"])$(id).onchange=()=>update();
+$("scrub").oninput=()=>{$("x").value=$("scrub").value;update();};
+$("zoom").onchange=()=>{const near=$("zoom").value==="near";$("scrub").min=near?73791933:68226537;$("scrub").max=near?73791953:77774198;$("scrub").value=$("x").value;$("x").value=$("scrub").value;update();};
+$("peak").onclick=()=>{$("x").value=peak;update();};$("prev").onclick=()=>{offset=Math.max(0,offset-6);update(false);};$("next").onclick=()=>{offset+=6;update(false);};
+function overview(x){
+ const cv=$("overview"),ctx=cv.getContext("2d"),w=cv.clientWidth,h=165,dpr=devicePixelRatio||1;
+ cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);
+ const bins=shellOverview.series[$("traceRadius").value], y=v=>h-8-(v+.44)*(h-16)/1.70;
+ ctx.font="12px system-ui";
+ for(const tick of [0,1]){ctx.strokeStyle="#acb9b4";ctx.beginPath();ctx.moveTo(25,y(tick));ctx.lineTo(w,y(tick));ctx.stroke();ctx.fillStyle="#283d38";ctx.fillText(tick,4,y(tick)+3);}
+ for(let i=0;i<bins.length;i++){const bx=26+i*(w-28)/bins.length;
+   for(const [j,color] of [[0,"#95391f"],[2,"#006761"]]){ctx.fillStyle=color;ctx.fillRect(bx,y(bins[i][j+1]),Math.max(1,(w-28)/bins.length),Math.max(1,y(bins[i][j])-y(bins[i][j+1])));}}
+ if(x>=shellOverview.start&&x<=shellOverview.end){ctx.strokeStyle="#172530";ctx.setLineDash([3,3]);const px=26+(x-shellOverview.start)*(w-28)/(shellOverview.end-shellOverview.start);ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke();ctx.setLineDash([]);}
+}
+$("traceRadius").onchange=()=>overview(+$("x").value);
+$("overview").onclick=e=>{const box=e.currentTarget.getBoundingClientRect(),t=Math.max(0,Math.min(1,(e.clientX-box.left-26)/(box.width-28)));
+ $("x").value=Math.round(shellOverview.start+t*(shellOverview.end-shellOverview.start));$("zoom").value="full";$("scrub").min=shellOverview.start;$("scrub").max=shellOverview.end;
+ $("radiusMode").value="integer";$("radius").value=$("traceRadius").value;$("mode").value="fixed";update();};
+window.addEventListener("resize",()=>{overview(+$("x").value);if(last)draw();});overview(peak);update();
+</script></html>

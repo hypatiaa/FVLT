@@ -1,8 +1,38 @@
-# FVLT Fourier MCP tools · v0.19.0
+# FVLT Fourier MCP tools · v0.20.0
 
-Twenty-nine read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Thirty-one read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Rank-constrained transport
+
+`RankShellTransport` measures how far cancellation must travel in the actual coprime-six Möbius band. Ask the MCP server for the least center distance that brings the absolute unpaid weight, including the boundary, within √X.
+
+```json
+{"name":"RankShellTransport","arguments":{"cutoff":73791943,"policy":1,"operation":"critical"}}
+```
+
+Use `radius` to compute the optimum at a specified integer distance, `sqrt_cutoff` to test the exact algebraic radius √X, and `unrestricted` for the rank-capacity baseline. Every policy allows equal-rank matches. Policy 0 also allows positive rank 4 to pay negative ranks 2 and 6. Policy 1 adds 8 → 6. Policy 2 adds 8 → 10. A radius applies to every match, including equal-rank matches. The solver can reroute previous matches to free a scarce partner.
+
+At the −2,739 excursion peak under policy 1, radius 9,000 leaves 8,727 absolute units. The exact critical distance is √1,631,719,508,124,295 − √1,630,982,471,659,751, slightly above 9,124. Allowing equality gives 1,398,954 disjoint matches and weight 8,587. Requiring strictly smaller distances gives at most 1,398,953 matches and weight 8,591. The integer budget is 8,590. The tool returns both certificates and the two shell addresses for a threshold edge. The two control cutoffs at 1,000,000 and 6,494,029 have minimum integer radii of 721 and 2,620. These are individual finite optima.
+
+For each radius, adding one opposite pair reduces absolute weight by four and preserves the signed sum. The solver finds a maximum matching through shortest augmenting paths on primitive-rank lists. Sorted center intervals let it skip inadmissible edges. It verifies disjoint partners, allowed ranks, and the distance bound. The positive vertices outside the final alternating search and negative vertices inside it form a vertex cover; the solver checks coverage and equality with the matching count. `hall_by_rank` counts the reachable positive set and its negative neighbors by rank. `matching_by_rank` records one optimal allocation. Different optimal allocations can have the same cardinality.
+
+Critical search first brackets the answer by consecutive integers, orders the eligible radical differences in that bracket by exact arithmetic, and checks the first passing event with both strict and inclusive inequalities. `unattainable` means even unlimited distance misses the budget. The numerical radius is for display. `exact_radius` is authoritative.
+
+The MCP server runs with `python -B mcp_server.py`. Shipped [checkpoint results](rank_transport_landmarks.json) return immediately; set `recompute` to `true` for a fresh Node.js run. Large fresh searches can take minutes. Choose cutoffs from 1 through 80,000,000. Run `node rank_transport_tests.js` for small-band comparisons against independent explicit-graph matching.
+
+## Even-shell imbalance
+
+Open the [local viewer](even_shell.html) to scrub the Möbius excursion or inspect paired and unpaid shell centers. The viewer runs the same integer matching engine as MCP in a browser worker. It works offline. The MCP and CLI entry points require Node.js on PATH for this instrument.
+
+For both shell tools, a seat can also point to its Node executable with the `FVLT_NODE` environment variable or a one-line `~/.config/fvlt-fourier/node-path` file.
+
+Call `EvenShellImbalance` with `{"cutoff":73791943,"radius":9000,"mode":"fixed","include_scan":true}`. At this cutoff the signed remainder is −2,739 and the absolute unpaid weight is 7,479. The recorded scan option independently decodes the saved fixed trace for radius 8,192 or 9,000 inside the excursion, checks its SHA-256, and compares it to the live fixed result. Use `"mode":"optimal","radius_mode":"sqrt_cutoff"` for the exact algebraic radius at the same cutoff. It returns 7,751 absolute units. At the opening the same optimal rule leaves 8,440, above √68,226,537. Scan summaries count finite cutoffs. A uniform bound is open.
+
+Choose a cutoff from 1 to 80,000,000. The integer radius can range from zero to 80,000,000. The two active shell populations and their signed boundary determine the signed remainder. Each opposite pair removes four units of absolute shell weight. A center is exactly the square root of the returned integer `center_squared`. Choose `gcd_value`, `gap`, `kernel`, or `rank` to inspect pairs and unpaid shells; all filters must hold on the same shell. Use `offset` and `limit` for pagination. Each sign has its own unpaid list. The optional `stratum` computes the minimum absolute payment when matching must stay inside that arithmetic group and distance is unrestricted. The recorded grouped-radius summaries apply both restrictions on the finite scan.
+
+Replay the matching checks with `node even_shell_tests.js`. Rebuild the viewer's full-range envelopes from the two lossless traces with `node even_shell_data/build_overview.js`. [Scout fixture manifest](even_shell_data/EXCURSION_FIXTURES.json) · [Independent small-range Sage checks](even_shell_data/SCOUT_SAGE_RECHECK.json) · [Earlier scale controls](even_shell_data/SCOUT_SCALE_CONTROLS.tsv).
 
 ## Dirichlet L-function and the twisted Möbius sums
 
