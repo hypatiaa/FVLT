@@ -1,0 +1,28 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+55a1fe441f8efe5dcc7c9b4cbcf4d30e8aa893e7b3d1244cb455cb809f8a8eba  IntervalUnionBand.lean
+2cf18b98a2d2d96efe7348c839013b11ff366421d071bc5cb3231e85759fa46b  band-export.cpp
+33af71bae63a1967491435d063c517b1d1c8093c52529339f616ea28738b8955  259573633.profile.tsv
+24b21f25c8b55645a0af5ada76af727c0002383691d491fe16264dcfde11cc95  500000000.profile.tsv
+517c3ba271b5bce14594855b40a0422babbbe3ff0d29bf3ee413be83b2403c42  259573633.anchors.band
+fb6c5ac7bcfeb2f9616dcdb4ad5f724ce80a6d393604a24113ad10619fb6c53a  259573633.saved.band
+6e9d41e5392080e22f3b4694dc5d22fd76ba5f3af39d0688f443865377f00e43  500000000.anchors.band
+'FVLT.IntervalUnion.first_atEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.advance_atEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.finish_atEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS IntervalUnionBand
+'FVLT.IntervalUnion.first_atEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.advance_atEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.finish_atEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+259573633.saved.band
+259573633 V=-406 demand=826465 supply=929812 strip=1282 blocks=3
+unrestricted=0 strip_required=-272 interior=3001
+combined=3001 allowance=3926
+259573633.anchors.band
+259573633 V=-406 demand=1803620 supply=2023441 strip=957 blocks=3
+unrestricted=81 strip_required=81 interior=-2720
+combined=-2639 allowance=3926
+500000000.anchors.band
+500000000 V=-477 demand=3607026 supply=4015410 strip=1572 blocks=3
+unrestricted=97 strip_required=97 interior=-3774
+combined=-3677 allowance=5470

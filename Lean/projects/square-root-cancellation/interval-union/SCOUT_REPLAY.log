@@ -1,0 +1,28 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+9e779c6b44438ecc6066b92638ab94ad6f07d10bc9b426d8cb0715d3d1a3b9b5  IntervalUnionRecurrence.lean
+leanchecker PASS IntervalUnionRecurrence
+4aaf954f029d18a5809feb8d02e06e2c3de7a485424c547eb81005c0af175384  IntervalUnionRunning.lean
+'IntervalUnionRunning.leftMax_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalUnionRunning.leftHas_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalUnionRunning.unrestrictedCandidates_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalUnionRunning.twoModeCandidates_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS IntervalUnionRunning
+70329eec67293f67ebf929f8a55ffeda129bba2d7b10d945beb4d4d67070e8c4  IntervalUnionScan.lean
+'FVLT.IntervalUnion.solve_required_le_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.solve_succ_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.solve_succ_withStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS IntervalUnionScan
+0aa59663a3b764bed56eea050cd7073a9ab9095e85693e08d524cecdd5a659fd  IntervalUnionAudit.lean
+true
+true
+'FVLT.IntervalUnion.Input.touches_eq_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.ofCounts_weight' depends on axioms: [propext]
+'FVLT.IntervalUnion.solve_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.every_legal_score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.solve_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.solve_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.IntervalUnion.fixture_empty_strip_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS IntervalUnionAudit
+Joined replay PASS
