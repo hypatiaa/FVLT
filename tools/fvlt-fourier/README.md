@@ -1,8 +1,28 @@
-# FVLT Fourier MCP tools · v0.20.0
+# FVLT Fourier MCP tools · v0.21.0
 
-Thirty-one read-only instruments for exploring signals, measurements, divisor lattices, and the Factorial Oracle. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Thirty-two read-only instruments for exploring signals, measurements, divisor lattices, and Lean theorems. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Translate a Lean library into theorem prose
+
+Call `LeanVectorTranslator` with `{"operation":"catalog"}` for the bundled Init and FVLT Dice theorem names. Translate one theorem or omit its name to translate the selected corpus.
+
+```json
+{"operation":"translate","corpus":"dice","theorem":"FVLT.DiceExactV1.fair_pick_exact","register":"est"}
+```
+
+EST is the default. It states the variables, assumptions, and conclusion in order and retains the formal expression and any Lean replay receipt alongside the English. Set `"register":"ste"` for short, line-separated sentences and a separate list for equivalent conditions. This view borrows Simplified Technical English writing conventions. It has no ASD-STE100 compliance certification.
+
+For another compiled Lean library, export its declarations with the v0.2.2 translator and pass the resulting JSON objects as `packets`. Use the source names from the library. One call takes up to 16 packets and 20,000 vector coordinates. Send smaller batches for larger libraries.
+
+```sh
+leanVectorV2 export-closure MyLibrary.MyModule MyLibrary.myTheorem
+```
+
+The tool decodes the packets with the v0.2.2 Python translator. Caller-supplied packets report structural provenance. The two shipped corpora also carry Lean 4.35.0 replay metadata and transitive axiom lists. `output: "proof_ir"` includes the extracted steps, and `output: "canonical"` returns the fixed walkthrough. `operation: "audit"` checks an exposition for one theorem. The verifier reserves `GROUNDED_PASS` for the exact canonical walkthrough backed by an accepted Lean receipt. Free-form wording requires review. `operation: "export_packet"` returns the selected bundled theorem's exact vector packet.
+
+Use `python -B cli.py lean_vector_translator --json` with the same argument object for CLI calls. The MCP uses the vendored standard-library Python code. Its request accepts vectors, and theorem elaboration happens in the external Lean build. [Upstream file hashes](lean_vector_core/UPSTREAM.json)
 
 ## Rank-constrained transport
 

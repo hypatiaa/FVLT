@@ -36,8 +36,10 @@ from index_tool import index_calculus
 from virasoro_readout import virasoro_readout
 from prop5_2_tuple_inspector import prop5_2_tuple_inspector
 from garcia_torus import garcia_phase_torus
+from lean_vector_tool import lean_vector_translator
 
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "lean_vector_translator": lean_vector_translator,
     "rank_shell_transport": rank_shell_transport,
     "even_shell_imbalance": even_shell_imbalance,
     "dirichlet_l_function": dirichlet_l_function,

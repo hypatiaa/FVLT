@@ -34,10 +34,11 @@ from prop5_2_tuple_inspector import PROPERTIES as TUPLE_PROPERTIES, prop5_2_tupl
 from liu_first_arrow import ROUTE_PROPERTIES
 from virasoro_readout import PROPERTIES as VIRASORO_PROPERTIES, virasoro_readout
 from garcia_torus import garcia_phase_torus
+from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_translator
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.20.0"
+SERVER_VERSION = "0.21.0"
 
 
 def _tool_spec(
@@ -73,6 +74,13 @@ _QUADRATIC_ENTRY = {"type": ["integer","array"], "minItems": 2, "maxItems": 2,
 _QUADRATIC_ROW = {"type": "array", "minItems": 2, "maxItems": 2, "items": _QUADRATIC_ENTRY}
 
 TOOLS: List[Dict[str, Any]] = [
+    _tool_spec(
+        "LeanVectorTranslator",
+        "Translate exported Lean theorem vectors to precise English for Science and Technology (EST), "
+        "or a shorter STE-inspired view. Use the bundled Init and FVLT Dice libraries or supply declaration "
+        "packets from a compiled library. Also exposes proof IR, canonical walkthroughs, and prose checks.",
+        LEAN_VECTOR_PROPERTIES,
+    ),
     _tool_spec("RankShellTransport", "Exact grid-free rank-constrained maximum shell matching, Hall certificate, and critical algebraic distance in the coprime-six Möbius band. Finite arithmetic only.", TRANSPORT_PROPERTIES),
     _tool_spec("EvenShellImbalance", "Match actual coprime-six Möbius shells at a finite cutoff. Compare fixed and window-optimal matching, signed imbalance, absolute unpaid weight, and exact paired or unpaid centers. Filters affect inspection only.", EVEN_SHELL_PROPERTIES),
     _tool_spec("DirichletLFunction", "Evaluate chi4 or the principal character modulo 3 in Sage. Compare twisted prefixes, dyadic differences and weighted Möbius sums. Reciprocal truncation bounds apply for Re(s)>1. Optional principal3 exponential smoothing encloses the full sum.", L_FUNCTION_PROPERTIES),
@@ -424,6 +432,7 @@ TOOLS: List[Dict[str, Any]] = [
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
+    "LeanVectorTranslator": lean_vector_translator,
     "LocalNormFibre": local_norm_fibre,
     "DirichletLFunction": dirichlet_l_function,
     "EvenShellImbalance": even_shell_imbalance,
@@ -571,7 +580,7 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
-                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout", "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport") and self.protocol_version and self.protocol_version >= "2025-06-18":
+                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout", "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport", "LeanVectorTranslator") and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {
