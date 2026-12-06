@@ -22,6 +22,10 @@ On $B^2\le X<(B+1)^2$, the common interior consists of denominators $L<n\le B^2$
 
 The large variations are sums of the magnitudes of separately signed increments. The $3/7$ limit compares two fixed-window families. Controlling cancellations across the whole signed walk is the remaining interior problem.
 
+## What does the reverse rank-10 exchange preserve?
+
+Policy 3 retains every policy-2 matching certificate. Lean proves this inheritance and the optimality test using an equally sized matching and vertex cover. The Scout sweep gives finite evidence over 80,000,001 cutoffs. A uniform bound remains open. [Lean source and replay](rank-transport/README.md) · [Proof Atlas evidence](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/policy3-hall-sweep/)
+
 ## Where do the other RH-scale criteria enter?
 
 - Farey rank displacement. The rank energy agrees with the coherent arithmetic energy up to its explicit normalization. Cluster merging and reflection track which errors survive. [Franel energy identity](../farey-character-bridge/FranelEnergy.lean#L12) · [Farey merge](../farey-merge/README.md) · [Prime character energies](../farey-prime-character-energy/README.md)

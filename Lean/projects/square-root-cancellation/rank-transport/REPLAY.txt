@@ -1,0 +1,17 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Module SHA-256 e13b6a366f17de2d1f7e5d8593e18c9ceabd8555d8e8f3f4f4adebfb21e2299e
+lean -DwarningAsError=true -t0 -o Policy3Hall.olean Policy3Hall.lean
+'FVLT.Policy3Hall.policy2Edge_subset_policy3Edge' does not depend on any axioms
+'FVLT.Policy3Hall.policy3Edge_iff_old_or_reverse' depends on axioms: [propext]
+'FVLT.Policy3Hall.policy3_inherits_policy2_pass' does not depend on any axioms
+'FVLT.Policy3Hall.cover_of_hall_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3Hall.matching_length_le_cover_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3Hall.optimal_residual_of_matching_and_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3Hall.int_residual_eq_deficiency' depends on axioms: [propext, Quot.sound]
+'FVLT.Policy3Hall.signed_band_natAbs_le_residual' depends on axioms: [propext, Quot.sound]
+'FVLT.Policy3Hall.first_landmark_count_arithmetic' does not depend on any axioms
+'FVLT.Policy3Hall.second_landmark_count_arithmetic' does not depend on any axioms
+Lean compile exit 0
+LEAN_PATH=. leanchecker --verbose Policy3Hall
+replaying Policy3Hall
+Lean kernel replay exit 0
