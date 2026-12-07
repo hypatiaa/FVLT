@@ -1,0 +1,18 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+f117a76a1a46188b4084a14718b4516c29e5b1861fa2d4dd4ed12397a24d90b6  LargePairBoundary.lean
+leanchecker PASS LargePairBoundary
+adbfca3c56a5d5cf68daadeff9dcc180ac61abf65c25186bfa35c253532be963  EndpointSurplusBound.lean
+'EndpointSurplusBound.realBandSum_eq_bandSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.bandSum_eq_endpoint_add_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.endpointSum_abs_le_three_halves_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.surplus_cancellation_iff_band_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndpointSurplusBound.realBandCancellation_iff_bandCancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndpointSurplusBound.square_shell_mean_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.band_cancellation_iff_shell_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS EndpointSurplusBound
