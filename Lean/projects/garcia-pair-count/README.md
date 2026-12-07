@@ -23,3 +23,16 @@ The common-factor sign, first opposing ratio (19,35), and row accumulation come 
 
 Run `python3 replay.py` on Nucleus with Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. It compiles all five modules in a fresh directory, invokes `leanchecker` for each module, records the exact source bytes by SHA-256, and audits every public theorem against Lean’s three standard axioms. [Replay log](NUCLEUS_REPLAY.log)
 
+## Larger-ratio balance transfer
+
+[GarciaBalance.lean](GarciaBalance.lean) proves the exact decomposition of
+the squared Möbius band into the diagonal, low reduced heights, and high
+reduced heights. Its [two-sided transfer](GarciaBalance.lean#L165) takes a
+square-root bound on the identical band and gives the larger-ratio estimate
+at cube-root height. [The published principal-window theorem](https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalBand.lean#L10-L18)
+supplies that band bound through the automorphic route, with no RH or GRH
+hypothesis. The independent García estimate and a Lean formalization of the
+stronger absolute common-divisor layer bound remain open.
+
+[Scout replay and axiom audit](SCOUT_REPLAY.log) ·
+[Audit commands](AxiomAuditGarciaBalance.lean)

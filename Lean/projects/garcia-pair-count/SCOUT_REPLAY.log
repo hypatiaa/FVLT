@@ -1,0 +1,28 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+32c3a0c06341866405159246aa6071dddeebd0d2888be6b2f14413219cad61b4  AxiomAuditGarciaBalance.lean
+affc9c3654f00043861de95fd85b547f1aef71388c6589f5fbb968c625be7e0b  CoprimeSquarefree.lean
+4255521cfe8130bebcf265e6c8aad30be156a16f4fe056f6e126876939cd7b5f  DenominatorPairs.lean
+f992718f0ed784cf6ae281ebdf98ecca0b580e30d97f0cb57999ce1693053298  GarciaBalance.lean
+6db41ee40041a7da9db5f1651a269c7a5a7cb6a05add9cc41ab599e3f958ae60  GarciaPairs.lean
+73ff08b58520ac05e21bd4d8fb1fbe8069504265fc134ac573a33b8da58bdc64  PairHeight.lean
+c8c0e724ba37dda3bc4bef10267a0d77f3e6befa28c098ee48cddd68ac7dd797  SquarefreeBase.lean
+strict Lean build PASS GarciaBalance
+'AtlasPairs.denominatorBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.denominatorBand_eq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.bandSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.bandDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.pairWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.highPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.cube_root_balance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.bandDiagonal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.balance_bound_from_band_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.cube_root_balance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.cube_root_balance_of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS GarciaBalance
+leanchecker PASS AxiomAuditGarciaBalance
+leanchecker PASS GarciaPairs
+leanchecker PASS SquarefreeBase
+leanchecker PASS CoprimeSquarefree
+leanchecker PASS PairHeight
+leanchecker PASS DenominatorPairs
