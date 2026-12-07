@@ -29,6 +29,8 @@ from local_norm_fibre import local_norm_fibre
 from dirichlet_l import dirichlet_l_function
 from even_shell import even_shell_imbalance
 from rank_transport import rank_shell_transport
+from long_core_charge import long_core_charge
+from signed_cofactor import signed_cofactor
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import operator_symmetry
 from scale_budget import scale_budget_probe
@@ -41,6 +43,8 @@ from lean_vector_tool import lean_vector_translator
 DISPATCH: Dict[str, Callable[..., Dict[str, Any]]] = {
     "lean_vector_translator": lean_vector_translator,
     "rank_shell_transport": rank_shell_transport,
+    "long_core_charge": long_core_charge,
+    "signed_cofactor_readout": signed_cofactor,
     "even_shell_imbalance": even_shell_imbalance,
     "dirichlet_l_function": dirichlet_l_function,
     "local_norm_fibre": local_norm_fibre,

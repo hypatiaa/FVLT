@@ -19,12 +19,25 @@ function compareEdges(x,y){
 }
 function tickRadius(tick){return {tick,scaled:tick};}
 function edgeRadius(a,b){return {...diff(a,b),scaled:Math.abs(floorCenter(a)-floorCenter(b))};}
+function scaledSqrtRadius(cutoff,numerator,denominator){
+  const squaredNumerator=BigInt(cutoff)*BigInt(numerator)**2n;
+  const squaredDenominator=BigInt(denominator)**2n;
+  const ticksSquared=squaredNumerator*BigInt(SCALE)**2n;
+  let scaled=Math.floor(Math.sqrt(cutoff)*numerator/denominator*SCALE);
+  while(BigInt(scaled)**2n*squaredDenominator>ticksSquared)--scaled;
+  while(BigInt(scaled+1)**2n*squaredDenominator<=ticksSquared)++scaled;
+  return {squaredNumerator,squaredDenominator,scaled};
+}
 function within(a,b,delta,R,strict=false){
   const margin=delta-R.scaled;
   if(margin>2)return false;
   if(margin< -2)return true;
   let cmp;
-  if(R.tick===undefined)cmp=compareEdges(diff(a,b),R);
+  if(R.squaredNumerator!==undefined){
+    const x=BigInt(Math.min(a,b))*R.squaredDenominator;
+    const excess=BigInt(Math.max(a,b))*R.squaredDenominator-x-R.squaredNumerator;
+    cmp=excess<0n?-1:sign(excess**2n-4n*x*R.squaredNumerator);
+  }else if(R.tick===undefined)cmp=compareEdges(diff(a,b),R);
   else {
     // Scale the radicands so the test radius is an integer.
     const x=BigInt(Math.min(a,b))*BigInt(SCALE)**2n,y=BigInt(Math.max(a,b))*BigInt(SCALE)**2n,s=BigInt(R.tick)**2n;
@@ -43,7 +56,8 @@ function layout(groups) {
   return {runs,count,values,coords,ranks};
 }
 function allowed(p,n,policy) {
-  return p===n || (p===4&&(n===2||n===6)) || (policy>=1&&p===8&&n===6) || (policy===2&&p===8&&n===10);
+  return p===n || (p===4&&(n===2||n===6)) || (policy>=1&&p===8&&n===6)
+    || (policy>=2&&p===8&&n===10) || (policy===3&&p===10&&n===8);
 }
 function next(par,i){
   while(par[i]!==i){par[i]=par[par[i]];i=par[i];}
@@ -195,4 +209,4 @@ function instrument(band,policy) {
   }
   return {solve,events};
 }
-module.exports={instrument,allowed,SCALE,tickRadius,edgeRadius,compareEdges};
+module.exports={instrument,allowed,SCALE,tickRadius,edgeRadius,scaledSqrtRadius,compareEdges};

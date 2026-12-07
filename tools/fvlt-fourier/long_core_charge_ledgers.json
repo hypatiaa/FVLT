@@ -1,0 +1,1394 @@
+{
+  "version": 1,
+  "evidence": {
+    "archiveSha256": {
+      "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+      "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+    },
+    "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+    "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+    "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+  },
+  "cutoffs": {
+    "250000001": {
+      "cores": [
+        {
+          "startProduct": "16840383189332003",
+          "endProduct": "19944945486230621",
+          "signedCore": 1428,
+          "lowRankHalo": 1308,
+          "highNegativesInside": 14695,
+          "highMatched": 14739,
+          "highCorrection": -44,
+          "leftCollar": 6,
+          "rightCollar": 6,
+          "collarTotal": 12,
+          "fixedCoreCharge": 88,
+          "lowPositivesInside": 419277,
+          "lowNeighbors": 421149,
+          "savedInteriorCharge": 75,
+          "savedCoreCollarCharge": 87,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 16687,
+              "candidateNegatives": 14742,
+              "matched": 14739,
+              "deficit": 1948
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22158927153844997",
+          "endProduct": "23543114892524963",
+          "signedCore": 1813,
+          "lowRankHalo": 1367,
+          "highNegativesInside": 5958,
+          "highMatched": 6002,
+          "highCorrection": -44,
+          "leftCollar": 13,
+          "rightCollar": 3,
+          "collarTotal": 16,
+          "fixedCoreCharge": 418,
+          "lowPositivesInside": 167854,
+          "lowNeighbors": 168400,
+          "savedInteriorCharge": 402,
+          "savedCoreCollarCharge": 418,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6011,
+              "matched": 6002,
+              "deficit": 948
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364585682559999",
+          "endProduct": "54798751717534223",
+          "signedCore": 3189,
+          "lowRankHalo": 1254,
+          "highNegativesInside": 78324,
+          "highMatched": 78345,
+          "highCorrection": -21,
+          "leftCollar": 9,
+          "rightCollar": 0,
+          "collarTotal": 9,
+          "fixedCoreCharge": 1923,
+          "lowPositivesInside": 1972278,
+          "lowNeighbors": 1980058,
+          "savedInteriorCharge": 1914,
+          "savedCoreCollarCharge": 1923,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88039,
+              "candidateNegatives": 78378,
+              "matched": 78345,
+              "deficit": 9694
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 2429,
+      "savedFullGraphCharge": 2433,
+      "savedFullGraphExteriorCharge": 42,
+      "savedFullGraphAllowance": 3601
+    },
+    "258284003": {
+      "cores": [
+        {
+          "startProduct": "16677689224368383",
+          "endProduct": "19944911591867021",
+          "signedCore": 1121,
+          "lowRankHalo": 674,
+          "highNegativesInside": 15513,
+          "highMatched": 15531,
+          "highCorrection": -18,
+          "leftCollar": 0,
+          "rightCollar": 5,
+          "collarTotal": 5,
+          "fixedCoreCharge": 434,
+          "lowPositivesInside": 441995,
+          "lowNeighbors": 443627,
+          "savedInteriorCharge": 428,
+          "savedCoreCollarCharge": 433,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 17592,
+              "candidateNegatives": 15532,
+              "matched": 15531,
+              "deficit": 2061
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22159053981680621",
+          "endProduct": "23543122257533123",
+          "signedCore": 1813,
+          "lowRankHalo": 1384,
+          "highNegativesInside": 5957,
+          "highMatched": 6003,
+          "highCorrection": -46,
+          "leftCollar": 12,
+          "rightCollar": 1,
+          "collarTotal": 13,
+          "fixedCoreCharge": 396,
+          "lowPositivesInside": 167840,
+          "lowNeighbors": 168404,
+          "savedInteriorCharge": 383,
+          "savedCoreCollarCharge": 396,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6011,
+              "matched": 6003,
+              "deficit": 947
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364702978509467",
+          "endProduct": "54797320492475621",
+          "signedCore": 3184,
+          "lowRankHalo": 1273,
+          "highNegativesInside": 78319,
+          "highMatched": 78347,
+          "highCorrection": -28,
+          "leftCollar": 7,
+          "rightCollar": 4,
+          "collarTotal": 11,
+          "fixedCoreCharge": 1894,
+          "lowPositivesInside": 1972158,
+          "lowNeighbors": 1979965,
+          "savedInteriorCharge": 1883,
+          "savedCoreCollarCharge": 1894,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88037,
+              "candidateNegatives": 78375,
+              "matched": 78347,
+              "deficit": 9690
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 2724,
+      "savedFullGraphCharge": 2729,
+      "savedFullGraphExteriorCharge": 35,
+      "savedFullGraphAllowance": 3741
+    },
+    "259573633": {
+      "cores": [
+        {
+          "startProduct": "16844637075445877",
+          "endProduct": "19944927691686143",
+          "signedCore": 1432,
+          "lowRankHalo": 675,
+          "highNegativesInside": 14676,
+          "highMatched": 14693,
+          "highCorrection": -17,
+          "leftCollar": 0,
+          "rightCollar": 5,
+          "collarTotal": 5,
+          "fixedCoreCharge": 745,
+          "lowPositivesInside": 418671,
+          "lowNeighbors": 419896,
+          "savedInteriorCharge": 739,
+          "savedCoreCollarCharge": 744,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 16658,
+              "candidateNegatives": 14694,
+              "matched": 14693,
+              "deficit": 1965
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22159070058474437",
+          "endProduct": "23543122257533123",
+          "signedCore": 1812,
+          "lowRankHalo": 1386,
+          "highNegativesInside": 5957,
+          "highMatched": 6003,
+          "highCorrection": -46,
+          "leftCollar": 13,
+          "rightCollar": 2,
+          "collarTotal": 15,
+          "fixedCoreCharge": 395,
+          "lowPositivesInside": 167838,
+          "lowNeighbors": 168405,
+          "savedInteriorCharge": 380,
+          "savedCoreCollarCharge": 395,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6011,
+              "matched": 6003,
+              "deficit": 947
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364796167774221",
+          "endProduct": "54797320492475621",
+          "signedCore": 3186,
+          "lowRankHalo": 1274,
+          "highNegativesInside": 78318,
+          "highMatched": 78348,
+          "highCorrection": -30,
+          "leftCollar": 4,
+          "rightCollar": 3,
+          "collarTotal": 7,
+          "fixedCoreCharge": 1889,
+          "lowPositivesInside": 1972150,
+          "lowNeighbors": 1979957,
+          "savedInteriorCharge": 1882,
+          "savedCoreCollarCharge": 1889,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88037,
+              "candidateNegatives": 78374,
+              "matched": 78348,
+              "deficit": 9689
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 3029,
+      "savedFullGraphCharge": 3031,
+      "savedFullGraphExteriorCharge": 30,
+      "savedFullGraphAllowance": 3926
+    },
+    "260000000": {
+      "cores": [
+        {
+          "startProduct": "16900004420000285",
+          "endProduct": "19944920912814143",
+          "signedCore": 1158,
+          "lowRankHalo": 676,
+          "highNegativesInside": 14407,
+          "highMatched": 14424,
+          "highCorrection": -17,
+          "leftCollar": 0,
+          "rightCollar": 5,
+          "collarTotal": 5,
+          "fixedCoreCharge": 470,
+          "lowPositivesInside": 410748,
+          "lowNeighbors": 412179,
+          "savedInteriorCharge": 464,
+          "savedCoreCollarCharge": 469,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 16320,
+              "candidateNegatives": 14425,
+              "matched": 14424,
+              "deficit": 1896
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22158883389394403",
+          "endProduct": "23543122257533123",
+          "signedCore": 1815,
+          "lowRankHalo": 1394,
+          "highNegativesInside": 5959,
+          "highMatched": 6003,
+          "highCorrection": -44,
+          "leftCollar": 16,
+          "rightCollar": 2,
+          "collarTotal": 18,
+          "fixedCoreCharge": 395,
+          "lowPositivesInside": 167861,
+          "lowNeighbors": 168431,
+          "savedInteriorCharge": 377,
+          "savedCoreCollarCharge": 395,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6012,
+              "matched": 6003,
+              "deficit": 947
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364796167774221",
+          "endProduct": "54797465159125055",
+          "signedCore": 3186,
+          "lowRankHalo": 1278,
+          "highNegativesInside": 78318,
+          "highMatched": 78348,
+          "highCorrection": -30,
+          "leftCollar": 3,
+          "rightCollar": 5,
+          "collarTotal": 8,
+          "fixedCoreCharge": 1886,
+          "lowPositivesInside": 1972158,
+          "lowNeighbors": 1979969,
+          "savedInteriorCharge": 1878,
+          "savedCoreCollarCharge": 1886,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88037,
+              "candidateNegatives": 78374,
+              "matched": 78348,
+              "deficit": 9689
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "66792572325908099",
+          "endProduct": "67599987520000567",
+          "signedCore": 752,
+          "lowRankHalo": 698,
+          "highNegativesInside": 2360,
+          "highMatched": 2364,
+          "highCorrection": -4,
+          "leftCollar": 3,
+          "rightCollar": 0,
+          "collarTotal": 3,
+          "fixedCoreCharge": 53,
+          "lowPositivesInside": 56840,
+          "lowNeighbors": 57150,
+          "savedInteriorCharge": 50,
+          "savedCoreCollarCharge": 53,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 2724,
+              "candidateNegatives": 2392,
+              "matched": 2364,
+              "deficit": 360
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 2804,
+      "savedFullGraphCharge": 2806,
+      "savedFullGraphExteriorCharge": 37,
+      "savedFullGraphAllowance": 4019
+    },
+    "275000000": {
+      "cores": [
+        {
+          "startProduct": "18906261275001677",
+          "endProduct": "19947810511411523",
+          "signedCore": 979,
+          "lowRankHalo": 699,
+          "highNegativesInside": 4869,
+          "highMatched": 4887,
+          "highCorrection": -18,
+          "leftCollar": 0,
+          "rightCollar": 21,
+          "collarTotal": 21,
+          "fixedCoreCharge": 283,
+          "lowPositivesInside": 136795,
+          "lowNeighbors": 137080,
+          "savedInteriorCharge": 262,
+          "savedCoreCollarCharge": 283,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 5434,
+              "candidateNegatives": 4888,
+              "matched": 4887,
+              "deficit": 547
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22159096853143757",
+          "endProduct": "23543013623779583",
+          "signedCore": 1805,
+          "lowRankHalo": 1422,
+          "highNegativesInside": 5957,
+          "highMatched": 6004,
+          "highCorrection": -47,
+          "leftCollar": 14,
+          "rightCollar": 4,
+          "collarTotal": 18,
+          "fixedCoreCharge": 354,
+          "lowPositivesInside": 167820,
+          "lowNeighbors": 168429,
+          "savedInteriorCharge": 336,
+          "savedCoreCollarCharge": 354,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6949,
+              "candidateNegatives": 6011,
+              "matched": 6004,
+              "deficit": 945
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364965635854335",
+          "endProduct": "54797317683416357",
+          "signedCore": 3177,
+          "lowRankHalo": 1313,
+          "highNegativesInside": 78317,
+          "highMatched": 78354,
+          "highCorrection": -37,
+          "leftCollar": 5,
+          "rightCollar": 4,
+          "collarTotal": 9,
+          "fixedCoreCharge": 1836,
+          "lowPositivesInside": 1972123,
+          "lowNeighbors": 1979978,
+          "savedInteriorCharge": 1827,
+          "savedCoreCollarCharge": 1836,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88036,
+              "candidateNegatives": 78375,
+              "matched": 78354,
+              "deficit": 9682
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "69146705182827317",
+          "endProduct": "74692599755681957",
+          "signedCore": 1568,
+          "lowRankHalo": 1370,
+          "highNegativesInside": 15943,
+          "highMatched": 15991,
+          "highCorrection": -48,
+          "leftCollar": 14,
+          "rightCollar": 5,
+          "collarTotal": 19,
+          "fixedCoreCharge": 169,
+          "lowPositivesInside": 375984,
+          "lowNeighbors": 377468,
+          "savedInteriorCharge": 149,
+          "savedCoreCollarCharge": 168,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 17625,
+              "candidateNegatives": 16006,
+              "matched": 15991,
+              "deficit": 1634
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 2642,
+      "savedFullGraphCharge": 2652,
+      "savedFullGraphExteriorCharge": 78,
+      "savedFullGraphAllowance": 4015
+    },
+    "350000000": {
+      "cores": [
+        {
+          "startProduct": "32370593955216803",
+          "endProduct": "54791347190666255",
+          "signedCore": 3207,
+          "lowRankHalo": 1518,
+          "highNegativesInside": 78269,
+          "highMatched": 78318,
+          "highCorrection": -49,
+          "leftCollar": 6,
+          "rightCollar": 1,
+          "collarTotal": 7,
+          "fixedCoreCharge": 1647,
+          "lowPositivesInside": 1971133,
+          "lowNeighbors": 1979159,
+          "savedInteriorCharge": 1640,
+          "savedCoreCollarCharge": 1647,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 87984,
+              "candidateNegatives": 78340,
+              "matched": 78318,
+              "deficit": 9666
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "68961217432693037",
+          "endProduct": "81758052774189797",
+          "signedCore": 2113,
+          "lowRankHalo": 1562,
+          "highNegativesInside": 36176,
+          "highMatched": 36232,
+          "highCorrection": -56,
+          "leftCollar": 23,
+          "rightCollar": 5,
+          "collarTotal": 28,
+          "fixedCoreCharge": 523,
+          "lowPositivesInside": 847049,
+          "lowNeighbors": 850378,
+          "savedInteriorCharge": 495,
+          "savedCoreCollarCharge": 523,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 40056,
+              "candidateNegatives": 36237,
+              "matched": 36232,
+              "deficit": 3824
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "96267632378846045",
+          "endProduct": "114293373613380899",
+          "signedCore": 2424,
+          "lowRankHalo": 1552,
+          "highNegativesInside": 44919,
+          "highMatched": 44988,
+          "highCorrection": -69,
+          "leftCollar": 1,
+          "rightCollar": 1,
+          "collarTotal": 2,
+          "fixedCoreCharge": 805,
+          "lowPositivesInside": 1007807,
+          "lowNeighbors": 1011915,
+          "savedInteriorCharge": 803,
+          "savedCoreCollarCharge": 805,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 49899,
+              "candidateNegatives": 45003,
+              "matched": 44988,
+              "deficit": 4911
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 2975,
+      "savedFullGraphCharge": 2981,
+      "savedFullGraphExteriorCharge": 43,
+      "savedFullGraphAllowance": 5109
+    },
+    "450000000": {
+      "cores": [
+        {
+          "startProduct": "50625008100000323",
+          "endProduct": "54790882785826567",
+          "signedCore": 1366,
+          "lowRankHalo": 852,
+          "highNegativesInside": 13472,
+          "highMatched": 13501,
+          "highCorrection": -29,
+          "leftCollar": 0,
+          "rightCollar": 0,
+          "collarTotal": 0,
+          "fixedCoreCharge": 485,
+          "lowPositivesInside": 330331,
+          "lowNeighbors": 331335,
+          "savedInteriorCharge": 485,
+          "savedCoreCollarCharge": 485,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 14990,
+              "candidateNegatives": 13513,
+              "matched": 13501,
+              "deficit": 1489
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "68939454999297599",
+          "endProduct": "81758052774189797",
+          "signedCore": 2157,
+          "lowRankHalo": 1787,
+          "highNegativesInside": 36235,
+          "highMatched": 36300,
+          "highCorrection": -65,
+          "leftCollar": 2,
+          "rightCollar": 6,
+          "collarTotal": 8,
+          "fixedCoreCharge": 313,
+          "lowPositivesInside": 848565,
+          "lowNeighbors": 852088,
+          "savedInteriorCharge": 305,
+          "savedCoreCollarCharge": 313,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 40128,
+              "candidateNegatives": 36303,
+              "matched": 36300,
+              "deficit": 3828
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "96277782207011765",
+          "endProduct": "139334823612191597",
+          "signedCore": 3049,
+          "lowRankHalo": 1764,
+          "highNegativesInside": 102839,
+          "highMatched": 102899,
+          "highCorrection": -60,
+          "leftCollar": 37,
+          "rightCollar": 13,
+          "collarTotal": 50,
+          "fixedCoreCharge": 1275,
+          "lowPositivesInside": 2280972,
+          "lowNeighbors": 2290807,
+          "savedInteriorCharge": 1225,
+          "savedCoreCollarCharge": 1275,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 113959,
+              "candidateNegatives": 102913,
+              "matched": 102899,
+              "deficit": 11060
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "146740450602734243",
+          "endProduct": "176506748224751843",
+          "signedCore": 1978,
+          "lowRankHalo": 1756,
+          "highNegativesInside": 62959,
+          "highMatched": 63026,
+          "highCorrection": -67,
+          "leftCollar": 2,
+          "rightCollar": 28,
+          "collarTotal": 30,
+          "fixedCoreCharge": 185,
+          "lowPositivesInside": 1339625,
+          "lowNeighbors": 1346257,
+          "savedInteriorCharge": 154,
+          "savedCoreCollarCharge": 184,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 69813,
+              "candidateNegatives": 63036,
+              "matched": 63026,
+              "deficit": 6787
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 2258,
+      "savedFullGraphCharge": 2264,
+      "savedFullGraphExteriorCharge": 95,
+      "savedFullGraphAllowance": 4754
+    },
+    "500000000": {
+      "cores": [
+        {
+          "startProduct": "62500014500000837",
+          "endProduct": "81756378927164167",
+          "signedCore": 1448,
+          "lowRankHalo": 942,
+          "highNegativesInside": 55381,
+          "highMatched": 55413,
+          "highCorrection": -32,
+          "leftCollar": 0,
+          "rightCollar": 3,
+          "collarTotal": 3,
+          "fixedCoreCharge": 477,
+          "lowPositivesInside": 1304303,
+          "lowNeighbors": 1310044,
+          "savedInteriorCharge": 474,
+          "savedCoreCollarCharge": 477,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 61628,
+              "candidateNegatives": 55413,
+              "matched": 55413,
+              "deficit": 6215
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "96267232130630543",
+          "endProduct": "139334870644946495",
+          "signedCore": 3043,
+          "lowRankHalo": 1807,
+          "highNegativesInside": 102866,
+          "highMatched": 102937,
+          "highCorrection": -71,
+          "leftCollar": 0,
+          "rightCollar": 9,
+          "collarTotal": 9,
+          "fixedCoreCharge": 1174,
+          "lowPositivesInside": 2281602,
+          "lowNeighbors": 2291492,
+          "savedInteriorCharge": 1163,
+          "savedCoreCollarCharge": 1172,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 113992,
+              "candidateNegatives": 102951,
+              "matched": 102937,
+              "deficit": 11055
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "146740406933081021",
+          "endProduct": "176506165929124157",
+          "signedCore": 1962,
+          "lowRankHalo": 1839,
+          "highNegativesInside": 62959,
+          "highMatched": 63030,
+          "highCorrection": -71,
+          "leftCollar": 1,
+          "rightCollar": 27,
+          "collarTotal": 28,
+          "fixedCoreCharge": 80,
+          "lowPositivesInside": 1339598,
+          "lowNeighbors": 1346329,
+          "savedInteriorCharge": 51,
+          "savedCoreCollarCharge": 79,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 69813,
+              "candidateNegatives": 63041,
+              "matched": 63030,
+              "deficit": 6783
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "230802724950939683",
+          "endProduct": "249999965000001221",
+          "signedCore": 968,
+          "lowRankHalo": 872,
+          "highNegativesInside": 34901,
+          "highMatched": 34927,
+          "highCorrection": -26,
+          "leftCollar": 12,
+          "rightCollar": 0,
+          "collarTotal": 12,
+          "fixedCoreCharge": 82,
+          "lowPositivesInside": 705262,
+          "lowNeighbors": 708879,
+          "savedInteriorCharge": 68,
+          "savedCoreCollarCharge": 80,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 38614,
+              "candidateNegatives": 34929,
+              "matched": 34927,
+              "deficit": 3687
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 1,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "expectedFixedCoreCharge": 1813,
+      "savedFullGraphCharge": 1824,
+      "savedFullGraphExteriorCharge": 68,
+      "savedFullGraphAllowance": 5470
+    }
+  }
+}

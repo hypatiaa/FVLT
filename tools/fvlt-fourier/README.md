@@ -1,8 +1,26 @@
-# FVLT Fourier MCP tools · v0.21.0
+# FVLT Fourier MCP tools · v0.22.0
 
-Thirty-two read-only instruments for exploring signals, measurements, divisor lattices, and Lean theorems. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
+Thirty-four read-only instruments for exploring signals, measurements, divisor lattices, and Lean theorems. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
 
 Robin Miller made the original Factorial Oracle in GeoGebra. The Factorial Vernier Lattice Transform grew out of conversations with Gemini, Claude, and ChatGPT. Gemini authored the toolkit as part of that collaboration.
+
+## Square-root cancellation diagnostics
+
+All three tools report finite evidence. The uniform bound for the independent arithmetic argument remains open.
+
+| MCP tool | What it returns | Example arguments |
+|---|---|---|
+| `RankShellTransport` | Rank-constrained matching, Hall deficiency, and the unpaid weight including the band boundary. Policy 3 adds positive rank 10 to negative rank 8. | `{"cutoff":259573633,"policy":3,"operation":"scaled_sqrt_cutoff"}` |
+| `LongCoreCharge` | The signed interior, low-rank halo, higher-rank matching correction, and two collar charges for the same fixed cores. | `{"mode":"saved","cutoff":259573633}` |
+| `SignedCofactorReadout` | Enclosures of the short, long, and combined signed cofactor sums for both centerings, alongside the logarithm-weighted Möbius band. | `{"x":73791943,"mode":"fixture"}` |
+
+The tight policy 3 replay has Hall deficiency 3,031 and absolute unpaid weight 12,530. The fixed-core charge is 3,029 for the same cutoff. These outputs cover different selections. Each tool identifies the result's source.
+
+For `LongCoreCharge`, `check` regenerates the actual shell stream for a supplied separated family through one million. It can emit or recheck identity-level witnesses through 50,000. `search` tests saturated rank-2/4/6 endpoints through one million. The saved mode replays the count ledgers from the larger Scout cuts. The Lean checker verifies finite certificates against the supplied shell streams. [Checker and replay instructions](LONG_CORE_CHARGE.md)
+
+For `SignedCofactorReadout`, `fresh` works through 100,000, and `fixture` uses thirteen archived cutoffs through 100 million. Interval endpoints are exact rational strings. The midpoint is a display approximation.
+
+[Hall reductions and Lean evidence](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars) · [Signed cofactor identity and scan](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/principal-window/#cofactor-scan)
 
 ## Translate a Lean library into theorem prose
 
@@ -32,7 +50,7 @@ Use `python -B cli.py lean_vector_translator --json` with the same argument obje
 {"name":"RankShellTransport","arguments":{"cutoff":73791943,"policy":1,"operation":"critical"}}
 ```
 
-Use `radius` to compute the optimum at a specified integer distance, `sqrt_cutoff` to test the exact algebraic radius √X, and `unrestricted` for the rank-capacity baseline. Every policy allows equal-rank matches. Policy 0 also allows positive rank 4 to pay negative ranks 2 and 6. Policy 1 adds 8 → 6. Policy 2 adds 8 → 10. A radius applies to every match, including equal-rank matches. The solver can reroute previous matches to free a scarce partner.
+Use `radius` to compute the optimum at a specified integer distance, `sqrt_cutoff` to test the exact algebraic radius √X, and `unrestricted` for the rank-capacity baseline. Every policy allows equal-rank matches. Policy 0 also allows positive rank 4 to pay negative ranks 2 and 6. Policy 1 adds 8 → 6, policy 2 adds 8 → 10, and policy 3 adds 10 → 8. A radius applies to every match, including equal-rank matches. The solver can reroute previous matches to free a scarce partner.
 
 At the −2,739 excursion peak under policy 1, radius 9,000 leaves 8,727 absolute units. The exact critical distance is √1,631,719,508,124,295 − √1,630,982,471,659,751, slightly above 9,124. Allowing equality gives 1,398,954 disjoint matches and weight 8,587. Requiring strictly smaller distances gives at most 1,398,953 matches and weight 8,591. The integer budget is 8,590. The tool returns both certificates and the two shell addresses for a threshold edge. The two control cutoffs at 1,000,000 and 6,494,029 have minimum integer radii of 721 and 2,620. These are individual finite optima.
 
@@ -40,7 +58,7 @@ For each radius, adding one opposite pair reduces absolute weight by four and pr
 
 Critical search first brackets the answer by consecutive integers, orders the eligible radical differences in that bracket by exact arithmetic, and checks the first passing event with both strict and inclusive inequalities. `unattainable` means even unlimited distance misses the budget. The numerical radius is for display. `exact_radius` is authoritative.
 
-The MCP server runs with `python -B mcp_server.py`. Shipped [checkpoint results](rank_transport_landmarks.json) return immediately; set `recompute` to `true` for a fresh Node.js run. Large fresh searches can take minutes. Choose cutoffs from 1 through 80,000,000. Run `node rank_transport_tests.js` for small-band comparisons against independent explicit-graph matching.
+The MCP server runs with `python -B mcp_server.py`. The Node.js solver supports cutoffs through 80,000,000. The policy 3 `scaled_sqrt_cutoff` operation extends through 500,000,000 and uses the rational multiple specified by `radius_numerator` and `radius_denominator`, which default to 1151 and 1000. Shipped checkpoints return immediately. `recompute=true` requests a fresh run. Fresh runs above 80 million require a compatible GNU-style C++20 compiler and may take minutes. Run `node rank_transport_tests.js` for small-band comparisons against independent explicit-graph matching. [Native point replay](rank_transport_replay.md)
 
 ## Even-shell imbalance
 
@@ -311,7 +329,7 @@ If your terminal changes the quotation marks in the JSON, run `python -B cli.py 
 
 ## Connect an MCP client
 
-Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the 24 tool names and their input schemas.
+Choose a **stdio** server. Set the command to the Python interpreter with NumPy installed and the arguments to `-B` and the path to the downloaded `mcp_server.py`. The client launches the process and communicates through standard input and output. Use `tools/list` to inspect the tool names and their input schemas.
 
 MCP stands for *Model Context Protocol*. It lets an AI application ask one of these tools to do the arithmetic and return the result. Once connected, try asking: “Use `ConductorTransfer` on four slots with a constant unit input and the `isp_link` operator. Show me the three output energies and add them.” You can compare the answer with the browser example above.
 

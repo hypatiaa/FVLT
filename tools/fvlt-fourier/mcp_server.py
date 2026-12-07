@@ -26,6 +26,8 @@ from local_norm_fibre import PROPERTIES as NORM_FIBRE_PROPERTIES, local_norm_fib
 from dirichlet_l import PROPERTIES as L_FUNCTION_PROPERTIES, dirichlet_l_function
 from even_shell import PROPERTIES as EVEN_SHELL_PROPERTIES, even_shell_imbalance
 from rank_transport import PROPERTIES as TRANSPORT_PROPERTIES, rank_shell_transport
+from long_core_charge import PROPERTIES as LONG_CORE_PROPERTIES, long_core_charge
+from signed_cofactor import PROPERTIES as SIGNED_COFACTOR_PROPERTIES, signed_cofactor
 from padic_cartan import padic_cartan_coset_probe
 from operator_symmetry import MAX_PERIOD, OPERATIONS, operator_symmetry
 from scale_budget import scale_budget_probe
@@ -38,7 +40,7 @@ from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_t
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.21.0"
+SERVER_VERSION = "0.22.0"
 
 
 def _tool_spec(
@@ -81,7 +83,19 @@ TOOLS: List[Dict[str, Any]] = [
         "packets from a compiled library. Also exposes proof IR, canonical walkthroughs, and prose checks.",
         LEAN_VECTOR_PROPERTIES,
     ),
-    _tool_spec("RankShellTransport", "Exact grid-free rank-constrained maximum shell matching, Hall certificate, and critical algebraic distance in the coprime-six Möbius band. Finite arithmetic only.", TRANSPORT_PROPERTIES),
+    _tool_spec("RankShellTransport", "Exact finite shell matching and Hall certificates in the coprime-six Möbius band. Supports policy 3 and large-cutoff replay at a rational multiple of √X.", TRANSPORT_PROPERTIES),
+    _tool_spec(
+        "LongCoreCharge",
+        "Inspect the finite signed Hall charge of the selected cores, combining the all-rank interior, "
+        "halo, higher-rank matching, and both collar terms. Includes saved replays and certificate checks.",
+        LONG_CORE_PROPERTIES,
+    ),
+    _tool_spec(
+        "SignedCofactorReadout",
+        "Enclose the signed short and long coprime-six Möbius cofactor sums with integer-outward bounds, "
+        "and compare both centerings with the logarithm-weighted band at a finite cutoff.",
+        SIGNED_COFACTOR_PROPERTIES,
+    ),
     _tool_spec("EvenShellImbalance", "Match actual coprime-six Möbius shells at a finite cutoff. Compare fixed and window-optimal matching, signed imbalance, absolute unpaid weight, and exact paired or unpaid centers. Filters affect inspection only.", EVEN_SHELL_PROPERTIES),
     _tool_spec("DirichletLFunction", "Evaluate chi4 or the principal character modulo 3 in Sage. Compare twisted prefixes, dyadic differences and weighted Möbius sums. Reciprocal truncation bounds apply for Re(s)>1. Optional principal3 exponential smoothing encloses the full sum.", L_FUNCTION_PROPERTIES),
     _tool_spec("LocalNormFibre", "Push a compact-open test through a local quadratic norm at each residue depth. Returns exact regular and singular masses, vector and frequency Haar scales, and finite densities, including at 2.", NORM_FIBRE_PROPERTIES, ("p", "depth")),
@@ -437,6 +451,8 @@ TOOL_HANDLERS: Dict[str, Callable[..., Dict[str, Any]]] = {
     "DirichletLFunction": dirichlet_l_function,
     "EvenShellImbalance": even_shell_imbalance,
     "RankShellTransport": rank_shell_transport,
+    "LongCoreCharge": long_core_charge,
+    "SignedCofactorReadout": signed_cofactor,
     "RandomPick": random_pick,
     "VirasoroReadout": virasoro_readout,
     "DualFockCRT": dual_fock_crt,
@@ -544,7 +560,7 @@ class FVLTFourierServer:
                 "instructions": (
                     f"Read-only computational workbench ({len(TOOLS)} tools) for OS-backed random draws, Virasoro commutators, Hilbert examples and conductor readouts, finite index calculus, Clifford and Hopf fibres, Prop 5.2 tuples, García phase tori, arithmetic scale budgets, operator symmetries, local norm fibres with Haar scales, local Cartan and unitary computations, Hermitian pairings, dual Fock CRT energies, finite-conductor Ramanujan/Fourier analysis, "
                     "centered combs, Farey/Ford circles, Cayley horocycles, fraction links, CAT(0) divisor cube complexes, "
-                    "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, Rosette picker/automaton, "
+                    "Kashiwara crystals, Factorial Oracle walks, Mertens/Gauss pens, finite cancellation diagnostics, Rosette picker/automaton, "
                     "right-angled Coxeter atom walks, {p,q} curvature/sphere pens, and exact arithmetic Fourier energy. "
                     "Exact predicates and rational energies are accompanied by numerical geometry and diagnostics."
                 ),
@@ -580,7 +596,11 @@ class FVLTFourierServer:
                     "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=True, allow_nan=False)}],
                     "isError": False,
                 }
-                if name in ("OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout", "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport", "LeanVectorTranslator") and self.protocol_version and self.protocol_version >= "2025-06-18":
+                if name in (
+                    "OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout",
+                    "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport",
+                    "LeanVectorTranslator", "LongCoreCharge", "SignedCofactorReadout",
+                ) and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:
                 reply["result"] = {
