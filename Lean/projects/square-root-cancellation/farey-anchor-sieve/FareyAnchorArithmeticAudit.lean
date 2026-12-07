@@ -1,0 +1,19 @@
+import FareyAnchorJoin
+
+#print axioms FareyAnchorSieve.weightedPrefix_le
+#print axioms FareyAnchorSieve.coeffEnergy_le
+#print axioms FareyAnchorSieve.lift_eq_moebius_filter
+#print axioms FareyAnchorSieve.sum_lifted_twist
+#print axioms FareyAnchorSieve.sum_lifted_mertens_twist
+#print axioms FareyAnchorSieve.sum_lifted_mertens_twist_norm_sq_le
+#print axioms FareyAnchorSieve.two_pow_card_primeFactors_le_card_divisors
+#print axioms FareyAnchorSieve.totient_ratio_le_divisors
+#print axioms FareyAnchorSieve.log_twice_le_rpow
+#print axioms FareyAnchorSieve.grouped_term_le
+#print axioms FareyAnchorSieve.grouped_divisor_sum_le
+#print axioms FareyAnchorSieve.grouped_sieve_le
+#print axioms FareyAnchorSieve.supported_sector_coordinates
+#print axioms FareyAnchorSieve.supported_sector_reindex_le
+#print axioms FareyAnchorSieve.sum_reindexed_sieve_terms
+#print axioms FareyAnchorSieve.twistSum_eq_unfiltered
+#print axioms FareyAnchorSieve.block_le_grouped_sieve

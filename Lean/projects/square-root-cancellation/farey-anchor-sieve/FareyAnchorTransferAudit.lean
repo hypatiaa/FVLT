@@ -1,0 +1,10 @@
+import FareyAnchorGrowth
+
+#print axioms FareyComposite.sectorAmplitude_of_conductor
+#print axioms FareyComposite.mertens_cast_eq_crystal
+#print axioms FareyComposite.mertens_nat_bound_of_crystal
+#print axioms FareyAnchorSieve.primitiveEnergy_prefix_le
+#print axioms FareyAnchorSieve.polya_vinogradov_primitive
+#print axioms FareyAnchorSieve.characterWeight_eq_weighted_prefix
+#print axioms FareyAnchorSieve.norm_lift_weight_sq_le
+#print axioms FareyAnchorSieve.weightedAnchorEnergy_of_Mertens

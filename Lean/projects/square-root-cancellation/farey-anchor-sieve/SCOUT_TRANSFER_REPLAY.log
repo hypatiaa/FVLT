@@ -1,0 +1,28 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+dd024e273775e32c7f74d0330b78677eb22d81ef1af096f858767241ae831a33  CompositeEnergy.lean
+a0134f241aac43a3f4940e65c262baae8ff3c9658ac328bb14f342e36d4ac141  FiniteConductorSectors.lean
+5f38257f3737b1a6526e4db4798d865851d96456e5171f50e74970a0320e7a4b  PrincipalMertensAdapter.lean
+0a4695733ba419cb9afb1b30754d666682fa46cdc01113a9df4c28c7676a44f4  PrimitiveSievePrefix.lean
+7aa93eba414895d24255f3ba8de3cf95f68fac704e636c4ec63712071e354bdb  PrimitivePolyaVinogradov.lean
+0ecd1a5dcc754de658f9528ba437bb603d65b350af7b40d8b4010685093454ff  FareyResidueWeight.lean
+f378c2807007abdf3e1bf11984ed573d14d7646e73849812def8e4b307390b21  FareyResidueGrowth.lean
+332bc6a17c7217d2611432e8be8eed4d73df02c7f6e3dad71c89892452016f5d  FareyAnchorConstants.lean
+1889a52577e146ef9a91cc5b3be560bfc0fffa8ba0284cc4b10c678a6d182659  FareyAnchorGrowth.lean
+92b2b9d1719f7e37e3cf9c867ea8422bbe3f789c3d3e1e1d2c8ed923b77c91ff  FareyAnchorTransferAudit.lean
+'FareyComposite.sectorAmplitude_of_conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.mertens_cast_eq_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.mertens_nat_bound_of_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyAnchorSieve.primitiveEnergy_prefix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyAnchorSieve.polya_vinogradov_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyAnchorSieve.characterWeight_eq_weighted_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyAnchorSieve.norm_lift_weight_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyAnchorSieve.weightedAnchorEnergy_of_Mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS CompositeEnergy
+leanchecker PASS FiniteConductorSectors
+leanchecker PASS PrincipalMertensAdapter
+leanchecker PASS PrimitiveSievePrefix
+leanchecker PASS PrimitivePolyaVinogradov
+leanchecker PASS FareyResidueWeight
+leanchecker PASS FareyResidueGrowth
+leanchecker PASS FareyAnchorConstants
+leanchecker PASS FareyAnchorGrowth
