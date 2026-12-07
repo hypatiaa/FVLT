@@ -1,0 +1,36 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+c8e80ece1182ac4c6449cd0f322591f3f66682e308099d153ace5ac4fd119c8a  ArchimedeanGammaMoments.lean
+4de1a9d4d7fd53f39ac706c8fc25c168085a141d0a179a7ebdf065f2a24f6d96  BartlettMellinBridge.lean
+88654c41abc6a43fae20403499f2274fc6909c0d76e900603fdc092dc13046ad  PeriodProbe.lean
+e96d2c89f3bdabcbfe195214e0ecd60f062ad80a0c8b54bc84e6e5edf194db61  QRLeadingMinor.lean
+04b0cc8650fe960021a2a87ded68c987cf06c0adb8bf86ab9b35446963348fed  RankOneMellinBridge.lean
+f985532b2c2f7e0cb8df8aa24951191410c0462313ae0e2c89b8ddb584c695bc  RelativeFockBridge.lean
+5ccb2c4329239ea6ee0ea99341c6503a8f99336ae35177bc9f8bbf5bbdcb9dc9  RelativeFock.lean
+573d606837250fe934ba33bef2340cd0136b65b788ac4ee631b0087ca09b6b0d  ScalarGaussianQR.lean
+compile -- warnings as errors: RelativeFock
+leanchecker PASS RelativeFock
+compile -- warnings as errors: RelativeFockBridge
+leanchecker PASS RelativeFockBridge
+compile -- warnings as errors: ArchimedeanGammaMoments
+'RelativeFock.gammaMeasure_rpow_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.gammaTower_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.radiusMellin_expRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.archimedeanMellinBridge_of_weighted_qr_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ArchimedeanGammaMoments
+compile -- warnings as errors: ScalarGaussianQR
+'RelativeFock.scalarGaussian_weighted_qr_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.scalarGaussian_normalized_qr_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ScalarGaussianQR
+compile -- warnings as errors: RankOneMellinBridge
+'RelativeFock.archimedeanMellinBridge_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS RankOneMellinBridge
+compile -- warnings as errors: QRLeadingMinor
+leanchecker PASS QRLeadingMinor
+compile -- warnings as errors: BartlettMellinBridge
+'RelativeFock.archimedeanMellinBridge_of_bartlett' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS BartlettMellinBridge
+compile -- warnings as errors: PeriodProbe
+'RelativeFock.exists_nonreal_period_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS PeriodProbe

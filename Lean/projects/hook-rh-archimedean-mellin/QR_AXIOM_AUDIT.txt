@@ -1,0 +1,18 @@
+Host: Scout
+Source: QRLeadingMinor.lean
+Cached mathlib checkout: /home/saphir/mlc_lean_v0_1/.lake/packages/mathlib
+Command: lean -j 1 QRLeadingMinor.lean with the cached package Lean paths
+The source SHA-256 below matches the local file byte-for-byte.
+
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+e96d2c89f3bdabcbfe195214e0ecd60f062ad80a0c8b54bc84e6e5edf194db61  QRLeadingMinor.lean
+Lean replay exit code: 0
+'HookRH.Archimedean.leadingBlock_mul_upperTriangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.det_leadingBlock_mul_upperTriangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.prod_castLE_eq_prod_Iic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.staircase_diagonal_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.staircasePoly_mul_upperTriangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.staircasePoly_normSq_mul_upperTriangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.staircase_gamma_shape' depends on axioms: [propext, Quot.sound]
+Lean axiom replay exit code: 0
