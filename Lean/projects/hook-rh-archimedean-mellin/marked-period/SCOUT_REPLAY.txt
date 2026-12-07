@@ -1,0 +1,32 @@
+Host: scout
+Directory: /home/saphir/hook_marked_period_20261207.6bhmW0
+Lean 4.35.0, eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Warnings-as-errors compilation and leanchecker PASS:
+  GaussianMonomials
+  GaussianFischer
+  MarkedGaussian
+  DeterminantMixing
+  AxiomAuditMarked
+
+The following Lean declarations depend only on [propext, Classical.choice, Quot.sound]:
+  RelativeFock.complexGaussian_rotation
+  RelativeFock.gaussian_mixed_monomial
+  RelativeFock.gaussian_ambient_monomial
+  RelativeFock.gaussian_fischer
+  RelativeFock.integrable_markedGaussianPair
+  RelativeFock.markedGaussianPair_const_mul
+  RelativeFock.markedGaussianPair_self
+  RelativeFock.markedGaussianPair_unmarked
+  RelativeFock.marked_staircase_line
+  RelativeFock.negativeColumns_marked_staircase
+  RelativeFock.marked_pairing_through_glue
+  RelativeFock.gaussian_determinant_creates_cross_term
+
+Source hashes (Scout; all five match the local files):
+310a3ebcda418bed3af91b9187aabbe54078a9e24203130b74515dee34aff80e  AxiomAuditMarked.lean
+7e0ce7be11648258db082578224dd2d1d713888cc0e80d31e904a60b1bf92dff  DeterminantMixing.lean
+6fd0795980e07da231f58520e3a5b4d3d38cd1cb956602796043092e852e6e8f  GaussianFischer.lean
+04216580ed80655f371813fd0c2a2211547f89503323e67e9a0f29ab69dd90fd  GaussianMonomials.lean
+6ba29524bd5446c46c6d518011beea78871cdb75b00e85e44988805908ce40cc  MarkedGaussian.lean

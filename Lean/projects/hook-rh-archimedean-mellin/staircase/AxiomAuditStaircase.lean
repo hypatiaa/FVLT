@@ -1,0 +1,20 @@
+import HighestPolyStaircaseMellin
+
+#print axioms RelativeFock.leadingSamples_preserving
+#print axioms RelativeFock.ambientMellin_of_leading
+#print axioms RelativeFock.archimedeanMellinBridge_empty
+#print axioms RelativeFock.StaircaseQR.transpose_preserving
+#print axioms RelativeFock.StaircaseQR.positive_qr_ae
+#print axioms RelativeFock.StaircaseQR.joint_law
+#print axioms RelativeFock.staircaseAtPlaces_measurable
+#print axioms RelativeFock.staircaseWeight_integrable
+#print axioms RelativeFock.staircaseWeight_integral_pos
+#print axioms RelativeFock.staircase_gaussian_mellin
+#print axioms HookRH.ActualStaircase.siteProduct_eq_staircasePoly
+#print axioms HookRH.PinnedHighestPolyPort.highestPoly_eval_staircase_square
+#print axioms HookRH.PinnedHighestPolyPort.highestPoly_eval_at_zero
+#print axioms HookRH.PinnedStaircaseArithmetic.Data.colsMinus_eq
+#print axioms RelativeFock.ambientHighestPoly_eq_leading
+#print axioms RelativeFock.ambientHighestPoly_mellin
+#print axioms RelativeFock.negativeColumns_gaussian_mellin
+#print axioms RelativeFock.negativeColumns_gaussian_mellin_terminal

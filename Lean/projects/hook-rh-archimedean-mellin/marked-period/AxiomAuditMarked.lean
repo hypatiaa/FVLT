@@ -1,0 +1,14 @@
+import DeterminantMixing
+
+#print axioms RelativeFock.complexGaussian_rotation
+#print axioms RelativeFock.gaussian_mixed_monomial
+#print axioms RelativeFock.gaussian_ambient_monomial
+#print axioms RelativeFock.gaussian_fischer
+#print axioms RelativeFock.integrable_markedGaussianPair
+#print axioms RelativeFock.markedGaussianPair_const_mul
+#print axioms RelativeFock.markedGaussianPair_self
+#print axioms RelativeFock.markedGaussianPair_unmarked
+#print axioms RelativeFock.marked_staircase_line
+#print axioms RelativeFock.negativeColumns_marked_staircase
+#print axioms RelativeFock.marked_pairing_through_glue
+#print axioms RelativeFock.gaussian_determinant_creates_cross_term

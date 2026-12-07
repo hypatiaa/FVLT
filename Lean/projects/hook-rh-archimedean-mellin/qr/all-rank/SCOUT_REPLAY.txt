@@ -1,0 +1,59 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+8ad7eeb4f1e9d270ca3423d4c2fc7a043a88cdb55553d80f92b417f9277623b9  AllRankJointLaw.lean
+528afbe5897868f44c5f7f57cd39ef4a40392c77697c5ee7d2dde5b8402a77c0  AllRankQRBlock.lean
+44948eb6899d129a8ac23b894069555a44f67224f788c205e8371f352844f085  AllRankUnitaryCompact.lean
+bebfc8872472a47740c8f6122db6e3d0c60ec278f05e36bf8d88cd50afba7d78  AxiomAuditQRAll.lean
+368fba6115918866a2d5b9fe2103e863545d2e19d17cb387252bdbe804bb2ac5  GaussianPiRadius.lean
+4dc38b1f831091e95c377702ddfc446449b8ac54369cc2926eecf41df207d6b5  QRAllFrame.lean
+483b1b5bdd9fe89d4de03188330d562127f7735b34886e65a10ec7f93e366731  RecursiveFactors.lean
+65bddd60dbf2ad356b2167aba535210671f3933f17429a5f7bfac10fb9848fe4  RecursivePivots.lean
+8cb1092b96b9c6211c296fe32243076851786ca505d7b09dc53a669ee0a5783c  RecursiveResidual.lean
+compile -- warnings as errors: QRAllFrame
+leanchecker PASS QRAllFrame
+compile -- warnings as errors: GaussianPiRadius
+leanchecker PASS GaussianPiRadius
+compile -- warnings as errors: AllRankQRBlock
+leanchecker PASS AllRankQRBlock
+compile -- warnings as errors: AllRankUnitaryCompact
+leanchecker PASS AllRankUnitaryCompact
+compile -- warnings as errors: RecursiveResidual
+'RelativeFock.QRAll.rotateTail_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.first_residual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS RecursiveResidual
+compile -- warnings as errors: RecursivePivots
+'RelativeFock.QRAll.pivots_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.pivots_positive_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS RecursivePivots
+compile -- warnings as errors: RecursiveFactors
+leanchecker PASS RecursiveFactors
+compile -- warnings as errors: AllRankJointLaw
+'RelativeFock.QRAll.positive_qr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.pivots_eq_squared_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.qr_joint_haar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.residual_joint_given_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AllRankJointLaw
+compile -- warnings as errors: AxiomAuditQRAll
+'HookRH.QRAll.measurable_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QRAll.frame_first_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QRAll.radius_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.gaussianPi_unitary_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.gaussianPi_squaredRadius_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.map_add_gamma_nat_prod_gamma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.isCompact_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.eq_haarProb_prod_map_snd_of_leftInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HookRH.QR.positive_qr_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QR.assemble_positive_qr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.first_residual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.factors_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.factorizes_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.pivots_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.pivots_positive_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.pivots_eq_squared_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.positive_qr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.residual_joint_given_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QRAll.qr_joint_haar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AxiomAuditQRAll

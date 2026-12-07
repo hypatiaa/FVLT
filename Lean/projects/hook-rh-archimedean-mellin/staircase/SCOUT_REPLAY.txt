@@ -1,0 +1,68 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+67530cd7fcc6a4b918a92cf3a091576314c36e8ca685045894dbefdd21d0ce8e  AmbientMellin.lean
+882d6bb1be636a6beb2607f043acbe8f9968be5ab134f0b4b56f52b8c22c431d  AxiomAuditStaircase.lean
+455e193b5910e2cc805b1c4601280133279fd474efadf01ecc498aad0b311cb8  ConcreteStaircaseMellin.lean
+8a2e700d877be3ff6c39366da66b6d0a5a3a306d04f12d1fc480fca1139c2507  HighestPolyStaircaseMellin.lean
+b0e706cda1ce7ceb01cc156c9bb3804adeb15a9682d1ff4e79288b0b42807b0b  LeadingGaussian.lean
+acf5c62851bbc4ae86b17b8a6c7f9b2b263aa322edcf4575a23801ff256a9d51  PinnedHighestPolyPort.lean
+a493970148bc457fe039b8702c015fbace821c499681e0449cce83a9732149d9  PinnedStaircaseArithmetic.lean
+80e0f3a0c81ce634e1450a433a3b3d783775707ceb0404a1c07b8cadc8a053d1  StaircaseAngular.lean
+b7a536ec8818293c76bf02f9c17e2df58e238d1638859e3e9c0eb06fb0c615e2  StaircaseEvaluation.lean
+f01ea3850a1be56aa32f76ace5a12f3db7ab8c19dceaa114d41e1151b1f00e85  StaircaseQRTransport.lean
+compile -- warnings as errors: LeadingGaussian
+'RelativeFock.leadingSamples_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS LeadingGaussian
+compile -- warnings as errors: AmbientMellin
+'RelativeFock.ambientMellin_of_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.archimedeanMellinBridge_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AmbientMellin
+compile -- warnings as errors: StaircaseQRTransport
+leanchecker PASS StaircaseQRTransport
+compile -- warnings as errors: StaircaseAngular
+'RelativeFock.haarAngularLaw_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseAtPlaces_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseWeight_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseWeight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseWeight_integral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS StaircaseAngular
+compile -- warnings as errors: ConcreteStaircaseMellin
+'RelativeFock.staircase_gaussian_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ConcreteStaircaseMellin
+compile -- warnings as errors: StaircaseEvaluation
+leanchecker PASS StaircaseEvaluation
+compile -- warnings as errors: PinnedHighestPolyPort
+leanchecker PASS PinnedHighestPolyPort
+compile -- warnings as errors: PinnedStaircaseArithmetic
+leanchecker PASS PinnedStaircaseArithmetic
+compile -- warnings as errors: HighestPolyStaircaseMellin
+'RelativeFock.ambientHighestPoly_eq_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.ambientHighestPoly_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.negativeStageHighestPoly_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.ambientHighestPoly_mellin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.negativeColumns_gaussian_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.negativeColumns_gaussian_mellin_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS HighestPolyStaircaseMellin
+compile -- warnings as errors: AxiomAuditStaircase
+'RelativeFock.leadingSamples_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.ambientMellin_of_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.archimedeanMellinBridge_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.StaircaseQR.transpose_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.StaircaseQR.positive_qr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.StaircaseQR.joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseAtPlaces_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseWeight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircaseWeight_integral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.staircase_gaussian_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.ActualStaircase.siteProduct_eq_staircasePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.PinnedHighestPolyPort.highestPoly_eval_staircase_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HookRH.PinnedHighestPolyPort.highestPoly_eval_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.PinnedStaircaseArithmetic.Data.colsMinus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.ambientHighestPoly_eq_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.ambientHighestPoly_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.negativeColumns_gaussian_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.negativeColumns_gaussian_mellin_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AxiomAuditStaircase

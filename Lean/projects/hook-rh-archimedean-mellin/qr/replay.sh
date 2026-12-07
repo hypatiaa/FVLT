@@ -46,8 +46,16 @@ build_modules() {
   )
 }
 
-build_modules "$mellin_dir" RelativeFock RelativeFockBridge ArchimedeanGammaMoments ScalarGaussianQR
+build_modules "$mellin_dir" RelativeFock RelativeFockBridge ArchimedeanGammaMoments ScalarGaussianQR \
+  QRLeadingMinor BartlettMellinBridge StaircaseQRMellin
 build_modules "$qr_dir/rank-two" GaussianRadius GammaTwo GaussianRotation QR2Geometry \
   QR2DiagonalLaw HaarTensorization UnitaryTwoCompact QR2JointLaw AxiomAudit
 build_modules "$qr_dir/rank-three" GammaThree ResidualGaussianThree QR3Frame QR3Block \
   GaussianPiRotation PositiveQR UnitaryThreeCompact QR3JointLaw AxiomAuditQR3
+build_modules "$qr_dir/all-rank" QRAllFrame GaussianPiRadius AllRankQRBlock AllRankUnitaryCompact \
+  RecursiveResidual RecursivePivots RecursiveFactors AllRankJointLaw AxiomAuditQRAll
+build_modules "$mellin_dir/staircase" LeadingGaussian AmbientMellin StaircaseQRTransport \
+  StaircaseAngular ConcreteStaircaseMellin StaircaseEvaluation PinnedHighestPolyPort \
+  PinnedStaircaseArithmetic HighestPolyStaircaseMellin AxiomAuditStaircase
+build_modules "$mellin_dir/marked-period" GaussianMonomials GaussianFischer MarkedGaussian \
+  DeterminantMixing AxiomAuditMarked

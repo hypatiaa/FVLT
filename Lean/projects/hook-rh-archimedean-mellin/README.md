@@ -2,7 +2,18 @@
 
 [Results and open comparisons](REPORT.md) · [Scout build and kernel audit](SCOUT_REPLAY.txt) · [QR algebra axiom audit](QR_AXIOM_AUDIT.txt) · [Staircase QR join kernel audit](SCOUT_QR_JOIN_REPLAY.txt)
 
-The rank-one standard complex Gaussian satisfies the exact Hook-RH archimedean Mellin interface. At general rank, the Lean reductions give the interface from either the weighted Gamma pushforward or the unweighted Bartlett joint law. The staircase QR join derives the weight factorization for that concrete polynomial on the same matrix samples. The [rank-two and rank-three results](qr/README.md) prove the joint law on the actual Gaussian QR map in those ranks. The marked period/glue comparison remains open. The release uses no RH or GRH hypotheses.
+The positive-diagonal Gaussian QR joint law now holds in every finite rank.
+The checked staircase port identifies the leading block and evaluates the
+ambient Gaussian Mellin moment using the pinned polynomial definitions and
+the source-derived arithmetic. The marked Gaussian package preserves complex
+phases and checks the adjoint transport under an explicit kernel comparison.
+The direct pinned upstream import, the marked theta coefficient identity,
+and the determinant and integral-lattice bounds on the common tuple remain open.
+The replay uses no RH or GRH assumptions.
+
+- [All-rank Gaussian QR](qr/README.md)
+- [Staircase moment and Scout replay](staircase/REPORT.md)
+- [Marked Gaussian comparison and Scout replay](marked-period/REPORT.md)
 
 ## Source attribution
 
