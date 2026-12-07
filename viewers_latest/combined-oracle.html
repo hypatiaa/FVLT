@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FVLT Combined Formula Instrument</title>
+<style>
+.geometry{margin-bottom:12px}.geometry-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.geometry-controls label{display:flex;align-items:center;gap:5px}.geometry-controls input[type=number]{width:5.5rem}.geometry-controls button{min-height:40px}.geometry-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.geometry-views figure{margin:0;min-width:0}.geometry-views figcaption{font-size:12px;margin:.3rem 0}.clock-control{flex:1 1 170px}.clock-control input{width:100%;min-width:80px}.pen-key{color:#226a91}.pen-key.mirror{color:#c85445}@media(max-width:760px){.geometry-views{grid-template-columns:1fr}}
+.camera-tools{display:flex;flex-wrap:wrap;gap:4px;margin:.35rem 0}
+.camera-tools button{min-height:40px;font-size:12px}
+.geometry-views canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.geometry-views canvas:active{cursor:grabbing}
+.geometry-views canvas:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:root{--ink:#17212b;--muted:#66717e;--paper:#f4f0e8;--card:#fffdf8;--rule:#d9d1c3;--blue:#226a91;--cyan:#4ca6b8;--gold:#bd7b25;--coral:#c85445;--green:#2f7c62;--violet:#7560a8;--shadow:0 10px 28px #21354712}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:linear-gradient(145deg,#e9f1f2 0,#f4f0e8 32rem);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:1420px;margin:auto;padding:18px}.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding:20px 22px;border:1px solid #c7d7d8;background:#f9fbf9e8;box-shadow:var(--shadow)}.eyebrow,.cap{text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:800;color:var(--blue)}h1{margin:4px 0;font:700 clamp(27px,4vw,50px)/1.02 Georgia,serif}.dek{max-width:850px;margin:8px 0 0;color:var(--muted)}.seal{width:94px;height:94px;border:1px solid #86adb5;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--blue);font:700 11px/1.2 ui-monospace,monospace;background:radial-gradient(circle,#fff 0 40%,#dcebed 41% 43%,transparent 44%)}
+.controls{position:sticky;top:0;z-index:9;margin:12px 0;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fffefaee;backdrop-filter:blur(12px);border:1px solid var(--rule);box-shadow:0 6px 18px #22334410}.controls label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}select,input,button{font:inherit}select,input[type=number]{border:1px solid #b9b3a7;background:white;border-radius:3px;padding:6px 8px;color:var(--ink)}button{border:1px solid #9aafa9;background:#edf5f2;border-radius:3px;padding:6px 10px;color:#1e5f4b;font-weight:700;cursor:pointer}button:hover,button:focus-visible{background:#dcefe8;outline:2px solid #68a98e;outline-offset:2px}.controls .spacer{flex:1}.live{font:700 11px ui-monospace,monospace;color:var(--green)}
+.formula{padding:14px 18px;border-left:4px solid var(--blue);background:#edf4f4;margin-bottom:12px;overflow:auto}.formula .math{font:600 clamp(15px,2vw,20px)/1.7 Georgia,serif;white-space:nowrap}.formula small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{grid-column:span 4;background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);padding:14px;min-width:0}.card.wide{grid-column:span 8}.card.full{grid-column:1/-1}.card h2{font:700 18px/1.2 Georgia,serif;margin:3px 0}.sub{font-size:12px;color:var(--muted);margin:0 0 10px}.badge{display:inline-flex;padding:2px 6px;border-radius:20px;border:1px solid currentColor;font:700 9px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.proved{color:var(--green)}.computed{color:var(--blue)}.open{color:var(--coral)}
+canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid var(--rule)}.readout{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1eee7;padding:9px;overflow:auto}.address{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.datum{border-bottom:1px solid var(--rule);padding:5px 0}.datum span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.datum b{font:700 14px ui-monospace,monospace}.track{width:100%;accent-color:var(--coral)}
+.energy{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.meter{padding:9px;border-top:4px solid var(--blue);background:#f2f4f2}.meter:nth-child(2){border-color:var(--gold)}.meter:nth-child(3){border-color:var(--coral)}.meter span{display:block;color:var(--muted);font-size:10px}.meter b{font:700 clamp(18px,3vw,28px) Georgia,serif}.identity{margin-top:9px;padding:8px;border:1px dashed #b8b0a4;font:12px ui-monospace,monospace}.neg{color:var(--coral)}.pos{color:var(--green)}
+.bars{display:flex;align-items:stretch;gap:7px;min-height:195px;padding:10px 5px 0;border-bottom:1px solid var(--rule);overflow-x:auto}.barcol{min-width:50px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.bar{min-height:2px;background:linear-gradient(var(--cyan),var(--blue));position:relative}.bar.ghost{opacity:.18}.barcol small{font:10px ui-monospace,monospace;color:var(--muted);padding:4px 0}.barcol b{font:10px ui-monospace,monospace;white-space:nowrap}.toggles{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.toggles button[aria-pressed=true]{background:#1f6e5a;color:white;border-color:#1f6e5a}
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:6px;overflow:auto}.step{position:relative;min-height:112px;padding:10px;border:1px solid var(--rule);background:#fbfaf6}.step:not(:last-child):after{content:"→";position:absolute;right:-10px;top:42%;z-index:2;background:var(--card);color:var(--coral);font-weight:900}.step em{font:700 10px ui-monospace,monospace;color:var(--blue)}.step strong{display:block;margin:5px 0;font:700 15px Georgia,serif}.step p{margin:0;color:var(--muted);font-size:11px}
+.matrix{overflow:auto;max-height:335px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border-bottom:1px solid var(--rule);padding:5px 7px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{position:sticky;top:0;background:var(--card)}tr.hot{background:#f8e9de}.fiber{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fiberbox{padding:9px;background:#f1eee7;font:12px ui-monospace,monospace}.fiberbox b{display:block;font-size:18px;color:var(--violet)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.provenance{font-size:12px;color:var(--muted)}details{border-top:1px solid var(--rule);padding-top:8px;margin-top:9px}summary{cursor:pointer;font-weight:700;color:var(--blue)}code{font-family:ui-monospace,monospace}.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.check{padding:7px;background:#edf5f2;color:#245b49;font-size:11px}.check.fail{background:#fae7e4;color:#8b342d}
+@media(max-width:950px){.card,.card.wide{grid-column:span 6}.pipeline{grid-template-columns:repeat(5,180px)}}
+@media(max-width:650px){.shell{padding:8px}.mast{grid-template-columns:1fr;padding:14px}.seal{display:none}.controls{top:0}.card,.card.wide{grid-column:1/-1;padding:11px}.energy{grid-template-columns:1fr}.address{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr}.formula{padding:10px}.formula .math{font-size:13px}.fiber{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(5,155px)}}
+@media(max-width:650px){.controls{position:static}.camera-tools button{min-height:44px;min-width:44px}}
+@media (pointer:coarse) and (hover:none){.geometry-controls .mouse-drag-option{display:none}}
+@media (any-pointer:fine){.geometry-controls .mouse-drag-option{display:flex}}
+.playback-speeds{margin:0;padding:0;border:0;display:flex;gap:2px;flex-wrap:wrap}.playback-speeds legend{font-size:12px;color:var(--muted)}.playback-speeds label{position:relative}.playback-speeds input{position:absolute;opacity:0}.playback-speeds span{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:3px;cursor:pointer}.playback-speeds input:checked+span{background:#245b49;color:white}.playback-speeds input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+ <div><div class="eyebrow">Ratioque · Farey / Möbius / character laboratory</div><h1>Combined Formula Instrument</h1><p class="dek">Follow one signed Mertens row from its divisor address into a Farey gcd sector, then through multiplicative-character projection. The instrument keeps the sector phases until the last moment, so interference is visible instead of silently discarded.</p></div>
+ <div class="seal">FVLT<br>v0.1<br>04·12·26</div>
+</header>
+
+<section class="controls" aria-label="Instrument controls">
+ <label>fixture <select id="fixture"><option value="q8">N=40 · q=8 · χ₄</option><option value="q8positive">N=84 · q=8 · χ₄</option><option value="q21">N=84 · q=21 · pair (1,7)</option></select></label>
+ <label>order N <input id="order" type="number" min="0" max="512" value="40" inputmode="numeric"></label>
+ <label>anchor a <select id="anchor"></select></label>
+ <label>character <select id="character"></select></label>
+ <button id="reset">Reset fixture</button><span class="spacer"></span><span class="live" id="live">● exact finite computation ready</span>
+</section>
+
+<section class="formula">
+ <div class="cap">The joined identity</div>
+ <div class="math">D<sub>N,q</sub>(a) = Σ<sub>1≤k≤N</sub> M(⌊N/k⌋) R<sub>k,q</sub>(a) &nbsp;→&nbsp; Â(χ) = Σ<sub>g|q</sub> A<sub>g</sub>(χ) &nbsp;→&nbsp; |Â(χ)|² = Σ<sub>g</sub>|A<sub>g</sub>|² + Σ<sub>g&lt;h</sub>2 Re(A<sub>g</sub>Ā<sub>h</sub>)</div>
+ <small>Normalized over unit anchors. The first two arrows are proved finite identities in the cited Lean package. The final equality is elementary interference; the uniform aggregate cancellation estimate remains open.</small>
+</section>
+
+<main>
+ <section class="card geometry" aria-labelledby="geometryTitle">
+  <h2 id="geometryTitle">Flat, torus, and Hopf pens</h2>
+  <p class="sub">The selected Vernier branches run on all three views. The odd comb adds the center pen c = 0. Shell Q defaults to the Farey denominator q.</p>
+  <div class="geometry-controls">
+   <button id="penPlay" aria-pressed="false">Play pens</button>
+   <fieldset class="playback-speeds"><legend>Playback speed</legend>
+    <label><input type="radio" name="penSpeed" value="0.125"><span>⅛×</span></label>
+    <label><input type="radio" name="penSpeed" value="0.25"><span>¼×</span></label>
+    <label><input type="radio" name="penSpeed" value="0.5" checked><span>½×</span></label>
+    <label><input type="radio" name="penSpeed" value="1"><span>1×</span></label>
+    <label><input type="radio" name="penSpeed" value="2"><span>2×</span></label>
+   </fieldset>
+   <button id="penReset">Reset s</button>
+   <label class="clock-control">s <input id="penClock" type="range" min="0" max="1" step="any" value="0"></label>
+   <label>Shell Q <input id="penShell" type="number" min="1" max="64" step="1" value="8"></label>
+   <label>t₁ <input id="penT1" type="number" min="-8" max="8" step="1" value="1"></label>
+   <label>t₂ <input id="penT2" type="number" min="-32" max="32" step="1" value="3"></label>
+   <label>ρ <input id="penRadius" type="number" min="0.2" max="5" step="0.1" value="1"></label>
+   <label>Flat view <select id="flatMode"><option value="paired">Paired-frequency Lissajous</option><option value="quotient">Affine Hopf quotient</option><option value="shadow">Torus side shadow (XZ)</option></select></label>
+   <label>Pens <select id="penBranches"><option value="odd">Odd comb (−1, 0, +1)</option><option value="both">Mirrored pair (−1, +1)</option><option value="-1">c = −1</option><option value="0">c = 0 (carrier)</option><option value="1">c = +1</option></select></label>
+   <label class="clock-control">Carrier β <input id="carrierBeta" type="range" min="0" max="239" step="1" value="0" aria-describedby="carrierReadout"></label>
+   <label class="mouse-drag-option">Left mouse drag <select id="cameraDrag"><option value="rotate">Rotate</option><option value="pan">Pan</option></select></label>
+   <button id="penRow">Place pens at s = k</button>
+  </div>
+  <p class="sub" id="cameraHelp">Touch: drag one finger to rotate, slide two to pan, pinch to zoom. Swipe outside a graphic to scroll. Mouse: left-drag to rotate, right-drag to pan, wheel to zoom. With one button, Shift swaps the left-drag action. Keyboard: arrows pan, Shift+arrows rotate, +/− zoom, Home resets.</p>
+  <div class="geometry-views">
+   <figure><canvas id="penFlat" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Flat Vernier pen trails"></canvas><div id="flatCamera" class="camera-tools" role="group" aria-label="Flat view camera"></div><figcaption id="flatCaption"></figcaption></figure>
+   <figure><canvas id="penTorus" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Clifford torus and Vernier pen trails"></canvas><div id="torusCamera" class="camera-tools" role="group" aria-label="Torus camera"></div><figcaption>Clifford torus · stereographic S³ lift with both phases.</figcaption></figure>
+   <figure><canvas id="penHopf" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Hopf sphere and Vernier pen trails"></canvas><div id="hopfCamera" class="camera-tools" role="group" aria-label="Hopf camera"></div><figcaption>Hopf sphere · each head follows the relative phase on its latitude.</figcaption></figure>
+  </div>
+  <div class="readout" id="penReadout" aria-live="off"></div>
+  <div class="readout" id="carrierReadout"></div>
+ </section>
+ <div class="grid">
+ <section class="card wide">
+  <span class="badge computed">interactive computation</span><h2>Signed contribution microscope</h2><p class="sub">Move k. Every displayed row is recomputed from μ and M; the selected row is highlighted in the anchor table.</p>
+  <input class="track" id="k" type="range" min="1" max="40" value="1" aria-label="Farey row k"><div class="address" id="address"></div>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="readout" id="deflation"></div>
+ </section>
+ <section class="card">
+  <span class="badge proved">proved identity</span><h2>Sector phasors</h2><p class="sub">Each arrow is A<sub>g</sub>(χ); the dark arrow is their vector sum. A projection can erase phase before the sum.</p>
+  <canvas id="phasors" width="520" height="330" aria-label="Sector phasor diagram"></canvas>
+  <div class="legend" id="phasorLegend"></div>
+ </section>
+
+ <section class="card">
+  <span class="badge proved">proved + exact fixture</span><h2>Square after grouping</h2><p class="sub">The two operations agree only when the total cross term vanishes.</p>
+  <div class="energy"><div class="meter"><span>|Σ A<sub>g</sub>|²</span><b id="combined"></b></div><div class="meter"><span>Σ |A<sub>g</sub>|²</span><b id="separate"></b></div><div class="meter"><span>interference</span><b id="cross"></b></div></div>
+  <div class="identity" id="energyIdentity"></div>
+  <details><summary>What was discarded?</summary><p class="sub">“Sum sector energies” keeps magnitudes but drops relative phase. “Square combined amplitude” keeps the signed/complex interaction. The N=40, q=8 fixture makes the loss exactly visible.</p></details>
+ </section>
+ <section class="card wide">
+  <span class="badge computed">finite readout</span><h2>Exact-conductor character spectrum</h2><p class="sub">All multiplicative characters at the selected modulus. Bar height is |Â(χ)|²; color grouping is by primitive conductor f. The support theorem permits only sectors g dividing q/f.</p>
+  <div class="toggles"><button data-proj="all" aria-pressed="true">all characters</button><button data-proj="odd" aria-pressed="false">odd only</button><button data-proj="selected" aria-pressed="false">selected conductor</button></div>
+  <div class="bars" id="spectrum"></div><div class="readout" id="projectionReadout"></div>
+ </section>
+
+ <section class="card wide">
+  <span class="badge computed">literal Farey anchors</span><h2>Anchor × gcd-sector ledger</h2><p class="sub">D<sub>N,q</sub>(a) is reconstructed by sector at every unit anchor. The final column is the normalized character-weighted contribution.</p>
+  <div class="matrix"><table><thead id="ledgerHead"></thead><tbody id="ledger"></tbody></table></div>
+ </section>
+ <section class="card">
+  <span class="badge proved">Parseval</span><h2>Projection audit</h2><p class="sub">The complete character basis preserves the mean-square norm. Filters below deliberately remove components.</p>
+  <canvas id="energyPlot" width="520" height="250" aria-label="Anchor and character energy comparison"></canvas>
+  <div class="checks" id="checks"></div>
+ </section>
+
+ <section class="card" id="fiberCard">
+  <span class="badge proved">all-cutoff theorem</span><h2>Shared-level cancellation</h2><p class="sub" id="fiberSub"></p><div class="fiber" id="fibers"></div><div class="identity" id="fiberResult"></div>
+ </section>
+ <section class="card wide">
+  <span class="badge open">open analytical step</span><h2>What the instrument does—and does not—settle</h2>
+  <div class="checks">
+   <div class="check">PROVED<br><b>character inversion, Parseval, gcd-sector factorization, conductor support</b></div>
+   <div class="check">PROVED<br><b>q=21, sectors (1,7) cancel for every cutoff N</b></div>
+   <div class="check fail">OPEN<br><b>uniform aggregate FAR-25 cancellation bound with the prescribed growing q-range</b></div>
+  </div>
+  <details open><summary>Source declarations</summary><div class="provenance"><p><code>CompositeTransform.inversion / parseval / rankError_eq_mertens_rows</code>; <code>CompositeEnergy.coefficient_eq_sector_sum</code>; <code>ConductorSupport.coefficient_eq_supported</code>; <code>SectorInterference.crossEnergy_eq</code>; <code>Level21.cross21_vanishes</code>.</p><p>The N=40, q=8 witness is also replayed as <code>FVLT.CompositeFarey.sol_N40_q8_chi4_fixture</code>. The superclass/exact-conductor bridge proves the separate additive projection and its phase-loss dimension; this page does not identify that additive Hilbert space with the multiplicative character space.</p></div></details>
+ </section>
+
+ <section class="card full">
+  <span class="badge proved">additive superclass projection</span><h2>One additive mode under superclass averaging</h2>
+  <p class="sub">Companion readout on ℤ/qℤ. Here f is an additive conductor selected from Div(q). This calculation uses an additive tone, while the main spectrum uses multiplicative characters on the unit group.</p>
+  <label>Additive conductor f <select id="additiveConductor"></select></label>
+  <div class="readout" id="additiveReadout"></div>
+ </section>
+ <section class="card full">
+  <span class="badge computed">self-checks</span><h2>Instrument integrity</h2><div id="selfChecks" class="checks"></div>
+ </section>
+ </div>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], TAU=2*Math.PI;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const divisors=n=>{let d=[];for(let i=1;i*i<=n;i++)if(n%i===0){d.push(i);if(i*i!==n)d.push(n/i)}return d.sort((a,b)=>a-b)};
+const units=n=>Array.from({length:n},(_,i)=>i).filter(a=>gcd(a,n)===1);
+const factor=n=>{let a=[],x=n;for(let p=2;p*p<=x;p++)if(x%p===0){let e=0;while(x%p===0){x/=p;e++}a.push([p,e])}if(x>1)a.push([x,1]);return a};
+const mobius=n=>{let f=factor(n);return f.some(x=>x[1]>1)?0:(f.length%2?-1:1)};
+const muPrefix=N=>{let m=[0],s=0;for(let n=1;n<=N;n++){s+=mobius(n);m[n]=s}return m};
+const cadd=(z,w)=>[z[0]+w[0],z[1]+w[1]], cmul=(z,w)=>[z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0]], cconj=z=>[z[0],-z[1]], cscale=(z,a)=>[z[0]*a,z[1]*a], cabs2=z=>z[0]*z[0]+z[1]*z[1];
+const fmt=x=>Math.abs(x)<5e-12?'0':(Math.abs(x-Math.round(x))<1e-10?String(Math.round(x)):x.toFixed(6).replace(/0+$/,'').replace(/\.$/,''));
+const cfmt=z=>Math.abs(z[1])<1e-10?fmt(z[0]):`${fmt(z[0])}${z[1]>=0?'+':'−'}${fmt(Math.abs(z[1]))}i`;
+function chars8(){
+ return [[1,1],[-1,1],[1,-1],[-1,-1]].map(([at3,at5],i)=>{
+  const values={1:1,3:at3,5:at5,7:at3*at5};
+  return {name:['principal','χ₄','χ₋₈','χ₈'][i],conductor:[1,4,8,8][i],value:a=>[values[a]??0,0]};
+ });
+}
+function logMod(a,p,g){let x=1;for(let k=0;k<p-1;k++){if(x===a%p)return k;x=x*g%p}return 0}
+function chars21(){let out=[];for(let j=0;j<2;j++)for(let k=0;k<6;k++)out.push({id:`χ${j},${k}`,name:j===0&&k===0?'principal':`χ(${j},${k})`,conductor:(j?3:1)*(k?7:1),value:a=>{let e3=logMod(a%3,3,2),e7=logMod(a%7,7,3),t=(j*e3/2+k*e7/6)*TAU;return[Math.cos(t),Math.sin(t)]}});return out}
+const state={fixture:'q8',N:40,q:8,k:1,a:1,char:1,proj:'all'};
+function config(){return state.q===8?{chars:chars8(),units:units(8),pair:[1,2]}:{chars:chars21(),units:units(21),pair:[1,7]}}
+function compute(){let {chars,units:U}=config(), M=muPrefix(state.N), ds=divisors(state.q), numerators=Object.fromEntries(ds.map(g=>[g,Object.fromEntries(U.map(a=>[a,0]))]));
+ for(let k=1;k<=state.N;k++){let g=gcd(k,state.q);for(let a of U)numerators[g][a]-=M[Math.floor(state.N/k)]*((k*a)%state.q)}
+ const sectors=Object.fromEntries(ds.map(g=>[g,Object.fromEntries(U.map(a=>[a,numerators[g][a]/state.q]))]));
+ let errors=Object.fromEntries(U.map(a=>[a,ds.reduce((s,g)=>s+sectors[g][a],0)]));
+ let coeffs=chars.map(ch=>{let by={};for(let g of ds){let z=[0,0];for(let a of U)z=cadd(z,cscale(cconj(ch.value(a)),sectors[g][a]/U.length));by[g]=z}return{ch,by,total:ds.reduce((z,g)=>cadd(z,by[g]),[0,0])}});
+ return{M,ds,U,numerators,sectors,errors,chars,coeffs};}
+function setFixture(which){
+ Object.assign(state,{fixture:which,k:1,a:1,proj:'all'},which==='q21'?{q:21,N:84,char:6}:{q:8,N:which==='q8'?40:84,char:1});
+ $('#order').value=state.N;
+ $('#penShell').value=state.q;
+ $('#penT2').value=state.q===21?5:3;
+ $('#penClock').value=0;
+ fillControls();
+ render();
+ renderPens(true);
+}
+function fillControls(){
+ const {chars,units:anchors}=config();
+ $('#character').innerHTML=chars.map((c,i)=>`<option value="${i}" ${i===state.char?'selected':''}>${c.name} · conductor ${c.conductor}</option>`).join('');
+ $('#anchor').innerHTML=anchors.map(a=>`<option value="${a}">${a}</option>`).join('');
+ $('#anchor').value=state.a;
+ $('#additiveConductor').innerHTML=divisors(state.q).map(f=>`<option value="${f}">${f}</option>`).join('');
+ $('#additiveConductor').value=state.q;
+}
+function render(){let d=compute(), C=d.coeffs[state.char], g=gcd(state.k,state.q), r=state.q/g, m=d.M[Math.floor(state.N/state.k)], ch=C.ch;
+ $('#live').textContent=`● N=${state.N}, q=${state.q}, φ(q)=${d.U.length}, ${ch.name}`;$('#k').max=Math.max(1,state.N);$('#k').value=state.k;$('#k').disabled=state.N===0;
+ let f=factor(state.k), addr=f.length?f.map(([p,e])=>`${p}^${e}`).join(' · '):'1';
+ $('#address').innerHTML=`<div class="datum"><span>selected row</span><b>k = ${state.k}</b></div><div class="datum"><span>exponent address</span><b>${addr}</b></div><div class="datum"><span>M(⌊N/k⌋)</span><b>${m}</b></div><div class="datum"><span>gcd sector</span><b>g=${g}, r=q/g=${r}</b></div>`;
+ let sample=state.a, residue=(state.k*sample)%state.q, row=-residue/state.q, cv=cscale(cconj(ch.value(sample)),m*row/d.U.length);
+ $('#pipeline').innerHTML=`<div class="step"><em>01 · DIVISOR</em><strong>${addr}</strong><p>μ(k)=${mobius(state.k)}; cumulative Mertens weight is ${m}.</p></div><div class="step"><em>02 · FAREY ROW</em><strong>−(${state.k}a mod ${state.q})/${state.q}</strong><p>At anchor a=${sample}, residue=${residue}, row=${fmt(row)}.</p></div><div class="step"><em>03 · GCD DEFLATION</em><strong>g=${g} → modulus ${r}</strong><p>Rows with the same gcd enter one sector.</p></div><div class="step"><em>04 · CHARACTER</em><strong>χ̄(a) / φ(q)</strong><p>Selected-anchor contribution ${cfmt(cv)}.</p></div><div class="step"><em>05 · COMBINE</em><strong>Σg A<sub>g</sub></strong><p>Keep phase through the sum; square only afterward.</p></div>`;
+ if(state.N===0){$('#address').textContent='The cutoff is zero. There are no Farey rows.';$('#pipeline').textContent='';}
+ renderDeflation(d,C,g,r);
+ drawPhasors(C,d.ds);renderEnergy(C,d);renderSpectrum(d);renderLedger(d,C);renderAudit(d);renderFibers(d);renderAdditive();selfChecks(d);
+}
+function renderDeflation(d,C,g,r){
+ if(!state.N){$('#deflation').textContent='';return;}
+ const h=state.k/g,Y=Math.floor(state.N/g);
+ const address=`Div(q) · g exponent vector [${factor(state.q).map(([p])=>factor(g).find(([prime])=>prime===p)?.[1]??0).join(', ')}] in prime order ${factor(state.q).map(([p])=>p).join(', ')} · h=k/g=${h} · Y=${Y}`;
+ if(r%C.ch.conductor){
+  $('#deflation').textContent=`${address} · f=${C.ch.conductor} does not divide r=${r}. This character receives zero from every row in this sector.`;
+  return;
+ }
+ const lift=new Map(d.U.map(a=>[a%r,C.ch.value(a)]));
+ const phase=u=>lift.get(u%r);
+ let B=[0,0],H=[0,0];
+ for(const [u,z] of lift) B=cadd(B,cscale(cconj(z),-u/(r*lift.size)));
+ for(let j=1;j<=Y;j++) if(gcd(j,r)===1) H=cadd(H,cscale(phase(j),d.M[Math.floor(Y/j)]));
+ const twistRow=cscale(phase(h),d.M[Math.floor(Y/h)]);
+ const rowContribution=cmul(B,twistRow);
+ $('#deflation').textContent=`${address} · Bᵣ(ψ)=${cfmt(B)} · signed twist row M(⌊Y/h⌋)ψ(h)=${cfmt(twistRow)} · row into Â=${cfmt(rowContribution)} · full twist H=${cfmt(H)} · sector A_g=BᵣH=${cfmt(cmul(B,H))}`;
+}
+const colors=['#226a91','#c85445','#bd7b25','#2f7c62','#7560a8','#4ca6b8'];
+function drawArrow(ctx,x0,y0,x1,y1,color,w=3){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();let a=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-9*Math.cos(a-.45),y1-9*Math.sin(a-.45));ctx.lineTo(x1-9*Math.cos(a+.45),y1-9*Math.sin(a+.45));ctx.fill()}
+function drawPhasors(C,ds){
+ const canvas=$('#phasors'),ctx=canvas.getContext('2d');
+ const width=canvas.width,height=canvas.height,cx=width/2,cy=height/2;
+ ctx.clearRect(0,0,width,height);
+ ctx.strokeStyle='#d9d1c3';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(24,cy);ctx.lineTo(width-24,cy);
+ ctx.moveTo(cx,20);ctx.lineTo(cx,height-20);ctx.stroke();
+ const path=[[0,0]];
+ for(const g of ds) path.push(cadd(path.at(-1),C.by[g]));
+ const max=Math.max(.001,...path.map(z=>Math.hypot(...z)));
+ const scale=Math.min(width,height)*.34/max;
+ const point=z=>[cx+z[0]*scale,cy-z[1]*scale];
+ $('#phasorLegend').innerHTML=ds.map((g,i)=>{
+  const z=C.by[g],color=colors[i%colors.length];
+  if(Math.hypot(...z)>1e-10) drawArrow(ctx,...point(path[i]),...point(path[i+1]),color);
+  return `<span><i class="dot" style="background:${color}"></i>g=${g}: ${cfmt(z)}</span>`;
+ }).join('');
+ if(Math.hypot(...C.total)>1e-10) drawArrow(ctx,cx,cy,...point(C.total),'#17212b',5);
+ ctx.fillStyle='#17212b';ctx.font='12px ui-monospace';
+ ctx.fillText(`Σ = ${cfmt(C.total)}`,18,20);
+}
+function rational(n,d){
+ const common=gcd(n,d),den=d/common;
+ const abs=Math.abs(n)/common;
+ return (n<0?'−':'')+(den===1?String(abs):`${abs}/${den}`);
+}
+function renderEnergy(C,d){
+ const pairs=d.ds.flatMap((g,i)=>d.ds.slice(i+1).map(h=>[g,h]));
+ let combined,separate,cross,format;
+ if(state.q===8){
+  const den=state.q*d.U.length;
+  const nums=d.ds.map(g=>d.U.reduce((sum,a)=>sum+d.numerators[g][a]*C.ch.value(a)[0],0));
+  combined=nums.reduce((x,y)=>x+y,0)**2;
+  separate=nums.reduce((sum,n)=>sum+n*n,0);
+  format=x=>rational(x,den**2);
+ }else{
+  combined=cabs2(C.total);
+  separate=d.ds.reduce((sum,g)=>sum+cabs2(C.by[g]),0);
+  format=x=>`≈ ${fmt(x)}`;
+ }
+ cross=combined-separate;
+ $('#combined').textContent=format(combined);
+ $('#separate').textContent=format(separate);
+ $('#cross').textContent=format(cross);
+ $('#cross').className=cross<0?'neg':'pos';
+ $('#energyIdentity').textContent=`${format(combined)} = ${format(separate)} + (${format(cross)}). Pair terms: `+
+  pairs.map(([g,h])=>`(${g},${h}): ${fmt(2*cmul(C.by[g],cconj(C.by[h]))[0])}`).join(' · ');
+}
+function renderAdditive(){
+ const f=Number($('#additiveConductor').value),phi=units(f).length,q=state.q;
+ const values=Array.from({length:Math.min(f,8)},(_,s)=>divisors(gcd(f,s)).reduce((sum,d)=>sum+d*mobius(f/d),0));
+ $('#additiveReadout').textContent=`Projection: exp(2π i s/${f}) ↦ c_${f}(s)/${phi}. At s=0…${values.length-1}: ${values.map(v=>rational(v,phi)).join(', ')}. Sum-scale energy ${q} → ${rational(q,phi)} (lost ${rational(q*(phi-1),phi)}). Sector dimension ${phi} → 1. Ambient dimension ${q} → ${divisors(q).length}.`;
+}
+function parity(ch,q){let z=ch.value(q-1);return z[0]<-.5?'odd':'even'}
+function renderSpectrum(d){let max=Math.max(...d.coeffs.map(x=>cabs2(x.total)),.001),selCond=d.coeffs[state.char].ch.conductor;$('#spectrum').innerHTML=d.coeffs.map((x,i)=>{let E=cabs2(x.total),keep=state.proj==='all'||(state.proj==='odd'&&parity(x.ch,state.q)==='odd')||(state.proj==='selected'&&x.ch.conductor===selCond);return`<div class="barcol" title="${x.ch.name}; conductor ${x.ch.conductor}; energy ${fmt(E)}"><b>${fmt(E)}</b><div class="bar ${keep?'':'ghost'}" style="height:${Math.max(2,170*E/max)}px;background:${conductorColor(x.ch.conductor)}"></div><small>${x.ch.name}<br>f=${x.ch.conductor}</small></div>`}).join('');let total=d.coeffs.reduce((s,x)=>s+cabs2(x.total),0),kept=d.coeffs.filter(x=>state.proj==='all'||state.proj==='odd'&&parity(x.ch,state.q)==='odd'||state.proj==='selected'&&x.ch.conductor===selCond).reduce((s,x)=>s+cabs2(x.total),0);$('#projectionReadout').textContent=`kept energy ${fmt(kept)} / ${fmt(total)} · discarded ${fmt(total-kept)} · selected support g | q/f = ${state.q/selCond}: {${divisors(state.q/selCond).join(', ')}}`;$$('[data-proj]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.proj===state.proj)))}
+function conductorColor(f){return ['#226a91','#2f7c62','#bd7b25','#7560a8','#c85445'][divisors(state.q).indexOf(f)%5]}
+function renderLedger(d,C){
+ $('#ledgerHead').innerHTML=`<tr><th>anchor a/q</th>${d.ds.map(g=>`<th>g=${g}</th>`).join('')}<th>D(a)</th><th>D(a)χ̄(a)/φ</th></tr>`;
+ $('#ledger').innerHTML=d.U.map(a=>{
+  const weighted=cscale(cconj(C.ch.value(a)),d.errors[a]/d.U.length);
+  const total=d.ds.reduce((sum,g)=>sum+d.numerators[g][a],0);
+  return `<tr class="${a===state.a?'hot':''}"><td>${a}/${state.q}</td>${d.ds.map(g=>`<td>${rational(d.numerators[g][a],state.q)}</td>`).join('')}<td><b>${rational(total,state.q)}</b></td><td>${cfmt(weighted)}</td></tr>`;
+ }).join('');
+}
+function renderAudit(d){let anchor=d.U.reduce((s,a)=>s+d.errors[a]*d.errors[a],0)/d.U.length,char=d.coeffs.reduce((s,x)=>s+cabs2(x.total),0),kept=d.coeffs.filter(x=>state.proj==='all'||state.proj==='odd'&&parity(x.ch,state.q)==='odd'||state.proj==='selected'&&x.ch.conductor===d.coeffs[state.char].ch.conductor).reduce((s,x)=>s+cabs2(x.total),0);let cv=$('#energyPlot'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);let vals=[anchor,char,kept],labs=['anchor mean','all characters','after filter'],max=Math.max(...vals,.001);vals.forEach((v,i)=>{let h=170*v/max,x=72+i*150;ctx.fillStyle=i===2?'#c85445':'#226a91';ctx.fillRect(x,H-42-h,76,h);ctx.fillStyle='#17212b';ctx.font='12px ui-monospace';ctx.textAlign='center';ctx.fillText(fmt(v),x+38,H-48-h);ctx.fillText(labs[i],x+38,H-20)});$('#checks').innerHTML=`<div class="check">Parseval delta<br><b>${Math.abs(anchor-char).toExponential(2)}</b></div><div class="check">anchor mean square<br><b>${fmt(anchor)}</b></div><div class="check ${Math.abs(anchor-char)>1e-8?'fail':''}">basis status<br><b>${Math.abs(anchor-char)<1e-8?'PASS':'CHECK'}</b></div>`}
+function oddPairCross(d,g,h){
+ const q=state.q;
+ const oddNum=(sector,a)=>d.numerators[sector][a]-d.numerators[sector][(q-a)%q];
+ const num=d.U.reduce((sum,a)=>sum+oddNum(g,a)*oddNum(h,a),0);
+ return rational(num,2*q*q*d.U.length);
+}
+function renderFibers(d){
+ const q=state.q,g=1,h=q===21?7:2,r=q/g,s=q/h,level=gcd(r,s),classes=units(level);
+ let symmetric=false;
+ $('#fiberSub').textContent=`Sectors (${g},${h}) reduce to moduli ${r} and ${s}, with shared modulus ${level}. Equal opposite fibre moments on either side force the odd cross term to vanish at every cutoff.`;
+ $('#fibers').innerHTML=[r,s].map(modulus=>{
+  const fibres=classes.map(b=>units(modulus).filter(a=>a%level===b));
+  const moments=fibres.map(values=>values.reduce((x,a)=>x+a,0));
+  const even=classes.every((b,i)=>moments[i]===moments[classes.indexOf((level-b)%level)]);
+  symmetric ||= even;
+  return `<div class="fiberbox">modulus ${modulus}${classes.map((b,i)=>`<br>b=${b}: ${fibres[i].join(' + ')} = ${moments[i]}`).join('')}<b>${even?'symmetric':'asymmetric'}</b></div>`;
+ }).join('');
+ $('#fiberResult').textContent=`Exact cross term summed over odd characters at N=${state.N}: ${oddPairCross(d,g,h)}.`+
+  (symmetric?' Opposite fibre moments certify zero for every N.':' These moments do not certify all-cutoff cancellation.');
+}
+function selfChecks(d){let C=d.coeffs[state.char],sectorSum=d.ds.reduce((z,g)=>cadd(z,C.by[g]),[0,0]),parse=d.U.reduce((s,a)=>s+d.errors[a]**2,0)/d.U.length-d.coeffs.reduce((s,x)=>s+cabs2(x.total),0),tests=[['sector sum',Math.hypot(sectorSum[0]-C.total[0],sectorSum[1]-C.total[1])<1e-9],['Parseval',Math.abs(parse)<1e-8],['q8 fixture',state.q!==8||state.N!==40||Math.abs(cabs2(d.coeffs[1].total)-9/16)<1e-9],['q21 fibre',state.q!==21||units(21).filter(a=>a%3===1).reduce((s,a)=>s+a,0)===63]];$('#selfChecks').innerHTML=tests.map(([n,ok])=>`<div class="check ${ok?'':'fail'}">${ok?'PASS':'FAIL'}<br><b>${n}</b></div>`).join('');document.body.dataset.tests=tests.every(x=>x[1])?'pass':'fail';document.body.dataset.fixture=state.fixture}
+$('#fixture').addEventListener('change',e=>setFixture(e.target.value));
+$('#order').addEventListener('change',e=>{
+ state.N=Math.max(0,Math.min(512,Math.trunc(+e.target.value)||0));
+ e.target.value=state.N;
+ state.k=Math.max(1,Math.min(state.k,state.N));
+ render();
+});
+$('#character').addEventListener('change',e=>{state.char=+e.target.value;render()});
+$('#anchor').addEventListener('change',e=>{state.a=+e.target.value;render()});
+$('#additiveConductor').addEventListener('change',renderAdditive);
+$('#k').addEventListener('input',e=>{state.k=+e.target.value;render()});
+$('#reset').addEventListener('click',()=>setFixture(state.fixture));
+$$('[data-proj]').forEach(b=>b.addEventListener('click',()=>{state.proj=b.dataset.proj;render()}));
+
+function liftedViews(u,v,rho){
+ const b=1/Math.hypot(1,rho),a=rho*b;
+ const x=a*Math.cos(u),y=a*Math.sin(u),z=b*Math.cos(v);
+ const denominator=1-b*Math.sin(v);
+ const relative=u-v;
+ return {
+  torus:[x/denominator,y/denominator,z/denominator],
+  hopf:[2*a*b*Math.cos(relative),2*a*b*Math.sin(relative),a*a-b*b],
+  quotient:[rho*Math.cos(relative),rho*Math.sin(relative)],
+ };
+}
+function samplePath(count,point){
+ return Array.from({length:count+1},(_,i)=>point(i/count));
+}
+const penGeometry={data:null,playing:false,frame:0,last:null};
+const cameraTargets=[
+ {canvas:'#penFlat',tools:'#flatCamera'},
+ {canvas:'#penTorus',tools:'#torusCamera'},
+ {canvas:'#penHopf',tools:'#hopfCamera'},
+];
+function defaultCamera(index){
+ return {x:0,y:0,zoom:1,yaw:index===0?0:25*Math.PI/180,pitch:index===0?0:.44};
+}
+const cameras=cameraTargets.map((_,index)=>defaultCamera(index));
+function zoomCamera(camera,canvas,factor,from,to=from){
+ const next=Math.min(12,Math.max(.25,camera.zoom*factor));
+ const ratio=next/camera.zoom;
+ const [x,y]=from??[canvas.width/2,canvas.height/2];
+ const [targetX,targetY]=to??[x,y];
+ camera.x=targetX-canvas.width/2-(x-canvas.width/2-camera.x)*ratio;
+ camera.y=targetY-canvas.height/2-(y-canvas.height/2-camera.y)*ratio;
+ camera.zoom=next;
+}
+function rotateCamera(camera,index,dx,dy){
+ camera.yaw=(camera.yaw+dx*.012)%TAU;
+ if(index!==0) camera.pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,camera.pitch+dy*.012));
+}
+function installCameraControls(){
+ cameraTargets.forEach(({canvas:selector,tools},index)=>{
+  const canvas=$(selector),camera=cameras[index],toolbar=$(tools);
+  const labels=[
+   ['zoomIn','Zoom in','+'],['zoomOut','Zoom out','−'],
+   ['left','Rotate left','↶'],['right','Rotate right','↷'],
+   ['reset','Reset view','Reset view'],
+  ];
+  toolbar.innerHTML=labels.map(([action,label,caption])=>
+   `<button type="button" data-camera="${action}" aria-label="${label}" title="${label}">${caption}</button>`
+  ).join('');
+  const actions={
+   zoomIn:()=>zoomCamera(camera,canvas,1.25),
+   zoomOut:()=>zoomCamera(camera,canvas,.8),
+   left:()=>rotateCamera(camera,index,-20,0),
+   right:()=>rotateCamera(camera,index,20,0),
+   reset:()=>Object.assign(camera,defaultCamera(index)),
+  };
+  toolbar.addEventListener('click',event=>{
+   const action=event.target.closest('button[data-camera]')?.dataset.camera;
+   if(!action)return;
+   actions[action]();
+   renderPens();
+  });
+  const position=event=>{
+   const rect=canvas.getBoundingClientRect();
+   return [(event.clientX-rect.left)*canvas.width/rect.width,(event.clientY-rect.top)*canvas.height/rect.height];
+  };
+  canvas.addEventListener('wheel',event=>{
+   event.preventDefault();
+   const unit=event.deltaMode===1?16:event.deltaMode===2?240:1;
+   const delta=Math.max(-240,Math.min(240,event.deltaY*unit));
+   zoomCamera(camera,canvas,Math.exp(-delta*.003),position(event));
+   renderPens();
+  },{passive:false});
+  const pointers=new Map();
+  let redrawFrame=0;
+  const redraw=()=>{
+   if(!redrawFrame) redrawFrame=requestAnimationFrame(()=>{
+    redrawFrame=0;
+    renderPens(false,index);
+   });
+  };
+  const drag=(before,after,rotate)=>{
+   const dx=after[0]-before[0],dy=after[1]-before[1];
+   if(rotate) rotateCamera(camera,index,dx,dy);
+   else {camera.x+=dx;camera.y+=dy;}
+  };
+  const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const pinch=(a,b,c,d)=>{
+   const oldSpan=distance(a,b),newSpan=distance(c,d);
+   zoomCamera(camera,canvas,oldSpan>1&&newSpan>1?newSpan/oldSpan:1,midpoint(a,b),midpoint(c,d));
+  };
+  // A touch frame carries both endpoints together, including simultaneous pan and zoom.
+  let touches=new Map();
+  const handleTouch=event=>{
+   if(event.cancelable) event.preventDefault();
+   const next=new Map(Array.from(event.targetTouches,t=>[t.identifier,position(t)]));
+   if(event.type==='touchmove'&&next.size===touches.size&&[...next.keys()].every(id=>touches.has(id))){
+    const ids=[...next.keys()];
+    if(ids.length===1) drag(touches.get(ids[0]),next.get(ids[0]),true);
+    if(ids.length===2) pinch(...ids.map(id=>touches.get(id)),...ids.map(id=>next.get(id)));
+    if(ids.length===1||ids.length===2) redraw();
+   }
+   touches=next;
+  };
+  const nativeTouch='ontouchstart' in canvas;
+  if(nativeTouch) for(const type of ['touchstart','touchmove','touchend','touchcancel']){
+   canvas.addEventListener(type,handleTouch,{passive:false});
+  }
+  canvas.addEventListener('contextmenu',event=>event.preventDefault());
+  canvas.addEventListener('pointerdown',event=>{
+   if(nativeTouch&&event.pointerType==='touch')return;
+   if(event.button!==0&&!(event.pointerType==='mouse'&&event.button===2))return;
+   if(pointers.size>=2)return;
+   pointers.set(event.pointerId,position(event));
+   canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove',event=>{
+   if(!pointers.has(event.pointerId))return;
+   const before=pointers.get(event.pointerId),after=position(event);
+   pointers.set(event.pointerId,after);
+   if(pointers.size===2){
+    const [,other]=[...pointers].find(([id])=>id!==event.pointerId);
+    pinch(before,other,after,other);
+   }else{
+    const rotateLeft=($('#cameraDrag').value!=='pan')!==Boolean(event.shiftKey);
+    const rotate=event.pointerType==='touch'||(!(event.buttons&2)&&rotateLeft);
+    drag(before,after,rotate);
+   }
+   redraw();
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+   canvas.addEventListener(name,event=>pointers.delete(event.pointerId));
+  }
+  canvas.addEventListener('keydown',event=>{
+   const moves={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]};
+   const move=moves[event.key];
+   if(move){
+    if(event.shiftKey) rotateCamera(camera,index,...move);
+    else {camera.x+=move[0];camera.y+=move[1];}
+   }else if(['+','=','-','Home'].includes(event.key)){
+    actions[event.key==='Home'?'reset':event.key==='-'?'zoomOut':'zoomIn']();
+   }else return;
+   event.preventDefault();
+   renderPens();
+  });
+ });
+}
+function buildPenGeometry(){
+ const read=(id,lo,hi,integer)=>{
+  const input=$(id),fallback={penShell:8,penT1:1,penT2:3,penRadius:1}[id.slice(1)];
+  const n=input.value===''?fallback:Number(input.value);
+  const value=Math.max(lo,Math.min(hi,integer?Math.trunc(n):n));
+  input.value=value;
+  return value;
+ };
+ const Q=read('#penShell',1,64,true),t1=read('#penT1',-8,8,true);
+ const t2=read('#penT2',-32,32,true),rho=read('#penRadius',.2,5,false);
+ const p=Q*t1,d=gcd(p,t2)||1,period=2*Q/d;
+ const count=Math.min(16000,Math.max(256,24*(Math.abs(p)+Math.abs(t2))/d));
+ const mode=$('#flatMode').value||'paired';
+ const betaIndex=Number($('#carrierBeta').value)||0;
+ const beta=Math.PI*betaIndex/120;
+ function points(c,fraction){
+  const s=period*fraction,u=Math.PI*t1*s;
+  const v=c===0?beta:-Math.PI*c*t2*s/Q;
+  const {torus,hopf,quotient}=liftedViews(u,v,rho);
+  const mirror=c===0?{quotient}:liftedViews(u,-v,rho);
+  let flat=quotient.map(x=>x/rho);
+  if(mode==='shadow') flat=[torus[0],torus[2]];
+  if(mode==='paired') flat=[quotient[0]/rho,mirror.quotient[0]/rho];
+  return [flat,torus,hopf];
+ }
+ const torusGrid=[],sphereGrid=[];
+ for(let i=0;i<12;i++){
+  const angle=TAU*i/12;
+  torusGrid.push(
+   samplePath(80,t=>liftedViews(TAU*t,angle,rho).torus),
+   samplePath(80,t=>liftedViews(angle,TAU*t,rho).torus)
+  );
+  const latitude=Math.PI*(i+1)/13-Math.PI/2;
+  sphereGrid.push(
+   samplePath(80,t=>[Math.cos(latitude)*Math.cos(TAU*t),Math.cos(latitude)*Math.sin(TAU*t),Math.sin(latitude)]),
+   samplePath(80,t=>[Math.cos(TAU*t)*Math.cos(angle),Math.cos(TAU*t)*Math.sin(angle),Math.sin(TAU*t)])
+  );
+ }
+ const selection=$('#penBranches').value||'odd';
+ const branches=selection==='odd'?[-1,0,1]:selection==='both'?[-1,1]:[Number(selection)];
+ const companion=branches.includes(0)
+  ?samplePath(t1===0?1:160,t=>liftedViews(t1===0?0:TAU*t,beta+Math.PI,rho).torus)
+  :null;
+ const paths=branches.map(c=>samplePath(count,t=>points(c,t)));
+ const torusExtent=(Math.hypot(1,rho)+1)/rho;
+ return {p,t2,d,period,mode,points,branches,paths,torusGrid,sphereGrid,torusExtent,betaIndex,companion};
+}
+function renderPens(rebuild=false,onlyView=null){
+ if(rebuild||!penGeometry.data) penGeometry.data=buildPenGeometry();
+ const data=penGeometry.data;
+ const fraction=Number($('#penClock').value)||0;
+ const {mode,paths,branches,period,p,t2,d}=data;
+ const baseGrid=[[ [[-1.1,0],[1.1,0]],[[0,-1.1],[0,1.1]] ],data.torusGrid,data.sphereGrid];
+ const flatLimit=mode==='shadow'?data.torusExtent:1;
+ [flatLimit,data.torusExtent,1].forEach((extent,index)=>{
+  if(onlyView!==null&&index!==onlyView)return;
+  const canvas=$(cameraTargets[index].canvas),ctx=canvas.getContext('2d');
+  const camera=cameras[index],scale=Math.min(canvas.width,canvas.height)*.42*camera.zoom/extent;
+  const cosYaw=Math.cos(camera.yaw),sinYaw=Math.sin(camera.yaw);
+  const cosPitch=Math.cos(camera.pitch),sinPitch=Math.sin(camera.pitch);
+  const project=([x,y,z])=>{
+   const right=x*cosYaw-y*sinYaw;
+   const side=x*sinYaw+y*cosYaw;
+   const up=index===0?side:z*cosPitch-side*sinPitch;
+   return [canvas.width/2+camera.x+scale*right,canvas.height/2+camera.y-scale*up];
+  };
+  const line=(points,color,width)=>{
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+   points.forEach((point,i)=>i?ctx.lineTo(...project(point)):ctx.moveTo(...project(point)));
+   ctx.stroke();
+  };
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  baseGrid[index].forEach(path=>line(path,'#b6c9ca',1));
+  if(index===1 && data.companion){
+   if(p===0){
+    ctx.beginPath();
+    ctx.arc(...project(data.companion[0]),3,0,TAU);
+    ctx.fillStyle='#2f7c6280';ctx.fill();
+   }else{
+    ctx.setLineDash([5,5]);
+    line(data.companion,'#2f7c6280',1.5);
+    ctx.setLineDash([]);
+   }
+  }
+  paths.forEach((path,i)=>{
+   const color=penColor(branches[i]);
+   const curve=path.map(point=>point[index]),end=Math.floor(fraction*(curve.length-1));
+   const head=data.points(branches[i],fraction)[index];
+   line(curve,color+'45',1.6);
+   line([...curve.slice(0,end+1),head],color,2.7);
+   ctx.beginPath();ctx.arc(...project(head),6,0,TAU);
+   ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+   if(branches[i]===0){
+    ctx.beginPath();ctx.arc(...project(head),10,0,TAU);
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+   }
+  });
+ });
+ if(onlyView!==null)return;
+ $('#flatCaption').textContent={
+  paired:'Paired-frequency Lissajous · normalized real parts for each branch and its mirror. The zero branch mirrors itself, tracing the diagonal.',
+  quotient:'Affine Hopf quotient z₁/z₂ · the axes are in units of ρ. Only the relative phase survives.',
+  shadow:'Side shadow · XZ projection of the same stereographic torus path.',
+ }[mode];
+ const s=period*fraction;
+ $('#penReadout').innerHTML=`s = ${fmt(s)} of ${fmt(period)} · common traversal divisor d=${d} · `+
+  branches.map(c=>`<span style="color:${penColor(c)}">c=${c}: lift (${p}, ${-c*t2}), quotient winding ${p+c*t2} arithmetic, ${(p+c*t2)/d} drawn</span>`).join(' · ');
+ $('#carrierBeta').disabled=!branches.includes(0);
+ $('#carrierReadout').textContent=branches.includes(0)
+  ?`Carrier c=0 · β/π = ${rational(data.betaIndex,120)} · torus companion β/π = ${rational((data.betaIndex+120)%240,120)}. Drag β across longitudes. Use s along the selected longitude and ρ to change the leaf. ${p===0?'At t₁=0 the carrier is stationary on each selected longitude.':''}`
+  :'Select the odd comb or c = 0 to move the carrier.';
+}
+function penColor(c){
+ return c===0?'#2f7c62':c<0?'#226a91':'#c85445';
+}
+function stopPens(){
+ if(penGeometry.frame) cancelAnimationFrame(penGeometry.frame);
+ Object.assign(penGeometry,{playing:false,frame:0,last:null});
+ $('#penPlay').textContent='Play pens';
+ $('#penPlay').setAttribute('aria-pressed','false');
+}
+function animatePens(time){
+ if(!penGeometry.playing)return;
+ if(penGeometry.last!==null){
+  const speed=Number($('input[name="penSpeed"]:checked').value);
+  $('#penClock').value=(Number($('#penClock').value)+speed*Math.min(time-penGeometry.last,100)/8500)%1;
+  renderPens();
+ }
+ penGeometry.last=time;
+ penGeometry.frame=requestAnimationFrame(animatePens);
+}
+$('#penPlay').addEventListener('click',()=>{
+ if(penGeometry.playing){stopPens();return;}
+ penGeometry.playing=true;
+ $('#penPlay').textContent='Pause pens';
+ $('#penPlay').setAttribute('aria-pressed','true');
+ penGeometry.frame=requestAnimationFrame(animatePens);
+});
+$('#penReset').addEventListener('click',()=>{stopPens();$('#penClock').value=0;renderPens();});
+$('#penRow').addEventListener('click',()=>{
+ stopPens();
+ const period=penGeometry.data.period;
+ $('#penClock').value=state.N?(state.k%period)/period:0;
+ renderPens();
+});
+$('#penClock').addEventListener('input',()=>{stopPens();renderPens();});
+$('#carrierBeta').addEventListener('input',()=>renderPens(true));
+for(const id of ['penShell','penT1','penT2','penRadius','flatMode','penBranches']){
+ $('#'+id).addEventListener('change',()=>renderPens(true));
+}
+installCameraControls();fillControls();render();renderPens(true);
+</script>
+</body>
+</html>
