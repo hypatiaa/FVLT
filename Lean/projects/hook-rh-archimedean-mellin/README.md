@@ -1,8 +1,8 @@
 # Hook-RH archimedean Mellin bridge
 
-[Results and open comparisons](REPORT.md) · [Scout build and kernel audit](SCOUT_REPLAY.txt) · [QR algebra axiom audit](QR_AXIOM_AUDIT.txt)
+[Results and open comparisons](REPORT.md) · [Scout build and kernel audit](SCOUT_REPLAY.txt) · [QR algebra axiom audit](QR_AXIOM_AUDIT.txt) · [Staircase QR join kernel audit](SCOUT_QR_JOIN_REPLAY.txt)
 
-The rank-one standard complex Gaussian satisfies the exact Hook-RH archimedean Mellin interface. At general rank, the Lean reductions give the interface from either the weighted Gamma pushforward or the unweighted Bartlett joint law and staircase weight factorization. The higher-rank joint law on the actual Gaussian QR map and the marked period/glue comparison remain open. The release uses no RH or GRH hypotheses.
+The rank-one standard complex Gaussian satisfies the exact Hook-RH archimedean Mellin interface. At general rank, the Lean reductions give the interface from either the weighted Gamma pushforward or the unweighted Bartlett joint law. The staircase QR join derives the weight factorization for that concrete polynomial on the same matrix samples. The higher-rank joint law on the actual Gaussian QR map and the marked period/glue comparison remain open. The release uses no RH or GRH hypotheses.
 
 ## Source attribution
 

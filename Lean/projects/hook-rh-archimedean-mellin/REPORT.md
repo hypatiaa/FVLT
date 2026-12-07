@@ -14,6 +14,7 @@ We used no RH or GRH assumptions.
 | [QRLeadingMinor.lean](QRLeadingMinor.lean) | For any upper-triangular R, the squared norm of the staircase at QR splits into the angular weight at Q and one power of each squared diagonal. At bottom-to-top index u that power is B+u(Δ−1). |
 | [ArchimedeanGammaMoments.lean](ArchimedeanGammaMoments.lean) | The Gamma law has an integrable real Mellin moment Γ(a+t)/Γ(a) for a+t > 0. Fubini gives the tower formula. The weighted radial pushforward plus positive mass implies the exact upstream statement. |
 | [BartlettMellinBridge.lean](BartlettMellinBridge.lean) | The stronger reduction starts with the **unweighted** product law for angular coordinates and squared diagonals, and the squared staircase factorization. It proves integrability, exact normalization, and the tower formula. |
+| [StaircaseQRMellin.lean](StaircaseQRMellin.lean) | Joins the deterministic upper-triangular calculation directly to the Bartlett consumer for the concrete staircase at every place. The input is the unweighted joint law and the actual QR coordinates, with the positive angular integral. |
 | [PeriodProbe.lean](PeriodProbe.lean) | For any injective complex-linear T and nonzero y, the probe ζ=iTy gives a coefficient with strictly negative imaginary part. |
 
 The radial calculation at index u is
@@ -82,7 +83,8 @@ remains open. [Exact pairing and seesaw](https://github.com/leanprover-community
 ## Replay
 
 [Scout receipt](SCOUT_REPLAY.txt) records Lean 4.35.0, Mathlib `56a00585`,
-the source hashes, compilation, `leanchecker`, and axioms. The two
+the source hashes, compilation, `leanchecker`, and axioms. The
+[staircase-join receipt](SCOUT_QR_JOIN_REPLAY.txt) covers the ninth module. The two
 Hook-RH interface files retain their upstream notice. The standalone
 bridge changes the import path for the replay. The replay uses this
 self-contained subset of the pinned Hook-RH sources and Mathlib.
