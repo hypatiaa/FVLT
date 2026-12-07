@@ -1,0 +1,59 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+efe83546c45f774c4107faa72d998fa2b19dfc29ec7b64f50bedd3133f26e711  AxiomAuditQR3.lean
+427b4184937797648bb6028baeede0947271b002fb96adedabe854d41d9a7e48  GammaThree.lean
+bc5f62a0b81e0e55084b25def1e6e7065e4a43179cb44665ecad4f12c55a81b2  GaussianPiRotation.lean
+f412b0300cfdb15a354b54bb43414f95cb1e1a903200e3111858a4392ea4a07f  PositiveQR.lean
+6e68f9a3ca439941ed985e5be81d45fca48993e9f484c9ea571904aa3957ccb9  QR3Block.lean
+bcd121008dbdc2e87a1cdb289aec0560c70d3acef40ec720a8db608abc2e13b6  QR3Frame.lean
+e60dbca6fba0358c321d5260750f280f18889eabd81deee6e06e2924db354873  QR3JointLaw.lean
+8107228f032c35b8c5a39ac083a6261369ef42889c5dfc71875155d19b4fd174  ResidualGaussianThree.lean
+04bceac3042b221c56da3498e62c56467d599d8919942fc11071bf55003a5800  UnitaryThreeCompact.lean
+compile -- warnings as errors: GammaThree
+'HookRH.Archimedean.map_add_gamma_two_prod_gamma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS GammaThree
+compile -- warnings as errors: ResidualGaussianThree
+'RelativeFock.QR3.firstSquared_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.map_keep_first_of_fixed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.residualColumns_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ResidualGaussianThree
+compile -- warnings as errors: QR3Frame
+leanchecker PASS QR3Frame
+compile -- warnings as errors: QR3Block
+'RelativeFock.QR3.angular_mul_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.triangular_isUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.triangular_diag_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.radii_eq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS QR3Block
+compile -- warnings as errors: GaussianPiRotation
+leanchecker PASS GaussianPiRotation
+compile -- warnings as errors: PositiveQR
+leanchecker PASS PositiveQR
+compile -- warnings as errors: UnitaryThreeCompact
+leanchecker PASS UnitaryThreeCompact
+compile -- warnings as errors: QR3JointLaw
+'RelativeFock.QR3.residualInput_given_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.residualJoint_given_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.first_residual_product_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.regular_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.positiveQR_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.radii_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.qr3_joint_haar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS QR3JointLaw
+compile -- warnings as errors: AxiomAuditQR3
+'HookRH.Archimedean.map_add_gamma_two_prod_gamma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QR3.measurable_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QR3.frame_first_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.gaussianPi_unitary_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.firstSquared_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.map_keep_first_of_fixed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.angular_mul_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QR.positive_qr_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.isCompact_unitaryThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.residualJoint_given_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.first_residual_product_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.positiveQR_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.radii_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.QR3.qr3_joint_haar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AxiomAuditQR3

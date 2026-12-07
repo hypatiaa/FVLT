@@ -1,0 +1,367 @@
+{
+  "tool": "GramPairing",
+  "scope": "Exact finite frame isometry check",
+  "input": {
+    "gram": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "marked": [
+      [
+        3,
+        1,
+        -2
+      ],
+      [
+        0,
+        5,
+        4
+      ],
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    "transporter": [
+      [
+        "1/3",
+        "2/3",
+        "2/3"
+      ],
+      [
+        "2/3",
+        "1/3",
+        "-2/3"
+      ],
+      [
+        "2/3",
+        "-2/3",
+        "1/3"
+      ]
+    ],
+    "probes": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "output": {
+    "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+    "kind": "gram_pairing",
+    "input_mode": "transporter",
+    "dimensions": {
+      "ambient": 3,
+      "marked_columns": 3,
+      "probes": 3,
+      "directions": 3
+    },
+    "residual": [
+      [
+        [
+          "-2",
+          "0"
+        ],
+        [
+          "8/3",
+          "0"
+        ],
+        [
+          "26/3",
+          "0"
+        ]
+      ],
+      [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-8/3",
+          "0"
+        ],
+        [
+          "-26/3",
+          "0"
+        ]
+      ],
+      [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-8/3",
+          "0"
+        ],
+        [
+          "-26/3",
+          "0"
+        ]
+      ]
+    ],
+    "pairing_defect": [
+      [
+        [
+          "-2",
+          "0"
+        ],
+        [
+          "8/3",
+          "0"
+        ],
+        [
+          "26/3",
+          "0"
+        ]
+      ],
+      [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-8/3",
+          "0"
+        ],
+        [
+          "-26/3",
+          "0"
+        ]
+      ],
+      [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-8/3",
+          "0"
+        ],
+        [
+          "-26/3",
+          "0"
+        ]
+      ]
+    ],
+    "marked_pairing_defect": [
+      [
+        [
+          "-6",
+          "0"
+        ],
+        [
+          "8",
+          "0"
+        ],
+        [
+          "26",
+          "0"
+        ]
+      ],
+      [
+        [
+          "8",
+          "0"
+        ],
+        [
+          "-32/3",
+          "0"
+        ],
+        [
+          "-104/3",
+          "0"
+        ]
+      ],
+      [
+        [
+          "26",
+          "0"
+        ],
+        [
+          "-104/3",
+          "0"
+        ],
+        [
+          "-338/3",
+          "0"
+        ]
+      ]
+    ],
+    "isometry_defect": [
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    ],
+    "preserves_form": true,
+    "transporter_rank": 3,
+    "transporter_invertible": true,
+    "is_isometry": true,
+    "moves_marked": true,
+    "pairing_detects_movement": true,
+    "residual_in_pairing_kernel": false,
+    "first_moved_column": 0,
+    "first_moved_residual": [
+      [
+        "-2",
+        "0"
+      ],
+      [
+        "2",
+        "0"
+      ],
+      [
+        "2",
+        "0"
+      ]
+    ],
+    "direction_probe_matrix": [
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    ],
+    "direction_rank": 3,
+    "direction_nullity": 0,
+    "separates_directions": true,
+    "direction_kernel_basis": [
+      [],
+      [],
+      []
+    ],
+    "ambient_kernel_basis": [
+      [],
+      [],
+      []
+    ],
+    "residual_in_directions": true,
+    "columns": [
+      {
+        "column": 0,
+        "moved": true,
+        "detected": true,
+        "in_probe_kernel": false,
+        "in_ambient_radical": false,
+        "in_directions": true
+      },
+      {
+        "column": 1,
+        "moved": true,
+        "detected": true,
+        "in_probe_kernel": false,
+        "in_ambient_radical": false,
+        "in_directions": true
+      },
+      {
+        "column": 2,
+        "moved": true,
+        "detected": true,
+        "in_probe_kernel": false,
+        "in_ambient_radical": false,
+        "in_directions": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+79cc3431349f3ef0605634337cf97b0f55ef7fddcc168b6230b3522712ddd89e  AxiomAudit.lean
+3845b1c373825c48b1463f1bafe6e134934f4d6cda5ebc5a704fa625cdb30fbf  GammaTwo.lean
+f26a60248e1ffc5ad3bc1f5b023d1d187ea8c58948286d18bad82af8c7efae50  GaussianRadius.lean
+00ded87a85daa00253a3832034ac571f212070a48fdc99ac444bce92a5d31448  GaussianRotation.lean
+8af2d46400558b56016ea0747d624db4967ca8e7237959e1d2695a66d4cb5440  HaarTensorization.lean
+f7e5e81c443602174c372554b98e110f7ecece0036c68f5ae82d208f94696bb7  QR2DiagonalLaw.lean
+3e025aa49fb65c86cd9b44085fdc93adb5aaac18b2a4b2aa5eb83644b2d06d63  QR2Geometry.lean
+b4a77175c147bcd0b9efad9099996013b404ddbe299cfed5345eab24b2cb1e56  QR2JointLaw.lean
+b771bf63eb415729f998cf02f32e63ac29ff9d23a8bf7c033ce5de978c3c1cad  UnitaryTwoCompact.lean
+compile -- warnings as errors: GaussianRadius
+'RelativeFock.complexGaussian_squaredRadius_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.complexGaussian_no_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.complexGaussian_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS GaussianRadius
+compile -- warnings as errors: GammaTwo
+leanchecker PASS GammaTwo
+compile -- warnings as errors: GaussianRotation
+'RelativeFock.gaussianPair_isometry_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.gaussianPair_unitary_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS GaussianRotation
+compile -- warnings as errors: QR2Geometry
+leanchecker PASS QR2Geometry
+compile -- warnings as errors: QR2DiagonalLaw
+'RelativeFock.firstSquared_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.residualLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qrRadii_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.regular_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS QR2DiagonalLaw
+compile -- warnings as errors: HaarTensorization
+leanchecker PASS HaarTensorization
+compile -- warnings as errors: UnitaryTwoCompact
+leanchecker PASS UnitaryTwoCompact
+compile -- warnings as errors: QR2JointLaw
+'RelativeFock.qrJoint_is_positive_qr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qrRadii_eq_squared_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qr2_joint_haar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS QR2JointLaw
+compile -- warnings as errors: AxiomAudit
+'HookRH.QR2.qFactor_mul_rFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QR2.measurable_unitaryFactor_subtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.QR2.unitaryFactor_mulVec_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.map_add_gamma_one_prod_gamma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.isCompact_unitaryTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookRH.Archimedean.eq_haarProb_prod_map_snd_of_leftInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFock.complexGaussian_squaredRadius_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.gaussianPair_unitary_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qrRadii_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.regular_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qrJoint_is_positive_qr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qrRadii_eq_squared_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFock.qr2_joint_haar_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AxiomAudit
