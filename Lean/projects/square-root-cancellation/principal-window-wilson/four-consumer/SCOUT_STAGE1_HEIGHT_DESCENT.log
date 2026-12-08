@@ -1,0 +1,142 @@
+397d784dc54488930e83bc19cf3b5556f3fd668ade7ce7698bde7c9e6791976f  /home/saphir/alpoge_rh_audit_20261120/x/lean/src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean
+a0c3767db47e2f72ea78b624724bfcb5a6c60dd05c0f54fc999e75c8e75a69be  /home/saphir/wilson_staged_complete_20261207/src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean
+
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:102:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:103:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:102:6: warning: Unused tactic linter: `simp [PowerSeries.binomialSeries, Algebra.smul_def]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:103:6: warning: Unused tactic linter: `simp [PowerSeries.binomialSeries]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:113:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:114:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:113:8: warning: Unused tactic linter: `exact PowerSeries.map_subst hs (algebraMap R A) _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:114:8: warning: Unused tactic linter: `exact PowerSeries.map_subst (h := algebraMap R A) hs _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:135:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:135:6: warning: Unused tactic linter: `(
+  simp only [br, map_sub, map_one, sub_eq_zero, ← PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  simp [PowerSeries.binomialSeries])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:184:0: warning: automatically included section variable(s) unused in theorem `Formalism.CohomologicalDescent.HeightDescentMinors.X_mul_q_eq_one_add_X_pow_sub_one`:
+  [Fact (Nat.Prime l)]
+  [Algebra ℤ_[l] O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime l)] [Algebra ℤ_[l] O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:187:10: warning: This simp argument is unused:
+  coeff_one_add_X_pow_alt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:267:102: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:339:50: warning: This simp argument is unused:
+  Ring.choose_one_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [br, PowerSeries.binomialSeries_coeff, Algebra.smul_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:340:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:341:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:340:6: warning: Unused tactic linter: `simp [br, PowerSeries.binomialSeries, Ring.choose_one_right, Algebra.smul_def]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:341:6: warning: Unused tactic linter: `simp [br, PowerSeries.binomialSeries, Ring.choose_one_right]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:434:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:435:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:436:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:434:6: warning: Unused tactic linter: `exact PowerSeries.map_subst ha h f` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:435:6: warning: Unused tactic linter: `exact PowerSeries.map_subst (R := R) (S := S) ha (h := h) f` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:436:6: warning: Unused tactic linter: `exact (PowerSeries.map_subst ha).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:1170:37: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:1172:29: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:1215:31: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:1666:0: warning: automatically included section variable(s) unused in theorem `Formalism.CohomologicalDescent.HeightDescentMinors.X_sub_C_isDistinguished`:
+  [IsAdicComplete I O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsAdicComplete I O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:1673:0: warning: automatically included section variable(s) unused in theorem `Formalism.CohomologicalDescent.HeightDescentMinors.coe_X_sub_C_polynomial_powerSeries`:
+  [IsDomain O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+src/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean:1886:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+Patched consumer compile PASS Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors
+
+64423e6653d40c1de9a4db5e8f6e44b57ac7aa77dbe2ee3d5be49c466f3e42cf  /home/saphir/wilson_staged_complete_20261207/artifacts/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.olean
+
+'Formalism.CohomologicalDescent.HeightDescentMinors.wilson_zmod_prod_units' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalism.CohomologicalDescent.HeightDescentMinors.mu_facts_hold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HeightDescent Wilson call: Formalism.CohomologicalDescent.HeightDescentMinors.wilson_zmod_prod_units -> WilsonMechanism.wilson_from_polygon
+HeightDescentMinors audit PASS (22979 reachable declarations, 0 old Wilson)

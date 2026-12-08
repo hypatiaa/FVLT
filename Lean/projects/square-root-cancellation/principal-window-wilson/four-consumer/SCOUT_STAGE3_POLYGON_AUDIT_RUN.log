@@ -1,0 +1,18 @@
+HeightDescentMinors in import header: true
+Polygon-scoped lookup: 11058 candidate modules of 186195
+Inspected 25000 declarations
+Inspected 50000 declarations
+Wilson call: GlobalTheory.CocyclePow.exp_low -> WilsonMechanism.wilson_from_polygon
+Wilson call: GlobalTheory.FrobIter.constantCoeff_iterate_invDer_X_sub_mem -> WilsonMechanism.wilson_from_polygon
+Wilson call: Formalism.CohomologicalDescent.HeightDescentMinors.wilson_zmod_prod_units -> WilsonMechanism.wilson_from_polygon
+Verified checkpoint: FVLT.AutomorphicTransfer.mertens_cancellation_from_principal_window
+Verified checkpoint: FVLT.AutomorphicTransfer.principal_band_cancellation
+Verified checkpoint: FVLT.AutomorphicTransfer.principal_zero_free
+Verified checkpoint: FVLT.AutomorphicTransfer.principal_window
+Verified checkpoint: UpperTheory.Lit.prismaticDieudonneHodge
+Verified checkpoint: GlobalTheory.QLog.WindowMat.window_matrices
+Verified checkpoint: GlobalTheory.DualFrobNil.isNil_dual_frobenius
+Verified checkpoint: GlobalTheory.T.constantCoeff_pIterate_invariantDerivation_coord
+Verified checkpoint: GlobalTheory.FrobIter.constantCoeff_iterate_invDer_X_sub_mem
+Total direct calls to WilsonMechanism.wilson_from_polygon from FVLT.AutomorphicTransfer.mertens_cancellation_from_principal_window: 3
+Staged Wilson polygon proof-term audit PASS (59432 inspected declarations, 0 old Wilson)

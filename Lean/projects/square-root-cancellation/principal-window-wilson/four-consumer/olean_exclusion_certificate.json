@@ -1,0 +1,125 @@
+{
+  "effective_olean_count": 183908,
+  "non_mathlib_old_wilson_exposures": [],
+  "mathlib_old_wilson_modules": [
+    {
+      "module": "Mathlib/FieldTheory/Finite/Basic.olean",
+      "symbols": [
+        "prod_univ_units_id_eq_neg_one"
+      ],
+      "sha256": "72e50ab7bc95c43d9b315b85707c6bf5100b4f8b1aba30906c3f51804696089a",
+      "bytes": 314568
+    },
+    {
+      "module": "Mathlib/NumberTheory/Wilson.olean",
+      "symbols": [
+        "wilsons_lemma",
+        "prime_iff_fac_equiv_neg_one",
+        "prod_Ico_one_prime"
+      ],
+      "sha256": "f4dc032342a3187cf709178f30fb40b40bf4fe7ea4888db22033ca77a613bf3b",
+      "bytes": 18960
+    }
+  ],
+  "polygon_wilson_olean_holders": [
+    {
+      "module": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ConstantCoeffPIterateInvariantDerivationCoord.olean",
+      "sha256": "1d4b6247b2871133221a44016f637f5eac9fbc5e3767ef78c79becc652e165d2",
+      "bytes": 578784
+    },
+    {
+      "module": "Development/AbelianVarietyTheory/Proofs/JetHarmonics/FormalGroupCocycleLthPowerCoboundaryModMaximal.olean",
+      "sha256": "061c37da00cc184556006d188432739a62ed6e9524c77760d3d5a999fa0a23be",
+      "bytes": 1855960
+    },
+    {
+      "module": "Development/AbelianVarietyTheory/Proofs/UnramifiedDepth/LeWeightOfCoeffPow.olean",
+      "sha256": "2ab92b7ff948e67849aa11b685e7cbdc387a18d8436c359f895349bbc0b81fdf",
+      "bytes": 2479880
+    },
+    {
+      "module": "Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.olean",
+      "sha256": "64423e6653d40c1de9a4db5e8f6e44b57ac7aa77dbe2ee3d5be49c466f3e42cf",
+      "bytes": 5277040
+    },
+    {
+      "module": "WilsonMechanism.olean",
+      "sha256": "31f97c531de4e828c90ddd9d9c4c224427bfc44126caf6b002c06b5edda9b1a1",
+      "bytes": 640592
+    }
+  ],
+  "pinned_overlay_oleans": {
+    "WilsonMechanism.olean": {
+      "bytes": 640592,
+      "sha256": "31f97c531de4e828c90ddd9d9c4c224427bfc44126caf6b002c06b5edda9b1a1",
+      "has_wilson_from_polygon": true,
+      "has_any_old_wilson": []
+    },
+    "FixedCharacterBand.olean": {
+      "bytes": 1437184,
+      "sha256": "73373d1524b8f819618af108a134b85f3f3a972e817e7f2f86127b7bde157944",
+      "has_wilson_from_polygon": false,
+      "has_any_old_wilson": []
+    },
+    "PrincipalHost.olean": {
+      "bytes": 89584,
+      "sha256": "52bf65419092f351948f701520998ad4b2469195136ccf3f3831929076719b2f",
+      "has_wilson_from_polygon": false,
+      "has_any_old_wilson": []
+    },
+    "PrincipalBand.olean": {
+      "bytes": 94856,
+      "sha256": "3bbfe59fb817bbe5ac2edd5b7e2f365a794b732dbbd39c70f5c3ad1398897a2d",
+      "has_wilson_from_polygon": false,
+      "has_any_old_wilson": []
+    },
+    "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ConstantCoeffPIterateInvariantDerivationCoord.olean": {
+      "bytes": 578784,
+      "sha256": "1d4b6247b2871133221a44016f637f5eac9fbc5e3767ef78c79becc652e165d2",
+      "has_wilson_from_polygon": true,
+      "has_any_old_wilson": []
+    },
+    "Development/AbelianVarietyTheory/Proofs/UnramifiedDepth/LeWeightOfCoeffPow.olean": {
+      "bytes": 2479880,
+      "sha256": "2ab92b7ff948e67849aa11b685e7cbdc387a18d8436c359f895349bbc0b81fdf",
+      "has_wilson_from_polygon": true,
+      "has_any_old_wilson": []
+    },
+    "Development/AbelianVarietyTheory/Proofs/JetHarmonics/FormalGroupCocycleLthPowerCoboundaryModMaximal.olean": {
+      "bytes": 1855960,
+      "sha256": "061c37da00cc184556006d188432739a62ed6e9524c77760d3d5a999fa0a23be",
+      "has_wilson_from_polygon": true,
+      "has_any_old_wilson": []
+    },
+    "Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.olean": {
+      "bytes": 5277040,
+      "sha256": "64423e6653d40c1de9a4db5e8f6e44b57ac7aa77dbe2ee3d5be49c466f3e42cf",
+      "has_wilson_from_polygon": true,
+      "has_any_old_wilson": []
+    }
+  },
+  "sol_pid_3349275_alive": false,
+  "sol_ordered_log_tail": [
+    "Wilson lookup: 175284 candidate modules of 186195",
+    "Inspected 100000 declarations",
+    "Inspected 200000 declarations",
+    "Inspected 300000 declarations",
+    "Inspected 400000 declarations",
+    "Wilson call: GlobalTheory.CocyclePow.exp_low -> WilsonMechanism.wilson_from_polygon",
+    "Inspected 500000 declarations",
+    "Inspected 600000 declarations",
+    "Inspected 700000 declarations",
+    "Wilson call: GlobalTheory.FrobIter.constantCoeff_iterate_invDer_X_sub_mem -> WilsonMechanism.wilson_from_polygon",
+    "Inspected 800000 declarations",
+    "Inspected 900000 declarations",
+    "Inspected 1000000 declarations",
+    "Inspected 1100000 declarations",
+    "Inspected 1200000 declarations",
+    "uncaught exception: Old Wilson proof reachable: ZMod.prod_Ico_one_prime"
+  ],
+  "scout_free_m": [
+    "               total        used        free      shared  buff/cache   available",
+    "Mem:           28844        2217        6686           0       20366       26626",
+    "Swap:           8191         446        7745"
+  ]
+}

@@ -1,0 +1,22 @@
+--- upstream/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean
++++ variant/Formalism/PieriBlockIdeals/PieriColumnMinors/HeightDescentMinors.lean
+@@ -1,4 +1,5 @@
+ import Formalism.PieriBlockIdeals.CapelliCentralEnveloping
++import WilsonMechanism
+ 
+ noncomputable section
+ 
+@@ -281,7 +282,12 @@
+     Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, ZMod.card]
+ 
+ theorem wilson_zmod_prod_units : ∏ x ∈ (univ.erase (0 : ZMod l)), x = -1 := by
+-  rw [← ZMod.prod_Ico_one_prime l]
++  have hico : Finset.Ico 1 l = Finset.Ico 1 (Nat.succ (l - 1)) :=
++    congrArg (Finset.Ico 1) (Nat.succ_pred_eq_of_pos (Fact.out : l.Prime).pos).symm
++  have hprod : ∏ x ∈ Finset.Ico 1 l, (x : ZMod l) = -1 := by
++    rw [hico, ← Nat.cast_prod, Finset.prod_Ico_id_eq_factorial]
++    exact WilsonMechanism.wilson_from_polygon l Fact.out
++  rw [← hprod]
+   symm
+   refine Finset.prod_nbij (fun n : ℕ => (n : ZMod l)) ?_ ?_ ?_ (fun _ _ => rfl)
+   · intro n hn
