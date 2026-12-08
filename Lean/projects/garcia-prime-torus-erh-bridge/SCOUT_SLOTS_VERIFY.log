@@ -1,0 +1,37 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f  statements_only/ExtendedRiemannHypothesis.lean
+80db17aecf9496427e1672ecf6c01e87902702bce0fa041bde4010b33d59dfd4  statements_only/DedekindConjecture.lean
+0f3662f92a496ac5a3160d0ab792dd4fe074c522c1ee615af0efd84c99349e84  statements_only/ArtinHolomorphy.lean
+5f0e38436cebbd4f586da351100b88ef6e651d00196661d7d734f997485342a5  slots/Slot01_ERH_Atlas_Equiv.lean
+259083e04940b32068ee75854513919df82ef060d1449618d61dd1b2b94364cd  slots/Slot02_Dedekind_And_Chi4.lean
+ed999cde80336da68dd5c8c9251a5ed101eb85a795da7f7e85254792d2695be1  slots/Slot03_Artin_Dirichlet_Abelian.lean
+=== Slot01_ERH_Atlas_Equiv ===
+'AlpogeSlotExperiment.Slot01.erh_at_rat_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot01.erh_at_rat_iff_coherent_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot01.erh_at_rat_iff_prime_torus_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot01.erh_at_rat_iff_one_sided_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot01.erh_at_rat_iff_mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot01.erh_implies_principal_right_nonvanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+leanchecker PASS Slot01_ERH_Atlas_Equiv
+=== Slot02_Dedekind_And_Chi4 ===
+'AlpogeSlotExperiment.Slot02.quotient_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot02.compositum_of_le_or_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot02.chi4_ne_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot02.chi4_LFunction_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSlotExperiment.Slot02.chi4_LFunction_ne_zero_of_one_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+leanchecker PASS Slot02_Dedekind_And_Chi4
+=== Slot03_Artin_Dirichlet_Abelian ===
+'AlpogeSlotExperiment.Slot03.nontrivial_dirichlet_LFunction_entire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeSlotExperiment.Slot03.nontrivial_dirichlet_LFunction_ne_zero_of_one_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeSlotExperiment.Slot03.anchor_LFunction_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Slot03_Artin_Dirichlet_Abelian
