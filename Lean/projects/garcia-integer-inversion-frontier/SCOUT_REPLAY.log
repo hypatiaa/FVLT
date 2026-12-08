@@ -1,0 +1,16 @@
+scout
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+92dabd756fe1c01e3e808ce482a1b6ff1cdc160213c930f5fb85d7503d1e9bc1  IntegerInversionFrontier.lean
+'AtlasPairs.InversionFrontier.cube_root_leading_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.InversionFrontier.truncated_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.InversionFrontier.scalar_inverse_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.InversionFrontier.full_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.InversionFrontier.full_columns_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.InversionFrontier.band_square_le_cell_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.InversionFrontier.band_square_le_residual_add_low_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.InversionFrontier.cube_root_residual_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel compile PASS IntegerInversionFrontier
+leanchecker PASS IntegerInversionFrontier
