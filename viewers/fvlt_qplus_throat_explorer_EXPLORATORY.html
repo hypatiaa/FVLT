@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ℚ⁺ Throat Explorer — EXPLORATORY (Rmk II.5d)</title>
+<title>ℚ⁺ Balanced Throat Explorer · FVLT</title>
 <style>
   :root{
     --ink:#10122b; --ink-2:#171a3a; --panel:#1b1f44; --panel-2:#222656;
@@ -32,6 +32,7 @@
     padding:7px 16px; text-align:center;
   }
   .ribbon b{color:#ffd089}
+  .ribbon a{color:inherit}
   .wrap{max-width:1080px; margin:0 auto; padding:22px 18px 56px}
   header{margin:14px 2px 20px}
   .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--dim)}
@@ -85,36 +86,38 @@
 </head>
 <body>
 <div class="ribbon">
-  ⚠ <b>EXPLORATORY</b> — candidate geometric realization of <b>Rmk II.5d</b> (interpretive, pre-lock).
-  Depends on <b>Rmk II.5c</b>, which is pre-commit. <b>Not a certified instrument.</b> Sibling to the locked conductor; nothing here is staged into the kernel.
+  <b>FVLT kernel v3.5.0</b> records the positive-rational exponent completion, reciprocal inversion,
+  and the balanced throat in <a href="https://hypatiaa.github.io/FVLT/kernel-atlas/#RMK-II.5c-QPLUS-EXPONENT-COMPLETION">Remark II.5c</a>.
+  This explorer displays that arithmetic using a chosen magnitude base and phase map.
 </div>
 
 <div class="wrap">
   <header>
     <div class="eyebrow">FVLT · Ratioque · ℚ⁺ exponent completion</div>
     <h1>The Balanced <span class="q">Throat</span> Explorer</h1>
-    <p class="sub">A fraction <code>p/q</code> is an address in the exponent lattice, not a radius.
-      Each point is <code>ρ(x)=μ<sup>Ω(x)</sup>·e<sup>iΘ(x)</sup></code>. The gold ring is the throat
-      (<code>|ρ|=1</code>); grade-zero fractions land on it, with <code>x</code> and <code>1/x</code>
-      mirrored across the real axis. Watch the throat hold under a common base and split under per-prime bases.</p>
+    <p class="sub">Enter a positive fraction <code>x=p/q</code> to see its signed prime exponents <code>e<sub>p</sub></code>.
+      The balanced throat is the subgroup with grade <code>Ω(x)=Σ e<sub>p</sub>=0</code>.
+      Taking the reciprocal reverses every exponent. Try <code>3/2</code> and <code>2/3</code> to see a balanced reciprocal pair.</p>
   </header>
 
   <div class="grid">
     <div>
       <div class="disk">
-        <svg id="stage" viewBox="0 0 560 560" role="img" aria-label="Phasor disk: throat ring with fraction and its reciprocal"></svg>
+        <svg id="stage" viewBox="0 0 560 560" role="img" aria-label="Phasor disk showing the unit-magnitude ring, a fraction, and its reciprocal"></svg>
         <div class="legend">
-          <span><i style="background:var(--gold)"></i>throat ring |ρ|=1 (= Ω=0 only for common μ)</span>
+          <span><i style="background:var(--gold)"></i>Gold ring · |ρ| = 1</span>
           <span><i style="background:var(--cyan)"></i>ρ(x)</span>
           <span><i style="background:var(--rose)"></i>ρ(1/x) reciprocal</span>
           <span><i style="background:var(--violet)"></i>twin z₁,z₂</span>
         </div>
       </div>
       <div class="foot">
-        Radial position is the log-magnitude <code>ln|ρ|/ln 2</code> — the grade <code>Ω</code> when μ is a common
-        base, a non-integer when μ is per-prime (so the throat ring no longer coincides with grade-zero). Angular
-        position is the phase <code>Θ=Σ e<sub>p</sub>φ<sub>p</sub></code> with <code>φ<sub>p</sub>=2π·π(p)/M</code> roots of unity.
-        At <span class="kref">μ=2, M=64</span> the readouts reproduce the Rmk II.5d cold-pass parity table.
+        With a common base, <code>ρ(x)=μ<sup>Ω(x)</sup>·e<sup>iΘ(x)</sup></code>.
+        The radial scale uses <code>log₂|ρ|=Ω·log₂ μ</code>, and the angle uses
+        <code>Θ=Σ e<sub>p</sub>φ<sub>p</sub></code> with <code>φ<sub>p</sub>=2π·π(p)/M</code>.
+        For common <code>μ≠1</code>, the gold ring displays exactly the balanced throat.
+        <a class="kref" href="https://hypatiaa.github.io/FVLT/kernel-atlas/#RMK-II.5e-TWO-GRADINGS-TWO-THROATS">Remark II.5e</a>
+        also defines the Archimedean grading <code>L(x)=ln x</code>, whose zero set is the single point <code>x=1</code>.
       </div>
     </div>
 
@@ -132,10 +135,10 @@
       <div class="panel">
         <h2>Magnitude base μ</h2>
         <div class="seg four" id="mu">
-          <button data-mu="two"   aria-pressed="true">μ = 2<small>common · legal</small></button>
-          <button data-mu="sqrt3" aria-pressed="false">μ = √3<small>common · legal surd</small></button>
-          <button data-mu="one"   class="nc" aria-pressed="false">μ = 1<small>collapse (NC‑1)</small></button>
-          <button data-mu="prime" class="nc" aria-pressed="false">per‑prime μ<sub>p</sub><small>throat split (NC‑2)</small></button>
+          <button data-mu="two"   aria-pressed="true">μ = 2<small>common base</small></button>
+          <button data-mu="sqrt3" aria-pressed="false">μ = √3<small>common base</small></button>
+          <button data-mu="one"   class="nc" aria-pressed="false">μ = 1<small>all points on ring</small></button>
+          <button data-mu="prime" class="nc" aria-pressed="false">per‑prime μ<sub>p</sub><small>weighted radius</small></button>
         </div>
         <div class="note" id="muNote"></div>
       </div>
@@ -159,13 +162,12 @@
           <tr><td>ρ(1/x)</td><td id="rRec">—</td></tr>
           <tr><td>ρ(x)·ρ(1/x)</td><td id="rProd">—</td></tr>
           <tr><td>twin z₁z₂ = ρ²</td><td id="rTwin">—</td></tr>
-          <tr><td>on throat?</td><td id="rThroat">—</td></tr>
-          <tr><td>parity mode</td><td id="rParity">—</td></tr>
+          <tr><td>grade and ring</td><td id="rThroat">—</td></tr>
+          <tr><td>reference setting</td><td id="rParity">—</td></tr>
         </table>
         <div class="note">
-          Reciprocal pair closes exactly: <code>ρ(x)·ρ(1/x)=1</code> always (group inverse).
-          Twin product closes in <em>magnitude</em> on the throat but its <em>phase</em> reads 2Θ — a gated
-          observable (inherits the ALG‑3 kill condition), shown, not claimed.
+          The reciprocal product obeys <code>ρ(x)·ρ(1/x)=1</code>. The viewer’s twin product is
+          <code>ρ(x)²</code>, with magnitude <code>|ρ(x)|²</code> and phase angle <code>2Θ</code>.
         </div>
       </div>
     </div>
@@ -219,7 +221,7 @@ function render(){
   const Om=omega(e), Th=theta(e);
   const onRing=Math.abs(rho.mag-1)<1e-9;   // geometric: on the gold |ρ|=1 ring
   const balanced=(Om===0);                  // grade: balanced throat Ω=0
-  const onThroat=onRing && balanced;        // genuine throat: both (coincide only for common μ≠1)
+  const onThroat=onRing && balanced;        // balanced point displayed on the gold ring
 
   // ---- draw ----
   while(stage.firstChild) stage.removeChild(stage.firstChild);
@@ -232,7 +234,7 @@ function render(){
     if(k!==0){ const t=mk("text",{x:cx+r+4,y:cy-3,fill:"var(--dim)","font-size":10,"font-family":"var(--mono)"}); t.textContent="Ω="+k; stage.appendChild(t); }
   }
   // throat label
-  const gl=mk("text",{x:cx+logRadius(1)+4,y:cy-3,fill:"var(--gold)","font-size":10,"font-family":"var(--mono)"}); gl.textContent="throat"; stage.appendChild(gl);
+  const gl=mk("text",{x:cx+logRadius(1)+4,y:cy-3,fill:"var(--gold)","font-size":10,"font-family":"var(--mono)"}); gl.textContent="|ρ|=1"; stage.appendChild(gl);
   // axes
   stage.appendChild(mk("line",{x1:cx-RMAX,y1:cy,x2:cx+RMAX,y2:cy,stroke:"var(--line)","stroke-width":1}));
   stage.appendChild(mk("line",{x1:cx,y1:cy-RMAX,x2:cx,y2:cy+RMAX,stroke:"var(--line-faint)","stroke-width":1,"stroke-dasharray":"2 6"}));
@@ -273,23 +275,23 @@ function render(){
   const prodOk=Math.abs(prod.re-1)<1e-9 && Math.abs(prod.im)<1e-9;
   document.getElementById("rProd").innerHTML="("+fmt(prod.re)+", "+fmt(prod.im)+") "+(prodOk?'<span class="badge on">= 1 ✓</span>':'');
   const twinMag=Math.hypot(twin.re,twin.im), twinPhaseOne=Math.abs(twin.re-1)<1e-6&&Math.abs(twin.im)<1e-6;
-  document.getElementById("rTwin").innerHTML="|·|="+twinMag.toFixed(4)+" · "+(twinPhaseOne?'phase=1':'<span class="badge off">phase≠1</span>');
+  document.getElementById("rTwin").innerHTML="|·|="+twinMag.toFixed(4)+" · "+(twinPhaseOne?'product ≈ 1':'<span class="badge off">product differs from 1</span>');
   const sgn=(Om>=0?"+":"")+Om;
   let throatHTML;
-  if(onThroat)        throatHTML='<span class="badge on">on throat (Ω=0)</span>';
-  else if(onRing)     throatHTML='<span class="badge off">|ρ|=1 but Ω='+sgn+' (collapse)</span>';   // NC-1: μ=1
-  else if(balanced)   throatHTML='<span class="badge off">Ω=0 but |ρ|≠1 (split)</span>';            // NC-2: per-prime μ_p
-  else                throatHTML='<span class="badge off">off throat</span>';
+  if(onThroat)        throatHTML='<span class="badge on">balanced · on gold ring</span>';
+  else if(onRing)     throatHTML='<span class="badge off">Ω='+sgn+' · on gold ring</span>';
+  else if(balanced)   throatHTML='<span class="badge off">balanced · off gold ring</span>';
+  else                throatHTML='<span class="badge off">Ω='+sgn+' · off gold ring</span>';
   document.getElementById("rThroat").innerHTML=throatHTML;
   const parity=(state.mu==="two"&&state.M===64);
-  document.getElementById("rParity").innerHTML=parity?'<span class="badge on">μ=2, M=64 ✓</span>':'<span class="badge off">non-parity</span>';
+  document.getElementById("rParity").innerHTML=parity?'<span class="badge on">μ=2, M=64</span>':'<span class="badge off">custom setting</span>';
 
   // mu note
   const notes={
-    two:"Common legal base (μ=2=|ζ₂−1|). Throat = grade-zero: balanced fractions sit on the gold ring.",
-    sqrt3:"Common legal surd base (μ=√3=|ζ₃−1|). Still a common base, so the throat still coincides with Ω=0.",
-    one:"NC‑1: μ=1 sends every fraction to |ρ|=1 — the throat swallows the whole lattice; grade information is lost.",
-    prime:"NC‑2: per‑prime μ_p=|ζ_{p+1}−1| splits the throat. |ρ|=1 is now Σ e_p log μ_p = 0, not Ω=0, so balanced fractions drift off the gold ring."
+    two:"The common base μ=2 places exactly the grade-zero fractions on the gold ring.",
+    sqrt3:"The common base μ=√3 keeps the same grade-zero ring and compresses the radial spacing.",
+    one:"With μ=1 every fraction has |ρ|=1. The grade still appears in the readout.",
+    prime:"With μ_p=|ζ_{p+1}−1|, the gold ring reads Σ e_p ln μ_p=0. A grade-zero fraction can sit off the ring."
   };
   document.getElementById("muNote").textContent=notes[state.mu];
 }
