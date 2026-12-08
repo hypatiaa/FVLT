@@ -1,0 +1,653 @@
+<title>Zeta Phasor Viewer v0.6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: the film's square (or 2:1 side-by-side) plate, drawn live; quiet controls and the exact energy plate beneath. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #141820; --grey: #969ba5; --light: #e1e4ea; --red: #cd2832; --green: #148c50; --blue: #193c96;
+  --serif: Cambria, "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 12px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; justify-items: center; }
+.wrap.wide { max-width: 1560px; }
+canvas { display: block; touch-action: none; }
+#stage { width: min(100%, 86vh); aspect-ratio: 1 / 1; max-width: 100%; }
+#stage.side-by-side { width: min(100%, 172vh); aspect-ratio: 2 / 1; max-width: 100%; }
+#plate2 { width: min(100%, 86vh); aspect-ratio: 1080 / 560; max-width: 100%; }
+.controls { width: min(100%, 86vh); display: grid; gap: 10px; color: var(--grey); }
+.wrap.wide .controls, .wrap.wide .note { width: min(100%, 1120px); }
+.row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+button, select, input[type="number"] {
+  font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--light);
+  border-radius: 0; padding: 2px 2px; }
+button { cursor: pointer; color: var(--blue); }
+button:hover { border-bottom-color: var(--blue); }
+input[type="number"] { width: 6.5em; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--blue); }
+label { color: var(--grey); }
+label.chk { display: inline-flex; gap: 6px; align-items: baseline; }
+:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+.small { font-size: 14px; color: var(--grey); }
+.ledger { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.ledger td { padding: 2px 0; border-top: 1px solid var(--light); }
+.ledger td:last-child { text-align: right; color: var(--ink); }
+details summary { cursor: pointer; color: var(--grey); }
+.note { width: min(100%, 86vh); font-size: 15px; color: var(--grey); }
+.note p { margin: 0 0 10px; }
+.note strong { color: var(--ink); font-weight: 600; }
+</style>
+
+<div class="wrap wide">
+  <canvas id="stage" class="side-by-side" aria-label="Prime phasors walking to the zeta zeros: ζ twins, ζ spiral, off-line comparison, prime dials, and |ζ(σ+it)| log arches"></canvas>
+
+  <div class="controls">
+    <div class="row">
+      <button id="play">pause</button>
+      <button id="prevZero">◀ previous zero</button>
+      <button id="nextZero">next zero ▶</button>
+      <label class="chk" for="t">t <input type="number" id="t" step="0.001" min="0"></label>
+    </div>
+    <input type="range" id="tSlider" min="0" max="50" step="0.0005" aria-label="t">
+    <div class="row">
+      <label class="chk" for="series">show
+        <select id="series">
+          <option value="both" selected>ζ twins + ζ spiral (side by side)</option>
+          <option value="rs">ζ twins (Riemann–Siegel)</option>
+          <option value="zeta">ζ spiral (Euler–Maclaurin)</option>
+          <option value="eta">the η chain</option>
+          <option value="tail">the tail landing on −1</option>
+        </select></label>
+      <label class="chk" for="strip">bottom graph
+        <select id="strip">
+          <option value="log" selected>log |ζ(σ+it)| arches (video)</option>
+          <option value="hardy">Hardy Z(t) (linear)</option>
+        </select></label>
+      <label class="chk" for="sigma">σ <input type="number" id="sigma" min="0.05" max="0.95" step="0.05" value="0.5"></label>
+      <label class="chk" for="offSigma">off-line σ <input type="number" id="offSigma" min="0.05" max="0.95" step="0.05" value="0.3"></label>
+      <label class="chk" for="speed">speed
+        <select id="speed"><option value="0.25">¼</option><option value="0.5">½</option><option value="1" selected>1</option><option value="2">2</option><option value="5">5</option></select></label>
+      <label class="chk"><input type="checkbox" id="slow" checked> slow near zeros</label>
+      <label class="chk"><input type="checkbox" id="loop" checked> loop</label>
+    </div>
+    <div class="row">
+      <label class="chk" for="terms">terms
+        <select id="terms"><option>100</option><option>300</option><option selected>600</option><option>1500</option><option>4000</option></select></label>
+      <label class="chk" for="tmax">range
+        <select id="tmax"><option value="50" selected>0 – 50</option><option value="100">0 – 100</option><option value="200">0 – 200</option></select></label>
+      <label class="chk" for="primes">dials
+        <select id="primes"><option value="6" selected>p ≤ 13</option><option value="9">p ≤ 23</option><option value="12">p ≤ 37</option></select></label>
+      <label class="chk" for="inspectN">mark term n <input type="number" id="inspectN" min="0" step="1" value="0"></label>
+    </div>
+    <div class="row">
+      <label class="chk" for="view">view
+        <select id="view"><option value="auto" selected>fit this t (twins fixed)</option><option value="fixed">fixed over the range</option><option value="zero">centred on 0</option></select></label>
+      <button id="zoomIn">zoom in ×2</button>
+      <button id="zoomOut">zoom out ×2</button>
+      <button id="zoomReset">reset zoom</button>
+      <label class="chk"><input type="checkbox" id="showOff" checked> off-line panel</label>
+      <label class="chk"><input type="checkbox" id="showTrail" checked> path trail</label>
+      <label class="chk"><input type="checkbox" id="inset"> inset round 0</label>
+    </div>
+    <div class="small">Zoom on either chain with the mouse wheel or two fingers; drag a chain to move it; drag on the bottom strip to set t.</div>
+    <div class="small" id="inspectOut"></div>
+  </div>
+
+  <canvas id="plate2" aria-label="Exact coherent energy E_B(X) of the paper"></canvas>
+  <div class="controls">
+    <div class="row">
+      <label class="chk" for="Bin">B <input type="number" id="Bin" min="1" max="100000" step="1" value="6"></label>
+      <label class="chk" for="Xin">X <input type="number" id="Xin" min="1" max="10000" step="1" value="1000"></label>
+    </div>
+    <input type="range" id="Xslider" min="1" max="10000" step="1" value="1000" aria-label="X">
+    <details>
+      <summary>dial ledger</summary>
+      <table class="ledger" id="ledger"></table>
+    </details>
+  </div>
+
+  <div class="note">
+    <p><strong>Side-by-side video view &amp; log |ζ(σ+it)| arches, new in v0.6.</strong> By default the upper stage matches the side-by-side film (`ζ twins` on the left, `ζ spiral` on the right), with the simultaneous off-line comparison panel (`σ = 0.3` above the 6 prime dials) and the log-scale `|ζ(σ+it)|` arches strip beneath. On the log strip, the critical-line curve falls into sharp cusps at each zero while the off-line curve dips at the same `t` values and stays strictly bounded away from zero on `[0, 50]`. Toggle <em>bottom graph</em> back to linear Hardy <em>Z(t)</em>, toggle <em>off-line panel</em> or <em>path trail</em>, or turn on the `0.25` <em>inset round 0</em> at any time.</p>
+    <p><strong>ζ twins (Riemann–Siegel), v0.5–v0.6.</strong> The functional equation ζ(s) = χ(s) ζ(1−s) gives ζ(s) = Σ<sub>n≤M</sub> n<sup>−s</sup> + χ(s) Σ<sub>n≤M</sub> n<sup>s−1</sup> + R with M = ⌊√(t/2π)⌋ and a small remainder R. The blue chain is the first sum, drawn from 0. The purple chain is −χ(s) times the second sum, also from 0: it is the series at 1−σ, turned by χ(s). The same prime phases z<sub>p</sub> = p<sup>−it</sup> drive both. The orange arrow adds R to the blue end. The red segment between the two ends is ζ(s) exactly, so the twins meet exactly at a zero. On σ = 1/2, |χ| = 1 and the purple chain is the mirror image of the blue one. R is computed as ζ − (the two sums), with ζ from the Euler–Maclaurin formula; it is not the Riemann–Siegel correction series.</p>
+    <p><strong>ζ spiral (Euler–Maclaurin), new in v0.5.</strong> The partial sums of n<sup>−s</sup> up to N−1 spiral round ζ(s) without converging (σ &lt; 1). The single orange arrow at the end is the rest of the series in closed form, N<sup>1−s</sup>/(s−1) + N<sup>−s</sup>/2 + Bernoulli terms, and it lands on ζ(s). N is at least ⌈t⌉ + 20, so the formula is accurate.</p>
+    <p><strong>Zoom.</strong> The view fits the current t by default (v0.4 fitted once over the whole range, and in ζ mode the early partial sums near t = 0 are about 50 long, which shrank the spiral to a dot). The mouse wheel, two fingers, or the buttons zoom; dragging the chain moves it. The inset always shows a width of 0.25 round the end points, so a near closure stays visible.</p>
+    <p><strong>The chain.</strong> On the critical line s = 1/2 + it each term n<sup>−s</sup> is a phasor of length n<sup>−1/2</sup> pointing in the direction Z<sub>t</sub>(n) = ∏ z<sub>p</sub><sup>v<sub>p</sub>(n)</sup>, saphir's prime phasors with z<sub>p</sub> = p<sup>−it</sup>. The arrows are laid head to tail. The plain ζ series diverges on the line, so the chain is the alternating η(s) = Σ (−1)<sup>n−1</sup> n<sup>−s</sup> = (1 − 2<sup>1−s</sup>) ζ(s); the factor 1 − 2<sup>1−s</sup> is never 0 on the line, so the chain closes on 0 exactly at the zeros of ζ.</p>
+    <p><strong>The tail lands on −1.</strong> Arrow 1 is Z(1) = 1, the empty product, and never moves. So at a zero the arrows from 2 onward add to exactly −1, and their mirror lands on +1, the tip of arrow 1 (saphir's observation from the film).</p>
+    <p><strong>The exact side.</strong> The lower plate is the paper's coherent energy E<sub>B</sub>(X) = Σ<sub>r≤X,(r,B)=1</sub> j(r) S<sub>B</sub>(⌊X/r⌋)², the mean of |D<sub>X,B</sub>|² under the Poisson measure ν. Its numbers at X are exact fractions; the curves are floating point. The theorem: RH holds exactly when E<sub>B</sub>(X) = O(X<sup>1+δ</sup>) for every δ &gt; 0. A finite range cannot show growth at infinity, so the plate illustrates and tests nothing.</p>
+    <p><strong>Numerics.</strong> The upper plate is floating point, tested against mpmath at 30 digits: η, Z and θ agree to 2·10<sup>−13</sup> for t ≤ 199, and all 79 zeros below 200 are found. In v0.5, ζ(σ+it), χ(σ+it), the spiral's end and the twins' gap agree with mpmath to 3·10<sup>−13</sup> at 50 points with σ from 0.05 to 0.95 and t up to 199. On the line the mirror identity holds to 6·10<sup>−16</sup>. The exact values are tested against an independent Python Fraction computation.</p>
+  </div>
+</div>
+
+<script>
+/*ZETA_CORE*/
+</script>
+<script>
+/*ENERGY_CORE*/
+</script>
+<script>
+(function () {
+  "use strict";
+  const C = window.ZetaCore, EC = window.EnergyCore;
+  const $ = (id) => document.getElementById(id);
+  const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+  const SERIF = getComputedStyle(document.documentElement).getPropertyValue("--serif").trim();
+  // the film's palette (make_video.py v0.1)
+  const INK = "rgb(20,24,32)", GREY = "rgb(150,155,165)", LIGHT = "rgb(225,228,234)", RED = "rgb(205,40,50)",
+        GREEN = "rgb(20,140,80)", TRAIL = "rgb(250,215,170)", ZFUT = "rgb(200,205,215)", PURPLE = "rgb(110,60,190)";
+  const grad = (c0, c1, k, N) => { const a = Math.min(1, Math.log(k) / Math.log(Math.max(3, N)));
+    return `rgb(${c0.map((v, i) => Math.round(v + (c1[i] - v) * a)).join(",")})`; };
+  const blue = (k, N) => grad([25, 60, 150], [170, 200, 235], k, N);
+  const lilac = (k, N) => grad([110, 60, 190], [215, 200, 238], k, N);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const st = { t: 12, playing: !reduced, speed: 1, slow: true, loop: true, series: "both", strip: "log", sigma: 0.5, offSigma: 0.3,
+               showOff: true, showTrail: true, N: 600, tmax: 50, nPrimes: 6, inspect: 0, view: "auto", inset: false };
+  const cam = { rs: { zoom: 1, pan: [0, 0] }, zeta: { zoom: 1, pan: [0, 0] }, eta: { zoom: 1, pan: [0, 0] }, tail: { zoom: 1, pan: [0, 0] } };
+  let zeros = [], zGrid, etaGrid, zPath, offGrid, zAbsMax = 1, boxes = {}, lastViews = {};
+
+  // ---------- precomputation ----------
+  const hasZMode = (m) => m === "rs" || m === "zeta";
+  const hasZ = () => st.series === "both" || hasZMode(st.series);
+  const activeModes = () => st.series === "both" ? ["rs", "zeta"] : [st.series];
+  const isTailMode = (m) => m === "tail", isAltMode = (m) => m === "eta" || m === "tail";
+  const onLineMode = (m, sig = st.sigma) => !hasZMode(m) || Math.abs(sig - 0.5) < 1e-12;
+  function getChain(t, mode) { const c = C.chain(t, st.N, 0.5, isAltMode(mode)); if (isTailMode(mode)) for (let k = 0; k <= st.N; k++) c.xs[k] -= 1; return c; }
+  function precompute() {
+    zeros = C.zeros(st.tmax);
+    const M = 3000; zGrid = { t: new Float64Array(M + 1), z: new Float64Array(M + 1) };
+    zAbsMax = 0;
+    for (let i = 0; i <= M; i++) { const t = st.tmax * i / M, z = C.hardyZ(t)[0]; zGrid.t[i] = t; zGrid.z[i] = z; zAbsMax = Math.max(zAbsMax, Math.abs(z)); }
+    const K = Math.round(st.tmax * 80); etaGrid = { x: new Float64Array(K + 1), y: new Float64Array(K + 1) };
+    for (let i = 0; i <= K; i++) { const e = C.eta(st.tmax * i / K); etaGrid.x[i] = e[0]; etaGrid.y[i] = e[1]; }
+    computeZPath(); computeOffGrid(); frame();
+  }
+  function computeZPath() {   // zeta(sigma + it) over the range, for the spiral's pale-orange path
+    const K = etaGrid.x.length - 1; zPath = { x: new Float64Array(K + 1), y: new Float64Array(K + 1) };
+    for (let i = 0; i <= K; i++) { const z = C.zeta(st.sigma, st.tmax * i / K); zPath.x[i] = z[0]; zPath.y[i] = z[1]; }
+  }
+  function computeOffGrid() {   // |zeta(offSigma + it)| on [0, tmax] for the log arches comparison curve
+    const K = 1600; offGrid = { t: new Float64Array(K + 1), abs: new Float64Array(K + 1), min: Infinity, max: 0 };
+    for (let i = 0; i <= K; i++) {
+      const t = st.tmax * i / K, a = Math.hypot(...C.zeta(st.offSigma, t));
+      offGrid.t[i] = t; offGrid.abs[i] = a;
+      if (a < offGrid.min) offGrid.min = a;
+      if (a > offGrid.max) offGrid.max = a;
+    }
+  }
+  // the points a frame must show: the chains, the end points, and 0
+  function scenePoints(mode, sig, t) {
+    const pts = [[0, 0]];
+    if (mode === "rs") {
+      const w = C.rsTwins(sig, t), M = w.M;
+      for (let k = 0; k <= M; k++) { pts.push([w.A.xs[k], w.A.ys[k]]); pts.push([w.mB.xs[k], w.mB.ys[k]]); }
+      pts.push([w.A.xs[M] + w.R[0], w.A.ys[M] + w.R[1]]);
+    } else if (mode === "zeta") {
+      const s = C.emSpiral(sig, t, st.N); for (let k = 1; k <= s.N; k++) pts.push([s.xs[k], s.ys[k]]);
+    } else {
+      const { xs, ys } = getChain(t, mode); for (let k = isTailMode(mode) ? 1 : 0; k <= st.N; k++) pts.push([xs[k], ys[k]]);
+      if (isTailMode(mode)) for (let k = 1; k <= st.N; k++) pts.push([-xs[k], -ys[k]]);
+    }
+    return pts;
+  }
+  function fitPts(pts, symmetric) {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    if (symmetric) { const r = Math.max(1, -x0, x1, -y0, y1); [x0, x1, y0, y1] = [-r, r, -r, r]; }
+    const pad = 0.08 * Math.max(x1 - x0, y1 - y0, 1e-9);
+    return [x0 - pad, x1 + pad, y0 - pad, y1 + pad];
+  }
+  function sampleBox(mode, sig) {
+    let pts = [];
+    for (let i = 0; i <= 160; i++) pts = pts.concat(scenePoints(mode, sig, st.tmax * i / 160));
+    return fitPts(pts, isTailMode(mode));
+  }
+  function frame() {   // fixed ranges matching the video (twins always steady over range; spiral/eta/tail available in fixed mode)
+    boxes = {
+      rs: sampleBox("rs", st.sigma),
+      rsOff: sampleBox("rs", st.offSigma),
+      zeta: sampleBox("zeta", st.sigma),
+      eta: sampleBox("eta", 0.5),
+      tail: sampleBox("tail", 0.5),
+    };
+  }
+  function resetView() { for (const k of Object.keys(cam)) cam[k] = { zoom: 1, pan: [0, 0] }; }
+  // centre and width (math units) of a chain panel for this frame
+  function viewBox(mode, sig, isOff) {
+    let cx, cy, span;
+    if (st.view === "zero") { cx = 0; cy = 0; span = 1; }
+    else {
+      const fixedRS = mode === "rs" && st.view !== "zero";
+      const b = (st.view === "fixed" || fixedRS)
+        ? (isOff && mode === "rs" ? boxes.rsOff : (boxes[mode] || fitPts(scenePoints(mode, sig, st.t), isTailMode(mode))))
+        : fitPts(scenePoints(mode, sig, st.t), isTailMode(mode));
+      cx = (b[0] + b[1]) / 2; cy = (b[2] + b[3]) / 2; span = Math.max(b[1] - b[0], b[3] - b[2]);
+    }
+    if (isOff) return [cx, cy, span];
+    const c = cam[mode];
+    return [cx + c.pan[0], cy + c.pan[1], span / c.zoom];
+  }
+  function valueAt(i, mode) {   // the path of the ring over [0, t]
+    if (hasZMode(mode)) return [zPath.x[i], zPath.y[i]];
+    const ex = etaGrid.x[i], ey = etaGrid.y[i];
+    return isTailMode(mode) ? [ex - 1, ey] : [ex, ey];
+  }
+  function nearestZero(t) { let b = -1, d = Infinity; zeros.forEach((g, i) => { if (Math.abs(g - t) < d) { d = Math.abs(g - t); b = i; } }); return [b, d]; }
+
+  // ---------- the plate: 1080 x 1080 per view (2160 x 1080 in side-by-side mode) ----------
+  function ctx(cv, LW, LH) {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const g = cv.getContext("2d"); g.setTransform(w / LW, 0, 0, h / LH, 0, 0);
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, LW, LH); g.lineCap = "round"; g.lineJoin = "round";
+    return g;
+  }
+  function text(g, s, x, y, px, col, align = "left", base = "top", weight = "") {
+    g.font = `${weight} ${px}px ${SERIF}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y);
+  }
+  function seg(g, a, b, col, w) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  function ring(g, p, r, col, w) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(p[0], p[1], r, 0, 2 * Math.PI); g.stroke(); }
+  function dot(g, p, r, col) { g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], r, 0, 2 * Math.PI); g.fill(); }
+  function diamond(g, p, r, col) { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(p[0] - r, p[1]); g.lineTo(p[0], p[1] - r); g.lineTo(p[0] + r, p[1]); g.lineTo(p[0], p[1] + r); g.closePath(); g.stroke(); }
+
+  function arrow(g, a, b, col, w, head = 10) {
+    seg(g, a, b, col, w); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 2) return;
+    const h = Math.min(head, 0.45 * L), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    g.fillStyle = col; g.beginPath(); g.moveTo(b[0], b[1]);
+    g.lineTo(b[0] - h * Math.cos(ang - 0.42), b[1] - h * Math.sin(ang - 0.42)); g.lineTo(b[0] - h * Math.cos(ang + 0.42), b[1] - h * Math.sin(ang + 0.42)); g.closePath(); g.fill();
+  }
+  const fmtSig = (s) => Math.abs(s - 0.5) < 1e-12 ? "1/2" : String(+s.toFixed(3));
+  const ORANGE = "rgb(225,120,30)";
+
+  // one picture of the chain(s) under the map P; drawn for the main panel (main = true), side off-line panel, and inset
+  function drawScene(g, P, lw, hit, mode, sig, main) {
+    const tail = isTailMode(mode), sg = fmtSig(sig), o = P(0, 0);
+    seg(g, [o[0] - 10, o[1]], [o[0] + 10, o[1]], GREY, 1); seg(g, [o[0], o[1] - 10], [o[0], o[1] + 10], GREY, 1);
+    const trail = () => { if (!st.showTrail || !main) return; const K = etaGrid.x.length - 1, kNow = Math.min(K, Math.floor(st.t / st.tmax * K)); if (kNow < 1) return;
+      g.strokeStyle = TRAIL; g.lineWidth = 2; g.beginPath();
+      for (let i = 0; i <= kNow; i++) { const [x, y] = valueAt(i, mode), q = P(x, y); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); };
+
+    if (mode === "rs") {
+      const w = C.rsTwins(sig, st.t), M = w.M;
+      for (let k = M; k >= 1; k--) {
+        const b0 = P(w.mB.xs[k - 1], w.mB.ys[k - 1]), b1 = P(w.mB.xs[k], w.mB.ys[k]);
+        const a0 = P(w.A.xs[k - 1], w.A.ys[k - 1]), a1 = P(w.A.xs[k], w.A.ys[k]);
+        arrow(g, b0, b1, lilac(k, Math.max(M, 4)), 3.4 * lw, 11 * lw);
+        arrow(g, a0, a1, blue(k, Math.max(M, 4)), 3.4 * lw, 11 * lw);
+        if (main && M <= 12) for (const [a, b, col] of [[a0, a1, blue(k, Math.max(M, 4))], [b0, b1, lilac(k, Math.max(M, 4))]]) {
+          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          text(g, String(k), mx - 13 * (b[1] - a[1]) / L, my + 13 * (b[0] - a[0]) / L, 14, col, "center", "middle");
+        }
+      }
+      const aEnd = [w.A.xs[M], w.A.ys[M]], ar = [aEnd[0] + w.R[0], aEnd[1] + w.R[1]], bEnd = [w.mB.xs[M], w.mB.ys[M]];
+      arrow(g, P(...aEnd), P(...ar), ORANGE, 2.6 * lw, 9 * lw);
+      seg(g, P(...bEnd), P(...ar), RED, 1.6 * lw);
+      ring(g, P(...ar), 7 * lw, RED, 2.5 * lw); ring(g, P(...bEnd), 7 * lw, PURPLE, 2.5 * lw);
+      const focus = [(ar[0] + bEnd[0]) / 2, (ar[1] + bEnd[1]) / 2];
+      if (hit) ring(g, P(...focus), 20 * lw, GREEN, 3);
+      const az = Math.hypot(...w.zeta), ac = Math.hypot(...w.chi);
+      return { focus, N: M, az, valueLine: `σ = ${sg}:   |ζ(σ+it)| = the gap = ${az.toFixed(4)}`,
+        extraLine: M === 0 ? "M = 0 for t < 2π: both sums are empty and ζ(s) = R"
+          : `M = ${M} arrows per twin;  |R| = ${Math.hypot(...w.R).toFixed(4)};  |χ(s)| = ${ac.toFixed(3)}` + (onLineMode(mode, sig) ? "  (= 1 on the line: purple is blue's mirror)" : "") };
+    }
+    if (mode === "zeta") {
+      trail();
+      const s = C.emSpiral(sig, st.t, st.N), N = s.N, Q = (k) => P(s.xs[k], s.ys[k]);
+      for (let k = N - 1; k >= 1; k--) seg(g, Q(k - 1), Q(k), blue(k, N), (k <= 12 ? 3 : 1.6) * lw);
+      for (let k = 1; k <= Math.min(7, N - 1); k++) dot(g, Q(k), 3 * lw, blue(k, N));
+      arrow(g, Q(N - 1), Q(N), ORANGE, 3 * lw, 11 * lw);
+      const n = st.inspect;
+      if (main && n >= 1 && n < N) arrow(g, Q(n - 1), Q(n), INK, 4.5);
+      ring(g, Q(N), 7 * lw, RED, 3 * lw);
+      if (hit) ring(g, o, 20 * lw, GREEN, 3);
+      const az = Math.hypot(s.xs[N], s.ys[N]);
+      return { focus: [s.xs[N], s.ys[N]], N, az, valueLine: `σ = ${sg}:   |ζ(σ+it)| = ${az.toFixed(4)}`,
+        extraLine: `N = ${N} terms;  closing arrow |tail| = ${Math.hypot(...s.tail).toFixed(4)}` };
+    }
+    // the eta chain and the tail (sigma = 1/2), as in v0.4
+    trail();
+    const { xs, ys } = getChain(st.t, mode), k0 = tail ? 2 : 1;
+    for (let k = st.N; k >= k0; k--) {
+      const w = (k <= 12 ? 3 : 1.6) * lw;
+      if (tail) seg(g, P(-xs[k - 1], -ys[k - 1]), P(-xs[k], -ys[k]), lilac(k, st.N), w);
+      seg(g, P(xs[k - 1], ys[k - 1]), P(xs[k], ys[k]), blue(k, st.N), w);
+    }
+    for (let k = k0; k <= Math.min(7, st.N); k++) dot(g, P(xs[k], ys[k]), 3 * lw, blue(k, st.N));
+    if (tail) {
+      arrow(g, o, P(1, 0), INK, 4 * lw, 12 * lw);
+      for (const [x, lab] of [[-1, "−1"], [1, "+1"]]) { const p = P(x, 0); diamond(g, p, 8 * lw, GREEN); if (main) text(g, lab, p[0], p[1] + 14, 22, GREEN, "center"); }
+    }
+    const n = st.inspect;
+    if (main && n >= k0 && n <= st.N) arrow(g, P(xs[n - 1], ys[n - 1]), P(xs[n], ys[n]), INK, 4.5);
+    const e = C.eta(st.t), v = tail ? [e[0] - 1, e[1]] : e, ae = Math.hypot(e[0], e[1]);
+    ring(g, P(v[0], v[1]), 7 * lw, RED, 3 * lw);
+    if (tail) ring(g, P(-v[0], -v[1]), 7 * lw, PURPLE, 3 * lw);
+    if (hit) for (const p of tail ? [P(-1, 0), P(1, 0)] : [o]) ring(g, p, (tail ? 22 : 20) * lw, GREEN, 3);
+    return { focus: v, N: st.N, az: ae, valueLine: tail ? `|T + 1| = |η(1/2+it)| = ${ae.toFixed(4)}` : `|η(1/2+it)| = ${ae.toFixed(4)}`, extraLine: "" };
+  }
+
+  const CH = [24, 120, 704, 780], SIDE = [724, 150, 1060, 486], DI_SPLIT = [724, 520, 1060, 780], DI_FULL = [724, 120, 1060, 780], ZS = [60, 830, 1050, 1040];
+  function drawPlateHalf(g, xOff, mode) {
+    g.save(); g.translate(xOff, 0);
+    const tail = isTailMode(mode), zs = mode === "zeta", rs = mode === "rs";
+    const sig = hasZMode(mode) ? st.sigma : 0.5, sg = fmtSig(sig), offSg = fmtSig(st.offSigma);
+    const offPanel = st.showOff && hasZMode(mode);
+    text(g, rs ? "ζ twins: Σ n^(−s) and its functional-equation twin" : zs ? "ζ spiral: partial sums and the Euler–Maclaurin tail"
+            : tail ? "The tail lands on −1, its mirror on +1" : "Prime phasors walking to the zeta zeros", 540, 28, 34, INK, "center");
+    text(g, rs ? "ζ(s) = Σ_(n≤M) n^(−s) + χ(s) Σ_(n≤M) n^(s−1) + R,   M = ⌊√(t/2π)⌋;   the gap between the twins' ends is ζ(s)"
+            : zs ? "ζ(s) = Σ_(n<N) n^(−s) + [ N^(1−s)/(s−1) + N^(−s)/2 + Σ_k B_2k/(2k)! s(s+1)…(s+2k−2) N^(−s−2k+1) ]"
+            : tail ? "T(t) = Σ_(n≥2) (−1)^(n−1) n^(−1/2) Z_t(n);   ζ(1/2+it) = 0  ⇔  T = −1  ⇔  −T = 1"
+            : "n^(−1/2−it) = n^(−1/2) · ∏ z_p^(v_p(n)),   z_p = p^(−it)", 540, 74, rs || zs ? 16 : 18, GREY, "center");
+
+    // main chain panel
+    const [cmx, cmy, span] = viewBox(mode, sig, false);
+    const pw = Math.min(CH[2] - CH[0], CH[3] - CH[1]), pcx = (CH[0] + CH[2]) / 2, pcy = (CH[1] + CH[3]) / 2;
+    lastViews[mode] = { cmx, cmy, span, pw, pcx, pcy };
+    const P = (x, y) => [pcx + (x - cmx) / span * pw, pcy - (y - cmy) / span * pw];
+    const [zi, zd] = nearestZero(st.t), hit = onLineMode(mode, sig) && zi >= 0 && zd < 0.06;
+    g.save(); g.beginPath(); g.rect(CH[0], CH[1], CH[2] - CH[0], CH[3] - CH[1]); g.clip();
+    const sc = drawScene(g, P, 1, hit, mode, sig, true);
+    g.restore();
+
+    // inset: a fixed width of 0.25 round the end points, optional (off by default matching v0.4.1)
+    if (st.inset && sc.focus) {
+      const IN = [CH[2] - 214, CH[1] + 70, CH[2] - 4, CH[1] + 280], iw = 0.25;
+      const icx = (IN[0] + IN[2]) / 2, icy = (IN[1] + IN[3]) / 2, ipw = IN[2] - IN[0];
+      const IP = (x, y) => [icx + (x - sc.focus[0]) / iw * ipw, icy - (y - sc.focus[1]) / iw * ipw];
+      g.save(); g.fillStyle = "#ffffff"; g.fillRect(IN[0], IN[1], ipw, IN[3] - IN[1]);
+      g.beginPath(); g.rect(IN[0], IN[1], ipw, IN[3] - IN[1]); g.clip();
+      drawScene(g, IP, 0.8, hit, mode, sig, false); g.restore();
+      g.strokeStyle = LIGHT; g.lineWidth = 1.5; g.strokeRect(IN[0], IN[1], ipw, IN[3] - IN[1]);
+      text(g, `inset: width 0.25 round the ${rs ? "twins' ends" : "end point"}  (×${(span / iw).toFixed(span / iw < 10 ? 1 : 0)})`, IN[2], IN[3] + 4, 13, GREY, "right");
+    }
+
+    if (hit) text(g, `${rs ? "the twins meet" : zs ? "the spiral closes on 0" : "zero"}:  ρ${zi + 1} = 1/2 + ${zeros[zi].toFixed(4)} i`, CH[0] + 10, CH[3] - 60, 22, GREEN);
+    text(g, `t = ${st.t.toFixed(3).padStart(7, " ")}`, CH[0] + 10, CH[1] + 4, 22, INK);
+    text(g, sc.valueLine, CH[0] + 10, CH[1] + 34, 18, RED);
+    if (sc.extraLine) text(g, sc.extraLine, CH[0] + 10, CH[1] + 58, 15, GREY);
+    const camState = cam[mode];
+    const zoomNote = camState.zoom !== 1 || camState.pan[0] || camState.pan[1] ? `   ·   zoom ×${camState.zoom.toPrecision(3)}` : "";
+    text(g, (rs ? `blue: Σ n^(−s), n ≤ M, from 0;  purple: −χ(s) Σ n^(s−1), the 1−σ series, from 0;  orange: remainder R;  red: the gap = ζ(s)`
+            : zs ? `blue: Σ n^(−s), n < ${sc.N};  orange arrow: the rest of the series;  red ring: ζ(${sg}+it);  pale orange: its path`
+            : tail ? `black: arrow 1 = Z(1) = 1, fixed;  blue: tail T (arrows 2…${st.N});  purple: mirror −T;  orange: path of T's end`
+            : `chain: Σ (−1)^(n−1) n^(−1/2) Z_t(n), n ≤ ${st.N};  red ring: η(1/2+it);  orange: its path`) + zoomNote, CH[0] + 10, CH[3] - 28, 14, GREY);
+
+    // off-line panel above dials (rs / zeta when showOff is on)
+    if (offPanel) {
+      text(g, `off the line: σ = ${offSg}` + (rs ? ` (purple: the ${fmtSig(1 - st.offSigma)} series)` : ""), (SIDE[0] + SIDE[2]) / 2, 122, 18, INK, "center");
+      const [smx, smy, sspan] = viewBox(mode, st.offSigma, true);
+      const spw = Math.min(SIDE[2] - SIDE[0], SIDE[3] - SIDE[1]), scx = (SIDE[0] + SIDE[2]) / 2, scy = (SIDE[1] + SIDE[3]) / 2;
+      const PS = (x, y) => [scx + (x - smx) / sspan * spw, scy - (y - smy) / sspan * spw];
+      g.save(); g.beginPath(); g.rect(SIDE[0], SIDE[1], SIDE[2] - SIDE[0], SIDE[3] - SIDE[1]); g.clip();
+      const sOff = drawScene(g, PS, 0.75, false, mode, st.offSigma, false);
+      g.restore();
+      text(g, `|ζ(${offSg}+it)| = ${sOff.az.toFixed(3)}` + (rs ? "  = the gap: the twins never meet here" : ""), (SIDE[0] + SIDE[2]) / 2, SIDE[3] + 2, 14, RED, "center");
+    }
+
+    // prime dials
+    const DI = offPanel ? DI_SPLIT : DI_FULL, n = st.inspect;
+    if (!offPanel) text(g, "prime phasors z_p = p^(−it)", (DI[0] + DI[2]) / 2, DI[1] + 4, 18, INK, "center");
+    const ps = PRIMES.slice(0, st.nPrimes);
+    const cols = offPanel ? (ps.length <= 9 ? 3 : 4) : (ps.length <= 6 ? 2 : 3), rows = Math.ceil(ps.length / cols);
+    const topPad = offPanel ? 0 : 40, botPad = offPanel ? 20 : 0;
+    const cw = (DI[2] - DI[0]) / cols, rh = (DI[3] - DI[1] - topPad - botPad) / rows;
+    const R = Math.min(cw, rh) * (offPanel ? 0.30 : cols === 2 ? 0.34 : 0.30);
+    const fac = new Map(n >= 2 ? C.factor(n) : []);
+    ps.forEach((p, i) => {
+      const gx = DI[0] + cw * (i % cols + 0.5), gy = DI[1] + topPad + rh * (Math.floor(i / cols) + (offPanel ? 0.42 : 0.47)), on = fac.has(p);
+      ring(g, [gx, gy], R, on ? INK : LIGHT, 2); seg(g, [gx - R, gy], [gx + R, gy], LIGHT, 1);
+      const a = -st.t * Math.log(p), h = [gx + R * Math.cos(a), gy - R * Math.sin(a)], col = on ? INK : blue(p, 600);
+      seg(g, [gx, gy], h, col, offPanel ? 3.2 : 4); dot(g, h, offPanel ? 3.5 : 4, col);
+      text(g, on ? `p = ${p}  (^${fac.get(p)})` : (!offPanel && cols === 2 ? `p = ${p}   speed log ${p}` : offPanel ? `z_${p}` : `p = ${p}`),
+           gx, gy + R + (offPanel ? 5 : 8), offPanel ? 14 : 15, on ? INK : GREY, "center");
+    });
+    if (offPanel) text(g, "the same prime phases z_p = p^(−it) drive every chain", (DI[0] + DI[2]) / 2, DI[3] - 6, 14, GREY, "center");
+
+    // bottom strip: either log |zeta(sigma+it)| arches (video) or linear Hardy Z(t)
+    const M = zGrid.t.length - 1, iNow = Math.min(M, Math.floor(st.t / st.tmax * M));
+    if (st.strip === "log") {
+      text(g, `|ζ(σ+it)| on a log scale:  σ = 1/2 falls to 0 at each zero;  σ = ${offSg} dips at the same t but stays above`, ZS[0], ZS[1] - 32, 17, GREY);
+      const LO = -2.0, HI = Math.log10(1.16 * Math.max(offGrid.max, zAbsMax, 1.5));
+      const lp = (t, y) => { const ly = Math.max(LO, Math.log10(Math.max(y, 1e-12)));
+        return [ZS[0] + t / st.tmax * (ZS[2] - ZS[0]), ZS[3] - 18 - (ly - LO) / (HI - LO) * (ZS[3] - 18 - ZS[1])]; };
+      for (const [v, lab] of [[0.01, "0.01"], [0.1, "0.1"], [1, "1"]]) {
+        const a = lp(0, v), b = lp(st.tmax, v); seg(g, a, b, LIGHT, 1); text(g, lab, ZS[0] - 8, b[1], 14, GREY, "right", "middle");
+      }
+      const Koff = offGrid.t.length - 1, jNow = Math.min(Koff, Math.floor(st.t / st.tmax * Koff));
+      const logCurve = (ts, ys, to, col, w, isAbs) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath();
+        for (let i = 0; i <= to; i++) { const q = lp(ts[i], isAbs ? Math.abs(ys[i]) : ys[i]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); };
+      logCurve(offGrid.t, offGrid.abs, Koff, "rgb(240,205,205)", 1.6, false);
+      logCurve(zGrid.t, zGrid.z, M, "rgb(200,205,215)", 1.6, true);
+      if (jNow >= 1) logCurve(offGrid.t, offGrid.abs, jNow, RED, 1.6, false);
+      if (iNow >= 1) logCurve(zGrid.t, zGrid.z, iNow, INK, 2.4, true);
+      let lastLab = -1e9;
+      zeros.forEach((gm) => {
+        const q = lp(gm, 0), past = gm <= st.t; dot(g, q, past ? 5 : 3, past ? GREEN : GREY);
+        if (past && q[0] - lastLab > 52) { text(g, gm.toFixed(2), q[0], ZS[3], 13, GREEN, "center", "bottom"); lastLab = q[0]; }
+      });
+      text(g, `smallest on this range at σ = ${offSg}: ${offGrid.min.toFixed(3)}`, ZS[2], ZS[1] - 4, 14, GREY, "right");
+      const cx = lp(st.t, 1)[0]; seg(g, [cx, ZS[1]], [cx, ZS[3] - 18], RED, 1.5);
+    } else {
+      text(g, "Hardy Z(t): real, |Z(t)| = |ζ(1/2+it)|, sign change at each zero", ZS[0], ZS[1] - 26, 18, GREY);
+      const zmax = Math.max(1e-9, zAbsMax) * 1.05;
+      const zp = (t, z) => [ZS[0] + t / st.tmax * (ZS[2] - ZS[0]), (ZS[1] + ZS[3]) / 2 - z / zmax * (ZS[3] - ZS[1]) / 2];
+      seg(g, zp(0, 0), zp(st.tmax, 0), LIGHT, 1);
+      const curve = (to, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath();
+        for (let i = 0; i <= to; i++) { const q = zp(zGrid.t[i], zGrid.z[i]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); };
+      curve(M, ZFUT, 2); curve(iNow, INK, 2.5);
+      let lastLab = -1e9;
+      zeros.forEach((gm) => {
+        const q = zp(gm, 0), past = gm <= st.t; dot(g, q, past ? 5 : 3, past ? GREEN : GREY);
+        if (past && q[0] - lastLab > 52) { text(g, gm.toFixed(2), q[0], ZS[3] - 2, 15, GREEN, "center", "bottom"); lastLab = q[0]; }
+      });
+      const cx = zp(st.t, 0)[0]; seg(g, [cx, ZS[1]], [cx, ZS[3] - 18], RED, 1.5);
+    }
+    text(g, hasZMode(mode)
+      ? "zeros off the line would make the off-line picture close · numerical drawing (mpmath-checked), not a certificate · saphir's prime phasors"
+      : "numerical drawing (double precision, tested against mpmath), not a certificate · saphir's prime phasors", 1066, 1074, 14, GREY, "right", "bottom");
+    g.restore();
+  }
+  function drawStage() {
+    const sideBySide = st.series === "both";
+    const g = ctx($("stage"), sideBySide ? 2160 : 1080, 1080);
+    lastViews = {};
+    if (sideBySide) {
+      drawPlateHalf(g, 0, "rs");
+      drawPlateHalf(g, 1080, "zeta");
+      seg(g, [1080, 16], [1080, 1064], LIGHT, 1.5);
+    } else {
+      drawPlateHalf(g, 0, st.series);
+    }
+  }
+
+  // ---------- the exact plate: 1080 x 560 ----------
+  const en = { B: 6, X: 1000, T: null, curve: null, ex: null, Ef: 0, sumM2: 0, lines: null };
+  function recomputeEnergy() {
+    const X = en.X, B = en.B;
+    en.T = EC.tables(X); const S = EC.sFloat(X, B, en.T), j = EC.jFloat(X, en.T);
+    const xs = []; const K = Math.min(X, 400); for (let i = 1; i <= K; i++) xs.push(Math.max(1, Math.round(X * i / K)));
+    en.curve = [...new Set(xs)].map((x) => [x, EC.energyFloat(x, B, S, j) / x, S[x] * S[x] / x, en.T.M[x] * en.T.M[x] / x]);
+    en.ex = EC.exact(X, B); en.Ef = EC.energyFloat(X, B, S, j);
+    let s2 = 0; for (let d = 1; d <= X; d++) if (EC.gcdN(d, B) === 1) { const m = en.T.M[Math.floor(X / d)]; s2 += m * m; } en.sumM2 = s2;
+    const ex = en.ex, fr = (n, d) => { const a = n.toString(), b = d.toString(); return b === "1" ? a : a.length + b.length <= 40 ? `${a}/${b}` : `≈ ${EC.decimal(n, d)}   (exact fraction, denominator ${b.length} digits)`; };
+    const Ex = Number(EC.decimal(ex.E[0], ex.E[1], 15));
+    en.lines = [
+      [`M(X) = ${ex.M}`, INK], [`S_B(X) = ${fr(ex.S[0], ex.S[1])}`, INK], [`E_B(X) = ${fr(ex.E[0], ex.E[1])}`, INK],
+      [`E_B(X) / X ≈ ${EC.decimal(ex.E[0], ex.E[1] * BigInt(X), 10)}`, INK],
+      [ex.squeeze ? "S_B(X)² ≤ E_B(X): holds, checked exactly" : "S_B(X)² ≤ E_B(X): FAILS", ex.squeeze ? GREEN : RED],
+      [`mean of |D|² over uniform phases = Σ M(⌊X/d⌋)² = ${en.sumM2}`, GREY],
+      [`float curve at X differs from the exact value by ${(Math.abs(en.Ef - Ex) / Math.abs(Ex)).toExponential(1)}`, GREY],
+    ];
+    drawPlate2();
+  }
+  function drawPlate2() {
+    if (!en.curve) return;
+    const g = ctx($("plate2"), 1080, 560);
+    text(g, "The exact side: coherent energy", 540, 14, 30, INK, "center");
+    text(g, "E_B(X) = Σ_(r≤X, (r,B)=1) j(r) S_B(⌊X/r⌋)²,   j(r) = ∏_(p|r) (1 − p^(−2)),   S_B(n) = Σ_(k≤n, (k,B)=1) M(⌊n/k⌋)/k", 540, 56, 16, GREY, "center");
+    const A = [70, 100, 600, 470];
+    let ymax = 0; for (const c of en.curve) ymax = Math.max(ymax, c[1], c[2], c[3]); ymax = ymax * 1.08 || 1;
+    const X = (x) => A[0] + (x - 1) / Math.max(1, en.X - 1) * (A[2] - A[0]), Y = (y) => A[3] - y / ymax * (A[3] - A[1]);
+    seg(g, [A[0], A[3]], [A[2], A[3]], LIGHT, 1); seg(g, [A[0], A[1]], [A[0], A[3]], LIGHT, 1);
+    text(g, ymax.toPrecision(3), A[0] - 8, A[1], 14, GREY, "right"); text(g, "0", A[0] - 8, A[3], 14, GREY, "right", "middle");
+    text(g, "1", A[0], A[3] + 6, 14, GREY, "center"); text(g, `x = ${en.X}`, A[2], A[3] + 6, 14, GREY, "right");
+    const line = (i, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath();
+      en.curve.forEach((c, k) => { const p = [X(c[0]), Y(c[i])]; k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); };
+    line(3, "rgb(240,185,120)", 1.4); line(2, "rgb(150,180,225)", 1.6); line(1, "rgb(25,60,150)", 2.2);
+    const leg = [["E_B(x) / x", "rgb(25,60,150)"], ["S_B(x)² / x, the r = 1 term", "rgb(150,180,225)"], ["M(x)² / x", "rgb(240,185,120)"]];
+    leg.forEach(([s, c], i) => { seg(g, [A[0] + 10 + i * 175, A[3] + 44], [A[0] + 34 + i * 175, A[3] + 44], c, 3); text(g, s, A[0] + 40 + i * 175, A[3] + 44, 14, GREY, "left", "middle"); });
+    text(g, `B = ${en.B},  X = ${en.X}`, 640, A[1], 22, INK);
+    en.lines.forEach(([s, c], i) => wrapText(g, s, 640, A[1] + 40 + i * 44, 410, 16, c));
+    text(g, "values at X: exact rational arithmetic · curves: double precision · a finite range tests nothing about RH", 1066, 554, 14, GREY, "right", "bottom");
+  }
+  function wrapText(g, s, x, y, maxW, px, col) {
+    g.font = `${px}px ${SERIF}`; const words = s.split(" "); let line = "", yy = y;
+    for (const w of words) { const t = line ? line + " " + w : w; if (g.measureText(t).width > maxW && line) { text(g, line, x, yy, px, col); line = w; yy += px * 1.3; } else line = t; }
+    text(g, line, x, yy, px, col);
+  }
+
+  // ---------- text outside the plates ----------
+  function syncLayoutClass() {
+    const sideBySide = st.series === "both";
+    document.querySelector(".wrap").classList.toggle("wide", sideBySide);
+    $("stage").classList.toggle("side-by-side", sideBySide);
+  }
+  function updateText() {
+    $("t").value = st.t.toFixed(3); $("tSlider").value = st.t; $("play").textContent = st.playing ? "pause" : "play";
+    const n = st.inspect;
+    if (n < 1) $("inspectOut").textContent = "";
+    else if (n === 1) $("inspectOut").textContent = "term 1: Z(1) = 1, the empty product; it never moves" + (st.series === "tail" ? ", which is why the tail's target is −1." : ".");
+    else if (n > st.N) $("inspectOut").textContent = `n = ${n} is beyond the ${st.N} drawn terms.`;
+    else { const f = C.factor(n); $("inspectOut").textContent = `term ${n} = ${isAltMode(st.series) && n % 2 === 0 ? "−" : "+"} ${n}^(−1/2) · ${f.map(([p, k]) => "z_" + p + (k > 1 ? "^" + k : "")).join(" · ")}, length ${(1 / Math.sqrt(n)).toFixed(4)}`; }
+    const shown = { both: "ζ twins + ζ spiral (side by side)", rs: "ζ twins (Riemann–Siegel)", zeta: "ζ spiral (Euler–Maclaurin)", eta: "η chain", tail: "tail and mirror" }[st.series];
+    const zInfo = activeModes().map((m) => `${m}: ×${cam[m].zoom.toPrecision(3)}`).join(", ");
+    const pInfo = activeModes().map((m) => `${m}: ${cam[m].pan[0].toPrecision(3)},${cam[m].pan[1].toPrecision(3)}`).join(" | ");
+    const L = [["t", st.t.toFixed(4)], ["σ, main panel", hasZ() ? fmtSig(st.sigma) : "1/2 (fixed for η)"],
+      ["off-line σ", st.showOff && hasZ() ? fmtSig(st.offSigma) : "hidden"], ["bottom graph", st.strip === "log" ? "log |ζ(σ+it)| arches" : "Hardy Z(t) (linear)"],
+      ["playing", st.playing ? "yes" : "no"], ["speed (t per second)", String(st.speed)],
+      ["slow near zeros", st.slow ? "on" : "off"], ["loop", st.loop ? "on" : "off"],
+      ["shown", shown], ["terms drawn", st.series === "rs" ? "M = ⌊√(t/2π)⌋ per twin" : (st.series === "zeta" || st.series === "both") ? `M twin / max(${st.N}, ⌈t⌉ + 20) spiral` : String(st.N)],
+      ["view", { auto: "fit this t (twins fixed)", fixed: "fixed over the range", zero: "centred on 0, width 1" }[st.view]],
+      ["zoom", zInfo], ["pan (σ-plane units)", pInfo],
+      ["path trail", st.showTrail ? "on" : "off"], ["inset", st.inset ? "on, width 0.25" : "off"],
+      ["ζ evaluation", "Euler–Maclaurin, N = ⌈t⌉ + 20, B₂ … B₁₆"],
+      ["χ(s)", "2^s π^(s−1) sin(πs/2) Γ(1−s), log form"],
+      ["t range", `0 – ${st.tmax}`], ["prime dials", `p ≤ ${PRIMES[st.nPrimes - 1]}`], ["marked term n", n ? String(n) : "none"],
+      ["energy modulus B", String(en.B)], ["energy cut-off X", String(en.X)],
+      ["η evaluation", "partial sums + 60 averaging rounds"], ["zero search", "grid 0.02, bisection"]];
+    $("ledger").innerHTML = L.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+  }
+  function render() { drawStage(); updateText(); }
+
+  // ---------- animation and controls ----------
+  let last = null;
+  function tick(ts) {
+    if (st.playing) {
+      if (last !== null) {
+        let v = st.speed; if (st.slow) { const [, d] = nearestZero(st.t); v *= 0.18 + 0.82 * Math.min(1, (d / 0.9) ** 2); }
+        st.t += v * Math.min(0.1, (ts - last) / 1000);
+        if (st.t >= st.tmax) { if (st.loop) st.t = 0; else { st.t = st.tmax; st.playing = false; } }
+      }
+      last = ts; render();
+    } else last = null;
+    requestAnimationFrame(tick);
+  }
+  const setT = (t) => { st.t = Math.max(0, Math.min(st.tmax, t)); render(); };
+  $("play").onclick = () => { st.playing = !st.playing; render(); };
+  $("t").onchange = (e) => { const v = parseFloat(e.target.value); if (isFinite(v)) setT(v); };
+  $("tSlider").oninput = (e) => { st.playing = false; setT(parseFloat(e.target.value)); };
+  $("speed").onchange = (e) => { st.speed = parseFloat(e.target.value); render(); };
+  $("slow").onchange = (e) => { st.slow = e.target.checked; render(); };
+  $("loop").onchange = (e) => { st.loop = e.target.checked; render(); };
+  $("series").onchange = (e) => { st.series = e.target.value; $("sigma").disabled = !hasZ(); $("offSigma").disabled = !hasZ(); syncLayoutClass(); resetView(); frame(); render(); };
+  $("strip").onchange = (e) => { st.strip = e.target.value; render(); };
+  $("sigma").onchange = (e) => { const v = parseFloat(e.target.value);
+    if (isFinite(v)) { st.sigma = Math.max(0.05, Math.min(0.95, v)); e.target.value = st.sigma; computeZPath(); resetView(); frame(); render(); } };
+  $("offSigma").onchange = (e) => { const v = parseFloat(e.target.value);
+    if (isFinite(v)) { st.offSigma = Math.max(0.05, Math.min(0.95, v)); e.target.value = st.offSigma; computeOffGrid(); frame(); render(); } };
+  $("view").onchange = (e) => { st.view = e.target.value; resetView(); render(); };
+  $("showOff").onchange = (e) => { st.showOff = e.target.checked; render(); };
+  $("showTrail").onchange = (e) => { st.showTrail = e.target.checked; render(); };
+  $("inset").onchange = (e) => { st.inset = e.target.checked; render(); };
+  // zoom by f about the panel point (localX, ly) in 1080-plate pixels: the sigma-plane point under it stays put
+  function zoomAbout(f, mode, localX, ly) {
+    const v = lastViews[mode], c = cam[mode]; if (!v || !c) return;
+    const qx = v.cmx + (localX - v.pcx) / v.pw * v.span, qy = v.cmy - (ly - v.pcy) / v.pw * v.span;
+    const z = Math.max(1 / 64, Math.min(1e6, c.zoom * f)); f = z / c.zoom; c.zoom = z;
+    c.pan[0] += (qx - v.cmx) * (1 - 1 / f); c.pan[1] += (qy - v.cmy) * (1 - 1 / f);
+  }
+  const centre = () => [(CH[0] + CH[2]) / 2, (CH[1] + CH[3]) / 2];
+  $("zoomIn").onclick = () => { for (const m of activeModes()) zoomAbout(2, m, ...centre()); render(); };
+  $("zoomOut").onclick = () => { for (const m of activeModes()) zoomAbout(0.5, m, ...centre()); render(); };
+  $("zoomReset").onclick = () => { resetView(); render(); };
+  $("terms").onchange = (e) => { st.N = parseInt(e.target.value, 10); frame(); render(); };
+  $("tmax").onchange = (e) => { st.tmax = parseFloat(e.target.value); $("tSlider").max = st.tmax; st.t = Math.min(st.t, st.tmax); precompute(); render(); };
+  $("primes").onchange = (e) => { st.nPrimes = parseInt(e.target.value, 10); render(); };
+  $("inspectN").onchange = (e) => { const v = parseInt(e.target.value, 10); st.inspect = v >= 0 ? v : 0; render(); };
+  $("prevZero").onclick = () => { st.playing = false; const z = zeros.filter((g) => g < st.t - 1e-6); if (z.length) setT(z[z.length - 1]); };
+  $("nextZero").onclick = () => { st.playing = false; const z = zeros.find((g) => g > st.t + 1e-6); if (z !== undefined) setT(z); };
+  let eTimer = null; const schedule = () => { clearTimeout(eTimer); eTimer = setTimeout(recomputeEnergy, 120); updateText(); };
+  const clampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+  $("Bin").onchange = (e) => { const v = parseInt(e.target.value, 10); if (v >= 1) { en.B = clampInt(v, 1, 100000); e.target.value = en.B; schedule(); } };
+  $("Xin").onchange = (e) => { const v = parseInt(e.target.value, 10); if (v >= 1) { en.X = clampInt(v, 1, 10000); e.target.value = en.X; $("Xslider").value = en.X; schedule(); } };
+  $("Xslider").oninput = (e) => { en.X = parseInt(e.target.value, 10); $("Xin").value = en.X; schedule(); };
+  // click or drag on either bottom strip sets t; pointer pan/zoom acts on the hovered half's chain panel
+  const stage = $("stage"); let drag = false, dragHalf = 0, dragMode = null;
+  const plateXY = (ev) => { const r = stage.getBoundingClientRect(), LW = st.series === "both" ? 2160 : 1080;
+    return [(ev.clientX - r.left) / r.width * LW, (ev.clientY - r.top) / r.height * 1080]; };
+  const stripHit = ([lx, ly]) => {
+    if (ly < ZS[1] - 30 || ly > ZS[3]) return null;
+    const h = st.series === "both" && lx >= 1080 ? 1080 : 0;
+    return [h, (lx - h - ZS[0]) / (ZS[2] - ZS[0]) * st.tmax];
+  };
+  const chainModeAt = ([lx, ly]) => {
+    const h = st.series === "both" && lx >= 1080 ? 1080 : 0, x = lx - h;
+    if (x < CH[0] || x > CH[2] || ly < CH[1] || ly > CH[3]) return null;
+    return st.series === "both" ? (h ? "zeta" : "rs") : st.series;
+  };
+  const ptrs = new Map(); let pinch0 = null;
+  stage.addEventListener("pointerdown", (ev) => {
+    const p = plateXY(ev), sh = stripHit(p);
+    if (sh !== null) { drag = true; dragHalf = sh[0]; stage.setPointerCapture(ev.pointerId); st.playing = false; setT(sh[1]); return; }
+    const cm = chainModeAt(p); if (!cm) return;
+    if (!ptrs.size) dragMode = cm;
+    stage.setPointerCapture(ev.pointerId); ptrs.set(ev.pointerId, p);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  });
+  stage.addEventListener("pointermove", (ev) => {
+    if (drag) { const p = plateXY(ev); setT((p[0] - dragHalf - ZS[0]) / (ZS[2] - ZS[0]) * st.tmax); return; }
+    if (!ptrs.has(ev.pointerId) || !dragMode || !lastViews[dragMode]) return;
+    const p = plateXY(ev), q = ptrs.get(ev.pointerId), lv = lastViews[dragMode], c = cam[dragMode];
+    ptrs.set(ev.pointerId, p);
+    if (ptrs.size === 1) { const k = lv.span / lv.pw; c.pan[0] -= (p[0] - q[0]) * k; c.pan[1] += (p[1] - q[1]) * k; render(); }
+    else if (ptrs.size === 2 && pinch0) {
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const hOff = st.series === "both" && dragMode === "zeta" ? 1080 : 0;
+      if (d > 0) { zoomAbout(d / pinch0, dragMode, (a[0] + b[0]) / 2 - hOff, (a[1] + b[1]) / 2); pinch0 = d; render(); }
+    }
+  });
+  const up = (ev) => { drag = false; ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch0 = null; if (!ptrs.size) dragMode = null; };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  stage.addEventListener("wheel", (ev) => {
+    const p = plateXY(ev), cm = chainModeAt(p); if (!cm) return;
+    ev.preventDefault();
+    const hOff = st.series === "both" && cm === "zeta" ? 1080 : 0;
+    zoomAbout(Math.exp(-ev.deltaY * (ev.deltaMode === 1 ? 0.05 : 0.0015)), cm, p[0] - hOff, p[1]); render();
+  }, { passive: false });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return;
+    if (ev.code === "Space") { ev.preventDefault(); st.playing = !st.playing; render(); }
+    if (ev.code === "ArrowRight") { st.playing = false; setT(st.t + (ev.shiftKey ? 0.1 : 0.01)); }
+    if (ev.code === "ArrowLeft") { st.playing = false; setT(st.t - (ev.shiftKey ? 0.1 : 0.01)); }
+  });
+  new ResizeObserver(() => { render(); drawPlate2(); }).observe(document.querySelector(".wrap"));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { render(); drawPlate2(); });
+
+  $("tSlider").max = st.tmax; syncLayoutClass();
+  precompute(); recomputeEnergy(); render();
+  requestAnimationFrame(tick);
+})();
+</script>
