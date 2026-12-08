@@ -1,0 +1,14 @@
+scout
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+a8b5452af67c2b2e7364392ec4d072f1953881a93b6bc93febc71268e735266e  src/ReciprocalGarciaBand.lean
+'FVLT.IntegerReciprocalBand.reciprocal_moebius_sum_eq_garcia_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel compile PASS ReciprocalGarciaBand
+leanchecker PASS ReciprocalGarciaBand
+0b3540bb2803775bf164bad5f5981c5021acc76c6a7e07bced724e2240a19074  src/JoinedPrincipalGarcia.lean
+'_private.JoinedPrincipalGarcia.0.FVLT.JoinedPrincipalGarcia.audit_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel compile PASS JoinedPrincipalGarcia
