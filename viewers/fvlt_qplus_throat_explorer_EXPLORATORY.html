@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ℚ⁺ Throat Explorer — EXPLORATORY (Rmk II.5d)</title>
+<style>
+  :root{
+    --ink:#10122b; --ink-2:#171a3a; --panel:#1b1f44; --panel-2:#222656;
+    --line:#33397a; --line-faint:#2a2f63;
+    --gold:#e9c878;            /* the throat — serene line */
+    --cyan:#5ad1e6;            /* x */
+    --rose:#f08aa0;            /* reciprocal 1/x — warm mirror */
+    --violet:#b3a4ec;          /* twin ticks */
+    --text:#e9ebfa; --muted:#9aa0cf; --dim:#6f76aa;
+    --amber:#f0a23a;           /* exploratory */
+    --good:#7fe0a8; --warn:#f0a23a;
+    --mono:ui-monospace,"SF Mono",Menlo,"Cascadia Mono",monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(120% 90% at 50% -10%, #1a1e46 0%, var(--ink) 55%, #0b0d22 100%);
+    color:var(--text); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+  }
+  .ribbon{
+    background:repeating-linear-gradient(135deg,rgba(240,162,58,.16) 0 14px,rgba(240,162,58,.07) 14px 28px);
+    border-bottom:1px solid rgba(240,162,58,.4);
+    color:var(--amber); font-family:var(--mono); font-size:12px; letter-spacing:.02em;
+    padding:7px 16px; text-align:center;
+  }
+  .ribbon b{color:#ffd089}
+  .wrap{max-width:1080px; margin:0 auto; padding:22px 18px 56px}
+  header{margin:14px 2px 20px}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--dim)}
+  h1{font-size:25px; font-weight:620; letter-spacing:-.01em; margin:6px 0 4px}
+  h1 .q{color:var(--gold)}
+  .sub{color:var(--muted); font-size:14px; max-width:62ch; line-height:1.5}
+  .grid{display:grid; grid-template-columns:minmax(0,1fr) 332px; gap:20px; align-items:start}
+  @media(max-width:860px){ .grid{grid-template-columns:1fr} }
+  .disk{background:linear-gradient(180deg,var(--ink-2),#121530); border:1px solid var(--line);
+        border-radius:16px; padding:10px; position:relative}
+  svg{display:block; width:100%; height:auto}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; padding:8px 8px 4px; font-size:12px; color:var(--muted); font-family:var(--mono)}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel-2)); border:1px solid var(--line);
+         border-radius:14px; padding:14px 14px 16px; margin-bottom:14px}
+  .panel h2{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);
+            margin:0 0 11px; font-weight:600; font-family:var(--mono)}
+  label.fl{display:block; font-size:11px; color:var(--muted); margin:0 0 5px; font-family:var(--mono); letter-spacing:.04em}
+  .fracrow{display:flex; align-items:center; gap:8px}
+  .fracrow input{width:74px}
+  .fracbar{width:30px; height:1px; background:var(--line); margin:0 -2px}
+  input[type=number]{background:var(--ink); color:var(--text); border:1px solid var(--line);
+    border-radius:8px; padding:8px 9px; font-family:var(--mono); font-size:15px; width:100%}
+  input[type=number]:focus,button:focus-visible,.seg button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .chips button{background:var(--ink); border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:5px 11px; font-family:var(--mono); font-size:12px; cursor:pointer}
+  .chips button:hover{border-color:var(--cyan); color:var(--text)}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .seg.four{grid-template-columns:1fr 1fr}
+  .seg button{background:var(--ink); border:1px solid var(--line); color:var(--muted);
+    border-radius:8px; padding:8px 6px; font-family:var(--mono); font-size:12px; cursor:pointer; text-align:center; line-height:1.25}
+  .seg button small{display:block; color:var(--dim); font-size:10px}
+  .seg button[aria-pressed="true"]{border-color:var(--gold); color:var(--text); background:#26214a}
+  .seg button.nc[aria-pressed="true"]{border-color:var(--amber); background:#2e2440}
+  .rng{display:flex; align-items:center; gap:10px}
+  input[type=range]{flex:1; accent-color:var(--violet)}
+  .val{font-family:var(--mono); font-size:12px; color:var(--muted); min-width:54px; text-align:right}
+  table.read{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:12.5px}
+  table.read td{padding:5px 2px; border-bottom:1px solid var(--line-faint)}
+  table.read td:first-child{color:var(--muted)}
+  table.read td:last-child{text-align:right; color:var(--text)}
+  .badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-family:var(--mono)}
+  .badge.on{background:rgba(127,224,168,.14); color:var(--good); border:1px solid rgba(127,224,168,.4)}
+  .badge.off{background:rgba(240,162,58,.14); color:var(--warn); border:1px solid rgba(240,162,58,.4)}
+  .note{font-size:11.5px; color:var(--dim); line-height:1.5; margin-top:9px; font-family:var(--mono)}
+  .foot{margin-top:18px; color:var(--dim); font-size:12px; line-height:1.6; max-width:78ch}
+  .foot code{color:var(--muted)}
+  .kref{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="ribbon">
+  ⚠ <b>EXPLORATORY</b> — candidate geometric realization of <b>Rmk II.5d</b> (interpretive, pre-lock).
+  Depends on <b>Rmk II.5c</b>, which is pre-commit. <b>Not a certified instrument.</b> Sibling to the locked conductor; nothing here is staged into the kernel.
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">FVLT · Ratioque · ℚ⁺ exponent completion</div>
+    <h1>The Balanced <span class="q">Throat</span> Explorer</h1>
+    <p class="sub">A fraction <code>p/q</code> is an address in the exponent lattice, not a radius.
+      Each point is <code>ρ(x)=μ<sup>Ω(x)</sup>·e<sup>iΘ(x)</sup></code>. The gold ring is the throat
+      (<code>|ρ|=1</code>); grade-zero fractions land on it, with <code>x</code> and <code>1/x</code>
+      mirrored across the real axis. Watch the throat hold under a common base and split under per-prime bases.</p>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="disk">
+        <svg id="stage" viewBox="0 0 560 560" role="img" aria-label="Phasor disk: throat ring with fraction and its reciprocal"></svg>
+        <div class="legend">
+          <span><i style="background:var(--gold)"></i>throat ring |ρ|=1 (= Ω=0 only for common μ)</span>
+          <span><i style="background:var(--cyan)"></i>ρ(x)</span>
+          <span><i style="background:var(--rose)"></i>ρ(1/x) reciprocal</span>
+          <span><i style="background:var(--violet)"></i>twin z₁,z₂</span>
+        </div>
+      </div>
+      <div class="foot">
+        Radial position is the log-magnitude <code>ln|ρ|/ln 2</code> — the grade <code>Ω</code> when μ is a common
+        base, a non-integer when μ is per-prime (so the throat ring no longer coincides with grade-zero). Angular
+        position is the phase <code>Θ=Σ e<sub>p</sub>φ<sub>p</sub></code> with <code>φ<sub>p</sub>=2π·π(p)/M</code> roots of unity.
+        At <span class="kref">μ=2, M=64</span> the readouts reproduce the Rmk II.5d cold-pass parity table.
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Fraction p / q</h2>
+        <div class="fracrow">
+          <input id="num" type="number" min="1" step="1" value="3" aria-label="numerator">
+          <div class="fracbar"></div>
+          <input id="den" type="number" min="1" step="1" value="2" aria-label="denominator">
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Magnitude base μ</h2>
+        <div class="seg four" id="mu">
+          <button data-mu="two"   aria-pressed="true">μ = 2<small>common · legal</small></button>
+          <button data-mu="sqrt3" aria-pressed="false">μ = √3<small>common · legal surd</small></button>
+          <button data-mu="one"   class="nc" aria-pressed="false">μ = 1<small>collapse (NC‑1)</small></button>
+          <button data-mu="prime" class="nc" aria-pressed="false">per‑prime μ<sub>p</sub><small>throat split (NC‑2)</small></button>
+        </div>
+        <div class="note" id="muNote"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Phase conductor M &amp; twin spread σ</h2>
+        <label class="fl">M (cyclotomic modulus for φ<sub>p</sub>)</label>
+        <div class="rng"><input id="mm" type="range" min="6" max="120" step="1" value="64"><span class="val" id="mmv">64</span></div>
+        <label class="fl" style="margin-top:10px">σ — gearbox twin spread</label>
+        <div class="rng"><input id="sig" type="range" min="0" max="1.5708" step="0.0098" value="0.45"><span class="val" id="sigv">0.45</span></div>
+      </div>
+
+      <div class="panel">
+        <h2>Readout</h2>
+        <table class="read">
+          <tr><td>exponent vector</td><td id="rExpo">—</td></tr>
+          <tr><td>grade Ω(x)</td><td id="rOmega">—</td></tr>
+          <tr><td>phase Θ / π</td><td id="rTheta">—</td></tr>
+          <tr><td>|ρ(x)|</td><td id="rMag">—</td></tr>
+          <tr><td>ρ(x)</td><td id="rRho">—</td></tr>
+          <tr><td>ρ(1/x)</td><td id="rRec">—</td></tr>
+          <tr><td>ρ(x)·ρ(1/x)</td><td id="rProd">—</td></tr>
+          <tr><td>twin z₁z₂ = ρ²</td><td id="rTwin">—</td></tr>
+          <tr><td>on throat?</td><td id="rThroat">—</td></tr>
+          <tr><td>parity mode</td><td id="rParity">—</td></tr>
+        </table>
+        <div class="note">
+          Reciprocal pair closes exactly: <code>ρ(x)·ρ(1/x)=1</code> always (group inverse).
+          Twin product closes in <em>magnitude</em> on the throat but its <em>phase</em> reads 2Θ — a gated
+          observable (inherits the ALG‑3 kill condition), shown, not claimed.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ---------- arithmetic (matches verify_II5d_realization.py exactly) ----------
+function isPrime(n){ if(n<2)return false; for(let i=2;i*i<=n;i++) if(n%i===0)return false; return true; }
+function primepi(p){ let c=0; for(let k=2;k<=p;k++) if(isPrime(k)) c++; return c; }
+function factorize(n){ const f={}; let m=n; for(let d=2; d*d<=m; d++){ while(m%d===0){ f[d]=(f[d]||0)+1; m/=d; } } if(m>1) f[m]=(f[m]||0)+1; return f; }
+function expoVector(p,q){
+  const fp=factorize(p), fq=factorize(q), e={};
+  for(const k in fp) e[k]=(e[k]||0)+fp[k];
+  for(const k in fq) e[k]=(e[k]||0)-fq[k];
+  for(const k in e) if(e[k]===0) delete e[k];
+  return e;
+}
+const state = { p:3, q:2, mu:"two", M:64, sigma:0.45 };
+
+function phi(prime){ return 2*Math.PI*primepi(prime)/state.M; }
+function omega(e){ let s=0; for(const k in e) s+=e[k]; return s; }
+function theta(e){ let t=0; for(const k in e) t+=e[k]*phi(+k); return t; }
+function muP(prime){ return 2*Math.sin(Math.PI/(prime+1)); }      // per-prime legal chord |ζ_{p+1}-1|
+function magnitude(e){
+  const Om=omega(e);
+  if(state.mu==="two")   return Math.pow(2,Om);
+  if(state.mu==="sqrt3") return Math.pow(Math.sqrt(3),Om);
+  if(state.mu==="one")   return 1;
+  let m=1; for(const k in e) m*=Math.pow(muP(+k), e[k]); return m;  // per-prime
+}
+function rhoOf(e){ const mag=magnitude(e), th=theta(e); return {re:mag*Math.cos(th), im:mag*Math.sin(th), mag, th}; }
+function negate(e){ const n={}; for(const k in e) n[k]=-e[k]; return n; }
+function cmul(a,b){ return {re:a.re*b.re-a.im*b.im, im:a.re*b.im+a.im*b.re}; }
+
+// ---------- geometry ----------
+const SZ=560, cx=280, cy=280, Rth=150, GAP=46, RMIN=10, RMAX=255;
+function logRadius(mag){ return Rth + (Math.log(mag)/Math.log(2))*GAP; }
+function clampR(r){ return Math.max(RMIN, Math.min(RMAX, r)); }
+function pt(mag, th){ const r=clampR(logRadius(mag)); return [cx + r*Math.cos(th), cy - r*Math.sin(th)]; }
+function fmt(x){ return (x>=0?"+":"")+x.toFixed(4); }
+
+const NS="http://www.w3.org/2000/svg";
+function mk(tag,attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
+
+const stage=document.getElementById("stage");
+function render(){
+  const e=expoVector(state.p,state.q);
+  const rho=rhoOf(e), rec=rhoOf(negate(e));
+  const Om=omega(e), Th=theta(e);
+  const onRing=Math.abs(rho.mag-1)<1e-9;   // geometric: on the gold |ρ|=1 ring
+  const balanced=(Om===0);                  // grade: balanced throat Ω=0
+  const onThroat=onRing && balanced;        // genuine throat: both (coincide only for common μ≠1)
+
+  // ---- draw ----
+  while(stage.firstChild) stage.removeChild(stage.firstChild);
+  // reference rings at integer log2-magnitude
+  for(let k=-3;k<=3;k++){
+    const r=logRadius(Math.pow(2,k)); if(r<RMIN||r>RMAX) continue;
+    const ring=mk("circle",{cx,cy,r,fill:"none","stroke":k===0?"var(--gold)":"var(--line-faint)",
+      "stroke-width":k===0?2:1, "stroke-dasharray":k===0?"":"3 6"});
+    stage.appendChild(ring);
+    if(k!==0){ const t=mk("text",{x:cx+r+4,y:cy-3,fill:"var(--dim)","font-size":10,"font-family":"var(--mono)"}); t.textContent="Ω="+k; stage.appendChild(t); }
+  }
+  // throat label
+  const gl=mk("text",{x:cx+logRadius(1)+4,y:cy-3,fill:"var(--gold)","font-size":10,"font-family":"var(--mono)"}); gl.textContent="throat"; stage.appendChild(gl);
+  // axes
+  stage.appendChild(mk("line",{x1:cx-RMAX,y1:cy,x2:cx+RMAX,y2:cy,stroke:"var(--line)","stroke-width":1}));
+  stage.appendChild(mk("line",{x1:cx,y1:cy-RMAX,x2:cx,y2:cy+RMAX,stroke:"var(--line-faint)","stroke-width":1,"stroke-dasharray":"2 6"}));
+  const rl=mk("text",{x:cx+RMAX-30,y:cy+14,fill:"var(--dim)","font-size":10,"font-family":"var(--mono)"}); rl.textContent="Re"; stage.appendChild(rl);
+
+  // per-prime phase spokes (faint) — the φ_p axes
+  for(const k in e){ const a=phi(+k); const [x2,y2]=[cx+RMAX*Math.cos(a), cy-RMAX*Math.sin(a)];
+    stage.appendChild(mk("line",{x1:cx,y1:cy,x2,y2,stroke:"rgba(179,164,236,.16)","stroke-width":1})); }
+
+  // twin ticks
+  const [t1x,t1y]=pt(rho.mag, Th-state.sigma), [t2x,t2y]=pt(rho.mag, Th+state.sigma);
+  for(const [tx,ty] of [[t1x,t1y],[t2x,t2y]]) stage.appendChild(mk("circle",{cx:tx,cy:ty,r:3.5,fill:"var(--violet)","fill-opacity":.85}));
+
+  // reciprocal point + stem
+  const [rx,ry]=pt(rec.mag, rec.th);
+  stage.appendChild(mk("line",{x1:cx,y1:cy,x2:rx,y2:ry,stroke:"var(--rose)","stroke-width":1.4,"stroke-opacity":.5}));
+  stage.appendChild(mk("circle",{cx:rx,cy:ry,r:6,fill:"none",stroke:"var(--rose)","stroke-width":2}));
+  const rlab=mk("text",{x:rx+9,y:ry+4,fill:"var(--rose)","font-size":11,"font-family":"var(--mono)"}); rlab.textContent="1/x"; stage.appendChild(rlab);
+
+  // x point + stem
+  const [px,py]=pt(rho.mag, rho.th);
+  stage.appendChild(mk("line",{x1:cx,y1:cy,x2:px,y2:py,stroke:"var(--cyan)","stroke-width":1.6,"stroke-opacity":.6}));
+  stage.appendChild(mk("circle",{cx:px,cy:py,r:7,fill:"var(--cyan)"}));
+  const xlab=mk("text",{x:px+9,y:py+4,fill:"var(--cyan)","font-size":11,"font-family":"var(--mono)"}); xlab.textContent=state.p+"/"+state.q; stage.appendChild(xlab);
+
+  // origin
+  stage.appendChild(mk("circle",{cx,cy,r:2.5,fill:"var(--muted)"}));
+
+  // ---- readouts ----
+  const prod=cmul(rho,rec), twin=cmul(rho,rho);
+  const es = Object.keys(e).length ? "{"+Object.keys(e).map(k=>k+":"+(e[k]>0?"+":"")+e[k]).join(", ")+"}" : "{ }  (unit)";
+  document.getElementById("rExpo").textContent=es;
+  document.getElementById("rOmega").textContent=(Om>=0?"+":"")+Om;
+  document.getElementById("rTheta").textContent=(Th/Math.PI).toFixed(4);
+  document.getElementById("rMag").textContent=rho.mag.toFixed(4);
+  document.getElementById("rRho").textContent="("+fmt(rho.re)+", "+fmt(rho.im)+")";
+  document.getElementById("rRec").textContent="("+fmt(rec.re)+", "+fmt(rec.im)+")";
+  const prodOk=Math.abs(prod.re-1)<1e-9 && Math.abs(prod.im)<1e-9;
+  document.getElementById("rProd").innerHTML="("+fmt(prod.re)+", "+fmt(prod.im)+") "+(prodOk?'<span class="badge on">= 1 ✓</span>':'');
+  const twinMag=Math.hypot(twin.re,twin.im), twinPhaseOne=Math.abs(twin.re-1)<1e-6&&Math.abs(twin.im)<1e-6;
+  document.getElementById("rTwin").innerHTML="|·|="+twinMag.toFixed(4)+" · "+(twinPhaseOne?'phase=1':'<span class="badge off">phase≠1</span>');
+  const sgn=(Om>=0?"+":"")+Om;
+  let throatHTML;
+  if(onThroat)        throatHTML='<span class="badge on">on throat (Ω=0)</span>';
+  else if(onRing)     throatHTML='<span class="badge off">|ρ|=1 but Ω='+sgn+' (collapse)</span>';   // NC-1: μ=1
+  else if(balanced)   throatHTML='<span class="badge off">Ω=0 but |ρ|≠1 (split)</span>';            // NC-2: per-prime μ_p
+  else                throatHTML='<span class="badge off">off throat</span>';
+  document.getElementById("rThroat").innerHTML=throatHTML;
+  const parity=(state.mu==="two"&&state.M===64);
+  document.getElementById("rParity").innerHTML=parity?'<span class="badge on">μ=2, M=64 ✓</span>':'<span class="badge off">non-parity</span>';
+
+  // mu note
+  const notes={
+    two:"Common legal base (μ=2=|ζ₂−1|). Throat = grade-zero: balanced fractions sit on the gold ring.",
+    sqrt3:"Common legal surd base (μ=√3=|ζ₃−1|). Still a common base, so the throat still coincides with Ω=0.",
+    one:"NC‑1: μ=1 sends every fraction to |ρ|=1 — the throat swallows the whole lattice; grade information is lost.",
+    prime:"NC‑2: per‑prime μ_p=|ζ_{p+1}−1| splits the throat. |ρ|=1 is now Σ e_p log μ_p = 0, not Ω=0, so balanced fractions drift off the gold ring."
+  };
+  document.getElementById("muNote").textContent=notes[state.mu];
+}
+
+// ---------- wiring ----------
+const num=document.getElementById("num"), den=document.getElementById("den");
+function readFrac(){ const p=Math.max(1,Math.round(+num.value||1)), q=Math.max(1,Math.round(+den.value||1)); state.p=p; state.q=q; render(); }
+num.addEventListener("input",readFrac); den.addEventListener("input",readFrac);
+
+const presets=[["3","2"],["2","3"],["2","1"],["1","2"],["6","1"],["1","6"],["15","2"],["5","3"],["1","1"]];
+const chips=document.getElementById("chips");
+presets.forEach(([p,q])=>{ const b=document.createElement("button"); b.textContent=p+"/"+q;
+  b.addEventListener("click",()=>{ num.value=p; den.value=q; readFrac(); }); chips.appendChild(b); });
+
+document.querySelectorAll("#mu button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#mu button").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true"); state.mu=b.dataset.mu; render();
+}));
+
+const mm=document.getElementById("mm"), mmv=document.getElementById("mmv");
+mm.addEventListener("input",()=>{ state.M=+mm.value; mmv.textContent=mm.value; render(); });
+const sig=document.getElementById("sig"), sigv=document.getElementById("sigv");
+sig.addEventListener("input",()=>{ state.sigma=+sig.value; sigv.textContent=(+sig.value).toFixed(2); render(); });
+
+render();
+</script>
+</body>
+</html>
