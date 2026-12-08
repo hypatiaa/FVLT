@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a5f7f799593e946202bf672fae52024096e1bc0acf64d0b51b27cbc784dbd518  src/WilsonMechanism.lean
+9d61fcf4601565370ebbc36fa59e8ade2644bb71b2cfc56a08557e36d8123b90  src/FixedCharacterBand.lean
+a09e3dc64b8e04e2d2c9aecad306298e5a3c36fa77f3db8124930b8f795ed44b  src/PrincipalHost.lean
+80671a0c726f8e8b8373449921baa5e220c96578b70c45abf2c6d54727afd99c  src/PrincipalBand.lean
+98265f5a8ccbbc13ccefea65495550aaf7adb0e88386982d7ced0a993d575b8c  WilsonPathAudit.lean
+Building FixedCharacterBand against the Wilson proof variant
+'Ratioque.CrystalBridge.inv_LFunction_subpolynomial_of_rightNonvanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.CrystalBridge.twistedVCancellation_of_rightNonvanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel compile PASS FixedCharacterBand
+Building PrincipalHost against the Wilson proof variant
+Kernel compile PASS PrincipalHost
+Building PrincipalBand against the Wilson proof variant
+'FVLT.AutomorphicTransfer.principal_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.AutomorphicTransfer.principal_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.AutomorphicTransfer.principal_band_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.AutomorphicTransfer.mertens_cancellation_from_principal_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Dependency audit PASS across 1478380 reachable constants
+Kernel compile PASS PrincipalBand

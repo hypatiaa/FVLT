@@ -1,0 +1,51 @@
+--- upstream/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ConstantCoeffPIterateInvariantDerivationCoord.lean
++++ variant/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ConstantCoeffPIterateInvariantDerivationCoord.lean
+@@ -1,4 +1,5 @@
+ import Mathlib
++import WilsonMechanism
+ import Development.AbelianVarietyTheory.Definitions.Divisors.EqZeroOfForallPowDvd
+ import Development.AbelianVarietyTheory.Proofs.DivisorProofs.InvDer
+ import Development.AbelianVarietyTheory.Proofs.DivisorProofs.InvariantDerivationFormalGroupLawIsLinearStatement
+@@ -120,7 +121,7 @@
+   obtain ⟨m, hm⟩ : p ∣ (p - 1).factorial + 1 := by
+     rw [← ZMod.natCast_eq_zero_iff]
+     push_cast
+-    rw [ZMod.wilsons_lemma]
++    rw [WilsonMechanism.wilson_from_polygon p hp]
+     ring
+   have hmB : ((p - 1).factorial : B) = p * m - 1 := by
+     have := congrArg (Nat.cast : ℕ → B) hm
+--- upstream/Development/AbelianVarietyTheory/Proofs/UnramifiedDepth/LeWeightOfCoeffPow.lean
++++ variant/Development/AbelianVarietyTheory/Proofs/UnramifiedDepth/LeWeightOfCoeffPow.lean
+@@ -1,4 +1,5 @@
+ import Mathlib
++import WilsonMechanism
+ import Formalism.DropLevelBounds.Statement
+ import Development.AbelianVarietyTheory.Proofs.UnramifiedDepth.WtAddSingle
+ open Formalism.UnitaryBoundIntegral Formalism.IncomingBounds ReciprocityTheory.PGsh
+@@ -121,7 +122,7 @@
+       rw [e2, Nat.cast_mul, Nat.cast_mul ((l * b).factorial), h1]
+       push_cast
+       ring
+-    · rw [Int.cast_mul, Int.cast_mul, Int.cast_natCast, asc_mod, h2, ZMod.wilsons_lemma,
++    · rw [Int.cast_mul, Int.cast_mul, Int.cast_natCast, asc_mod, h2, WilsonMechanism.wilson_from_polygon l hl,
+         Nat.factorial_succ]
+       push_cast
+       ring
+--- upstream/Development/AbelianVarietyTheory/Proofs/JetHarmonics/FormalGroupCocycleLthPowerCoboundaryModMaximal.lean
++++ variant/Development/AbelianVarietyTheory/Proofs/JetHarmonics/FormalGroupCocycleLthPowerCoboundaryModMaximal.lean
+@@ -1,4 +1,5 @@
+ import Mathlib
++import WilsonMechanism
+ import Development.AbelianVarietyTheory.Definitions.Jets.IsSelfOf
+ import Development.AbelianVarietyTheory.Definitions.Jets.TwoPlaces
+ import Development.AbelianVarietyTheory.Proofs.UnramifiedDepth.GaugeBiadditiveSymmAdjointIntegralEnd
+@@ -91,7 +92,7 @@
+   obtain ⟨w, hw⟩ : m + 2 ∣ (m + 1).factorial + 1 := by
+     haveI := Fact.mk hl
+     rw [← ZMod.natCast_eq_zero_iff]
+-    have := ZMod.wilsons_lemma (m + 2)
++    have := WilsonMechanism.wilson_from_polygon (m + 2) hl
+     push_cast
+     rw [show m + 2 - 1 = m + 1 from rfl] at this
+     rw [this]; ring

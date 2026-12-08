@@ -1,0 +1,8 @@
+'GlobalTheory.FrobIter.constantCoeff_iterate_invDer_X_sub_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalTheory.T.constantCoeff_pIterate_invariantDerivation_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verified direct proof dependency GlobalTheory.T.constantCoeff_pIterate_invariantDerivation_coord -> GlobalTheory.FrobIter.constantCoeff_iterate_invDer_X_sub_mem
+Verified direct proof dependency GlobalTheory.FrobIter.constantCoeff_iterate_invDer_X_sub_mem -> WilsonMechanism.wilson_from_polygon

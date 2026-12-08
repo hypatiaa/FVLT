@@ -1,0 +1,9 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+a5f7f799593e946202bf672fae52024096e1bc0acf64d0b51b27cbc784dbd518  WilsonMechanism.lean
+25e3e960ad6cf68b0f8f88ff57dc6b43e84dd7cf6b0cc37d5fd123958b50c7f9  Audit.lean
+Strict WilsonMechanism compile PASS
+PASS WilsonMechanism.wilson_from_polygon: 21258 declarations; all six polygon lemmas reached; excluded [ZMod.wilsons_lemma, Nat.prime_iff_fac_equiv_neg_one, FiniteField.prod_univ_units_id_eq_neg_one]; axioms [propext, Classical.choice, Quot.sound]
+PASS WilsonMechanism.active_gate_iff_prime_via_polygon: 21271 declarations; all six polygon lemmas reached; excluded [ZMod.wilsons_lemma, Nat.prime_iff_fac_equiv_neg_one, FiniteField.prod_univ_units_id_eq_neg_one]; axioms [propext, Classical.choice, Quot.sound]
+Recursive polygon dependency audit PASS
+leanchecker PASS WilsonMechanism
