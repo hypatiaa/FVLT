@@ -1,0 +1,14 @@
+scout
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+447f266c757cc5aa91b4c4c4f84dc7ae6c6486cfcf8ed5d539c5d97d0abf3b5c  SignedProductQuotients.lean
+'SignedProductQuotients.third_quotient' depends on axioms: [propext]
+'SignedProductQuotients.centeredFloor_eq_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedProductQuotients.centeredFloor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedProductQuotients.centeredFloor_nonpos_of_residue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedProductQuotients.centeredFloor_pos_of_residue_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedProductQuotients.quotient_threshold_iff' depends on axioms: [propext]
+'SignedProductQuotients.centered_sum_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedProductQuotients.centered_sum_by_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel compile PASS SignedProductQuotients
+leanchecker PASS SignedProductQuotients
