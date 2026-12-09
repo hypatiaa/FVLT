@@ -1,0 +1,57 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+00e480c2f0af7b27141482829aedf3167220606fe7d90d8fec55357f5b3554ba  GearboxGauss.lean
+replaying GearboxGauss
+d7c7e916c8e17aabab89fe905deb348ce0b970edbbfe6cab866477c4a8440669  GearboxGauss720.lean
+'Ratioque.GearboxGauss.gauss720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_pow_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_prop839_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxGauss720
+6443d65a8a75d06fb712788df37bf2c6a3e1f2d68cb85f9d9f8d9541788dc45d  GearboxWeyl720.lean
+'Ratioque.GearboxGauss.gearbox720_weyl_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gearbox720_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxWeyl720
+19b327905814604b43602b895c968fad14b9456d3361708bfe70b9f38559d8fe  GearboxMetaplecticGeneral.lean
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Ratioque.GearboxGauss.F_conjTranspose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_unitary_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_unitary_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_sq_eq_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_cube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gauss_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_wrap_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_wrap_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.P_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_cube_intertwines_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_commutant_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.XZ_pow_n_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.XZ_pow_n_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_eq_Weyl_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_not_scalar_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_two_n_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxMetaplecticGeneral
+7fd13c0e9c30d689bd06e86be77e88f99863ee798be0d1d8f171c67d9ad01768  GearboxEvenGauss.lean
+'Ratioque.GearboxGauss.gauss_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_cube_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_pow_twelve_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_prop839_sign_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_pow_twentyfour_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_factorial_prop839_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.metaplectic_order_two_kernel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gauss720_of_gauss_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxEvenGauss
+Independent replay PASS gearbox

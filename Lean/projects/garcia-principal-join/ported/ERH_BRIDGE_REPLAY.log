@@ -1,0 +1,8 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+3825ef204e153970f55f89fb5c5a009ab5cd72920d82286cfb5aab27f02efac9  ExtendedRiemannHypothesis.lean
+3a99a6a5d4f5f4e1089c07d19be8970b13e60f6044c390fdc71686fae8c12cc6  ERHBridgeCheck.lean
+'ExtendedRiemannHypothesis.BridgeCheck.erh_implies_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ERHBridgeCheck
+replaying ExtendedRiemannHypothesis
+Independent replay PASS conditional ERH-to-RH implication
