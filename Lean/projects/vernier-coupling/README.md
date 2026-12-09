@@ -35,3 +35,7 @@ lake env bash -e -c '
   leanchecker --verbose CrystalBridge ThreeToothVernierBridge VernierPairingDirac VernierCouplingBridge
 ' bash "$replay"
 ```
+
+## Finite numerical readouts
+
+The report records the Sage checks and finite cutoff measurements. The Python reproducer uses the standard library and writes the JSON beside the script. Run it from a scratch copy if you want to retain the archived JSON. A fresh run reproduced all numerical fields, with elapsed times varying between runs. [Report](VERNIER_COUPLING_AND_QUOTIENT_REPORT.md) · [Readout](vernier_quotient_probe.json) · [Reproducer](probe_vernier_and_quotient.py)
