@@ -1,0 +1,90 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+09be0284432a0026e184cd57349f8f1f17ba761d9485e095269f40bc7313d6ab  CrystalBridge.lean
+657af6f83d71ea87d615f3e919a386a3111f066ba6f74c78b36edeac06ec3382  ThreeToothVernierBridge.lean
+59c9016bd89f1e86cfd6a43f93eb76d109ad2b2d24e5dcbe84e34a37ff61221a  VernierPairingDirac.lean
+cbd41c49e74701eeef16d6686ed78e849257ad982e15ee7b0026e21012175b0e  VernierCouplingBridge.lean
+'Ratioque.CrystalBridge.twistedMertens_eq_restore_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.mertens_eq_V_sub_V_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.norm_cexp_I_mul_sub_one_sub_I_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.riemannHypothesis_of_V_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.riemannHypothesis_of_farey_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.everyCharacter_of_allChi_V_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.CrystalBridge.riemannHypothesis_of_everyCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierBridge.centerToothRowSum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierBridge.leftToothRowSum_eq_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierBridge.rightToothRowSum_eq_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierBridge.threeToothEndpoint_eq_two_mul_twistedV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierBridge.riemannHypothesis_of_threeTooth_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierBridge.everyCharacter_of_allChi_threeTooth_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.causalLifo_unmatched_eq_abs_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.mod4_abs_add_abs_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.mod4Lifo_unmatched_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.norm_sum_le_unmatched_of_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.mod4_shared_matching_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.riemannHypothesis_of_disjoint_matching_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.everyCharacter_of_allChi_disjoint_matching_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.fixed_menu_prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.no_universal_inter_denominator_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierPairingDirac.diracMatrix_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.diracMatrix_finrank_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.uniform_coupling_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.norm_V_le_dirac_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierPairingDirac.riemannHypothesis_of_dirac_rank_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Ratioque.VernierCoupling.vernier_leftFlank_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.vernier_leftFlank_abs_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.exists_monotone_of_radiusMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.exists_hall_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.unmatched_eq_abs_diff_add_two_max_deficiency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierCoupling.det_mul_eq_sum_orderEmb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.stepMat_pow_minor_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.vernierKernel_minor_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.vernierIdxMatrix_rank_eq_maxRadiusMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierCoupling.vernierBandMatrix_rank_eq_maxRadiusMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierCoupling.diracKer_vernierBand_eq_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.unmatched_le_offset_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.VernierCoupling.riemannHypothesis_of_vernier_surplus_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.VernierCoupling.riemannHypothesis_of_vernier_short_interval_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying VernierCouplingBridge
+replaying VernierPairingDirac
+replaying ThreeToothVernierBridge
+replaying CrystalBridge
+PASS Vernier coupling bridge source, axioms, and kernel replay
