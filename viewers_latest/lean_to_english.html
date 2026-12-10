@@ -53,7 +53,7 @@ function translateLean(input, style="est", mode="declaration") {
   }
   function quantBinders(s){s=s.trim();const out=[];while(s&&"([{".includes(s[0])){let end=bracketEnd(s);out.push(splitBinder(s.slice(1,end),s[0]));s=s.slice(end+1).trim()}if(s)out.push(splitBinder(s,"("));if(!out.length)fail("Missing quantified variable.");return out}
   function typeWords(t){const types={"Nat":"natural numbers","ℕ":"natural numbers","Int":"integers","ℤ":"integers","Rat":"rational numbers","ℚ":"rational numbers","Real":"real numbers","ℝ":"real numbers","Complex":"complex numbers","ℂ":"complex numbers","Prop":"propositions","Bool":"Boolean values"};return types[t]||"the Lean type "+exact(t)}
-  function binderText(b){let n=b.names.join(", ");if(b.kind==="instance")return "Assume an instance"+(n?" "+n:"")+" of "+exact(b.type)+".";if(!b.type)return "Let "+n+" be inferred by Lean.";return "Let "+n+" range over "+typeWords(b.type)+(b.kind==="implicit"?" (implicit).":".")}
+  function binderText(b){let n=b.names.join(", ");if(b.kind==="instance")return "Assume an instance"+(n?" "+n:"")+" of "+exact(b.type)+".";if(!b.type)return "Let "+n+" be inferred by Lean.";if(top(strip(b.type),["↔","→","∨","∧","≤","≥","≠","∈","∉","⊆","⊂","∣","=","<",">"])&&!/^(Type|Sort)\b/.test(b.type)){const t=strip(b.type);if(top(t,["↔","∨","∧","≤","≥","≠","∈","∉","⊆","⊂","∣","=","<",">"])&&!top(t,["→","->"]))return "Assume ("+render(t)+") (named "+n+").";}return "Let "+n+" range over "+typeWords(b.type)+(b.kind==="implicit"?" (implicit).":".")}
   function render(s,depth=0){
     if(depth>55)fail("Expression is nested too deeply.");s=strip(s);if(!s)fail("Missing proposition.");
     if(/^(∀|∃[!]?)(?=\s|[({\p{L}_])/u.test(s)){
@@ -61,6 +61,7 @@ function translateLean(input, style="est", mode="declaration") {
       const intro=bs.map(b=>b.names.join(", ")+(b.type?" in "+typeWords(b.type):" (type inferred)")).join("; ");
       return (q==="∀"?"for every ":q==="∃!"?"there exists a unique ":"there exists ")+intro+", "+(q==="∀"?"":"such that ")+"("+body+")";
     }
+    if(top(s,["∀","∃"])){notes.push("An unparenthesized nested quantifier was retained as source notation to avoid misreading its scope.");return exact(s)+" holds"}
     for(const group of [["↔","<->"],["→","->"],["∨","\\/"],["∧","/\\"]]){
       const p=top(s,group);if(p){let a=render(s.slice(0,p.i),depth+1),b=render(s.slice(p.i+p.op.length),depth+1);if(group[0]==="→")return "if ("+a+"), then ("+b+")";const word={"↔":"if and only if","∨":"or","∧":"and"}[group[0]];return "("+a+") "+word+" ("+b+")"}
     }
