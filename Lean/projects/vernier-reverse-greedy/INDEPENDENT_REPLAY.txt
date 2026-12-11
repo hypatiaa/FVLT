@@ -1,0 +1,20 @@
+Nucleus scratch /tmp/vernier-hall-independent.AUWP9D3L
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+VernierPhoton.lean: OK
+VernierHall.lean: OK
+'FVLT.VernierPhoton.one_photon_per_basis_state' depends on axioms: [propext]
+'FVLT.VernierPhoton.vernierKet_amplitude_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_vernierKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_one_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_five_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierPhoton
+'FVLT.VernierPhoton.pair_return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.signed_band_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.band_at_common_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.example_395_phase_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.example_395_exact_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierHall
+X = 395 prefix offset = 0 band sum = -6
+policy-3 edge (391, 395) (385, 389) ranks (4, 4)
+tick 60079105 addresses mod one ['0', '0', '48/77', '0']
