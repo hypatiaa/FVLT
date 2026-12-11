@@ -1,0 +1,1760 @@
+{
+  "sha256": "6871596c5e2f50b2fcd8c20da0b04e11084e1e4c88d6eecdcb9be7f024043459",
+  "points": {
+    "1151": {
+      "p": 949621,
+      "n": 949926,
+      "m": 947804,
+      "positive_deficit": 1817,
+      "negative_deficit": 2122,
+      "weight": 7879,
+      "common_spares": 2122
+    },
+    "1250": {
+      "p": 949621,
+      "n": 949926,
+      "m": 948030,
+      "positive_deficit": 1591,
+      "negative_deficit": 1896,
+      "weight": 6975,
+      "common_spares": 1896
+    },
+    "1200": {
+      "p": 949621,
+      "n": 949926,
+      "m": 947930,
+      "positive_deficit": 1691,
+      "negative_deficit": 1996,
+      "weight": 7375,
+      "common_spares": 1996
+    },
+    "1225": {
+      "p": 949621,
+      "n": 949926,
+      "m": 947983,
+      "positive_deficit": 1638,
+      "negative_deficit": 1943,
+      "weight": 7163,
+      "common_spares": 1943
+    },
+    "1237": {
+      "p": 949621,
+      "n": 949926,
+      "m": 948006,
+      "positive_deficit": 1615,
+      "negative_deficit": 1920,
+      "weight": 7071,
+      "common_spares": 1920
+    },
+    "1231": {
+      "p": 949621,
+      "n": 949926,
+      "m": 947992,
+      "positive_deficit": 1629,
+      "negative_deficit": 1934,
+      "weight": 7127,
+      "common_spares": 1934
+    },
+    "1234": {
+      "p": 949621,
+      "n": 949926,
+      "m": 947999,
+      "positive_deficit": 1622,
+      "negative_deficit": 1927,
+      "weight": 7099,
+      "common_spares": 1927
+    },
+    "1235": {
+      "p": 949621,
+      "n": 949926,
+      "m": 948000,
+      "positive_deficit": 1621,
+      "negative_deficit": 1926,
+      "weight": 7095,
+      "common_spares": 1926
+    },
+    "1236": {
+      "p": 949621,
+      "n": 949926,
+      "m": 948005,
+      "positive_deficit": 1616,
+      "negative_deficit": 1921,
+      "weight": 7075,
+      "common_spares": 1921
+    }
+  },
+  "bracket": [
+    1236,
+    1237,
+    1000
+  ],
+  "clusters": {
+    "0": [
+      47155,
+      1005,
+      0,
+      0,
+      1,
+      0,
+      48155,
+      48188,
+      48155,
+      48189
+    ],
+    "1": [
+      30482,
+      759,
+      3,
+      0,
+      0,
+      0,
+      31099,
+      31164,
+      31099,
+      31164
+    ],
+    "2": [
+      128443,
+      3261,
+      12,
+      0,
+      108,
+      5,
+      130955,
+      131037,
+      131039,
+      131127
+    ],
+    "3": [
+      142699,
+      3223,
+      12,
+      0,
+      33,
+      0,
+      145552,
+      145635,
+      145572,
+      145662
+    ],
+    "4": [
+      106276,
+      2726,
+      13,
+      0,
+      10,
+      0,
+      108541,
+      108619,
+      108544,
+      108628
+    ],
+    "-1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "selected_transition": {
+    "2": [
+      9,
+      2,
+      4
+    ],
+    "4": [
+      271941,
+      32289,
+      47361
+    ],
+    "6": [
+      135828,
+      15138,
+      22865
+    ],
+    "8": [
+      9930,
+      1049,
+      1896
+    ],
+    "10": [
+      40,
+      0,
+      4
+    ]
+  },
+  "frozen": {
+    "interior_demand": 466069,
+    "full_demand": 466226,
+    "interior_deficit_old": 1767,
+    "interior_deficit_wide": 1426,
+    "full_deficit_old": 1817,
+    "full_deficit_wide": 1456
+  },
+  "added_by_target_rank": [
+    {
+      "group": "full",
+      "rank": 2,
+      "count": 35
+    },
+    {
+      "group": "full",
+      "rank": 4,
+      "count": 143
+    },
+    {
+      "group": "full",
+      "rank": 6,
+      "count": 113
+    },
+    {
+      "group": "full",
+      "rank": 8,
+      "count": 70
+    },
+    {
+      "group": "interior",
+      "rank": 2,
+      "count": 35
+    },
+    {
+      "group": "interior",
+      "rank": 4,
+      "count": 143
+    },
+    {
+      "group": "interior",
+      "rank": 6,
+      "count": 95
+    },
+    {
+      "group": "interior",
+      "rank": 8,
+      "count": 68
+    },
+    {
+      "group": "interior_already_in_full",
+      "rank": 6,
+      "count": 35
+    },
+    {
+      "group": "interior_from_high_only",
+      "rank": 8,
+      "count": 68
+    }
+  ],
+  "added_high_interior_neighbors": [
+    {
+      "cluster": 0,
+      "negative": [
+        25047185,
+        25047187
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25038503,
+            25038505
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        25092221,
+        25092223
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25100933,
+            25100935
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        25092697,
+        25092701
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25100933,
+            25100935
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        25495015,
+        25495019
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25486795,
+            25486799
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        25515211,
+        25515215
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25523911,
+            25523915
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        25663315,
+        25663319
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25655047,
+            25655051
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        25672669,
+        25672673
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            25680863,
+            25680865
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 0,
+      "negative": [
+        26203715,
+        26203717
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            26195455,
+            26195459
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        33449185,
+        33449189
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            33457681,
+            33457685
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34022693,
+        34022695
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34014211,
+            34014215
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34022933,
+        34022935
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34014211,
+            34014215
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34041863,
+        34041865
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34050665,
+            34050667
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34042411,
+        34042415
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34050665,
+            34050667
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34305983,
+        34305985
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34297613,
+            34297615
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34306363,
+        34306367
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34297613,
+            34297615
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34333283,
+        34333285
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34341985,
+            34341989
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34333583,
+        34333585
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34341985,
+            34341989
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34817185,
+        34817189
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34808543,
+            34808545
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34817251,
+        34817255
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34808543,
+            34808545
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34903385,
+        34903387
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34894849,
+            34894853
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        34903501,
+        34903505
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            34894849,
+            34894853
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        35874595,
+        35874599
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            35866355,
+            35866357
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        35874641,
+        35874643
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            35866355,
+            35866357
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        35874751,
+        35874755
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            35866355,
+            35866357
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        35874905,
+        35874907
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            35866355,
+            35866357
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        35875145,
+        35875147
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            35866355,
+            35866357
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        36482941,
+        36482945
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            36474779,
+            36474781
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        36483137,
+        36483139
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            36474779,
+            36474781
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        36540515,
+        36540517
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            36549335,
+            36549337
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 2,
+      "negative": [
+        36541043,
+        36541045
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            36549335,
+            36549337
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        40413413,
+        40413415
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            40421941,
+            40421945
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41414191,
+        41414195
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41405455,
+            41405459
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41442115,
+        41442119
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41450627,
+            41450629
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41442247,
+        41442251
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41450627,
+            41450629
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41802035,
+        41802037
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41810527,
+            41810531
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41802383,
+        41802385
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41810527,
+            41810531
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41915783,
+        41915785
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41907631,
+            41907635
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41916241,
+        41916245
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41907631,
+            41907635
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        41927183,
+        41927185
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            41935943,
+            41935945
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        42630155,
+        42630157
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            42638911,
+            42638915
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43076801,
+        43076803
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43085581,
+            43085585
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43077265,
+        43077269
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43085581,
+            43085585
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43378883,
+        43378885
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43370105,
+            43370107
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43505605,
+        43505609
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43514335,
+            43514339
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43506043,
+        43506047
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43514335,
+            43514339
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43874285,
+        43874287
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43865899,
+            43865903
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43874465,
+        43874467
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43865899,
+            43865903
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        43874701,
+        43874705
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            43865899,
+            43865903
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        44032465,
+        44032469
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            44041063,
+            44041067
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 3,
+      "negative": [
+        44256905,
+        44256907
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            44248433,
+            44248435
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        45897445,
+        45897449
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            45906133,
+            45906137
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        45989513,
+        45989515
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            45981091,
+            45981095
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        45989669,
+        45989671
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            45981091,
+            45981095
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        46048765,
+        46048769
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            46057345,
+            46057349
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        46048835,
+        46048837
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            46057345,
+            46057349
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        46433849,
+        46433851
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            46442363,
+            46442365
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        46874555,
+        46874557
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            46866361,
+            46866365
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        46874905,
+        46874909
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            46866361,
+            46866365
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        46874945,
+        46874947
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            46866361,
+            46866365
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47025889,
+        47025893
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47017529,
+            47017531
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47026105,
+        47026111
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47017529,
+            47017531
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47087365,
+        47087369
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47095865,
+            47095867
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47087495,
+        47087497
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47095865,
+            47095867
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47087603,
+        47087605
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47095865,
+            47095867
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47844809,
+        47844811
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47836283,
+            47836285
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47845105,
+        47845109
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47836283,
+            47836285
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        47895205,
+        47895209
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            47903845,
+            47903849
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": 4,
+      "negative": [
+        48773855,
+        48773857
+      ],
+      "rank": 8,
+      "selected_sources": [
+        {
+          "kind": 1,
+          "rank": 8,
+          "pair": [
+            48765563,
+            48765565
+          ]
+        }
+      ]
+    }
+  ],
+  "radius_1151_slot_census": [
+    {
+      "x": 3000,
+      "common_spares": 10,
+      "positive_defect": 4,
+      "absolute_unpaid": 28,
+      "unit_weight_budget": 54
+    },
+    {
+      "x": 50000,
+      "common_spares": 36,
+      "positive_defect": 34,
+      "absolute_unpaid": 141,
+      "unit_weight_budget": 223
+    },
+    {
+      "x": 1000000,
+      "common_spares": 144,
+      "positive_defect": 144,
+      "absolute_unpaid": 494,
+      "unit_weight_budget": 1000
+    },
+    {
+      "x": 2000000,
+      "common_spares": 323,
+      "positive_defect": 257,
+      "absolute_unpaid": 1160,
+      "unit_weight_budget": 1414
+    },
+    {
+      "x": 3000000,
+      "common_spares": 360,
+      "positive_defect": 360,
+      "absolute_unpaid": 1247,
+      "unit_weight_budget": 1732
+    },
+    {
+      "x": 4000000,
+      "common_spares": 484,
+      "positive_defect": 484,
+      "absolute_unpaid": 1854,
+      "unit_weight_budget": 2000
+    },
+    {
+      "x": 4500000,
+      "common_spares": 562,
+      "positive_defect": 511,
+      "absolute_unpaid": 2147,
+      "unit_weight_budget": 2121
+    },
+    {
+      "x": 4750000,
+      "common_spares": 546,
+      "positive_defect": 442,
+      "absolute_unpaid": 1978,
+      "unit_weight_budget": 2179
+    },
+    {
+      "x": 4900000,
+      "common_spares": 615,
+      "positive_defect": 433,
+      "absolute_unpaid": 2096,
+      "unit_weight_budget": 2213
+    },
+    {
+      "x": 4950000,
+      "common_spares": 631,
+      "positive_defect": 428,
+      "absolute_unpaid": 2119,
+      "unit_weight_budget": 2224
+    },
+    {
+      "x": 4990000,
+      "common_spares": 686,
+      "positive_defect": 427,
+      "absolute_unpaid": 2228,
+      "unit_weight_budget": 2233
+    },
+    {
+      "x": 5000000,
+      "common_spares": 686,
+      "positive_defect": 427,
+      "absolute_unpaid": 2227,
+      "unit_weight_budget": 2236
+    },
+    {
+      "x": 5001000,
+      "common_spares": 702,
+      "positive_defect": 427,
+      "absolute_unpaid": 2259,
+      "unit_weight_budget": 2236
+    },
+    {
+      "x": 5010000,
+      "common_spares": 685,
+      "positive_defect": 427,
+      "absolute_unpaid": 2225,
+      "unit_weight_budget": 2238
+    },
+    {
+      "x": 5050000,
+      "common_spares": 608,
+      "positive_defect": 440,
+      "absolute_unpaid": 2097,
+      "unit_weight_budget": 2247
+    },
+    {
+      "x": 5100000,
+      "common_spares": 631,
+      "positive_defect": 420,
+      "absolute_unpaid": 2103,
+      "unit_weight_budget": 2258
+    },
+    {
+      "x": 5250000,
+      "common_spares": 635,
+      "positive_defect": 410,
+      "absolute_unpaid": 2092,
+      "unit_weight_budget": 2291
+    },
+    {
+      "x": 5500000,
+      "common_spares": 594,
+      "positive_defect": 391,
+      "absolute_unpaid": 1971,
+      "unit_weight_budget": 2345
+    },
+    {
+      "x": 6000000,
+      "common_spares": 573,
+      "positive_defect": 573,
+      "absolute_unpaid": 2169,
+      "unit_weight_budget": 2449
+    },
+    {
+      "x": 6494029,
+      "common_spares": 727,
+      "positive_defect": 727,
+      "absolute_unpaid": 2225,
+      "unit_weight_budget": 2548
+    },
+    {
+      "x": 7500000,
+      "common_spares": 539,
+      "positive_defect": 526,
+      "absolute_unpaid": 2131,
+      "unit_weight_budget": 2738
+    },
+    {
+      "x": 10000000,
+      "common_spares": 800,
+      "positive_defect": 800,
+      "absolute_unpaid": 2492,
+      "unit_weight_budget": 3162
+    },
+    {
+      "x": 12500000,
+      "common_spares": 782,
+      "positive_defect": 412,
+      "absolute_unpaid": 2389,
+      "unit_weight_budget": 3535
+    },
+    {
+      "x": 15000000,
+      "common_spares": 649,
+      "positive_defect": 649,
+      "absolute_unpaid": 2454,
+      "unit_weight_budget": 3872
+    },
+    {
+      "x": 20000000,
+      "common_spares": 918,
+      "positive_defect": 649,
+      "absolute_unpaid": 3134,
+      "unit_weight_budget": 4472
+    },
+    {
+      "x": 25000000,
+      "common_spares": 1043,
+      "positive_defect": 1043,
+      "absolute_unpaid": 3614,
+      "unit_weight_budget": 5000
+    },
+    {
+      "x": 30000000,
+      "common_spares": 911,
+      "positive_defect": 687,
+      "absolute_unpaid": 3197,
+      "unit_weight_budget": 5477
+    },
+    {
+      "x": 40000000,
+      "common_spares": 1568,
+      "positive_defect": 1343,
+      "absolute_unpaid": 5823,
+      "unit_weight_budget": 6324
+    },
+    {
+      "x": 50000000,
+      "common_spares": 2122,
+      "positive_defect": 1817,
+      "absolute_unpaid": 7879,
+      "unit_weight_budget": 7071
+    },
+    {
+      "x": 65000000,
+      "common_spares": 2258,
+      "positive_defect": 2258,
+      "absolute_unpaid": 7509,
+      "unit_weight_budget": 8062
+    },
+    {
+      "x": 80000000,
+      "common_spares": 1504,
+      "positive_defect": 1504,
+      "absolute_unpaid": 4992,
+      "unit_weight_budget": 8944
+    },
+    {
+      "x": 100000000,
+      "common_spares": 1231,
+      "positive_defect": 1231,
+      "absolute_unpaid": 4202,
+      "unit_weight_budget": 10000
+    },
+    {
+      "x": 125000000,
+      "common_spares": 1791,
+      "positive_defect": 1628,
+      "absolute_unpaid": 6838,
+      "unit_weight_budget": 11180
+    },
+    {
+      "x": 150000000,
+      "common_spares": 2138,
+      "positive_defect": 2138,
+      "absolute_unpaid": 8074,
+      "unit_weight_budget": 12247
+    },
+    {
+      "x": 170000000,
+      "common_spares": 2187,
+      "positive_defect": 1979,
+      "absolute_unpaid": 8333,
+      "unit_weight_budget": 13038
+    },
+    {
+      "x": 185000000,
+      "common_spares": 3281,
+      "positive_defect": 1905,
+      "absolute_unpaid": 10374,
+      "unit_weight_budget": 13601
+    },
+    {
+      "x": 200000000,
+      "common_spares": 3146,
+      "positive_defect": 3146,
+      "absolute_unpaid": 11873,
+      "unit_weight_budget": 14142
+    },
+    {
+      "x": 225000000,
+      "common_spares": 3001,
+      "positive_defect": 3001,
+      "absolute_unpaid": 10127,
+      "unit_weight_budget": 15000
+    },
+    {
+      "x": 240000000,
+      "common_spares": 2726,
+      "positive_defect": 2513,
+      "absolute_unpaid": 10479,
+      "unit_weight_budget": 15491
+    },
+    {
+      "x": 259573633,
+      "common_spares": 3233,
+      "positive_defect": 3031,
+      "absolute_unpaid": 12530,
+      "unit_weight_budget": 16111
+    }
+  ]
+}

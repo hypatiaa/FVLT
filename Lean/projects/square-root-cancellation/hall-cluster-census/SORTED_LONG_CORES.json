@@ -1,0 +1,1439 @@
+{
+  "server": {
+    "name": "fvlt-fourier",
+    "title": "FVLT Fourier",
+    "version": "0.22.1"
+  },
+  "sorted_replay": true,
+  "checks": [
+    {
+      "args": {
+        "mode": "check",
+        "cutoff": 3000,
+        "cores": [
+          {
+            "startProduct": "3017165",
+            "endProduct": "4915085"
+          },
+          {
+            "startProduct": "5377757",
+            "endProduct": "6594623"
+          }
+        ],
+        "includeCertificate": true
+      },
+      "result": {
+        "mode": "check",
+        "cutoff": 3000,
+        "policy": 3,
+        "radiusSquared": {
+          "numerator": 3974403000,
+          "denominator": 1000000
+        },
+        "units": "Hall shells",
+        "unresolvedTerms": [
+          "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+          "Total positive charge across arbitrary core families, including gaps at most four radii.",
+          "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+        ],
+        "source": "fresh finite M\u00f6bius-band computation",
+        "boundaryPayment": 0,
+        "cores": [
+          {
+            "startProduct": "3017165",
+            "endProduct": "4915085",
+            "signedCore": 3,
+            "lowRankHalo": 4,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 0,
+            "rightCollar": 0,
+            "collarTotal": 0,
+            "fixedCoreCharge": -1,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 22,
+            "neighborUnionSize": 23,
+            "sharedNeighborCount": 1
+          },
+          {
+            "startProduct": "5377757",
+            "endProduct": "6594623",
+            "signedCore": 1,
+            "lowRankHalo": 2,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 0,
+            "rightCollar": 0,
+            "collarTotal": 0,
+            "fixedCoreCharge": -1,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 10,
+            "neighborUnionSize": 11,
+            "sharedNeighborCount": 1
+          }
+        ],
+        "totals": {
+          "signedCore": 4,
+          "lowRankHalo": 6,
+          "highNegativesInside": 0,
+          "highMatched": 0,
+          "highCorrection": 0,
+          "leftCollar": 0,
+          "rightCollar": 0,
+          "collarTotal": 0,
+          "fixedCoreCharge": -2
+        },
+        "neighborIdentityCheck": "passed",
+        "neighborOverlapCheck": "shared_counted_once",
+        "sharedNeighborCount": 1,
+        "sharedNeighborExamples": [
+          [
+            2267,
+            2269,
+            2
+          ]
+        ],
+        "joint": {
+          "positiveWitnessSize": 32,
+          "neighborUnionSize": 33,
+          "fixedCoreCharge": -1,
+          "sumIndividualCharge": -2,
+          "sharedNeighborCount": 1,
+          "neighborOverlapExcess": 1,
+          "selectedOverlapExcess": 0,
+          "bound": -1,
+          "boundSlack": 0,
+          "boundCheck": "passed"
+        },
+        "certificate": {
+          "version": 1,
+          "cutoff": 3000,
+          "cores": [
+            {
+              "startProduct": "3017165",
+              "endProduct": "4915085",
+              "selected": [
+                [
+                  1735,
+                  1739,
+                  4
+                ],
+                [
+                  1765,
+                  1769,
+                  4
+                ],
+                [
+                  1793,
+                  1795,
+                  4
+                ],
+                [
+                  1817,
+                  1819,
+                  4
+                ],
+                [
+                  1837,
+                  1841,
+                  4
+                ],
+                [
+                  1891,
+                  1895,
+                  4
+                ],
+                [
+                  1915,
+                  1919,
+                  4
+                ],
+                [
+                  1921,
+                  1927,
+                  4
+                ],
+                [
+                  1937,
+                  1939,
+                  4
+                ],
+                [
+                  1943,
+                  1945,
+                  4
+                ],
+                [
+                  1961,
+                  1963,
+                  4
+                ],
+                [
+                  1967,
+                  1969,
+                  4
+                ],
+                [
+                  1981,
+                  1985,
+                  4
+                ],
+                [
+                  2041,
+                  2045,
+                  4
+                ],
+                [
+                  2047,
+                  2051,
+                  4
+                ],
+                [
+                  2101,
+                  2105,
+                  4
+                ],
+                [
+                  2117,
+                  2119,
+                  4
+                ],
+                [
+                  2155,
+                  2159,
+                  4
+                ],
+                [
+                  2167,
+                  2171,
+                  4
+                ],
+                [
+                  2173,
+                  2177,
+                  4
+                ],
+                [
+                  2191,
+                  2195,
+                  4
+                ],
+                [
+                  2215,
+                  2219,
+                  4
+                ]
+              ],
+              "neighbors": [
+                [
+                  1697,
+                  1699,
+                  2
+                ],
+                [
+                  1729,
+                  1733,
+                  4
+                ],
+                [
+                  1771,
+                  1777,
+                  4
+                ],
+                [
+                  1787,
+                  1789,
+                  2
+                ],
+                [
+                  1867,
+                  1871,
+                  2
+                ],
+                [
+                  1873,
+                  1877,
+                  2
+                ],
+                [
+                  1885,
+                  1889,
+                  4
+                ],
+                [
+                  1931,
+                  1933,
+                  2
+                ],
+                [
+                  1949,
+                  1951,
+                  2
+                ],
+                [
+                  1973,
+                  1979,
+                  2
+                ],
+                [
+                  1993,
+                  1997,
+                  2
+                ],
+                [
+                  1999,
+                  2003,
+                  2
+                ],
+                [
+                  2015,
+                  2017,
+                  4
+                ],
+                [
+                  2035,
+                  2039,
+                  4
+                ],
+                [
+                  2063,
+                  2065,
+                  4
+                ],
+                [
+                  2083,
+                  2087,
+                  2
+                ],
+                [
+                  2089,
+                  2093,
+                  4
+                ],
+                [
+                  2111,
+                  2113,
+                  2
+                ],
+                [
+                  2131,
+                  2135,
+                  4
+                ],
+                [
+                  2137,
+                  2141,
+                  2
+                ],
+                [
+                  2207,
+                  2213,
+                  2
+                ],
+                [
+                  2237,
+                  2239,
+                  2
+                ],
+                [
+                  2267,
+                  2269,
+                  2
+                ]
+              ],
+              "highGroups": [
+                {
+                  "ranks": [
+                    8,
+                    10
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    12
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    14
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                }
+              ]
+            },
+            {
+              "startProduct": "5377757",
+              "endProduct": "6594623",
+              "selected": [
+                [
+                  2317,
+                  2321,
+                  4
+                ],
+                [
+                  2323,
+                  2327,
+                  4
+                ],
+                [
+                  2359,
+                  2363,
+                  4
+                ],
+                [
+                  2453,
+                  2455,
+                  4
+                ],
+                [
+                  2489,
+                  2491,
+                  4
+                ],
+                [
+                  2495,
+                  2497,
+                  4
+                ],
+                [
+                  2507,
+                  2509,
+                  4
+                ],
+                [
+                  2513,
+                  2515,
+                  4
+                ],
+                [
+                  2561,
+                  2563,
+                  4
+                ],
+                [
+                  2567,
+                  2569,
+                  4
+                ]
+              ],
+              "neighbors": [
+                [
+                  2267,
+                  2269,
+                  2
+                ],
+                [
+                  2293,
+                  2297,
+                  2
+                ],
+                [
+                  2341,
+                  2345,
+                  4
+                ],
+                [
+                  2347,
+                  2351,
+                  2
+                ],
+                [
+                  2371,
+                  2377,
+                  2
+                ],
+                [
+                  2381,
+                  2383,
+                  2
+                ],
+                [
+                  2387,
+                  2389,
+                  4
+                ],
+                [
+                  2399,
+                  2405,
+                  4
+                ],
+                [
+                  2465,
+                  2467,
+                  4
+                ],
+                [
+                  2549,
+                  2551,
+                  2
+                ],
+                [
+                  2555,
+                  2557,
+                  4
+                ]
+              ],
+              "highGroups": [
+                {
+                  "ranks": [
+                    8,
+                    10
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    12
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    14
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "mode": "check",
+        "cutoff": 50000,
+        "cores": [
+          {
+            "startProduct": "625250021",
+            "endProduct": "629608463"
+          },
+          {
+            "startProduct": "627352205",
+            "endProduct": "632924963"
+          }
+        ],
+        "includeCertificate": true
+      },
+      "result": {
+        "mode": "check",
+        "cutoff": 50000,
+        "policy": 3,
+        "radiusSquared": {
+          "numerator": 66240050000,
+          "denominator": 1000000
+        },
+        "units": "Hall shells",
+        "unresolvedTerms": [
+          "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+          "Total positive charge across arbitrary core families, including gaps at most four radii.",
+          "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+        ],
+        "source": "fresh finite M\u00f6bius-band computation",
+        "boundaryPayment": 1,
+        "cores": [
+          {
+            "startProduct": "625250021",
+            "endProduct": "629608463",
+            "signedCore": 4,
+            "lowRankHalo": 10,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 0,
+            "rightCollar": 0,
+            "collarTotal": 0,
+            "fixedCoreCharge": -6,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 7,
+            "neighborUnionSize": 13,
+            "sharedNeighborCount": 13
+          },
+          {
+            "startProduct": "627352205",
+            "endProduct": "632924963",
+            "signedCore": 2,
+            "lowRankHalo": 9,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 0,
+            "rightCollar": 0,
+            "collarTotal": 0,
+            "fixedCoreCharge": -7,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 7,
+            "neighborUnionSize": 14,
+            "sharedNeighborCount": 13
+          }
+        ],
+        "totals": {
+          "signedCore": 6,
+          "lowRankHalo": 19,
+          "highNegativesInside": 0,
+          "highMatched": 0,
+          "highCorrection": 0,
+          "leftCollar": 0,
+          "rightCollar": 0,
+          "collarTotal": 0,
+          "fixedCoreCharge": -13
+        },
+        "neighborIdentityCheck": "passed",
+        "neighborOverlapCheck": "shared_counted_once",
+        "sharedNeighborCount": 13,
+        "sharedNeighborExamples": [
+          [
+            25031,
+            25033,
+            2
+          ],
+          [
+            25069,
+            25073,
+            4
+          ],
+          [
+            25085,
+            25087,
+            4
+          ],
+          [
+            25109,
+            25111,
+            4
+          ],
+          [
+            25121,
+            25123,
+            4
+          ],
+          [
+            25145,
+            25147,
+            4
+          ],
+          [
+            25163,
+            25165,
+            4
+          ],
+          [
+            25169,
+            25171,
+            2
+          ],
+          [
+            25243,
+            25247,
+            2
+          ],
+          [
+            25261,
+            25265,
+            4
+          ],
+          [
+            25301,
+            25303,
+            2
+          ],
+          [
+            25307,
+            25309,
+            2
+          ],
+          [
+            25343,
+            25345,
+            4
+          ]
+        ],
+        "joint": {
+          "positiveWitnessSize": 10,
+          "neighborUnionSize": 14,
+          "fixedCoreCharge": -4,
+          "sumIndividualCharge": -13,
+          "sharedNeighborCount": 13,
+          "neighborOverlapExcess": 13,
+          "selectedOverlapExcess": 4,
+          "bound": 0,
+          "boundSlack": 4,
+          "boundCheck": "passed"
+        },
+        "certificate": {
+          "version": 1,
+          "cutoff": 50000,
+          "cores": [
+            {
+              "startProduct": "625250021",
+              "endProduct": "629608463",
+              "selected": [
+                [
+                  25003,
+                  25007,
+                  4
+                ],
+                [
+                  25015,
+                  25019,
+                  4
+                ],
+                [
+                  25021,
+                  25027,
+                  4
+                ],
+                [
+                  25045,
+                  25049,
+                  4
+                ],
+                [
+                  25063,
+                  25067,
+                  4
+                ],
+                [
+                  25079,
+                  25081,
+                  4
+                ],
+                [
+                  25091,
+                  25093,
+                  4
+                ]
+              ],
+              "neighbors": [
+                [
+                  25031,
+                  25033,
+                  2
+                ],
+                [
+                  25069,
+                  25073,
+                  4
+                ],
+                [
+                  25085,
+                  25087,
+                  4
+                ],
+                [
+                  25109,
+                  25111,
+                  4
+                ],
+                [
+                  25121,
+                  25123,
+                  4
+                ],
+                [
+                  25145,
+                  25147,
+                  4
+                ],
+                [
+                  25163,
+                  25165,
+                  4
+                ],
+                [
+                  25169,
+                  25171,
+                  2
+                ],
+                [
+                  25243,
+                  25247,
+                  2
+                ],
+                [
+                  25261,
+                  25265,
+                  4
+                ],
+                [
+                  25301,
+                  25303,
+                  2
+                ],
+                [
+                  25307,
+                  25309,
+                  2
+                ],
+                [
+                  25343,
+                  25345,
+                  4
+                ]
+              ],
+              "highGroups": [
+                {
+                  "ranks": [
+                    8,
+                    10
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    12
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    14
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                }
+              ]
+            },
+            {
+              "startProduct": "627352205",
+              "endProduct": "632924963",
+              "selected": [
+                [
+                  25045,
+                  25049,
+                  4
+                ],
+                [
+                  25063,
+                  25067,
+                  4
+                ],
+                [
+                  25079,
+                  25081,
+                  4
+                ],
+                [
+                  25091,
+                  25093,
+                  4
+                ],
+                [
+                  25103,
+                  25105,
+                  4
+                ],
+                [
+                  25139,
+                  25141,
+                  4
+                ],
+                [
+                  25157,
+                  25159,
+                  4
+                ]
+              ],
+              "neighbors": [
+                [
+                  25031,
+                  25033,
+                  2
+                ],
+                [
+                  25069,
+                  25073,
+                  4
+                ],
+                [
+                  25085,
+                  25087,
+                  4
+                ],
+                [
+                  25109,
+                  25111,
+                  4
+                ],
+                [
+                  25121,
+                  25123,
+                  4
+                ],
+                [
+                  25145,
+                  25147,
+                  4
+                ],
+                [
+                  25163,
+                  25165,
+                  4
+                ],
+                [
+                  25169,
+                  25171,
+                  2
+                ],
+                [
+                  25243,
+                  25247,
+                  2
+                ],
+                [
+                  25261,
+                  25265,
+                  4
+                ],
+                [
+                  25301,
+                  25303,
+                  2
+                ],
+                [
+                  25307,
+                  25309,
+                  2
+                ],
+                [
+                  25343,
+                  25345,
+                  4
+                ],
+                [
+                  25355,
+                  25357,
+                  4
+                ]
+              ],
+              "highGroups": [
+                {
+                  "ranks": [
+                    8,
+                    10
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    12
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                },
+                {
+                  "ranks": [
+                    14
+                  ],
+                  "matching": [],
+                  "hallPositives": [],
+                  "hallNeighbors": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "args": {
+        "mode": "check",
+        "cutoff": 50000,
+        "cores": [
+          {
+            "startProduct": "625250021",
+            "endProduct": "1005714365"
+          },
+          {
+            "startProduct": "1419104237",
+            "endProduct": "1654130237"
+          },
+          {
+            "startProduct": "1851064567",
+            "endProduct": "2373053795"
+          }
+        ],
+        "includeCertificate": false
+      },
+      "result": {
+        "mode": "check",
+        "cutoff": 50000,
+        "policy": 3,
+        "radiusSquared": {
+          "numerator": 66240050000,
+          "denominator": 1000000
+        },
+        "units": "Hall shells",
+        "unresolvedTerms": [
+          "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+          "Total positive charge across arbitrary core families, including gaps at most four radii.",
+          "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+        ],
+        "source": "fresh finite M\u00f6bius-band computation",
+        "boundaryPayment": 1,
+        "cores": [
+          {
+            "startProduct": "625250021",
+            "endProduct": "1005714365",
+            "signedCore": 12,
+            "lowRankHalo": 5,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 0,
+            "rightCollar": 0,
+            "collarTotal": 0,
+            "fixedCoreCharge": 7,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 250,
+            "neighborUnionSize": 243,
+            "sharedNeighborCount": 0
+          },
+          {
+            "startProduct": "1419104237",
+            "endProduct": "1654130237",
+            "signedCore": 22,
+            "lowRankHalo": 20,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 0,
+            "rightCollar": 1,
+            "collarTotal": 1,
+            "fixedCoreCharge": 3,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 123,
+            "neighborUnionSize": 120,
+            "sharedNeighborCount": 0
+          },
+          {
+            "startProduct": "1851064567",
+            "endProduct": "2373053795",
+            "signedCore": 35,
+            "lowRankHalo": 18,
+            "highNegativesInside": 0,
+            "highMatched": 0,
+            "highCorrection": 0,
+            "leftCollar": 1,
+            "rightCollar": 1,
+            "collarTotal": 2,
+            "fixedCoreCharge": 19,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 240,
+            "neighborUnionSize": 221,
+            "sharedNeighborCount": 0
+          }
+        ],
+        "totals": {
+          "signedCore": 69,
+          "lowRankHalo": 43,
+          "highNegativesInside": 0,
+          "highMatched": 0,
+          "highCorrection": 0,
+          "leftCollar": 1,
+          "rightCollar": 2,
+          "collarTotal": 3,
+          "fixedCoreCharge": 29
+        },
+        "neighborIdentityCheck": "passed",
+        "neighborOverlapCheck": "disjoint",
+        "sharedNeighborCount": 0,
+        "sharedNeighborExamples": [],
+        "joint": {
+          "positiveWitnessSize": 613,
+          "neighborUnionSize": 584,
+          "fixedCoreCharge": 29,
+          "sumIndividualCharge": 29,
+          "sharedNeighborCount": 0,
+          "neighborOverlapExcess": 0,
+          "selectedOverlapExcess": 0,
+          "bound": 29,
+          "boundSlack": 0,
+          "boundCheck": "passed"
+        }
+      }
+    },
+    {
+      "args": {
+        "mode": "check",
+        "cutoff": 1000000,
+        "cores": [
+          {
+            "startProduct": "382698127867",
+            "endProduct": "561942138383"
+          },
+          {
+            "startProduct": "715863211565",
+            "endProduct": "999888003127"
+          }
+        ],
+        "includeCertificate": false
+      },
+      "result": {
+        "mode": "check",
+        "cutoff": 1000000,
+        "policy": 3,
+        "radiusSquared": {
+          "numerator": 1324801000000,
+          "denominator": 1000000
+        },
+        "units": "Hall shells",
+        "unresolvedTerms": [
+          "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+          "Total positive charge across arbitrary core families, including gaps at most four radii.",
+          "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+        ],
+        "source": "fresh finite M\u00f6bius-band computation",
+        "boundaryPayment": 2,
+        "cores": [
+          {
+            "startProduct": "382698127867",
+            "endProduct": "561942138383",
+            "signedCore": 107,
+            "lowRankHalo": 78,
+            "highNegativesInside": 5,
+            "highMatched": 1,
+            "highCorrection": 4,
+            "leftCollar": 2,
+            "rightCollar": 2,
+            "collarTotal": 4,
+            "fixedCoreCharge": 37,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 22,
+                "candidateNegatives": 5,
+                "matched": 1,
+                "deficit": 21
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 5025,
+            "neighborUnionSize": 4988,
+            "sharedNeighborCount": 0
+          },
+          {
+            "startProduct": "715863211565",
+            "endProduct": "999888003127",
+            "signedCore": 122,
+            "lowRankHalo": 36,
+            "highNegativesInside": 17,
+            "highMatched": 7,
+            "highCorrection": 10,
+            "leftCollar": 1,
+            "rightCollar": 0,
+            "collarTotal": 1,
+            "fixedCoreCharge": 97,
+            "highGroups": [
+              {
+                "ranks": [
+                  8,
+                  10
+                ],
+                "positives": 28,
+                "candidateNegatives": 17,
+                "matched": 7,
+                "deficit": 21
+              },
+              {
+                "ranks": [
+                  12
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              },
+              {
+                "ranks": [
+                  14
+                ],
+                "positives": 0,
+                "candidateNegatives": 0,
+                "matched": 0,
+                "deficit": 0
+              }
+            ],
+            "positiveWitnessSize": 5892,
+            "neighborUnionSize": 5795,
+            "sharedNeighborCount": 0
+          }
+        ],
+        "totals": {
+          "signedCore": 229,
+          "lowRankHalo": 114,
+          "highNegativesInside": 22,
+          "highMatched": 8,
+          "highCorrection": 14,
+          "leftCollar": 3,
+          "rightCollar": 2,
+          "collarTotal": 5,
+          "fixedCoreCharge": 134
+        },
+        "neighborIdentityCheck": "passed",
+        "neighborOverlapCheck": "disjoint",
+        "sharedNeighborCount": 0,
+        "sharedNeighborExamples": [],
+        "joint": {
+          "positiveWitnessSize": 10917,
+          "neighborUnionSize": 10783,
+          "fixedCoreCharge": 134,
+          "sumIndividualCharge": 134,
+          "sharedNeighborCount": 0,
+          "neighborOverlapExcess": 0,
+          "selectedOverlapExcess": 0,
+          "bound": 134,
+          "boundSlack": 0,
+          "boundCheck": "passed"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2585 @@
+[
+  {
+    "cutoff": 250000001,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 250000001,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 331200251324801,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "16840383189332003",
+          "endProduct": "19944945486230621",
+          "signedCore": 1428,
+          "lowRankHalo": 1308,
+          "highNegativesInside": 14695,
+          "highMatched": 14739,
+          "highCorrection": -44,
+          "leftCollar": 6,
+          "rightCollar": 6,
+          "collarTotal": 12,
+          "fixedCoreCharge": 88,
+          "lowPositivesInside": 419277,
+          "lowNeighbors": 421149,
+          "savedInteriorCharge": 75,
+          "savedCoreCollarCharge": 87,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 16687,
+              "candidateNegatives": 14742,
+              "matched": 14739,
+              "deficit": 1948
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22158927153844997",
+          "endProduct": "23543114892524963",
+          "signedCore": 1813,
+          "lowRankHalo": 1367,
+          "highNegativesInside": 5958,
+          "highMatched": 6002,
+          "highCorrection": -44,
+          "leftCollar": 13,
+          "rightCollar": 3,
+          "collarTotal": 16,
+          "fixedCoreCharge": 418,
+          "lowPositivesInside": 167854,
+          "lowNeighbors": 168400,
+          "savedInteriorCharge": 402,
+          "savedCoreCollarCharge": 418,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6011,
+              "matched": 6002,
+              "deficit": 948
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364585682559999",
+          "endProduct": "54798751717534223",
+          "signedCore": 3189,
+          "lowRankHalo": 1254,
+          "highNegativesInside": 78324,
+          "highMatched": 78345,
+          "highCorrection": -21,
+          "leftCollar": 9,
+          "rightCollar": 0,
+          "collarTotal": 9,
+          "fixedCoreCharge": 1923,
+          "lowPositivesInside": 1972278,
+          "lowNeighbors": 1980058,
+          "savedInteriorCharge": 1914,
+          "savedCoreCollarCharge": 1923,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88039,
+              "candidateNegatives": 78378,
+              "matched": 78345,
+              "deficit": 9694
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 6430,
+        "lowRankHalo": 3929,
+        "highNegativesInside": 98977,
+        "highMatched": 99086,
+        "highCorrection": -109,
+        "leftCollar": 28,
+        "rightCollar": 9,
+        "collarTotal": 37,
+        "fixedCoreCharge": 2429
+      },
+      "savedFullGraphCharge": 2433,
+      "savedFullGraphExteriorCharge": 42,
+      "savedFullGraphAllowance": 3601,
+      "savedCoreCollarCharge": 2428,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 250000001,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": -1,
+      "signed_remainder": -1405,
+      "sqrt_budget_floor": 15811,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -518232,
+          "4": 729971,
+          "6": -234351,
+          "8": 22305,
+          "10": -395
+        },
+        "absolute_unmatched": 1405
+      },
+      "optimum": {
+        "matched_pairs": 4745693,
+        "min_vertex_cover": 4745693,
+        "unmatched_positive": 2433,
+        "unmatched_negative": 3135,
+        "absolute_unmatched": 11137,
+        "hall_deficiency": 2433,
+        "hall_allowance": 3601,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 101,
+            "negative_neighbors": 290497
+          },
+          "4": {
+            "positive_reachable": 1594721,
+            "negative_neighbors": 1183722
+          },
+          "6": {
+            "positive_reachable": 964730,
+            "negative_neighbors": 1095494
+          },
+          "8": {
+            "positive_reachable": 110171,
+            "negative_neighbors": 97398
+          },
+          "10": {
+            "positive_reachable": 890,
+            "negative_neighbors": 1069
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 169,
+            "negative": 518401
+          },
+          "4": {
+            "positive": 2838458,
+            "negative": 2108487
+          },
+          "6": {
+            "positive": 1712504,
+            "negative": 1946855
+          },
+          "8": {
+            "positive": 195515,
+            "negative": 173210
+          },
+          "10": {
+            "positive": 1480,
+            "negative": 1875
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 169,
+          "4->2": 518177,
+          "4->4": 2108487,
+          "4->6": 209964,
+          "6->6": 1712504,
+          "8->6": 21386,
+          "8->8": 172260,
+          "8->10": 1289,
+          "10->8": 938,
+          "10->10": 519
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "checkpoints.tsv",
+        "sha256": "4d856dbf75ef44e8b743b553db36bfe76e4566fc0bbb0bf8903b4a1e8e75dd58",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 258284003,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 258284003,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 342174905458403,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "16677689224368383",
+          "endProduct": "19944911591867021",
+          "signedCore": 1121,
+          "lowRankHalo": 674,
+          "highNegativesInside": 15513,
+          "highMatched": 15531,
+          "highCorrection": -18,
+          "leftCollar": 0,
+          "rightCollar": 5,
+          "collarTotal": 5,
+          "fixedCoreCharge": 434,
+          "lowPositivesInside": 441995,
+          "lowNeighbors": 443627,
+          "savedInteriorCharge": 428,
+          "savedCoreCollarCharge": 433,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 17592,
+              "candidateNegatives": 15532,
+              "matched": 15531,
+              "deficit": 2061
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22159053981680621",
+          "endProduct": "23543122257533123",
+          "signedCore": 1813,
+          "lowRankHalo": 1384,
+          "highNegativesInside": 5957,
+          "highMatched": 6003,
+          "highCorrection": -46,
+          "leftCollar": 12,
+          "rightCollar": 1,
+          "collarTotal": 13,
+          "fixedCoreCharge": 396,
+          "lowPositivesInside": 167840,
+          "lowNeighbors": 168404,
+          "savedInteriorCharge": 383,
+          "savedCoreCollarCharge": 396,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6011,
+              "matched": 6003,
+              "deficit": 947
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364702978509467",
+          "endProduct": "54797320492475621",
+          "signedCore": 3184,
+          "lowRankHalo": 1273,
+          "highNegativesInside": 78319,
+          "highMatched": 78347,
+          "highCorrection": -28,
+          "leftCollar": 7,
+          "rightCollar": 4,
+          "collarTotal": 11,
+          "fixedCoreCharge": 1894,
+          "lowPositivesInside": 1972158,
+          "lowNeighbors": 1979965,
+          "savedInteriorCharge": 1883,
+          "savedCoreCollarCharge": 1894,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88037,
+              "candidateNegatives": 78375,
+              "matched": 78347,
+              "deficit": 9690
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 6118,
+        "lowRankHalo": 3331,
+        "highNegativesInside": 99789,
+        "highMatched": 99881,
+        "highCorrection": -92,
+        "leftCollar": 19,
+        "rightCollar": 10,
+        "collarTotal": 29,
+        "fixedCoreCharge": 2724
+      },
+      "savedFullGraphCharge": 2729,
+      "savedFullGraphExteriorCharge": 35,
+      "savedFullGraphAllowance": 3741,
+      "savedCoreCollarCharge": 2723,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 258284003,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": -1,
+      "signed_remainder": -1107,
+      "sqrt_budget_floor": 16071,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -533531,
+          "4": 751986,
+          "6": -241806,
+          "8": 23206,
+          "10": -408
+        },
+        "absolute_unmatched": 1107
+      },
+      "optimum": {
+        "matched_pairs": 4902611,
+        "min_vertex_cover": 4902611,
+        "unmatched_positive": 2729,
+        "unmatched_negative": 3282,
+        "absolute_unmatched": 12023,
+        "hall_deficiency": 2729,
+        "hall_allowance": 3741,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 102,
+            "negative_neighbors": 293135
+          },
+          "4": {
+            "positive_reachable": 1609005,
+            "negative_neighbors": 1194155
+          },
+          "6": {
+            "positive_reachable": 973076,
+            "negative_neighbors": 1104864
+          },
+          "8": {
+            "positive_reachable": 111062,
+            "negative_neighbors": 98181
+          },
+          "10": {
+            "positive_reachable": 894,
+            "negative_neighbors": 1075
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 174,
+            "negative": 533705
+          },
+          "4": {
+            "positive": 2927542,
+            "negative": 2175556
+          },
+          "6": {
+            "positive": 1772299,
+            "negative": 2014105
+          },
+          "8": {
+            "positive": 203747,
+            "negative": 180541
+          },
+          "10": {
+            "positive": 1578,
+            "negative": 1986
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 174,
+          "4->2": 533531,
+          "4->4": 2175556,
+          "4->6": 216328,
+          "6->6": 1772299,
+          "8->6": 22274,
+          "8->8": 179549,
+          "8->10": 1348,
+          "10->8": 983,
+          "10->10": 569
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "tight-points.tsv",
+        "sha256": "49e445d6de3db9edcb53fecc00dbbfad2812d7973f5b232e20ed4b814bd098a2",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 259573633,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 259573633,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 343883408572033,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "16844637075445877",
+          "endProduct": "19944927691686143",
+          "signedCore": 1432,
+          "lowRankHalo": 675,
+          "highNegativesInside": 14676,
+          "highMatched": 14693,
+          "highCorrection": -17,
+          "leftCollar": 0,
+          "rightCollar": 5,
+          "collarTotal": 5,
+          "fixedCoreCharge": 745,
+          "lowPositivesInside": 418671,
+          "lowNeighbors": 419896,
+          "savedInteriorCharge": 739,
+          "savedCoreCollarCharge": 744,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 16658,
+              "candidateNegatives": 14694,
+              "matched": 14693,
+              "deficit": 1965
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22159070058474437",
+          "endProduct": "23543122257533123",
+          "signedCore": 1812,
+          "lowRankHalo": 1386,
+          "highNegativesInside": 5957,
+          "highMatched": 6003,
+          "highCorrection": -46,
+          "leftCollar": 13,
+          "rightCollar": 2,
+          "collarTotal": 15,
+          "fixedCoreCharge": 395,
+          "lowPositivesInside": 167838,
+          "lowNeighbors": 168405,
+          "savedInteriorCharge": 380,
+          "savedCoreCollarCharge": 395,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6011,
+              "matched": 6003,
+              "deficit": 947
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364796167774221",
+          "endProduct": "54797320492475621",
+          "signedCore": 3186,
+          "lowRankHalo": 1274,
+          "highNegativesInside": 78318,
+          "highMatched": 78348,
+          "highCorrection": -30,
+          "leftCollar": 4,
+          "rightCollar": 3,
+          "collarTotal": 7,
+          "fixedCoreCharge": 1889,
+          "lowPositivesInside": 1972150,
+          "lowNeighbors": 1979957,
+          "savedInteriorCharge": 1882,
+          "savedCoreCollarCharge": 1889,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88037,
+              "candidateNegatives": 78374,
+              "matched": 78348,
+              "deficit": 9689
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 6430,
+        "lowRankHalo": 3335,
+        "highNegativesInside": 98951,
+        "highMatched": 99044,
+        "highCorrection": -93,
+        "leftCollar": 17,
+        "rightCollar": 10,
+        "collarTotal": 27,
+        "fixedCoreCharge": 3029
+      },
+      "savedFullGraphCharge": 3031,
+      "savedFullGraphExteriorCharge": 30,
+      "savedFullGraphAllowance": 3926,
+      "savedCoreCollarCharge": 3028,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 259573633,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": -2,
+      "signed_remainder": -406,
+      "sqrt_budget_floor": 16111,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -535891,
+          "4": 755597,
+          "6": -242899,
+          "8": 23413,
+          "10": -422
+        },
+        "absolute_unmatched": 406
+      },
+      "optimum": {
+        "matched_pairs": 4927048,
+        "min_vertex_cover": 4927048,
+        "unmatched_positive": 3031,
+        "unmatched_negative": 3233,
+        "absolute_unmatched": 12530,
+        "hall_deficiency": 3031,
+        "hall_allowance": 3926,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 101,
+            "negative_neighbors": 290342
+          },
+          "4": {
+            "positive_reachable": 1594272,
+            "negative_neighbors": 1183104
+          },
+          "6": {
+            "positive_reachable": 964481,
+            "negative_neighbors": 1094980
+          },
+          "8": {
+            "positive_reachable": 110132,
+            "negative_neighbors": 97350
+          },
+          "10": {
+            "positive_reachable": 889,
+            "negative_neighbors": 1068
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 176,
+            "negative": 536067
+          },
+          "4": {
+            "positive": 2941546,
+            "negative": 2185949
+          },
+          "6": {
+            "positive": 1781725,
+            "negative": 2024624
+          },
+          "8": {
+            "positive": 205042,
+            "negative": 181629
+          },
+          "10": {
+            "positive": 1590,
+            "negative": 2012
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 176,
+          "4->2": 535891,
+          "4->4": 2185949,
+          "4->6": 217505,
+          "6->6": 1781495,
+          "8->6": 22467,
+          "8->8": 180633,
+          "8->10": 1368,
+          "10->8": 987,
+          "10->10": 577
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "tight-points.tsv",
+        "sha256": "49e445d6de3db9edcb53fecc00dbbfad2812d7973f5b232e20ed4b814bd098a2",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 260000000,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 260000000,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 344448260000000,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "16900004420000285",
+          "endProduct": "19944920912814143",
+          "signedCore": 1158,
+          "lowRankHalo": 676,
+          "highNegativesInside": 14407,
+          "highMatched": 14424,
+          "highCorrection": -17,
+          "leftCollar": 0,
+          "rightCollar": 5,
+          "collarTotal": 5,
+          "fixedCoreCharge": 470,
+          "lowPositivesInside": 410748,
+          "lowNeighbors": 412179,
+          "savedInteriorCharge": 464,
+          "savedCoreCollarCharge": 469,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 16320,
+              "candidateNegatives": 14425,
+              "matched": 14424,
+              "deficit": 1896
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22158883389394403",
+          "endProduct": "23543122257533123",
+          "signedCore": 1815,
+          "lowRankHalo": 1394,
+          "highNegativesInside": 5959,
+          "highMatched": 6003,
+          "highCorrection": -44,
+          "leftCollar": 16,
+          "rightCollar": 2,
+          "collarTotal": 18,
+          "fixedCoreCharge": 395,
+          "lowPositivesInside": 167861,
+          "lowNeighbors": 168431,
+          "savedInteriorCharge": 377,
+          "savedCoreCollarCharge": 395,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6950,
+              "candidateNegatives": 6012,
+              "matched": 6003,
+              "deficit": 947
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364796167774221",
+          "endProduct": "54797465159125055",
+          "signedCore": 3186,
+          "lowRankHalo": 1278,
+          "highNegativesInside": 78318,
+          "highMatched": 78348,
+          "highCorrection": -30,
+          "leftCollar": 3,
+          "rightCollar": 5,
+          "collarTotal": 8,
+          "fixedCoreCharge": 1886,
+          "lowPositivesInside": 1972158,
+          "lowNeighbors": 1979969,
+          "savedInteriorCharge": 1878,
+          "savedCoreCollarCharge": 1886,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88037,
+              "candidateNegatives": 78374,
+              "matched": 78348,
+              "deficit": 9689
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "66792572325908099",
+          "endProduct": "67599987520000567",
+          "signedCore": 752,
+          "lowRankHalo": 698,
+          "highNegativesInside": 2360,
+          "highMatched": 2364,
+          "highCorrection": -4,
+          "leftCollar": 3,
+          "rightCollar": 0,
+          "collarTotal": 3,
+          "fixedCoreCharge": 53,
+          "lowPositivesInside": 56840,
+          "lowNeighbors": 57150,
+          "savedInteriorCharge": 50,
+          "savedCoreCollarCharge": 53,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 2724,
+              "candidateNegatives": 2392,
+              "matched": 2364,
+              "deficit": 360
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 6911,
+        "lowRankHalo": 4046,
+        "highNegativesInside": 101044,
+        "highMatched": 101139,
+        "highCorrection": -95,
+        "leftCollar": 22,
+        "rightCollar": 12,
+        "collarTotal": 34,
+        "fixedCoreCharge": 2804
+      },
+      "savedFullGraphCharge": 2806,
+      "savedFullGraphExteriorCharge": 37,
+      "savedFullGraphAllowance": 4019,
+      "savedCoreCollarCharge": 2803,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 260000000,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": 1,
+      "signed_remainder": -45,
+      "sqrt_budget_floor": 16124,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -536634,
+          "4": 756769,
+          "6": -243181,
+          "8": 23446,
+          "10": -423
+        },
+        "absolute_unmatched": 47
+      },
+      "optimum": {
+        "matched_pairs": 4935522,
+        "min_vertex_cover": 4935522,
+        "unmatched_positive": 2806,
+        "unmatched_negative": 2829,
+        "absolute_unmatched": 11271,
+        "hall_deficiency": 2806,
+        "hall_allowance": 4019,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 104,
+            "negative_neighbors": 295692
+          },
+          "4": {
+            "positive_reachable": 1624023,
+            "negative_neighbors": 1205514
+          },
+          "6": {
+            "positive_reachable": 983664,
+            "negative_neighbors": 1116673
+          },
+          "8": {
+            "positive_reachable": 112370,
+            "negative_neighbors": 99278
+          },
+          "10": {
+            "positive_reachable": 909,
+            "negative_neighbors": 1107
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 176,
+            "negative": 536810
+          },
+          "4": {
+            "positive": 2946095,
+            "negative": 2189326
+          },
+          "6": {
+            "positive": 1785006,
+            "negative": 2028187
+          },
+          "8": {
+            "positive": 205454,
+            "negative": 182008
+          },
+          "10": {
+            "positive": 1597,
+            "negative": 2020
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 176,
+          "4->2": 536634,
+          "4->4": 2189326,
+          "4->6": 217963,
+          "6->6": 1784971,
+          "8->6": 22505,
+          "8->8": 180992,
+          "8->10": 1383,
+          "10->8": 992,
+          "10->10": 580
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "tight-points.tsv",
+        "sha256": "49e445d6de3db9edcb53fecc00dbbfad2812d7973f5b232e20ed4b814bd098a2",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 275000000,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 275000000,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 364320275000000,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "18906261275001677",
+          "endProduct": "19947810511411523",
+          "signedCore": 979,
+          "lowRankHalo": 699,
+          "highNegativesInside": 4869,
+          "highMatched": 4887,
+          "highCorrection": -18,
+          "leftCollar": 0,
+          "rightCollar": 21,
+          "collarTotal": 21,
+          "fixedCoreCharge": 283,
+          "lowPositivesInside": 136795,
+          "lowNeighbors": 137080,
+          "savedInteriorCharge": 262,
+          "savedCoreCollarCharge": 283,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 5434,
+              "candidateNegatives": 4888,
+              "matched": 4887,
+              "deficit": 547
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "22159096853143757",
+          "endProduct": "23543013623779583",
+          "signedCore": 1805,
+          "lowRankHalo": 1422,
+          "highNegativesInside": 5957,
+          "highMatched": 6004,
+          "highCorrection": -47,
+          "leftCollar": 14,
+          "rightCollar": 4,
+          "collarTotal": 18,
+          "fixedCoreCharge": 354,
+          "lowPositivesInside": 167820,
+          "lowNeighbors": 168429,
+          "savedInteriorCharge": 336,
+          "savedCoreCollarCharge": 354,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 6949,
+              "candidateNegatives": 6011,
+              "matched": 6004,
+              "deficit": 945
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "32364965635854335",
+          "endProduct": "54797317683416357",
+          "signedCore": 3177,
+          "lowRankHalo": 1313,
+          "highNegativesInside": 78317,
+          "highMatched": 78354,
+          "highCorrection": -37,
+          "leftCollar": 5,
+          "rightCollar": 4,
+          "collarTotal": 9,
+          "fixedCoreCharge": 1836,
+          "lowPositivesInside": 1972123,
+          "lowNeighbors": 1979978,
+          "savedInteriorCharge": 1827,
+          "savedCoreCollarCharge": 1836,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 88036,
+              "candidateNegatives": 78375,
+              "matched": 78354,
+              "deficit": 9682
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "69146705182827317",
+          "endProduct": "74692599755681957",
+          "signedCore": 1568,
+          "lowRankHalo": 1370,
+          "highNegativesInside": 15943,
+          "highMatched": 15991,
+          "highCorrection": -48,
+          "leftCollar": 14,
+          "rightCollar": 5,
+          "collarTotal": 19,
+          "fixedCoreCharge": 169,
+          "lowPositivesInside": 375984,
+          "lowNeighbors": 377468,
+          "savedInteriorCharge": 149,
+          "savedCoreCollarCharge": 168,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 17625,
+              "candidateNegatives": 16006,
+              "matched": 15991,
+              "deficit": 1634
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 7529,
+        "lowRankHalo": 4804,
+        "highNegativesInside": 105086,
+        "highMatched": 105236,
+        "highCorrection": -150,
+        "leftCollar": 33,
+        "rightCollar": 34,
+        "collarTotal": 67,
+        "fixedCoreCharge": 2642
+      },
+      "savedFullGraphCharge": 2652,
+      "savedFullGraphExteriorCharge": 78,
+      "savedFullGraphAllowance": 4015,
+      "savedCoreCollarCharge": 2641,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 275000000,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": 1,
+      "signed_remainder": -519,
+      "sqrt_budget_floor": 16583,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -564239,
+          "4": 796563,
+          "6": -256803,
+          "8": 24651,
+          "10": -432
+        },
+        "absolute_unmatched": 521
+      },
+      "optimum": {
+        "matched_pairs": 5220158,
+        "min_vertex_cover": 5220158,
+        "unmatched_positive": 2652,
+        "unmatched_negative": 2912,
+        "absolute_unmatched": 11129,
+        "hall_deficiency": 2652,
+        "hall_allowance": 4015,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 108,
+            "negative_neighbors": 298630
+          },
+          "4": {
+            "positive_reachable": 1646595,
+            "negative_neighbors": 1223210
+          },
+          "6": {
+            "positive_reachable": 1006533,
+            "negative_neighbors": 1141563
+          },
+          "8": {
+            "positive_reachable": 116438,
+            "negative_neighbors": 103429
+          },
+          "10": {
+            "positive_reachable": 967,
+            "negative_neighbors": 1157
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 187,
+            "negative": 564426
+          },
+          "4": {
+            "positive": 3106492,
+            "negative": 2309929
+          },
+          "6": {
+            "positive": 1894441,
+            "negative": 2151244
+          },
+          "8": {
+            "positive": 219926,
+            "negative": 195275
+          },
+          "10": {
+            "positive": 1764,
+            "negative": 2196
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 187,
+          "4->2": 564239,
+          "4->4": 2309929,
+          "4->6": 230491,
+          "6->6": 1894216,
+          "8->6": 23689,
+          "8->8": 194170,
+          "8->10": 1497,
+          "10->8": 1099,
+          "10->10": 641
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "checkpoints.tsv",
+        "sha256": "4d856dbf75ef44e8b743b553db36bfe76e4566fc0bbb0bf8903b4a1e8e75dd58",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 350000000,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 350000000,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 463680350000000,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "32370593955216803",
+          "endProduct": "54791347190666255",
+          "signedCore": 3207,
+          "lowRankHalo": 1518,
+          "highNegativesInside": 78269,
+          "highMatched": 78318,
+          "highCorrection": -49,
+          "leftCollar": 6,
+          "rightCollar": 1,
+          "collarTotal": 7,
+          "fixedCoreCharge": 1647,
+          "lowPositivesInside": 1971133,
+          "lowNeighbors": 1979159,
+          "savedInteriorCharge": 1640,
+          "savedCoreCollarCharge": 1647,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 87984,
+              "candidateNegatives": 78340,
+              "matched": 78318,
+              "deficit": 9666
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "68961217432693037",
+          "endProduct": "81758052774189797",
+          "signedCore": 2113,
+          "lowRankHalo": 1562,
+          "highNegativesInside": 36176,
+          "highMatched": 36232,
+          "highCorrection": -56,
+          "leftCollar": 23,
+          "rightCollar": 5,
+          "collarTotal": 28,
+          "fixedCoreCharge": 523,
+          "lowPositivesInside": 847049,
+          "lowNeighbors": 850378,
+          "savedInteriorCharge": 495,
+          "savedCoreCollarCharge": 523,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 40056,
+              "candidateNegatives": 36237,
+              "matched": 36232,
+              "deficit": 3824
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "96267632378846045",
+          "endProduct": "114293373613380899",
+          "signedCore": 2424,
+          "lowRankHalo": 1552,
+          "highNegativesInside": 44919,
+          "highMatched": 44988,
+          "highCorrection": -69,
+          "leftCollar": 1,
+          "rightCollar": 1,
+          "collarTotal": 2,
+          "fixedCoreCharge": 805,
+          "lowPositivesInside": 1007807,
+          "lowNeighbors": 1011915,
+          "savedInteriorCharge": 803,
+          "savedCoreCollarCharge": 805,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 49899,
+              "candidateNegatives": 45003,
+              "matched": 44988,
+              "deficit": 4911
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 7744,
+        "lowRankHalo": 4632,
+        "highNegativesInside": 159364,
+        "highMatched": 159538,
+        "highCorrection": -174,
+        "leftCollar": 30,
+        "rightCollar": 7,
+        "collarTotal": 37,
+        "fixedCoreCharge": 2975
+      },
+      "savedFullGraphCharge": 2981,
+      "savedFullGraphExteriorCharge": 43,
+      "savedFullGraphAllowance": 5109,
+      "savedCoreCollarCharge": 2975,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 350000000,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": 0,
+      "signed_remainder": 1730,
+      "sqrt_budget_floor": 18708,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -700499,
+          "4": 992916,
+          "6": -322594,
+          "8": 31658,
+          "10": -617,
+          "12": 1
+        },
+        "absolute_unmatched": 1730
+      },
+      "optimum": {
+        "matched_pairs": 6646430,
+        "min_vertex_cover": 6646430,
+        "unmatched_positive": 2981,
+        "unmatched_negative": 2116,
+        "absolute_unmatched": 10194,
+        "hall_deficiency": 2981,
+        "hall_allowance": 5109,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 148,
+            "negative_neighbors": 423480
+          },
+          "4": {
+            "positive_reachable": 2356166,
+            "negative_neighbors": 1754177
+          },
+          "6": {
+            "positive_reachable": 1469831,
+            "negative_neighbors": 1663914
+          },
+          "8": {
+            "positive_reachable": 176123,
+            "negative_neighbors": 157372
+          },
+          "10": {
+            "positive_reachable": 1582,
+            "negative_neighbors": 1927
+          },
+          "12": {
+            "positive_reachable": 1,
+            "negative_neighbors": 0
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 239,
+            "negative": 700738
+          },
+          "4": {
+            "positive": 3904820,
+            "negative": 2911904
+          },
+          "6": {
+            "positive": 2446078,
+            "negative": 2768672
+          },
+          "8": {
+            "positive": 295633,
+            "negative": 263975
+          },
+          "10": {
+            "positive": 2640,
+            "negative": 3257
+          },
+          "12": {
+            "positive": 1,
+            "negative": 0
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 239,
+          "4->2": 700273,
+          "4->4": 2911643,
+          "4->6": 290688,
+          "6->6": 2446078,
+          "8->6": 30316,
+          "8->8": 262444,
+          "8->10": 2153,
+          "10->8": 1531,
+          "10->10": 1065
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "checkpoints.tsv",
+        "sha256": "4d856dbf75ef44e8b743b553db36bfe76e4566fc0bbb0bf8903b4a1e8e75dd58",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 450000000,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 450000000,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 596160450000000,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "50625008100000323",
+          "endProduct": "54790882785826567",
+          "signedCore": 1366,
+          "lowRankHalo": 852,
+          "highNegativesInside": 13472,
+          "highMatched": 13501,
+          "highCorrection": -29,
+          "leftCollar": 0,
+          "rightCollar": 0,
+          "collarTotal": 0,
+          "fixedCoreCharge": 485,
+          "lowPositivesInside": 330331,
+          "lowNeighbors": 331335,
+          "savedInteriorCharge": 485,
+          "savedCoreCollarCharge": 485,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 14990,
+              "candidateNegatives": 13513,
+              "matched": 13501,
+              "deficit": 1489
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "68939454999297599",
+          "endProduct": "81758052774189797",
+          "signedCore": 2157,
+          "lowRankHalo": 1787,
+          "highNegativesInside": 36235,
+          "highMatched": 36300,
+          "highCorrection": -65,
+          "leftCollar": 2,
+          "rightCollar": 6,
+          "collarTotal": 8,
+          "fixedCoreCharge": 313,
+          "lowPositivesInside": 848565,
+          "lowNeighbors": 852088,
+          "savedInteriorCharge": 305,
+          "savedCoreCollarCharge": 313,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 40128,
+              "candidateNegatives": 36303,
+              "matched": 36300,
+              "deficit": 3828
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "96277782207011765",
+          "endProduct": "139334823612191597",
+          "signedCore": 3049,
+          "lowRankHalo": 1764,
+          "highNegativesInside": 102839,
+          "highMatched": 102899,
+          "highCorrection": -60,
+          "leftCollar": 37,
+          "rightCollar": 13,
+          "collarTotal": 50,
+          "fixedCoreCharge": 1275,
+          "lowPositivesInside": 2280972,
+          "lowNeighbors": 2290807,
+          "savedInteriorCharge": 1225,
+          "savedCoreCollarCharge": 1275,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 113959,
+              "candidateNegatives": 102913,
+              "matched": 102899,
+              "deficit": 11060
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "146740450602734243",
+          "endProduct": "176506748224751843",
+          "signedCore": 1978,
+          "lowRankHalo": 1756,
+          "highNegativesInside": 62959,
+          "highMatched": 63026,
+          "highCorrection": -67,
+          "leftCollar": 2,
+          "rightCollar": 28,
+          "collarTotal": 30,
+          "fixedCoreCharge": 185,
+          "lowPositivesInside": 1339625,
+          "lowNeighbors": 1346257,
+          "savedInteriorCharge": 154,
+          "savedCoreCollarCharge": 184,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 69813,
+              "candidateNegatives": 63036,
+              "matched": 63026,
+              "deficit": 6787
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 8550,
+        "lowRankHalo": 6159,
+        "highNegativesInside": 215505,
+        "highMatched": 215726,
+        "highCorrection": -221,
+        "leftCollar": 41,
+        "rightCollar": 47,
+        "collarTotal": 88,
+        "fixedCoreCharge": 2258
+      },
+      "savedFullGraphCharge": 2264,
+      "savedFullGraphExteriorCharge": 95,
+      "savedFullGraphAllowance": 4754,
+      "savedCoreCollarCharge": 2257,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 450000000,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": 0,
+      "signed_remainder": -2196,
+      "sqrt_budget_floor": 21213,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -877341,
+          "4": 1247138,
+          "6": -410448,
+          "8": 40414,
+          "10": -862,
+          "12": 1
+        },
+        "absolute_unmatched": 2200
+      },
+      "optimum": {
+        "matched_pairs": 8546704,
+        "min_vertex_cover": 8546704,
+        "unmatched_positive": 2264,
+        "unmatched_negative": 3362,
+        "absolute_unmatched": 11252,
+        "hall_deficiency": 2264,
+        "hall_allowance": 4754,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 169,
+            "negative_neighbors": 516227
+          },
+          "4": {
+            "positive_reachable": 2918056,
+            "negative_neighbors": 2182203
+          },
+          "6": {
+            "positive_reachable": 1881680,
+            "negative_neighbors": 2122380
+          },
+          "8": {
+            "positive_reachable": 236280,
+            "negative_neighbors": 212598
+          },
+          "10": {
+            "positive_reachable": 2395,
+            "negative_neighbors": 2909
+          },
+          "12": {
+            "positive_reachable": 1,
+            "negative_neighbors": 0
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 289,
+            "negative": 877630
+          },
+          "4": {
+            "positive": 4954004,
+            "negative": 3706866
+          },
+          "6": {
+            "positive": 3189410,
+            "negative": 3599858
+          },
+          "8": {
+            "positive": 401249,
+            "negative": 360835
+          },
+          "10": {
+            "positive": 4015,
+            "negative": 4877
+          },
+          "12": {
+            "positive": 1,
+            "negative": 0
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 289,
+          "4->2": 877144,
+          "4->4": 3706866,
+          "4->6": 368546,
+          "6->6": 3189174,
+          "8->6": 39038,
+          "8->8": 358812,
+          "8->10": 2855,
+          "10->8": 2023,
+          "10->10": 1957
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "checkpoints.tsv",
+        "sha256": "4d856dbf75ef44e8b743b553db36bfe76e4566fc0bbb0bf8903b4a1e8e75dd58",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  },
+  {
+    "cutoff": 500000000,
+    "longCoreCharge": {
+      "mode": "saved",
+      "cutoff": 500000000,
+      "policy": 3,
+      "radiusSquared": {
+        "numerator": 662400500000000,
+        "denominator": 1000000
+      },
+      "units": "Hall shells",
+      "unresolvedTerms": [
+        "Uniform control of actual signed interior mass against the matched and halo terms on the same intervals.",
+        "Total positive charge across arbitrary core families, including gaps at most four radii.",
+        "Residual deep demand, band-end collars, and exterior ranks other than rank six."
+      ],
+      "source": "packaged Scout ledger replay",
+      "sourceEvidence": {
+        "archiveSha256": {
+          "SCOUT_LONG_CORE.tar.gz": "ab026634b5ac7607eb46799a775861a660600e7d667545b636e90149b0001b25",
+          "SCOUT_HIGH_RANKS.tar.gz": "ef7439180879bd2a8829535c002c0d7e4dc62dc8ca81d8490e60d41f1ec90462"
+        },
+        "longCoreReport": "HALL_LONG_CORE_20261206/REPORT.md",
+        "jointChargeReport": "HALL_JOINT_CHARGE_20261206/REPORT.md",
+        "atlas": "https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/mobius-interval-union/#joint-hall-collars"
+      },
+      "cores": [
+        {
+          "startProduct": "62500014500000837",
+          "endProduct": "81756378927164167",
+          "signedCore": 1448,
+          "lowRankHalo": 942,
+          "highNegativesInside": 55381,
+          "highMatched": 55413,
+          "highCorrection": -32,
+          "leftCollar": 0,
+          "rightCollar": 3,
+          "collarTotal": 3,
+          "fixedCoreCharge": 477,
+          "lowPositivesInside": 1304303,
+          "lowNeighbors": 1310044,
+          "savedInteriorCharge": 474,
+          "savedCoreCollarCharge": 477,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 61628,
+              "candidateNegatives": 55413,
+              "matched": 55413,
+              "deficit": 6215
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "96267232130630543",
+          "endProduct": "139334870644946495",
+          "signedCore": 3043,
+          "lowRankHalo": 1807,
+          "highNegativesInside": 102866,
+          "highMatched": 102937,
+          "highCorrection": -71,
+          "leftCollar": 0,
+          "rightCollar": 9,
+          "collarTotal": 9,
+          "fixedCoreCharge": 1174,
+          "lowPositivesInside": 2281602,
+          "lowNeighbors": 2291492,
+          "savedInteriorCharge": 1163,
+          "savedCoreCollarCharge": 1172,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 113992,
+              "candidateNegatives": 102951,
+              "matched": 102937,
+              "deficit": 11055
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "146740406933081021",
+          "endProduct": "176506165929124157",
+          "signedCore": 1962,
+          "lowRankHalo": 1839,
+          "highNegativesInside": 62959,
+          "highMatched": 63030,
+          "highCorrection": -71,
+          "leftCollar": 1,
+          "rightCollar": 27,
+          "collarTotal": 28,
+          "fixedCoreCharge": 80,
+          "lowPositivesInside": 1339598,
+          "lowNeighbors": 1346329,
+          "savedInteriorCharge": 51,
+          "savedCoreCollarCharge": 79,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 69813,
+              "candidateNegatives": 63041,
+              "matched": 63030,
+              "deficit": 6783
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        },
+        {
+          "startProduct": "230802724950939683",
+          "endProduct": "249999965000001221",
+          "signedCore": 968,
+          "lowRankHalo": 872,
+          "highNegativesInside": 34901,
+          "highMatched": 34927,
+          "highCorrection": -26,
+          "leftCollar": 12,
+          "rightCollar": 0,
+          "collarTotal": 12,
+          "fixedCoreCharge": 82,
+          "lowPositivesInside": 705262,
+          "lowNeighbors": 708879,
+          "savedInteriorCharge": 68,
+          "savedCoreCollarCharge": 80,
+          "highGroups": [
+            {
+              "ranks": [
+                8,
+                10
+              ],
+              "positives": 38614,
+              "candidateNegatives": 34929,
+              "matched": 34927,
+              "deficit": 3687
+            },
+            {
+              "ranks": [
+                12
+              ],
+              "positives": 0,
+              "candidateNegatives": 1,
+              "matched": 0,
+              "deficit": 0
+            },
+            {
+              "ranks": [
+                14
+              ],
+              "positives": 0,
+              "candidateNegatives": 0,
+              "matched": 0,
+              "deficit": 0
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "signedCore": 7421,
+        "lowRankHalo": 5460,
+        "highNegativesInside": 256107,
+        "highMatched": 256307,
+        "highCorrection": -200,
+        "leftCollar": 13,
+        "rightCollar": 39,
+        "collarTotal": 52,
+        "fixedCoreCharge": 1813
+      },
+      "savedFullGraphCharge": 1824,
+      "savedFullGraphExteriorCharge": 68,
+      "savedFullGraphAllowance": 5470,
+      "savedCoreCollarCharge": 1808,
+      "evidenceScope": "Integer count reconciliation and geometric separation of saved endpoints."
+    },
+    "rankShellTransport": {
+      "cutoff": 500000000,
+      "policy": 3,
+      "operation": "scaled_sqrt_cutoff",
+      "radius": {
+        "numerator": 1151,
+        "denominator": 1000,
+        "formula": "(numerator/denominator)*sqrt(X)"
+      },
+      "boundary": 1,
+      "signed_remainder": -477,
+      "sqrt_budget_floor": 22360,
+      "within_sqrt": true,
+      "unrestricted": {
+        "signed_excess": {
+          "2": -964051,
+          "4": 1372573,
+          "6": -453436,
+          "8": 45655,
+          "10": -980,
+          "12": 0
+        },
+        "absolute_unmatched": 479
+      },
+      "optimum": {
+        "matched_pairs": 9497160,
+        "min_vertex_cover": 9497160,
+        "unmatched_positive": 1824,
+        "unmatched_negative": 2063,
+        "absolute_unmatched": 7775,
+        "hall_deficiency": 1824,
+        "hall_allowance": 5470,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 191,
+            "negative_neighbors": 603346
+          },
+          "4": {
+            "positive_reachable": 3417268,
+            "negative_neighbors": 2557281
+          },
+          "6": {
+            "positive_reachable": 2213850,
+            "negative_neighbors": 2496609
+          },
+          "8": {
+            "positive_reachable": 280944,
+            "negative_neighbors": 252582
+          },
+          "10": {
+            "positive_reachable": 2947,
+            "negative_neighbors": 3559
+          },
+          "12": {
+            "positive_reachable": 1,
+            "negative_neighbors": 0
+          }
+        },
+        "rank_counts": {
+          "2": {
+            "positive": 297,
+            "negative": 964348
+          },
+          "4": {
+            "positive": 5473763,
+            "negative": 4101190
+          },
+          "6": {
+            "positive": 3563621,
+            "negative": 4017057
+          },
+          "8": {
+            "positive": 456472,
+            "negative": 410817
+          },
+          "10": {
+            "positive": 4830,
+            "negative": 5810
+          },
+          "12": {
+            "positive": 1,
+            "negative": 1
+          }
+        },
+        "rank4_only_hall_deficiency": 0,
+        "matching_by_rank": {
+          "2->2": 297,
+          "4->2": 963908,
+          "4->4": 4101190,
+          "4->6": 407319,
+          "6->6": 3563621,
+          "8->6": 44232,
+          "8->8": 408560,
+          "8->10": 3233,
+          "10->8": 2257,
+          "10->10": 2543
+        }
+      },
+      "source": "packaged verified policy-3 receipt",
+      "verification": {
+        "point_profile": "checkpoints.tsv",
+        "sha256": "4d856dbf75ef44e8b743b553db36bfe76e4566fc0bbb0bf8903b4a1e8e75dd58",
+        "independent_segmented_hall_replay": {
+          "status": "PASS",
+          "sha256": "41a7c65945bac1d2a5a72a86676a42c919aed6a879a00b9e7e4b24f5b275a1b4"
+        }
+      },
+      "scope": "unconditional exact finite cutoff",
+      "uniform_bound": "open",
+      "units": {
+        "shell_counts": "shells",
+        "hall_deficiency": "positive shells",
+        "hall_allowance": "positive shells",
+        "absolute_unmatched": "units of Möbius weight including absolute boundary",
+        "boundary": "signed units of Möbius weight",
+        "signed_remainder": "signed units of Möbius weight"
+      }
+    }
+  }
+]
