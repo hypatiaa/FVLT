@@ -1,0 +1,33 @@
+WORK /tmp/garcia-lumen.1ZBz0Il4
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+MODULE GarciaRecurrenceAdapter
+a1b5f74b17638b818ce2d23aae394e87469a2f2a87bbdd550c1015c15acd70df  GarciaRecurrenceAdapter.lean
+'GarciaRecurrenceAdapter.recordMax_attained_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarciaRecurrenceAdapter.recurrence_polylog_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarciaRecurrenceAdapter.weight_pow_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarciaRecurrenceAdapter.garcia_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY PASS GarciaRecurrenceAdapter (leanchecker=yes)
+
+MODULE GarciaElementaryTail
+f98135fd84d1674664518aee7ba74db9b68e240f7c7263f4d65e8edcbecbae70  GarciaElementaryTail.lean
+'GarciaRecurrenceAdapter.elementary_tail_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarciaRecurrenceAdapter.garcia_from_identity_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY PASS GarciaElementaryTail (leanchecker=yes)
+
+MODULE GarciaRestrictedConvolution
+8aa4352b76dd0f3117a8b150fb628615efe2f0a48616f657d31f32f2446d326d  GarciaRestrictedConvolution.lean
+'GarciaRecurrenceAdapter.restrictedMobius_convolution_indicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GarciaRecurrenceAdapter.truncated_convolution_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GarciaRestrictedConvolution.0.GarciaRecurrenceAdapter.convolution_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GarciaRecurrenceAdapter.smallFactorIdentity_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarciaRecurrenceAdapter.garcia_from_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY PASS GarciaRestrictedConvolution (leanchecker=yes)
+
+MODULE GarciaRecurrenceChecks
+a7a3bc09b583938efd537689f6ff44d1069aa1cd3b5112de7258a5cbcc1537b8  GarciaRecurrenceChecks.lean
+REPLAY PASS GarciaRecurrenceChecks (leanchecker=yes)

@@ -1,0 +1,51 @@
+WORK /tmp/garcia-lumen.1ZBz0Il4
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+MODULE GarciaSupercharUnconditional
+74cb09e64a4b1d3e58d693c93c5cc3debf9ad0d2978b3a2e1766b99468871978  GarciaSupercharUnconditional.lean
+'AtlasPairs.SupercharUnconditional.ramanujanSum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.ramanujan_pair_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.pairWeight_eq_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.density_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.bandDiagonal_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.pairCoefficient_discrete_square_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.highPairs_eventually_positive_of_coeff_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.residual_sharp_band_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.cube_root_upper_bound_iff_band_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+REPLAY PASS GarciaSupercharUnconditional (leanchecker=yes)
+
+MODULE GarciaFixedHeight
+4fbe04fefdf6d1117d19d6e2349511a8ac54133c0d1d3cc6a008d7398feff4cf  GarciaFixedHeight.lean
+REPLAY PASS GarciaFixedHeight (leanchecker=yes)
+
+MODULE GarciaFixedHeightRefinement
+b20ee08e8e4ef1d922eb20b32a3dffba2488dec0368e06f5a5bb445d9f4bd9e7  GarciaFixedHeightRefinement.lean
+'AtlasPairs.SupercharUnconditional.FixedHeight.replaySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY PASS GarciaFixedHeightRefinement (leanchecker=yes)
+
+MODULE GarciaFixedHeightSmoke
+f96ca6526ac0744934250674dea36b3625bb7ed2940c66151ebe4c55fc1748ce  GarciaFixedHeightSmoke.lean
+'eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY PASS GarciaFixedHeightSmoke (leanchecker=yes)
+
+MODULE GarciaFixedHeightAssembly
+0fcc533d78a5216d41b542f6cff19668b46529dd06a0b7bb365cdd5f5ef22461  GarciaFixedHeightAssembly.lean
+'AtlasPairs.SupercharUnconditional.FixedHeight.eval_eq_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+REPLAY PASS GarciaFixedHeightAssembly (leanchecker=yes)
+
+MODULE GarciaFixedHeightSingleLayer
+d30d8d62414853784927d1c7610f397111637ee669bb934e8d562dc59c2478de  GarciaFixedHeightSingleLayer.lean
+'AtlasPairs.SupercharUnconditional.FixedHeight.layer_64463_64453_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+REPLAY PASS GarciaFixedHeightSingleLayer (leanchecker=yes)

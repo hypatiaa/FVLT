@@ -1,0 +1,12 @@
+WORK /tmp/garcia-lumen.1ZBz0Il4
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+MODULE GarciaFixedHeightFactors
+def29db6969aba687cce2f33c28b9be406f968c66113af14053d2c1b482b2187  GarciaFixedHeightFactors.lean
+'AtlasPairs.SupercharUnconditional.FixedHeight.weightIVOfList_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.layer_64463_64463' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+REPLAY PASS GarciaFixedHeightFactors (leanchecker=yes)
