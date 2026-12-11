@@ -1,0 +1,19 @@
+Nucleus scratch: /tmp/fvlt-physlib-vernier.hMLxBFiA
+9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+d619ef019221f22b55b57d756d813ed8850928afd30cd6cd588a4245a05b2566  VernierPhoton.lean
+'FVLT.VernierPhoton.one_photon_per_basis_state' depends on axioms: [propext]
+'FVLT.VernierPhoton.vernierKet_amplitude_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_vernierKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_one_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_five_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierPhoton
+22a21baa1347edb7ee44dc3415f2281d326ca42d43720bb338128ed7c975667b  VernierHall.lean
+'FVLT.VernierPhoton.pair_return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.signed_band_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.band_at_common_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.example_395_phase_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.example_395_exact_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierHall
