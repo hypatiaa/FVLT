@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'FVLT.OverlappingHallCuts.cutDeficit_eq_exclusive_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.cutDeficit_eq_overlap_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.pairwiseDisjoint_clusterSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.cutDeficit_le_cluster_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.same_cluster_of_shared_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.graphCutDeficit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.all_cut_caps_iff_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.abs_signed_shell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS OverlappingHallCuts
+'FVLT.HallOverlapExample.exact_certificate_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallOverlapExample.shared_neighbor_edges' depends on axioms: [propext]
+'FVLT.HallOverlapExample.instance_of_atlas_overlap_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallOverlapExample.rebuilt_core_demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallOverlapExample.rebuilt_core_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS HallOverlapExample
+dfa01d0792f1a1ca4d069a0e884de6d2a1644645b5d9948fafb760d3a986a723  ./HallOverlapExample.lean
+a3007208c8a03b5632c8d94c0364c5a0455d58c024ca9303dc398290ae82744e  ./OverlappingHallCuts.lean
