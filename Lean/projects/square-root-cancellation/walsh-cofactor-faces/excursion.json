@@ -1,0 +1,80 @@
+{
+  "first": 68226537,
+  "last": 77774198,
+  "cutoffs": 9547662,
+  "wheel": 37182145,
+  "full": {
+    "signed_total": {
+      "min_value": -2739,
+      "max_value": 0,
+      "max_scaled_cutoff": 73791943,
+      "max_scaled_value": -2739,
+      "max_absolute_over_sqrt": 0.31885083551543647,
+      "failures_at_unit_sqrt": 0,
+      "first_failure": null,
+      "last_failure": null,
+      "trace_sha256_int32_le": "ce745ca1eda1abc5bf32351c0b540497f4772fea7fc5e158da949f11da0bc392"
+    },
+    "axes_5_7_11": {
+      "min_value": 5388,
+      "max_value": 7909,
+      "max_scaled_cutoff": 76018079,
+      "max_scaled_value": 7909,
+      "max_absolute_over_sqrt": 0.9071166328383683,
+      "failures_at_unit_sqrt": 0,
+      "first_failure": null,
+      "last_failure": null,
+      "trace_sha256_int32_le": "f1594541551ffa0c2990c76620460ff45e2ff490f73bb00816dae6765c6627b3",
+      "peak_budget": 6917
+    },
+    "axes_5_7_11_13": {
+      "min_value": 1287,
+      "max_value": 4660,
+      "max_scaled_cutoff": 76014767,
+      "max_scaled_value": 4660,
+      "max_absolute_over_sqrt": 0.5344867363507995,
+      "failures_at_unit_sqrt": 0,
+      "first_failure": null,
+      "last_failure": null,
+      "trace_sha256_int32_le": "fdeb54dd76336e9e2dc7625df19f6b197bcf3411f3831e8986a4e7248b8a6dc9",
+      "peak_budget": 4131
+    }
+  },
+  "interior": {
+    "signed_total": {
+      "min_value": 916,
+      "max_value": 4192,
+      "max_scaled_cutoff": 77774198,
+      "max_scaled_value": 4192,
+      "max_absolute_over_sqrt": 0.4753390602921638,
+      "failures_at_unit_sqrt": 0,
+      "first_failure": null,
+      "last_failure": null,
+      "trace_sha256_int32_le": "a662a87af0cb8f6f401ef2ea128e35f29f48fdecc4e22d7e01c96f7882f6d0c7"
+    },
+    "axes_5_7_11": {
+      "min_value": 6193,
+      "max_value": 8971,
+      "max_scaled_cutoff": 76018079,
+      "max_scaled_value": 8971,
+      "max_absolute_over_sqrt": 1.0289219007703885,
+      "failures_at_unit_sqrt": 236007,
+      "first_failure": 75470066,
+      "last_failure": 76197754,
+      "trace_sha256_int32_le": "7d3a26c9feda37ada88a2fe875a444effb83e17c17d307699d113330acb52319",
+      "peak_budget": 8088
+    },
+    "axes_5_7_11_13": {
+      "min_value": 3650,
+      "max_value": 7553,
+      "max_scaled_cutoff": 76014767,
+      "max_scaled_value": 7553,
+      "max_absolute_over_sqrt": 0.8663043604415425,
+      "failures_at_unit_sqrt": 0,
+      "first_failure": null,
+      "last_failure": null,
+      "trace_sha256_int32_le": "f45fdd07f61a2ac16f5fcfa66c53cc412cefb99786e00131752a77156283aa4c",
+      "peak_budget": 6744
+    }
+  }
+}
