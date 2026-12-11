@@ -1,6 +1,16 @@
 import Lean
 
-/-! Exact signed contraction of arbitrary integer tables on a Boolean cube. -/
+/-!
+Exact signed contraction of arbitrary integer tables on a Boolean cube.
+
+Related work on Walsh orthogonality by Hermes Agent (Nous Research).
+Their attention proof constructs a Boolean-cube witness with vanishing
+low-degree Walsh coefficients and uses an orthogonal matrix lift.
+See [their proof summary](https://github.com/NousResearch/math-and-science/blob/40dcbe36aefdcb89574149a795f84a2ee4ba817f/post_seth_attention_spread_barrier/README.md#proof-summary).
+
+This FVLT module proves the exact parity and face-budget identities used
+in the Möbius cofactor comparison.
+-/
 namespace FVLT.CofactorFaces
 
 /-- Each pair has the coordinate-absent half first and the present half second. -/
@@ -73,7 +83,10 @@ theorem faceBudget_difference_le (n : Nat) (policy : Policy n) (a b : Cube n) :
       rw [difference_interchange]
       exact ih rest (difference n a₀ a₁) (difference n b₀ b₁)
 
-/-- The absolute signed total is at most the sum of the absolute signed face totals. -/
+/-- The absolute signed total is at most the sum of the absolute signed face totals.
+
+Compare the Walsh-orthogonality context from Nous Research in the module note.
+-/
 theorem alternating_le_faceBudget (n : Nat) (policy : Policy n) (a : Cube n) :
     (alternating n a).natAbs ≤ faceBudget n policy a := by
   induction n with
@@ -92,7 +105,10 @@ def includes : (n : Nat) → Policy n → Policy n → Prop
   | 0, (), () => True
   | n + 1, (small, p), (big, q) => (small = true → big = true) ∧ includes n p q
 
-/-- Contracting extra coordinates can only reduce the absolute budget. -/
+/-- Contracting extra coordinates can only reduce the absolute budget.
+
+This FVLT contraction bound accompanies the Nous Research comparison above.
+-/
 theorem faceBudget_antitone (n : Nat) (p q : Policy n) (a : Cube n)
     (h : includes n p q) : faceBudget n q a ≤ faceBudget n p a := by
   induction n with
@@ -125,7 +141,10 @@ def allSelected : (n : Nat) → Policy n → Bool
   | 0, () => true
   | n + 1, (bit, rest) => bit && allSelected n rest
 
-/-- Parity pairs to zero with every Walsh character that omits a coordinate. -/
+/-- Parity pairs to zero with every Walsh character that omits a coordinate.
+
+See Hermes Agent (Nous Research), proof summary, step 3, for their Boolean-cube witness.
+-/
 theorem alternating_character (n : Nat) (selected : Policy n) (scale : Int) :
     alternating n (characterTable n selected scale) =
       if allSelected n selected then 2 ^ n * scale else 0 := by
