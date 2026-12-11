@@ -32,7 +32,7 @@ class CancellationMCPTests(unittest.TestCase):
         )
         replies = [json.loads(line)["result"] for line in process.stdout.splitlines()]
         self.assertEqual(len(replies), len(messages))
-        self.assertEqual(replies[0]["serverInfo"]["version"], "0.22.0")
+        self.assertEqual(replies[0]["serverInfo"]["version"], "0.22.1")
         tools = {spec["name"] for spec in replies[1]["tools"]}
         self.assertTrue({"RankShellTransport", "LongCoreCharge", "SignedCofactorReadout"} <= tools)
         for result in replies[2:]:
