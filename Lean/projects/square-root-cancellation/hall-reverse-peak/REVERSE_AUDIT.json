@@ -1,0 +1,1947 @@
+{
+  "radius_squared": "X*1324801/1000000",
+  "policy": 3,
+  "native_sha256": "00b839cd4dace083a80fa9ad78b453f92843466ae785f7ccdba2d2fca0ea3b75",
+  "native_cutoffs": {
+    "73791943": {
+      "P": 1400416,
+      "N": 1401785,
+      "M": 1399408,
+      "delta_plus": 1008,
+      "delta_minus": 2377,
+      "V": -2739,
+      "B": -1,
+      "K": 2377,
+      "floor_sqrt_X": 8590,
+      "minimal": {
+        "demand": 702262,
+        "distinct_supply": 699885,
+        "charge": 2377,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            86894,
+            31,
+            31
+          ],
+          [
+            4,
+            326442,
+            445871,
+            445871
+          ],
+          [
+            6,
+            269127,
+            231364,
+            231364
+          ],
+          [
+            8,
+            19666,
+            22541,
+            22540
+          ],
+          [
+            10,
+            133,
+            78,
+            10
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            31
+          ],
+          [
+            4,
+            4,
+            11
+          ],
+          [
+            4,
+            6,
+            137
+          ],
+          [
+            4,
+            12,
+            2
+          ],
+          [
+            4,
+            14,
+            445721
+          ],
+          [
+            6,
+            8,
+            231364
+          ],
+          [
+            8,
+            8,
+            1
+          ],
+          [
+            8,
+            16,
+            1468
+          ],
+          [
+            8,
+            24,
+            18326
+          ],
+          [
+            8,
+            48,
+            95
+          ],
+          [
+            8,
+            56,
+            2651
+          ],
+          [
+            10,
+            16,
+            68
+          ],
+          [
+            10,
+            48,
+            10
+          ]
+        ],
+        "duplicate_rank_incidences": 915314,
+        "geometric_regions": 24,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 950,
+        "rank_2_and_6_demand": 356021,
+        "rank_2_and_6_supply": 698233,
+        "other_rank_demand": 346241,
+        "other_rank_supply": 468489,
+        "shared_supply": 466837,
+        "exclusive_rank_2_and_6_supply": 231396,
+        "sum_of_separate_charges": -464460
+      },
+      "complement": {
+        "demand": 709790,
+        "distinct_supply": 707413,
+        "charge": 2377,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            87816,
+            31,
+            31
+          ],
+          [
+            4,
+            329856,
+            450516,
+            450515
+          ],
+          [
+            6,
+            271881,
+            233761,
+            233761
+          ],
+          [
+            8,
+            20103,
+            23026,
+            23026
+          ],
+          [
+            10,
+            134,
+            79,
+            10
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            31
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            4,
+            15
+          ],
+          [
+            4,
+            6,
+            192
+          ],
+          [
+            4,
+            12,
+            9
+          ],
+          [
+            4,
+            14,
+            450299
+          ],
+          [
+            6,
+            8,
+            233761
+          ],
+          [
+            8,
+            16,
+            1728
+          ],
+          [
+            8,
+            24,
+            18528
+          ],
+          [
+            8,
+            48,
+            95
+          ],
+          [
+            8,
+            56,
+            2675
+          ],
+          [
+            10,
+            16,
+            69
+          ],
+          [
+            10,
+            48,
+            10
+          ]
+        ],
+        "duplicate_rank_incidences": 924782,
+        "geometric_regions": 25,
+        "zero_charge_regions": 1,
+        "largest_region_charge": 950,
+        "rank_2_and_6_demand": 359697,
+        "rank_2_and_6_supply": 705496,
+        "other_rank_demand": 350093,
+        "other_rank_supply": 473620,
+        "shared_supply": 471703,
+        "exclusive_rank_2_and_6_supply": 233793,
+        "sum_of_separate_charges": -469326
+      }
+    },
+    "68226537": {
+      "P": 1295389,
+      "N": 1295389,
+      "M": 1293525,
+      "delta_plus": 1864,
+      "delta_minus": 1864,
+      "V": 0,
+      "B": 0,
+      "K": 1864,
+      "floor_sqrt_X": 8259,
+      "minimal": {
+        "demand": 489988,
+        "distinct_supply": 488124,
+        "charge": 1864,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            61392,
+            21,
+            21
+          ],
+          [
+            4,
+            228125,
+            312721,
+            312721
+          ],
+          [
+            6,
+            186621,
+            159561,
+            159561
+          ],
+          [
+            8,
+            13765,
+            15771,
+            15771
+          ],
+          [
+            10,
+            85,
+            50,
+            5
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            4,
+            19
+          ],
+          [
+            4,
+            6,
+            127
+          ],
+          [
+            4,
+            14,
+            312575
+          ],
+          [
+            6,
+            8,
+            159561
+          ],
+          [
+            8,
+            16,
+            1410
+          ],
+          [
+            8,
+            24,
+            12702
+          ],
+          [
+            8,
+            48,
+            107
+          ],
+          [
+            8,
+            56,
+            1552
+          ],
+          [
+            10,
+            16,
+            45
+          ],
+          [
+            10,
+            48,
+            5
+          ]
+        ],
+        "duplicate_rank_incidences": 641195,
+        "geometric_regions": 25,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 661,
+        "rank_2_and_6_demand": 248013,
+        "rank_2_and_6_supply": 486538,
+        "other_rank_demand": 241975,
+        "other_rank_supply": 328542,
+        "shared_supply": 326956,
+        "exclusive_rank_2_and_6_supply": 159582,
+        "sum_of_separate_charges": -325092
+      },
+      "complement": {
+        "demand": 490731,
+        "distinct_supply": 488867,
+        "charge": 1864,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            61415,
+            21,
+            21
+          ],
+          [
+            4,
+            228229,
+            312848,
+            312848
+          ],
+          [
+            6,
+            186623,
+            159563,
+            159563
+          ],
+          [
+            8,
+            14378,
+            16384,
+            16384
+          ],
+          [
+            10,
+            86,
+            51,
+            6
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            4,
+            23
+          ],
+          [
+            4,
+            6,
+            250
+          ],
+          [
+            4,
+            14,
+            312575
+          ],
+          [
+            6,
+            8,
+            159563
+          ],
+          [
+            8,
+            16,
+            2011
+          ],
+          [
+            8,
+            24,
+            12702
+          ],
+          [
+            8,
+            48,
+            119
+          ],
+          [
+            8,
+            56,
+            1552
+          ],
+          [
+            10,
+            16,
+            45
+          ],
+          [
+            10,
+            48,
+            6
+          ]
+        ],
+        "duplicate_rank_incidences": 641331,
+        "geometric_regions": 28,
+        "zero_charge_regions": 3,
+        "largest_region_charge": 661,
+        "rank_2_and_6_demand": 248038,
+        "rank_2_and_6_supply": 486663,
+        "other_rank_demand": 242693,
+        "other_rank_supply": 329283,
+        "shared_supply": 327079,
+        "exclusive_rank_2_and_6_supply": 159584,
+        "sum_of_separate_charges": -325215
+      }
+    },
+    "77774198": {
+      "P": 1476514,
+      "N": 1476514,
+      "M": 1475389,
+      "delta_plus": 1125,
+      "delta_minus": 1125,
+      "V": 0,
+      "B": 0,
+      "K": 1125,
+      "floor_sqrt_X": 8818,
+      "minimal": {
+        "demand": 622604,
+        "distinct_supply": 621479,
+        "charge": 1125,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            76545,
+            27,
+            27
+          ],
+          [
+            4,
+            289038,
+            394718,
+            394718
+          ],
+          [
+            6,
+            238926,
+            206133,
+            206133
+          ],
+          [
+            8,
+            17970,
+            20528,
+            20526
+          ],
+          [
+            10,
+            125,
+            73,
+            11
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            27
+          ],
+          [
+            4,
+            4,
+            3
+          ],
+          [
+            4,
+            6,
+            276
+          ],
+          [
+            4,
+            12,
+            6
+          ],
+          [
+            4,
+            14,
+            394433
+          ],
+          [
+            6,
+            8,
+            206133
+          ],
+          [
+            8,
+            8,
+            2
+          ],
+          [
+            8,
+            16,
+            1540
+          ],
+          [
+            8,
+            24,
+            16306
+          ],
+          [
+            8,
+            48,
+            120
+          ],
+          [
+            8,
+            56,
+            2560
+          ],
+          [
+            10,
+            16,
+            62
+          ],
+          [
+            10,
+            48,
+            11
+          ]
+        ],
+        "duplicate_rank_incidences": 810705,
+        "geometric_regions": 24,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 481,
+        "rank_2_and_6_demand": 315471,
+        "rank_2_and_6_supply": 619743,
+        "other_rank_demand": 307133,
+        "other_rank_supply": 415317,
+        "shared_supply": 413581,
+        "exclusive_rank_2_and_6_supply": 206162,
+        "sum_of_separate_charges": -412456
+      },
+      "complement": {
+        "demand": 622927,
+        "distinct_supply": 621802,
+        "charge": 1125,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            76556,
+            27,
+            27
+          ],
+          [
+            4,
+            289115,
+            394806,
+            394806
+          ],
+          [
+            6,
+            238948,
+            206155,
+            206155
+          ],
+          [
+            8,
+            18183,
+            20741,
+            20741
+          ],
+          [
+            10,
+            125,
+            73,
+            11
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            27
+          ],
+          [
+            4,
+            4,
+            15
+          ],
+          [
+            4,
+            6,
+            319
+          ],
+          [
+            4,
+            12,
+            6
+          ],
+          [
+            4,
+            14,
+            394466
+          ],
+          [
+            6,
+            8,
+            206155
+          ],
+          [
+            8,
+            16,
+            1753
+          ],
+          [
+            8,
+            24,
+            16308
+          ],
+          [
+            8,
+            48,
+            120
+          ],
+          [
+            8,
+            56,
+            2560
+          ],
+          [
+            10,
+            16,
+            62
+          ],
+          [
+            10,
+            48,
+            11
+          ]
+        ],
+        "duplicate_rank_incidences": 810816,
+        "geometric_regions": 25,
+        "zero_charge_regions": 1,
+        "largest_region_charge": 481,
+        "rank_2_and_6_demand": 315504,
+        "rank_2_and_6_supply": 619841,
+        "other_rank_demand": 307423,
+        "other_rank_supply": 415620,
+        "shared_supply": 413659,
+        "exclusive_rank_2_and_6_supply": 206182,
+        "sum_of_separate_charges": -412534
+      }
+    },
+    "6494029": {
+      "P": 123834,
+      "N": 123492,
+      "M": 123107,
+      "delta_plus": 727,
+      "delta_minus": 385,
+      "V": 685,
+      "B": 1,
+      "K": 727,
+      "floor_sqrt_X": 2548,
+      "minimal": {
+        "demand": 36141,
+        "distinct_supply": 35756,
+        "charge": 385,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            5952,
+            2,
+            2
+          ],
+          [
+            4,
+            18313,
+            26125,
+            26125
+          ],
+          [
+            6,
+            11270,
+            9079,
+            9079
+          ],
+          [
+            8,
+            606,
+            550,
+            485
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            4,
+            6,
+            13
+          ],
+          [
+            4,
+            14,
+            26111
+          ],
+          [
+            6,
+            8,
+            9079
+          ],
+          [
+            8,
+            8,
+            65
+          ],
+          [
+            8,
+            16,
+            114
+          ],
+          [
+            8,
+            24,
+            371
+          ]
+        ],
+        "duplicate_rank_incidences": 52606,
+        "geometric_regions": 71,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 217,
+        "rank_2_and_6_demand": 17222,
+        "rank_2_and_6_supply": 35641,
+        "other_rank_demand": 18919,
+        "other_rank_supply": 26610,
+        "shared_supply": 26495,
+        "exclusive_rank_2_and_6_supply": 9146,
+        "sum_of_separate_charges": -26110
+      },
+      "complement": {
+        "demand": 36342,
+        "distinct_supply": 35957,
+        "charge": 385,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            5953,
+            2,
+            2
+          ],
+          [
+            4,
+            18316,
+            26129,
+            26128
+          ],
+          [
+            6,
+            11270,
+            9079,
+            9079
+          ],
+          [
+            8,
+            803,
+            747,
+            683
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            4,
+            6,
+            16
+          ],
+          [
+            4,
+            14,
+            26111
+          ],
+          [
+            6,
+            8,
+            9079
+          ],
+          [
+            8,
+            8,
+            64
+          ],
+          [
+            8,
+            16,
+            311
+          ],
+          [
+            8,
+            24,
+            372
+          ]
+        ],
+        "duplicate_rank_incidences": 52610,
+        "geometric_regions": 90,
+        "zero_charge_regions": 24,
+        "largest_region_charge": 217,
+        "rank_2_and_6_demand": 17223,
+        "rank_2_and_6_supply": 35645,
+        "other_rank_demand": 19119,
+        "other_rank_supply": 26811,
+        "shared_supply": 26499,
+        "exclusive_rank_2_and_6_supply": 9146,
+        "sum_of_separate_charges": -26114
+      }
+    },
+    "50000000": {
+      "P": 949621,
+      "N": 949926,
+      "M": 947804,
+      "delta_plus": 1817,
+      "delta_minus": 2122,
+      "V": -611,
+      "B": -1,
+      "K": 2122,
+      "floor_sqrt_X": 7071,
+      "minimal": {
+        "demand": 485198,
+        "distinct_supply": 483076,
+        "charge": 2122,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            63120,
+            15,
+            15
+          ],
+          [
+            4,
+            229061,
+            315497,
+            315497
+          ],
+          [
+            6,
+            180753,
+            153419,
+            153419
+          ],
+          [
+            8,
+            12204,
+            14112,
+            14112
+          ],
+          [
+            10,
+            60,
+            33,
+            3
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            15
+          ],
+          [
+            4,
+            4,
+            2
+          ],
+          [
+            4,
+            6,
+            202
+          ],
+          [
+            4,
+            12,
+            24
+          ],
+          [
+            4,
+            14,
+            315269
+          ],
+          [
+            6,
+            8,
+            153419
+          ],
+          [
+            8,
+            16,
+            1323
+          ],
+          [
+            8,
+            24,
+            11904
+          ],
+          [
+            8,
+            48,
+            109
+          ],
+          [
+            8,
+            56,
+            776
+          ],
+          [
+            10,
+            16,
+            30
+          ],
+          [
+            10,
+            48,
+            3
+          ]
+        ],
+        "duplicate_rank_incidences": 644332,
+        "geometric_regions": 24,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 772,
+        "rank_2_and_6_demand": 243873,
+        "rank_2_and_6_supply": 481609,
+        "other_rank_demand": 241325,
+        "other_rank_supply": 329642,
+        "shared_supply": 328175,
+        "exclusive_rank_2_and_6_supply": 153434,
+        "sum_of_separate_charges": -326053
+      },
+      "complement": {
+        "demand": 485517,
+        "distinct_supply": 483395,
+        "charge": 2122,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            63137,
+            15,
+            15
+          ],
+          [
+            4,
+            229145,
+            315598,
+            315597
+          ],
+          [
+            6,
+            180800,
+            153466,
+            153466
+          ],
+          [
+            8,
+            12374,
+            14282,
+            14282
+          ],
+          [
+            10,
+            61,
+            34,
+            3
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            15
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            4,
+            11
+          ],
+          [
+            4,
+            6,
+            207
+          ],
+          [
+            4,
+            12,
+            7
+          ],
+          [
+            4,
+            14,
+            315372
+          ],
+          [
+            6,
+            8,
+            153466
+          ],
+          [
+            8,
+            16,
+            1473
+          ],
+          [
+            8,
+            24,
+            11905
+          ],
+          [
+            8,
+            48,
+            125
+          ],
+          [
+            8,
+            56,
+            779
+          ],
+          [
+            10,
+            16,
+            31
+          ],
+          [
+            10,
+            48,
+            3
+          ]
+        ],
+        "duplicate_rank_incidences": 644549,
+        "geometric_regions": 26,
+        "zero_charge_regions": 2,
+        "largest_region_charge": 772,
+        "rank_2_and_6_demand": 243937,
+        "rank_2_and_6_supply": 481752,
+        "other_rank_demand": 241580,
+        "other_rank_supply": 329913,
+        "shared_supply": 328270,
+        "exclusive_rank_2_and_6_supply": 153482,
+        "sum_of_separate_charges": -326148
+      }
+    },
+    "100000000": {
+      "P": 1899239,
+      "N": 1898877,
+      "M": 1898008,
+      "delta_plus": 1231,
+      "delta_minus": 869,
+      "V": 726,
+      "B": 2,
+      "K": 1231,
+      "floor_sqrt_X": 10000,
+      "minimal": {
+        "demand": 815591,
+        "distinct_supply": 814722,
+        "charge": 869,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            96785,
+            28,
+            28
+          ],
+          [
+            4,
+            373495,
+            508350,
+            508347
+          ],
+          [
+            6,
+            320402,
+            277863,
+            277863
+          ],
+          [
+            8,
+            24699,
+            28354,
+            28354
+          ],
+          [
+            10,
+            210,
+            127,
+            24
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            4,
+            6
+          ],
+          [
+            4,
+            6,
+            186
+          ],
+          [
+            4,
+            8,
+            1
+          ],
+          [
+            4,
+            10,
+            2
+          ],
+          [
+            4,
+            14,
+            508155
+          ],
+          [
+            6,
+            8,
+            277863
+          ],
+          [
+            8,
+            16,
+            1001
+          ],
+          [
+            8,
+            24,
+            21769
+          ],
+          [
+            8,
+            48,
+            109
+          ],
+          [
+            8,
+            56,
+            5475
+          ],
+          [
+            10,
+            16,
+            103
+          ],
+          [
+            10,
+            48,
+            24
+          ]
+        ],
+        "duplicate_rank_incidences": 1049350,
+        "geometric_regions": 15,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 395,
+        "rank_2_and_6_demand": 417187,
+        "rank_2_and_6_supply": 813479,
+        "other_rank_demand": 398404,
+        "other_rank_supply": 536828,
+        "shared_supply": 535585,
+        "exclusive_rank_2_and_6_supply": 277894,
+        "sum_of_separate_charges": -534716
+      },
+      "complement": {
+        "demand": 816132,
+        "distinct_supply": 815263,
+        "charge": 869,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            96820,
+            28,
+            28
+          ],
+          [
+            4,
+            373643,
+            508543,
+            508542
+          ],
+          [
+            6,
+            320553,
+            278004,
+            278004
+          ],
+          [
+            8,
+            24906,
+            28559,
+            28559
+          ],
+          [
+            10,
+            210,
+            129,
+            24
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            4,
+            7
+          ],
+          [
+            4,
+            6,
+            136
+          ],
+          [
+            4,
+            12,
+            1
+          ],
+          [
+            4,
+            14,
+            508398
+          ],
+          [
+            6,
+            8,
+            278004
+          ],
+          [
+            8,
+            16,
+            1191
+          ],
+          [
+            8,
+            24,
+            21784
+          ],
+          [
+            8,
+            48,
+            109
+          ],
+          [
+            8,
+            56,
+            5475
+          ],
+          [
+            10,
+            16,
+            105
+          ],
+          [
+            10,
+            48,
+            24
+          ]
+        ],
+        "duplicate_rank_incidences": 1049800,
+        "geometric_regions": 16,
+        "zero_charge_regions": 1,
+        "largest_region_charge": 395,
+        "rank_2_and_6_demand": 417373,
+        "rank_2_and_6_supply": 813827,
+        "other_rank_demand": 398759,
+        "other_rank_supply": 537230,
+        "shared_supply": 535794,
+        "exclusive_rank_2_and_6_supply": 278033,
+        "sum_of_separate_charges": -534925
+      }
+    },
+    "170000000": {
+      "P": 3229284,
+      "N": 3229492,
+      "M": 3227305,
+      "delta_plus": 1979,
+      "delta_minus": 2187,
+      "V": -415,
+      "B": 1,
+      "K": 2187,
+      "floor_sqrt_X": 13038,
+      "minimal": {
+        "demand": 1603619,
+        "distinct_supply": 1601432,
+        "charge": 2187,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            182507,
+            45,
+            45
+          ],
+          [
+            4,
+            723620,
+            979800,
+            979800
+          ],
+          [
+            6,
+            644328,
+            561600,
+            561600
+          ],
+          [
+            8,
+            52659,
+            59659,
+            59659
+          ],
+          [
+            10,
+            505,
+            328,
+            85
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            45
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            4,
+            6,
+            312
+          ],
+          [
+            4,
+            12,
+            2
+          ],
+          [
+            4,
+            14,
+            979485
+          ],
+          [
+            6,
+            8,
+            561600
+          ],
+          [
+            8,
+            16,
+            412
+          ],
+          [
+            8,
+            24,
+            40695
+          ],
+          [
+            8,
+            48,
+            149
+          ],
+          [
+            8,
+            56,
+            18403
+          ],
+          [
+            10,
+            16,
+            243
+          ],
+          [
+            10,
+            48,
+            85
+          ]
+        ],
+        "duplicate_rank_incidences": 2037019,
+        "geometric_regions": 8,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 999,
+        "rank_2_and_6_demand": 826835,
+        "rank_2_and_6_supply": 1600542,
+        "other_rank_demand": 776784,
+        "other_rank_supply": 1039787,
+        "shared_supply": 1038897,
+        "exclusive_rank_2_and_6_supply": 561645,
+        "sum_of_separate_charges": -1036710
+      },
+      "complement": {
+        "demand": 1922086,
+        "distinct_supply": 1919899,
+        "charge": 2187,
+        "demand_supply_same_rank_by_rank": [
+          [
+            2,
+            217795,
+            57,
+            57
+          ],
+          [
+            4,
+            865967,
+            1171201,
+            1171200
+          ],
+          [
+            6,
+            773966,
+            676035,
+            676035
+          ],
+          [
+            8,
+            63732,
+            72193,
+            72193
+          ],
+          [
+            10,
+            626,
+            413,
+            116
+          ]
+        ],
+        "target_rank_source_mask_counts": [
+          [
+            2,
+            2,
+            57
+          ],
+          [
+            4,
+            4,
+            7
+          ],
+          [
+            4,
+            6,
+            270
+          ],
+          [
+            4,
+            8,
+            1
+          ],
+          [
+            4,
+            12,
+            2
+          ],
+          [
+            4,
+            14,
+            1170921
+          ],
+          [
+            6,
+            8,
+            676035
+          ],
+          [
+            8,
+            16,
+            328
+          ],
+          [
+            8,
+            24,
+            48936
+          ],
+          [
+            8,
+            48,
+            71
+          ],
+          [
+            8,
+            56,
+            22858
+          ],
+          [
+            10,
+            16,
+            297
+          ],
+          [
+            10,
+            48,
+            116
+          ]
+        ],
+        "duplicate_rank_incidences": 2436953,
+        "geometric_regions": 6,
+        "zero_charge_regions": 0,
+        "largest_region_charge": 999,
+        "rank_2_and_6_demand": 991761,
+        "rank_2_and_6_supply": 1919080,
+        "other_rank_demand": 930325,
+        "other_rank_supply": 1243806,
+        "shared_supply": 1242987,
+        "exclusive_rank_2_and_6_supply": 676093,
+        "sum_of_separate_charges": -1240800
+      }
+    }
+  },
+  "archived_forward_profile_complements": {
+    "250000001": {
+      "source_file": "250000001.profile.tsv",
+      "sha256": "d7e1192f86773df8997dc5f64a743b8fda9cdd82b5bb0367d70f4e40fb7a4c7a",
+      "P": 4748126,
+      "N": 4748828,
+      "M": 4745693,
+      "abs_B": 1,
+      "delta_plus": 2433,
+      "delta_minus": 3135,
+      "K": 3135,
+      "floor_sqrt_X": 15811,
+      "reverse_complement_demand": 2080648,
+      "reverse_complement_supply": 2077513,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          227904,
+          68
+        ],
+        [
+          4,
+          924765,
+          1243737
+        ],
+        [
+          6,
+          851361,
+          747774
+        ],
+        [
+          8,
+          75812,
+          85344
+        ],
+        [
+          10,
+          806,
+          590
+        ]
+      ]
+    },
+    "258284003": {
+      "source_file": "258284003.profile.tsv",
+      "sha256": "0f7680387e4f8038ffc2fe330a6a2cac4aeb6ce7896ffbda5d7184f63c817a18",
+      "P": 4905340,
+      "N": 4905893,
+      "M": 4902611,
+      "abs_B": 1,
+      "delta_plus": 2729,
+      "delta_minus": 3282,
+      "K": 3282,
+      "floor_sqrt_X": 16071,
+      "reverse_complement_demand": 2214483,
+      "reverse_complement_supply": 2211201,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          240570,
+          72
+        ],
+        [
+          4,
+          981401,
+          1318537
+        ],
+        [
+          6,
+          909241,
+          799223
+        ],
+        [
+          8,
+          82360,
+          92685
+        ],
+        [
+          10,
+          911,
+          684
+        ]
+      ]
+    },
+    "259573633": {
+      "source_file": "259573633.profile.tsv",
+      "sha256": "0fe1c0b43dbe39e83ecf676d4ca0e905445eca37fae169d8daabc36e99286711",
+      "P": 4930079,
+      "N": 4930281,
+      "M": 4927048,
+      "abs_B": 2,
+      "delta_plus": 3031,
+      "delta_minus": 3233,
+      "K": 3233,
+      "floor_sqrt_X": 16111,
+      "reverse_complement_demand": 2263437,
+      "reverse_complement_supply": 2260204,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          245725,
+          75
+        ],
+        [
+          4,
+          1002845,
+          1347274
+        ],
+        [
+          6,
+          929644,
+          817244
+        ],
+        [
+          8,
+          84279,
+          94910
+        ],
+        [
+          10,
+          944,
+          701
+        ]
+      ]
+    },
+    "260000000": {
+      "source_file": "260000000.profile.tsv",
+      "sha256": "5837993413114036091e4228655a86c1044efd808312c6b5ec06764dd7e187aa",
+      "P": 4938328,
+      "N": 4938351,
+      "M": 4935522,
+      "abs_B": 1,
+      "delta_plus": 2806,
+      "delta_minus": 2829,
+      "K": 2829,
+      "floor_sqrt_X": 16124,
+      "reverse_complement_demand": 2220087,
+      "reverse_complement_supply": 2217258,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          241118,
+          72
+        ],
+        [
+          4,
+          983812,
+          1322072
+        ],
+        [
+          6,
+          911514,
+          801342
+        ],
+        [
+          8,
+          82730,
+          93084
+        ],
+        [
+          10,
+          913,
+          688
+        ]
+      ]
+    },
+    "275000000": {
+      "source_file": "275000000.profile.tsv",
+      "sha256": "7cc0d8b89b7b176324624f3f14feb707f6004e15cf726a71044364dbdf2089f9",
+      "P": 5222810,
+      "N": 5223070,
+      "M": 5220158,
+      "abs_B": 1,
+      "delta_plus": 2652,
+      "delta_minus": 2912,
+      "K": 2912,
+      "floor_sqrt_X": 16583,
+      "reverse_complement_demand": 2455081,
+      "reverse_complement_supply": 2452169,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          265796,
+          79
+        ],
+        [
+          4,
+          1086719,
+          1459897
+        ],
+        [
+          6,
+          1009681,
+          887908
+        ],
+        [
+          8,
+          91846,
+          103488
+        ],
+        [
+          10,
+          1039,
+          797
+        ]
+      ]
+    },
+    "350000000": {
+      "source_file": "350000000.profile.tsv",
+      "sha256": "6aee07945acc56b908288af4718b3610d839f6d659a9e0d7edbd7a2ad50b95fb",
+      "P": 6649411,
+      "N": 6648546,
+      "M": 6646430,
+      "abs_B": 0,
+      "delta_plus": 2981,
+      "delta_minus": 2116,
+      "K": 2981,
+      "floor_sqrt_X": 18708,
+      "reverse_complement_demand": 2647676,
+      "reverse_complement_supply": 2645560,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          277258,
+          91
+        ],
+        [
+          4,
+          1157727,
+          1548654
+        ],
+        [
+          6,
+          1104758,
+          976247
+        ],
+        [
+          8,
+          106603,
+          119510
+        ],
+        [
+          10,
+          1330,
+          1058
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "450000000": {
+      "source_file": "450000000.profile.tsv",
+      "sha256": "c565ceb593524ed1b3fb46d4e3bb766c3ea0589331ec2a439e8c5b87609c3876",
+      "P": 8548968,
+      "N": 8550066,
+      "M": 8546704,
+      "abs_B": 0,
+      "delta_plus": 2264,
+      "delta_minus": 3362,
+      "K": 3362,
+      "floor_sqrt_X": 21213,
+      "reverse_complement_demand": 3513749,
+      "reverse_complement_supply": 3510387,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          361403,
+          120
+        ],
+        [
+          4,
+          1524663,
+          2035948
+        ],
+        [
+          6,
+          1477478,
+          1307730
+        ],
+        [
+          8,
+          148237,
+          164969
+        ],
+        [
+          10,
+          1968,
+          1620
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "500000000": {
+      "source_file": "500000000.profile.tsv",
+      "sha256": "f899ee310abbc87767d8cf049ee96f9ec133f879851908707d9955ee596419e6",
+      "P": 9498984,
+      "N": 9499223,
+      "M": 9497160,
+      "abs_B": 1,
+      "delta_plus": 1824,
+      "delta_minus": 2063,
+      "K": 2063,
+      "floor_sqrt_X": 22360,
+      "reverse_complement_demand": 3585846,
+      "reverse_complement_supply": 3583783,
+      "reverse_complement_by_rank": [
+        [
+          2,
+          361002,
+          106
+        ],
+        [
+          4,
+          1543909,
+          2056495
+        ],
+        [
+          6,
+          1520448,
+          1349771
+        ],
+        [
+          8,
+          158235,
+          175528
+        ],
+        [
+          10,
+          2251,
+          1883
+        ],
+        [
+          12,
+          1,
+          0
+        ]
+      ]
+    }
+  }
+}
