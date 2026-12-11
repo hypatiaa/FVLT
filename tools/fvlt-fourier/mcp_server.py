@@ -86,8 +86,10 @@ TOOLS: List[Dict[str, Any]] = [
     _tool_spec("RankShellTransport", "Exact finite shell matching and Hall certificates in the coprime-six Möbius band. Supports policy 3 and large-cutoff replay at a rational multiple of √X.", TRANSPORT_PROPERTIES),
     _tool_spec(
         "LongCoreCharge",
-        "Inspect the finite signed Hall charge of the selected cores, combining the all-rank interior, "
-        "halo, higher-rank matching, and both collar terms. Includes saved replays and certificate checks.",
+        "Inspect the finite signed Hall charge of selected cores, combining the all-rank interior, "
+        "halo, higher-rank matching, and both collar terms. Overlapping cores are supported: shared "
+        "Hall neighbors are counted once and the joint charge is tested against the individual sum "
+        "plus the neighbor-overlap correction. Includes saved replays and certificate checks.",
         LONG_CORE_PROPERTIES,
     ),
     _tool_spec(

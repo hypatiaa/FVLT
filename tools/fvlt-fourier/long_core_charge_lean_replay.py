@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from long_core_charge import _band, long_core_charge
+from long_core_charge import _band, _near, long_core_charge
 
 
 def _shell(row):
@@ -28,7 +28,7 @@ def render(certificate):
     if type(cutoff) is not int or not 1 <= cutoff <= 50_000:
         raise ValueError("Lean replay generation requires a fresh identity certificate.")
     cores = [{k: row[k] for k in ("startProduct", "endProduct")} for row in certificate["cores"]]
-    long_core_charge(mode="check", cutoff=cutoff, cores=cores, certificate=certificate)
+    checked = long_core_charge(mode="check", cutoff=cutoff, cores=cores, certificate=certificate)
     p, n, _ = _band(cutoff)
     rn, rd = cutoff * 1151**2, 1_000_000
     rows = certificate["cores"]
@@ -57,10 +57,24 @@ def render(certificate):
             proofs.append(f"example : checkHigh {rn} {rd}\n"
                           f"    ⟨{demand}, {supply}, {rank_list}, {matching}, {hall}⟩ = true := by decide")
     definitions.append(f"def replayAnchors : List (List Shell) := {_list(anchors)}")
+    ordered_separation = all(
+        int(first["endProduct"]) < int(second["startProduct"]) and
+        not _near(int(first["endProduct"]), int(second["startProduct"]), 16 * rn)
+        for first, second in zip(rows, rows[1:])
+    )
+    if ordered_separation and not checked["joint"]["selectedOverlapExcess"] and not checked["sharedNeighborCount"]:
+        proofs += [
+            f"theorem replay_separation : checkSeparated {rn} {rd} replayAnchors = true := by decide",
+            "theorem replay_neighbors :",
+            f"    checkFamily {rn} {rd} replayPositives replayNegatives replayWitnesses = true := by decide",
+        ]
+    else:
+        proofs.append(f"theorem replay_anchor_runs : replayAnchors.all (checkCoreAnchors {rn} {rd}) = true := by decide")
+    joint = checked["joint"]
     proofs += [
-        f"theorem replay_separation : checkSeparated {rn} {rd} replayAnchors = true := by decide",
-        "theorem replay_neighbors :",
-        f"    checkFamily {rn} {rd} replayPositives replayNegatives replayWitnesses = true := by decide",
+        "theorem replay_joint_charge :",
+        f"    checkJointCharge {rn} {rd} replayPositives replayNegatives replayWitnesses",
+        f'      ({joint["fixedCoreCharge"]}) {joint["selectedOverlapExcess"]} {joint["neighborOverlapExcess"]} = true := by decide',
     ]
     return source + "\n" + "\n".join(definitions + [""] + proofs + ["", "end FVLT.LongCoreCharge", ""])
 

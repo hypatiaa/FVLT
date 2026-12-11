@@ -105,6 +105,56 @@ class LongCoreChargeTests(unittest.TestCase):
                 {"startProduct": "1", "endProduct": "1830605"},
             ])
 
+    def test_overlapping_cores_count_shared_neighbors_once(self):
+        cases = [
+            (3000, [
+                {"startProduct": "3017165", "endProduct": "4915085"},
+                {"startProduct": "5377757", "endProduct": "6594623"},
+            ], -1, -2, 1, 1, [2267, 2269, 2]),
+            (50000, [
+                {"startProduct": "1833209855", "endProduct": "2098556099"},
+                {"startProduct": "2104423867", "endProduct": "2373053795"},
+            ], 20, 8, 12, 12, [45655, 45659, 4]),
+        ]
+        for cutoff, cores, joint_charge, individual_sum, shared, excess, example in cases:
+            with self.subTest(cutoff=cutoff):
+                out = long_core_charge(mode="check", cutoff=cutoff, cores=cores)
+                self.assertEqual(out["neighborOverlapCheck"], "shared_counted_once")
+                self.assertEqual(out["sharedNeighborCount"], shared)
+                self.assertIn(example, out["sharedNeighborExamples"])
+                joint = out["joint"]
+                self.assertEqual(joint["fixedCoreCharge"], joint_charge)
+                self.assertEqual(joint["sumIndividualCharge"], individual_sum)
+                self.assertEqual(joint["neighborOverlapExcess"], excess)
+                self.assertEqual(joint["selectedOverlapExcess"], 0)
+                self.assertEqual(joint["bound"], joint_charge)
+                self.assertEqual(joint["boundSlack"], 0)
+                self.assertEqual(joint["boundCheck"], "passed")
+                self.assertEqual(joint["fixedCoreCharge"],
+                                 joint["sumIndividualCharge"] + joint["neighborOverlapExcess"])
+                for row in out["cores"]:
+                    self.assertEqual(row["sharedNeighborCount"], shared)
+
+    def test_nested_overlap_uses_selected_overlap_slack(self):
+        out = long_core_charge(mode="check", cutoff=3000, cores=[
+            {"startProduct": "3017165", "endProduct": "5377757"},
+            {"startProduct": "4915085", "endProduct": "6594623"},
+        ])
+        joint = out["joint"]
+        self.assertEqual(joint["selectedOverlapExcess"], 2)
+        self.assertEqual(joint["boundSlack"], 2)
+        self.assertEqual(joint["boundCheck"], "passed")
+        self.assertLessEqual(joint["fixedCoreCharge"], joint["bound"])
+        witness = long_core_charge(mode="check", cutoff=3000, cores=[
+            {"startProduct": "3017165", "endProduct": "4915085"},
+            {"startProduct": "5377757", "endProduct": "6594623"},
+        ], includeCertificate=True)
+        replay = long_core_charge(mode="check", cutoff=3000, cores=[
+            {"startProduct": "3017165", "endProduct": "4915085"},
+            {"startProduct": "5377757", "endProduct": "6594623"},
+        ], certificate=witness["certificate"])
+        self.assertEqual(replay["suppliedCertificateCheck"], "passed")
+
 
 if __name__ == "__main__":
     unittest.main()

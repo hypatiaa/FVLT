@@ -55,12 +55,28 @@ def checkFamily (rn rd : Nat) (positives negatives : List Shell)
     noRepetition (witnesses.flatMap fun w => w.selected ++ w.neighbors) &&
     witnesses.all (checkWitness rn rd positives negatives)
 
+/-- Check each cut against the same graph, then recompute the exact joint charge. -/
+def checkJointCharge (rn rd : Nat) (positives negatives : List Shell)
+    (witnesses : List HallWitness) (joint : Int) (selectedExcess neighborExcess : Nat) : Bool :=
+  let selected := witnesses.flatMap HallWitness.selected
+  let neighbors := witnesses.flatMap HallWitness.neighbors
+  let selectedUnion := selected.eraseDups
+  let neighborSet := neighbors.eraseDups
+  rd != 0 && noRepetition (positives ++ negatives) &&
+    witnesses.all (checkWitness rn rd positives negatives) &&
+    charge selectedUnion neighborSet == joint &&
+    selected.length - selectedUnion.length == selectedExcess &&
+    neighbors.length - neighborSet.length == neighborExcess &&
+    joint + (selectedExcess : Int) ==
+      (witnesses.map HallWitness.claimedCharge).sum + (neighborExcess : Int)
+
+def checkCoreAnchors (rn rd : Nat) (anchors : List Shell) : Bool :=
+  anchors.length >= 2 && anchors.all (fun a => a.rank == 4) &&
+    (anchors.zip (anchors.drop 1)).all (fun (a, b) =>
+      a.product < b.product && near (4 * rn) rd a.product b.product)
+
 def checkSeparated (rn rd : Nat) (cores : List (List Shell)) : Bool :=
-  rd != 0 &&
-    cores.all (fun anchors =>
-      anchors.length >= 2 && anchors.all (fun a => a.rank == 4) &&
-        (anchors.zip (anchors.drop 1)).all (fun (a, b) =>
-          a.product < b.product && near (4 * rn) rd a.product b.product)) &&
+  rd != 0 && cores.all (checkCoreAnchors rn rd) &&
     (cores.zip (cores.drop 1)).all (fun (first, second) =>
       match first.getLast?, second.head? with
       | some a, some b => a.product < b.product && !near (16 * rn) rd a.product b.product

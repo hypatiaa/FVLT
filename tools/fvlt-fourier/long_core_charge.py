@@ -1,7 +1,14 @@
-"""Exact finite Hall charges for separated cores and saturated rank-2/4/6 scans."""
+"""Exact finite Hall charges for overlapping cores and saturated rank-2/4/6 scans.
+
+Cores may overlap, touch, or share Hall neighbors. Each core keeps its own
+identity-level Hall witness, while the joint audit counts every shared negative
+shell once and tests the inclusion-exclusion bound
+
+    jointCharge <= sum(individual charges) + neighborOverlapExcess.
+"""
 
 from bisect import bisect_left, bisect_right
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass
 from math import gcd, isqrt
 import json
@@ -21,7 +28,9 @@ PROPERTIES = {
     "cores": {"type": "array", "minItems": 1, "maxItems": 64, "items": {
         "type": "object", "properties": {"startProduct": PRODUCT, "endProduct": PRODUCT},
         "required": ["startProduct", "endProduct"], "additionalProperties": False},
-        "description": "Ordered positive rank-4 shell endpoint products for fresh check mode."},
+        "description": "Distinct positive rank-4 shell endpoint intervals for fresh check mode. "
+                       "Cores may overlap or share Hall neighbors; the joint audit counts shared "
+                       "negative shells once."},
     "minimumWidthOverRadius": {"type": "integer", "minimum": 1, "maximum": 1024,
                                "default": 8, "description": "Strict width threshold for search mode."},
     "certificate": {"type": "object", "description": "Previously emitted check-mode witness to verify."},
@@ -284,8 +293,12 @@ def _check(cutoff, cores, radius, certificate, include_certificate):
     if any(s.rank not in allowed_ranks for stream in (positives, negatives) for s in stream):
         _bad("The regenerated band contains a rank outside the supported charge decomposition.")
 
-    rows, witnesses, charged_neighbors = [], [], set()
-    previous_end = None
+    rows, witnesses = [], []
+    seen_cores = set()
+    selected_counts, neighbor_counts = Counter(), Counter()
+    all_selected, all_neighbors = set(), set()
+    per_core_neighbors = []
+    order = lambda shells: [s.encode() for s in sorted(shells, key=lambda s: s.product)]
     for core in cores:
         if type(core) is not dict or set(core) != {"startProduct", "endProduct"}:
             _bad("Each core requires startProduct and endProduct.")
@@ -294,9 +307,9 @@ def _check(cutoff, cores, radius, certificate, include_certificate):
         i, j = bisect_left(anchors, a), bisect_right(anchors, b)
         if a >= b or i >= j or anchors[i] != a or anchors[j - 1] != b:
             _bad("Core endpoints must be increasing positive rank-4 shell products.")
-        if previous_end is not None and (a <= previous_end or _near(a, previous_end, 16 * radius)):
-            _bad("Ordered cores must have strict separation greater than four radii.")
-        previous_end = b
+        if (a, b) in seen_cores:
+            _bad("Duplicate core intervals are not allowed.")
+        seen_cores.add((a, b))
         if any(not _near(anchors[k - 1], anchors[k], 4 * radius) for k in range(i + 1, j)):
             _bad("Core anchors contain a gap greater than two radii.")
         p_inside = positives[bisect_left(all_p, a):bisect_right(all_p, b)]
@@ -336,9 +349,11 @@ def _check(cutoff, cores, radius, certificate, include_certificate):
         neighbors.update(_neighbors(left_p + right_p, negatives[broad_lo:broad_hi], radius))
         if neighbors != set(expected) or len(neighbors) != len(expected):
             _bad("The exact union disagrees with the disjoint payment ledger.", "HALL_CERTIFICATE")
-        if charged_neighbors & neighbors:
-            _bad("The core family reuses a negative shell identity.", "HALL_CERTIFICATE")
-        charged_neighbors.update(neighbors)
+        selected_counts.update(selected)
+        neighbor_counts.update(neighbors)
+        all_selected.update(selected)
+        all_neighbors.update(neighbors)
+        per_core_neighbors.append(neighbors)
         terms = _charge(len(p_inside) - len(n_inside), len(base_targets) - n_low_inside,
                         len(n_inside) - n_low_inside, sum(g["matched"] for g in groups),
                         left, right)
@@ -348,13 +363,37 @@ def _check(cutoff, cores, radius, certificate, include_certificate):
                "positiveWitnessSize": len(selected), "neighborUnionSize": len(neighbors)}
         rows.append(row)
         if include_certificate or certificate is not None:
-            order = lambda shells: [s.encode() for s in sorted(shells, key=lambda s: s.product)]
             witnesses.append({"startProduct": str(a), "endProduct": str(b),
                               "selected": order(selected), "neighbors": order(neighbors),
                               "highGroups": high_witnesses})
+    shared_neighbors = {n for n, count in neighbor_counts.items() if count > 1}
+    for row, core_neighbors in zip(rows, per_core_neighbors):
+        row["sharedNeighborCount"] = sum(1 for n in core_neighbors if neighbor_counts[n] > 1)
+    neighbor_overlap_excess = sum(neighbor_counts.values()) - len(all_neighbors)
+    selected_overlap_excess = sum(selected_counts.values()) - len(all_selected)
+    sum_individual = sum(row["fixedCoreCharge"] for row in rows)
+    joint_charge = len(all_selected) - len(all_neighbors)
+    joint_bound = sum_individual + neighbor_overlap_excess
+    joint = {
+        "positiveWitnessSize": len(all_selected),
+        "neighborUnionSize": len(all_neighbors),
+        "fixedCoreCharge": joint_charge,
+        "sumIndividualCharge": sum_individual,
+        "sharedNeighborCount": len(shared_neighbors),
+        "neighborOverlapExcess": neighbor_overlap_excess,
+        "selectedOverlapExcess": selected_overlap_excess,
+        "bound": joint_bound,
+        "boundSlack": joint_bound - joint_charge,
+        "boundCheck": ("passed" if joint_charge <= joint_bound
+                       and joint_bound - joint_charge == selected_overlap_excess else "failed"),
+    }
     result = {"source": "fresh finite Möbius-band computation", "boundaryPayment": boundary,
               "cores": rows, "totals": _totals(rows), "neighborIdentityCheck": "passed",
-              "neighborOverlapCheck": "disjoint"}
+              "neighborOverlapCheck": ("disjoint" if not shared_neighbors
+                                       else "shared_counted_once"),
+              "sharedNeighborCount": len(shared_neighbors),
+              "sharedNeighborExamples": order(shared_neighbors)[:16],
+              "joint": joint}
     if include_certificate or certificate is not None:
         generated = {"version": 1, "cutoff": cutoff, "cores": witnesses}
         if certificate is not None:

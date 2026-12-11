@@ -16,7 +16,7 @@ All three tools report finite evidence. The uniform bound for the independent ar
 
 The tight policy 3 replay has Hall deficiency 3,031 and absolute unpaid weight 12,530. The fixed-core charge is 3,029 for the same cutoff. These outputs cover different selections. Each tool identifies the result's source.
 
-For `LongCoreCharge`, `check` regenerates the actual shell stream for a supplied separated family through one million. It can emit or recheck identity-level witnesses through 50,000. `search` tests saturated rank-2/4/6 endpoints through one million. The saved mode replays the count ledgers from the larger Scout cuts. The Lean checker verifies finite certificates against the supplied shell streams. [Checker and replay instructions](LONG_CORE_CHARGE.md)
+For `LongCoreCharge`, `check` regenerates the actual shell stream for the supplied cores through one million. The `joint` result counts each selected shell and neighbor once, including for overlapping cores. The tool can emit or recheck identity-level witnesses through 50,000. `search` tests saturated rank-2/4/6 endpoints through one million. The saved mode replays the count ledgers from the larger Scout cuts. The Lean checker verifies finite certificates against the supplied shell streams. [Checker and replay instructions](LONG_CORE_CHARGE.md)
 
 For `SignedCofactorReadout`, `fresh` works through 100,000, and `fixture` uses thirteen archived cutoffs through 100 million. Interval endpoints are exact rational strings. The midpoint is a display approximation.
 
