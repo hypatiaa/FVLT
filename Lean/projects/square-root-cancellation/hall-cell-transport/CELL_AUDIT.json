@@ -1,0 +1,2190 @@
+{
+  "native_receipts": {
+    "NUCLEUS-ledger.tsv": "ec05e8bfb4666d9769d3c3ee83b568f42845368f7bc3e5e175e3175bda8a7942",
+    "NUCLEUS-window.tsv": "e175cb0777fe32aed877514b3341d5d898ffb47d5119b558a97cc5d97e0d9159"
+  },
+  "points": {
+    "4500000": {
+      "band": {
+        "V": -103,
+        "B": -1,
+        "scaled_radius_floor": 160015300
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            2,
+            6445,
+            0,
+            0
+          ],
+          [
+            4,
+            31488,
+            19105,
+            168,
+            2205
+          ],
+          [
+            6,
+            11905,
+            12835,
+            4851,
+            2718
+          ],
+          [
+            8,
+            374,
+            67,
+            298,
+            445
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 5317,
+          "new_neighbors": 0,
+          "deficit": 5317,
+          "positive_local_total": 5317,
+          "active_cells": 493,
+          "mask_changes": 619
+        },
+        "reverse": {
+          "signed_same_cell_total": 5368,
+          "new_neighbors": 0,
+          "deficit": 5368,
+          "positive_local_total": 5368,
+          "active_cells": 674,
+          "mask_changes": 709
+        },
+        "width": 160015300,
+        "groups": 5665,
+        "group_edges": 4558,
+        "P": 85704,
+        "N": 85755,
+        "matched": 80387,
+        "d_plus": 5317,
+        "d_minus": 5368,
+        "cross_cells": 0,
+        "cross_ranks": 22217,
+        "selected_positive": 43769,
+        "reached_negative": 38452,
+        "K": 5368
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            3,
+            8849,
+            0,
+            0
+          ],
+          [
+            4,
+            38051,
+            25798,
+            0,
+            18
+          ],
+          [
+            6,
+            12717,
+            15473,
+            844,
+            702
+          ],
+          [
+            8,
+            392,
+            90,
+            109,
+            284
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 1735,
+          "new_neighbors": 782,
+          "deficit": 953,
+          "positive_local_total": 5174,
+          "active_cells": 1104,
+          "mask_changes": 349,
+          "potential": {
+            "positive_jumps": 41585,
+            "negative_jumps": -39850,
+            "switches_with_shortfall": 174,
+            "largest_shortfall": 4453,
+            "cell_at_largest_shortfall": 3603,
+            "jump_at_largest_shortfall": 4489,
+            "local_cost_at_largest_shortfall": 36
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 1860,
+          "new_neighbors": 856,
+          "deficit": 1004,
+          "positive_local_total": 3863,
+          "active_cells": 980,
+          "mask_changes": 666,
+          "potential": {
+            "positive_jumps": 106160,
+            "negative_jumps": -104300,
+            "switches_with_shortfall": 336,
+            "largest_shortfall": 19189,
+            "cell_at_largest_shortfall": 3685,
+            "jump_at_largest_shortfall": 19189,
+            "local_cost_at_largest_shortfall": 0
+          }
+        },
+        "width": 80007650,
+        "groups": 10487,
+        "group_edges": 24891,
+        "P": 85704,
+        "N": 85755,
+        "matched": 84751,
+        "d_plus": 953,
+        "d_minus": 1004,
+        "cross_cells": 68098,
+        "cross_ranks": 20226,
+        "selected_positive": 51163,
+        "reached_negative": 50210,
+        "K": 1004
+      }
+    },
+    "5001000": {
+      "band": {
+        "V": -549,
+        "B": 1,
+        "scaled_radius_floor": 168687802
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            2,
+            6891,
+            0,
+            0
+          ],
+          [
+            4,
+            34142,
+            20716,
+            140,
+            2513
+          ],
+          [
+            6,
+            12964,
+            14059,
+            5311,
+            3027
+          ],
+          [
+            8,
+            423,
+            76,
+            338,
+            524
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 5789,
+          "new_neighbors": 0,
+          "deficit": 5789,
+          "positive_local_total": 5789,
+          "active_cells": 502,
+          "mask_changes": 663
+        },
+        "reverse": {
+          "signed_same_cell_total": 6064,
+          "new_neighbors": 0,
+          "deficit": 6064,
+          "positive_local_total": 6064,
+          "active_cells": 735,
+          "mask_changes": 776
+        },
+        "width": 168687802,
+        "groups": 6046,
+        "group_edges": 4884,
+        "P": 95165,
+        "N": 95440,
+        "matched": 89376,
+        "d_plus": 5789,
+        "d_minus": 6064,
+        "cross_cells": 0,
+        "cross_ranks": 24490,
+        "selected_positive": 47531,
+        "reached_negative": 41742,
+        "K": 6064
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            2,
+            8193,
+            0,
+            0
+          ],
+          [
+            4,
+            35771,
+            24457,
+            0,
+            14
+          ],
+          [
+            6,
+            12251,
+            14753,
+            786,
+            829
+          ],
+          [
+            8,
+            381,
+            103,
+            113,
+            331
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 1683,
+          "new_neighbors": 784,
+          "deficit": 899,
+          "positive_local_total": 4765,
+          "active_cells": 982,
+          "mask_changes": 287,
+          "potential": {
+            "positive_jumps": 30300,
+            "negative_jumps": -28617,
+            "switches_with_shortfall": 142,
+            "largest_shortfall": 3583,
+            "cell_at_largest_shortfall": 3183,
+            "jump_at_largest_shortfall": 3642,
+            "local_cost_at_largest_shortfall": 59
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 1954,
+          "new_neighbors": 780,
+          "deficit": 1174,
+          "positive_local_total": 4859,
+          "active_cells": 1203,
+          "mask_changes": 742,
+          "potential": {
+            "positive_jumps": 103521,
+            "negative_jumps": -101567,
+            "switches_with_shortfall": 372,
+            "largest_shortfall": 3623,
+            "cell_at_largest_shortfall": 3182,
+            "jump_at_largest_shortfall": 3630,
+            "local_cost_at_largest_shortfall": 7
+          }
+        },
+        "width": 84343901,
+        "groups": 11190,
+        "group_edges": 26575,
+        "P": 95165,
+        "N": 95440,
+        "matched": 94266,
+        "d_plus": 899,
+        "d_minus": 1174,
+        "cross_cells": 75599,
+        "cross_ranks": 22163,
+        "selected_positive": 48405,
+        "reached_negative": 47506,
+        "K": 1174
+      }
+    },
+    "6494029": {
+      "band": {
+        "V": 685,
+        "B": 1,
+        "scaled_radius_floor": 192226105,
+        "previous_exact_K": 727
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            0,
+            9387,
+            0,
+            0
+          ],
+          [
+            4,
+            46329,
+            28830,
+            87,
+            2536
+          ],
+          [
+            6,
+            18433,
+            19996,
+            6476,
+            3424
+          ],
+          [
+            8,
+            651,
+            130,
+            507,
+            768
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 7070,
+          "new_neighbors": 0,
+          "deficit": 7070,
+          "positive_local_total": 7070,
+          "active_cells": 610,
+          "mask_changes": 740
+        },
+        "reverse": {
+          "signed_same_cell_total": 6728,
+          "new_neighbors": 0,
+          "deficit": 6728,
+          "positive_local_total": 6728,
+          "active_cells": 823,
+          "mask_changes": 859
+        },
+        "width": 192226105,
+        "groups": 7085,
+        "group_edges": 5796,
+        "P": 123834,
+        "N": 123492,
+        "matched": 116764,
+        "d_plus": 7070,
+        "d_minus": 6728,
+        "cross_cells": 0,
+        "cross_ranks": 30681,
+        "selected_positive": 65413,
+        "reached_negative": 58343,
+        "K": 7070
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            1,
+            13888,
+            0,
+            0
+          ],
+          [
+            4,
+            61465,
+            42278,
+            0,
+            0
+          ],
+          [
+            6,
+            21763,
+            26267,
+            1098,
+            561
+          ],
+          [
+            8,
+            734,
+            243,
+            189,
+            384
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 2392,
+          "new_neighbors": 1105,
+          "deficit": 1287,
+          "positive_local_total": 7546,
+          "active_cells": 1500,
+          "mask_changes": 466,
+          "potential": {
+            "positive_jumps": 69128,
+            "negative_jumps": -66736,
+            "switches_with_shortfall": 230,
+            "largest_shortfall": 6761,
+            "cell_at_largest_shortfall": 4315,
+            "jump_at_largest_shortfall": 6776,
+            "local_cost_at_largest_shortfall": 15
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 2114,
+          "new_neighbors": 1169,
+          "deficit": 945,
+          "positive_local_total": 4204,
+          "active_cells": 1097,
+          "mask_changes": 828,
+          "potential": {
+            "positive_jumps": 166237,
+            "negative_jumps": -164123,
+            "switches_with_shortfall": 414,
+            "largest_shortfall": 6099,
+            "cell_at_largest_shortfall": 4260,
+            "jump_at_largest_shortfall": 6152,
+            "local_cost_at_largest_shortfall": 53
+          }
+        },
+        "width": 96113052,
+        "groups": 13087,
+        "group_edges": 31264,
+        "P": 123834,
+        "N": 123492,
+        "matched": 122547,
+        "d_plus": 1287,
+        "d_minus": 945,
+        "cross_cells": 99231,
+        "cross_ranks": 28166,
+        "selected_positive": 83963,
+        "reached_negative": 82676,
+        "K": 1287
+      }
+    },
+    "50000000": {
+      "band": {
+        "V": -611,
+        "B": -1,
+        "scaled_radius_floor": 533384334,
+        "previous_exact_K": 2122
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            12,
+            58775,
+            0,
+            0
+          ],
+          [
+            4,
+            317035,
+            214487,
+            0,
+            7144
+          ],
+          [
+            6,
+            165035,
+            180512,
+            28649,
+            14894
+          ],
+          [
+            8,
+            9489,
+            5480,
+            3648,
+            10504
+          ],
+          [
+            10,
+            24,
+            20,
+            24,
+            84
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 32321,
+          "new_neighbors": 0,
+          "deficit": 32321,
+          "positive_local_total": 32321,
+          "active_cells": 1612,
+          "mask_changes": 2028
+        },
+        "reverse": {
+          "signed_same_cell_total": 32626,
+          "new_neighbors": 0,
+          "deficit": 32626,
+          "positive_local_total": 32626,
+          "active_cells": 2153,
+          "mask_changes": 2079
+        },
+        "width": 533384334,
+        "groups": 21716,
+        "group_edges": 18646,
+        "P": 949621,
+        "N": 949926,
+        "matched": 917300,
+        "d_plus": 32321,
+        "d_minus": 32626,
+        "cross_cells": 0,
+        "cross_ranks": 188765,
+        "selected_positive": 491595,
+        "reached_negative": 459274,
+        "K": 32626
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            14,
+            69792,
+            0,
+            0
+          ],
+          [
+            4,
+            352821,
+            254402,
+            0,
+            0
+          ],
+          [
+            6,
+            173698,
+            201586,
+            2748,
+            1480
+          ],
+          [
+            8,
+            11239,
+            8540,
+            684,
+            2237
+          ],
+          [
+            10,
+            41,
+            50,
+            11,
+            31
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 6125,
+          "new_neighbors": 2682,
+          "deficit": 3443,
+          "positive_local_total": 27767,
+          "active_cells": 3483,
+          "mask_changes": 338,
+          "potential": {
+            "positive_jumps": 219682,
+            "negative_jumps": -213557,
+            "switches_with_shortfall": 171,
+            "largest_shortfall": 8744,
+            "cell_at_largest_shortfall": 8413,
+            "jump_at_largest_shortfall": 8744,
+            "local_cost_at_largest_shortfall": 0
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 6404,
+          "new_neighbors": 2656,
+          "deficit": 3748,
+          "positive_local_total": 22697,
+          "active_cells": 3440,
+          "mask_changes": 455,
+          "potential": {
+            "positive_jumps": 826185,
+            "negative_jumps": -819781,
+            "switches_with_shortfall": 227,
+            "largest_shortfall": 21155,
+            "cell_at_largest_shortfall": 12279,
+            "jump_at_largest_shortfall": 21155,
+            "local_cost_at_largest_shortfall": 0
+          }
+        },
+        "width": 266692167,
+        "groups": 42964,
+        "group_edges": 110191,
+        "P": 949621,
+        "N": 949926,
+        "matched": 946178,
+        "d_plus": 3443,
+        "d_minus": 3748,
+        "cross_cells": 796123,
+        "cross_ranks": 176344,
+        "selected_positive": 537813,
+        "reached_negative": 534370,
+        "K": 3748
+      }
+    },
+    "73291943": {
+      "band": {
+        "V": -2087,
+        "B": 1,
+        "scaled_radius_floor": 645778187,
+        "previous_exact_K": 2063
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            21,
+            80924,
+            0,
+            0
+          ],
+          [
+            4,
+            444174,
+            304083,
+            0,
+            8732
+          ],
+          [
+            6,
+            241225,
+            262694,
+            38078,
+            18416
+          ],
+          [
+            8,
+            14955,
+            9406,
+            5133,
+            16999
+          ],
+          [
+            10,
+            61,
+            58,
+            60,
+            168
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 43271,
+          "new_neighbors": 0,
+          "deficit": 43271,
+          "positive_local_total": 43271,
+          "active_cells": 1889,
+          "mask_changes": 2441
+        },
+        "reverse": {
+          "signed_same_cell_total": 44315,
+          "new_neighbors": 0,
+          "deficit": 44315,
+          "positive_local_total": 44315,
+          "active_cells": 2614,
+          "mask_changes": 2527
+        },
+        "width": 645778187,
+        "groups": 26467,
+        "group_edges": 22760,
+        "P": 1391223,
+        "N": 1392267,
+        "matched": 1347952,
+        "d_plus": 43271,
+        "d_minus": 44315,
+        "cross_cells": 0,
+        "cross_ranks": 266947,
+        "selected_positive": 700436,
+        "reached_negative": 657165,
+        "K": 44315
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            17,
+            89137,
+            0,
+            0
+          ],
+          [
+            4,
+            459202,
+            333814,
+            0,
+            0
+          ],
+          [
+            6,
+            237708,
+            274336,
+            2222,
+            1429
+          ],
+          [
+            8,
+            17004,
+            13424,
+            964,
+            2769
+          ],
+          [
+            10,
+            79,
+            93,
+            20,
+            52
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 6474,
+          "new_neighbors": 3268,
+          "deficit": 3206,
+          "positive_local_total": 32843,
+          "active_cells": 3826,
+          "mask_changes": 382,
+          "potential": {
+            "positive_jumps": 337749,
+            "negative_jumps": -331275,
+            "switches_with_shortfall": 192,
+            "largest_shortfall": 49245,
+            "cell_at_largest_shortfall": 12798,
+            "jump_at_largest_shortfall": 49365,
+            "local_cost_at_largest_shortfall": 120
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 7488,
+          "new_neighbors": 3238,
+          "deficit": 4250,
+          "positive_local_total": 32980,
+          "active_cells": 4405,
+          "mask_changes": 491,
+          "potential": {
+            "positive_jumps": 535501,
+            "negative_jumps": -528013,
+            "switches_with_shortfall": 245,
+            "largest_shortfall": 49225,
+            "cell_at_largest_shortfall": 12799,
+            "jump_at_largest_shortfall": 49387,
+            "local_cost_at_largest_shortfall": 162
+          }
+        },
+        "width": 322889093,
+        "groups": 52427,
+        "group_edges": 134856,
+        "P": 1391223,
+        "N": 1392267,
+        "matched": 1388017,
+        "d_plus": 3206,
+        "d_minus": 4250,
+        "cross_cells": 1153584,
+        "cross_ranks": 248230,
+        "selected_positive": 714010,
+        "reached_negative": 710804,
+        "K": 4250
+      }
+    },
+    "73791943": {
+      "band": {
+        "V": -2739,
+        "B": -1,
+        "scaled_radius_floor": 647977203,
+        "previous_exact_K": 2377
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            22,
+            83671,
+            0,
+            0
+          ],
+          [
+            4,
+            456478,
+            312818,
+            0,
+            8885
+          ],
+          [
+            6,
+            248717,
+            271696,
+            37416,
+            18233
+          ],
+          [
+            8,
+            15471,
+            9635,
+            5398,
+            16959
+          ],
+          [
+            10,
+            62,
+            54,
+            62,
+            168
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 42876,
+          "new_neighbors": 0,
+          "deficit": 42876,
+          "positive_local_total": 42876,
+          "active_cells": 1943,
+          "mask_changes": 2422
+        },
+        "reverse": {
+          "signed_same_cell_total": 44245,
+          "new_neighbors": 0,
+          "deficit": 44245,
+          "positive_local_total": 44245,
+          "active_cells": 2598,
+          "mask_changes": 2501
+        },
+        "width": 647977203,
+        "groups": 26568,
+        "group_edges": 22844,
+        "P": 1400416,
+        "N": 1401785,
+        "matched": 1357540,
+        "d_plus": 42876,
+        "d_minus": 44245,
+        "cross_cells": 0,
+        "cross_ranks": 267988,
+        "selected_positive": 720750,
+        "reached_negative": 677874,
+        "K": 44245
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            17,
+            87447,
+            0,
+            0
+          ],
+          [
+            4,
+            450611,
+            327654,
+            0,
+            0
+          ],
+          [
+            6,
+            233628,
+            269608,
+            2080,
+            1505
+          ],
+          [
+            8,
+            16765,
+            13281,
+            922,
+            2832
+          ],
+          [
+            10,
+            82,
+            92,
+            19,
+            53
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 6152,
+          "new_neighbors": 3131,
+          "deficit": 3021,
+          "positive_local_total": 31857,
+          "active_cells": 3746,
+          "mask_changes": 365,
+          "potential": {
+            "positive_jumps": 323835,
+            "negative_jumps": -317683,
+            "switches_with_shortfall": 182,
+            "largest_shortfall": 38442,
+            "cell_at_largest_shortfall": 11563,
+            "jump_at_largest_shortfall": 38622,
+            "local_cost_at_largest_shortfall": 180
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 7400,
+          "new_neighbors": 3010,
+          "deficit": 4390,
+          "positive_local_total": 33172,
+          "active_cells": 4489,
+          "mask_changes": 503,
+          "potential": {
+            "positive_jumps": 662261,
+            "negative_jumps": -654861,
+            "switches_with_shortfall": 248,
+            "largest_shortfall": 38354,
+            "cell_at_largest_shortfall": 11562,
+            "jump_at_largest_shortfall": 38405,
+            "local_cost_at_largest_shortfall": 51
+          }
+        },
+        "width": 323988601,
+        "groups": 52616,
+        "group_edges": 135368,
+        "P": 1400416,
+        "N": 1401785,
+        "matched": 1397395,
+        "d_plus": 3021,
+        "d_minus": 4390,
+        "cross_cells": 1161813,
+        "cross_ranks": 249530,
+        "selected_positive": 701103,
+        "reached_negative": 698082,
+        "K": 4390
+      }
+    },
+    "74291943": {
+      "band": {
+        "V": -1427,
+        "B": 1,
+        "scaled_radius_floor": 650168781,
+        "previous_exact_K": 1790
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            19,
+            82763,
+            0,
+            0
+          ],
+          [
+            4,
+            452666,
+            310604,
+            0,
+            8474
+          ],
+          [
+            6,
+            245668,
+            267680,
+            37740,
+            18095
+          ],
+          [
+            8,
+            15834,
+            10016,
+            5317,
+            17101
+          ],
+          [
+            10,
+            61,
+            67,
+            61,
+            162
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 43118,
+          "new_neighbors": 0,
+          "deficit": 43118,
+          "positive_local_total": 43118,
+          "active_cells": 1912,
+          "mask_changes": 2404
+        },
+        "reverse": {
+          "signed_same_cell_total": 43832,
+          "new_neighbors": 0,
+          "deficit": 43832,
+          "positive_local_total": 43832,
+          "active_cells": 2586,
+          "mask_changes": 2484
+        },
+        "width": 650168781,
+        "groups": 26651,
+        "group_edges": 22919,
+        "P": 1409966,
+        "N": 1410680,
+        "matched": 1366848,
+        "d_plus": 43118,
+        "d_minus": 43832,
+        "cross_cells": 0,
+        "cross_ranks": 269637,
+        "selected_positive": 714248,
+        "reached_negative": 671130,
+        "K": 43832
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            19,
+            97787,
+            0,
+            0
+          ],
+          [
+            4,
+            503715,
+            366552,
+            0,
+            0
+          ],
+          [
+            6,
+            262331,
+            302258,
+            2354,
+            1372
+          ],
+          [
+            8,
+            18722,
+            14822,
+            989,
+            2648
+          ],
+          [
+            10,
+            89,
+            95,
+            19,
+            56
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 6718,
+          "new_neighbors": 3356,
+          "deficit": 3362,
+          "positive_local_total": 35307,
+          "active_cells": 4181,
+          "mask_changes": 395,
+          "potential": {
+            "positive_jumps": 343196,
+            "negative_jumps": -336478,
+            "switches_with_shortfall": 198,
+            "largest_shortfall": 37944,
+            "cell_at_largest_shortfall": 11524,
+            "jump_at_largest_shortfall": 38123,
+            "local_cost_at_largest_shortfall": 179
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 7350,
+          "new_neighbors": 3274,
+          "deficit": 4076,
+          "positive_local_total": 30485,
+          "active_cells": 4196,
+          "mask_changes": 499,
+          "potential": {
+            "positive_jumps": 733020,
+            "negative_jumps": -725670,
+            "switches_with_shortfall": 248,
+            "largest_shortfall": 37857,
+            "cell_at_largest_shortfall": 11523,
+            "jump_at_largest_shortfall": 37906,
+            "local_cost_at_largest_shortfall": 49
+          }
+        },
+        "width": 325084390,
+        "groups": 52803,
+        "group_edges": 135882,
+        "P": 1409966,
+        "N": 1410680,
+        "matched": 1406604,
+        "d_plus": 3362,
+        "d_minus": 4076,
+        "cross_cells": 1167252,
+        "cross_ranks": 251116,
+        "selected_positive": 784876,
+        "reached_negative": 781514,
+        "K": 4076
+      }
+    },
+    "100000000": {
+      "band": {
+        "V": 726,
+        "B": 2,
+        "scaled_radius_floor": 754319360,
+        "previous_exact_K": 1231
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            38,
+            111143,
+            0,
+            0
+          ],
+          [
+            4,
+            613826,
+            425756,
+            0,
+            8928
+          ],
+          [
+            6,
+            344181,
+            375359,
+            46441,
+            20502
+          ],
+          [
+            8,
+            23469,
+            15366,
+            7333,
+            23815
+          ],
+          [
+            10,
+            107,
+            116,
+            107,
+            274
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 53881,
+          "new_neighbors": 0,
+          "deficit": 53881,
+          "positive_local_total": 53881,
+          "active_cells": 2260,
+          "mask_changes": 2820
+        },
+        "reverse": {
+          "signed_same_cell_total": 53519,
+          "new_neighbors": 0,
+          "deficit": 53519,
+          "positive_local_total": 53519,
+          "active_cells": 2948,
+          "mask_changes": 2915
+        },
+        "width": 754319360,
+        "groups": 31139,
+        "group_edges": 26816,
+        "P": 1899239,
+        "N": 1898877,
+        "matched": 1845358,
+        "d_plus": 53881,
+        "d_minus": 53519,
+        "cross_cells": 0,
+        "cross_ranks": 353750,
+        "selected_positive": 981621,
+        "reached_negative": 927740,
+        "K": 53881
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            38,
+            137583,
+            0,
+            0
+          ],
+          [
+            4,
+            717926,
+            523902,
+            0,
+            0
+          ],
+          [
+            6,
+            384788,
+            443224,
+            2174,
+            869
+          ],
+          [
+            8,
+            31217,
+            25662,
+            1346,
+            2267
+          ],
+          [
+            10,
+            140,
+            177,
+            41,
+            63
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 8149,
+          "new_neighbors": 4588,
+          "deficit": 3561,
+          "positive_local_total": 47392,
+          "active_cells": 5202,
+          "mask_changes": 522,
+          "potential": {
+            "positive_jumps": 499799,
+            "negative_jumps": -491650,
+            "switches_with_shortfall": 265,
+            "largest_shortfall": 84016,
+            "cell_at_largest_shortfall": 16113,
+            "jump_at_largest_shortfall": 84211,
+            "local_cost_at_largest_shortfall": 195
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 7807,
+          "new_neighbors": 4608,
+          "deficit": 3199,
+          "positive_local_total": 33896,
+          "active_cells": 4264,
+          "mask_changes": 632,
+          "potential": {
+            "positive_jumps": 727428,
+            "negative_jumps": -719621,
+            "switches_with_shortfall": 314,
+            "largest_shortfall": 84129,
+            "cell_at_largest_shortfall": 16112,
+            "jump_at_largest_shortfall": 84213,
+            "local_cost_at_largest_shortfall": 84
+          }
+        },
+        "width": 377159680,
+        "groups": 61538,
+        "group_edges": 158549,
+        "P": 1899239,
+        "N": 1898877,
+        "matched": 1895678,
+        "d_plus": 3561,
+        "d_minus": 3199,
+        "cross_cells": 1575234,
+        "cross_ranks": 329371,
+        "selected_positive": 1134109,
+        "reached_negative": 1130548,
+        "K": 3561
+      }
+    },
+    "170000000": {
+      "band": {
+        "V": -415,
+        "B": 1,
+        "scaled_radius_floor": 983512117,
+        "previous_exact_K": 2187
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            56,
+            181539,
+            0,
+            0
+          ],
+          [
+            4,
+            1024846,
+            720355,
+            0,
+            11366
+          ],
+          [
+            6,
+            603907,
+            658431,
+            69641,
+            25945
+          ],
+          [
+            8,
+            45785,
+            32529,
+            11737,
+            43935
+          ],
+          [
+            10,
+            292,
+            362,
+            292,
+            632
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 81670,
+          "new_neighbors": 0,
+          "deficit": 81670,
+          "positive_local_total": 81670,
+          "active_cells": 2942,
+          "mask_changes": 3777
+        },
+        "reverse": {
+          "signed_same_cell_total": 81878,
+          "new_neighbors": 0,
+          "deficit": 81878,
+          "positive_local_total": 81878,
+          "active_cells": 3777,
+          "mask_changes": 3996
+        },
+        "width": 983512117,
+        "groups": 41384,
+        "group_edges": 35832,
+        "P": 3229284,
+        "N": 3229492,
+        "matched": 3147614,
+        "d_plus": 81670,
+        "d_minus": 81878,
+        "cross_cells": 0,
+        "cross_ranks": 574768,
+        "selected_positive": 1674886,
+        "reached_negative": 1593216,
+        "K": 81878
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            58,
+            195968,
+            0,
+            0
+          ],
+          [
+            4,
+            1055715,
+            778734,
+            0,
+            0
+          ],
+          [
+            6,
+            609034,
+            693442,
+            2953,
+            910
+          ],
+          [
+            8,
+            60187,
+            51770,
+            1930,
+            4143
+          ],
+          [
+            10,
+            399,
+            514,
+            82,
+            120
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 9692,
+          "new_neighbors": 4727,
+          "deficit": 4965,
+          "positive_local_total": 64357,
+          "active_cells": 6056,
+          "mask_changes": 936,
+          "potential": {
+            "positive_jumps": 486115,
+            "negative_jumps": -476423,
+            "switches_with_shortfall": 465,
+            "largest_shortfall": 13311,
+            "cell_at_largest_shortfall": 21699,
+            "jump_at_largest_shortfall": 13323,
+            "local_cost_at_largest_shortfall": 12
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 9967,
+          "new_neighbors": 4794,
+          "deficit": 5173,
+          "positive_local_total": 54806,
+          "active_cells": 5709,
+          "mask_changes": 1013,
+          "potential": {
+            "positive_jumps": 609958,
+            "negative_jumps": -599991,
+            "switches_with_shortfall": 505,
+            "largest_shortfall": 14817,
+            "cell_at_largest_shortfall": 22110,
+            "jump_at_largest_shortfall": 14828,
+            "local_cost_at_largest_shortfall": 11
+          }
+        },
+        "width": 491756058,
+        "groups": 81098,
+        "group_edges": 209472,
+        "P": 3229284,
+        "N": 3229492,
+        "matched": 3224319,
+        "d_plus": 4965,
+        "d_minus": 5173,
+        "cross_cells": 2684808,
+        "cross_ranks": 533735,
+        "selected_positive": 1725393,
+        "reached_negative": 1720428,
+        "K": 5173
+      }
+    },
+    "259573633": {
+      "band": {
+        "V": -406,
+        "B": -2,
+        "scaled_radius_floor": 1215305720,
+        "previous_exact_K": 3233
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            89,
+            263930,
+            0,
+            0
+          ],
+          [
+            4,
+            1513087,
+            1076178,
+            0,
+            12897
+          ],
+          [
+            6,
+            934565,
+            1017777,
+            91797,
+            26744
+          ],
+          [
+            8,
+            79881,
+            59810,
+            17475,
+            69176
+          ],
+          [
+            10,
+            631,
+            658,
+            628,
+            1285
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 109900,
+          "new_neighbors": 0,
+          "deficit": 109900,
+          "positive_local_total": 109900,
+          "active_cells": 3597,
+          "mask_changes": 4635
+        },
+        "reverse": {
+          "signed_same_cell_total": 110102,
+          "new_neighbors": 0,
+          "deficit": 110102,
+          "positive_local_total": 110102,
+          "active_cells": 4538,
+          "mask_changes": 5009
+        },
+        "width": 1215305720,
+        "groups": 52347,
+        "group_edges": 45703,
+        "P": 4930079,
+        "N": 4930281,
+        "matched": 4820179,
+        "d_plus": 109900,
+        "d_minus": 110102,
+        "cross_cells": 0,
+        "cross_ranks": 845504,
+        "selected_positive": 2528253,
+        "reached_negative": 2418353,
+        "K": 110102
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            80,
+            259819,
+            0,
+            0
+          ],
+          [
+            4,
+            1424071,
+            1055198,
+            0,
+            0
+          ],
+          [
+            6,
+            861338,
+            975575,
+            3519,
+            642
+          ],
+          [
+            8,
+            94208,
+            82296,
+            2968,
+            6015
+          ],
+          [
+            10,
+            739,
+            912,
+            149,
+            181
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 15547,
+          "new_neighbors": 8911,
+          "deficit": 6636,
+          "positive_local_total": 79261,
+          "active_cells": 6749,
+          "mask_changes": 1465,
+          "potential": {
+            "positive_jumps": 963732,
+            "negative_jumps": -948185,
+            "switches_with_shortfall": 733,
+            "largest_shortfall": 174184,
+            "cell_at_largest_shortfall": 24990,
+            "jump_at_largest_shortfall": 174531,
+            "local_cost_at_largest_shortfall": 347
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 15772,
+          "new_neighbors": 8934,
+          "deficit": 6838,
+          "positive_local_total": 84816,
+          "active_cells": 7526,
+          "mask_changes": 1884,
+          "potential": {
+            "positive_jumps": 1495607,
+            "negative_jumps": -1479835,
+            "switches_with_shortfall": 942,
+            "largest_shortfall": 171679,
+            "cell_at_largest_shortfall": 24989,
+            "jump_at_largest_shortfall": 171815,
+            "local_cost_at_largest_shortfall": 136
+          }
+        },
+        "width": 607652860,
+        "groups": 101556,
+        "group_edges": 263260,
+        "P": 4930079,
+        "N": 4930281,
+        "matched": 4923443,
+        "d_plus": 6636,
+        "d_minus": 6838,
+        "cross_cells": 4137961,
+        "cross_ranks": 784545,
+        "selected_positive": 2380436,
+        "reached_negative": 2373800,
+        "K": 6838
+      }
+    },
+    "350000000": {
+      "band": {
+        "V": 1730,
+        "B": 0,
+        "scaled_radius_floor": 1411202302,
+        "previous_exact_K": 2981
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            108,
+            348285,
+            0,
+            0
+          ],
+          [
+            4,
+            2021591,
+            1448417,
+            0,
+            14128
+          ],
+          [
+            6,
+            1288341,
+            1400289,
+            115805,
+            28994
+          ],
+          [
+            8,
+            114278,
+            87916,
+            22524,
+            93272
+          ],
+          [
+            10,
+            1003,
+            1090,
+            995,
+            2066
+          ],
+          [
+            12,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 139325,
+          "new_neighbors": 0,
+          "deficit": 139325,
+          "positive_local_total": 139325,
+          "active_cells": 4196,
+          "mask_changes": 5511
+        },
+        "reverse": {
+          "signed_same_cell_total": 138460,
+          "new_neighbors": 0,
+          "deficit": 138460,
+          "positive_local_total": 138460,
+          "active_cells": 5262,
+          "mask_changes": 5975
+        },
+        "width": 1411202302,
+        "groups": 62108,
+        "group_edges": 54690,
+        "P": 6649411,
+        "N": 6648546,
+        "matched": 6510086,
+        "d_plus": 139325,
+        "d_minus": 138460,
+        "cross_cells": 0,
+        "cross_ranks": 1112696,
+        "selected_positive": 3425322,
+        "reached_negative": 3285997,
+        "K": 139325
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            104,
+            310022,
+            0,
+            0
+          ],
+          [
+            4,
+            1731812,
+            1288864,
+            0,
+            0
+          ],
+          [
+            6,
+            1088140,
+            1227501,
+            3935,
+            280
+          ],
+          [
+            8,
+            127571,
+            113422,
+            3383,
+            6177
+          ],
+          [
+            10,
+            1160,
+            1426,
+            234,
+            231
+          ],
+          [
+            12,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 18975,
+          "new_neighbors": 11422,
+          "deficit": 7553,
+          "positive_local_total": 92026,
+          "active_cells": 7198,
+          "mask_changes": 2031,
+          "potential": {
+            "positive_jumps": 2360566,
+            "negative_jumps": -2341591,
+            "switches_with_shortfall": 1022,
+            "largest_shortfall": 247089,
+            "cell_at_largest_shortfall": 29938,
+            "jump_at_largest_shortfall": 247322,
+            "local_cost_at_largest_shortfall": 233
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 18189,
+          "new_neighbors": 11501,
+          "deficit": 6688,
+          "positive_local_total": 111573,
+          "active_cells": 9247,
+          "mask_changes": 2776,
+          "potential": {
+            "positive_jumps": 3219888,
+            "negative_jumps": -3201699,
+            "switches_with_shortfall": 1389,
+            "largest_shortfall": 247124,
+            "cell_at_largest_shortfall": 29939,
+            "jump_at_largest_shortfall": 247516,
+            "local_cost_at_largest_shortfall": 392
+          }
+        },
+        "width": 705601151,
+        "groups": 119439,
+        "group_edges": 310767,
+        "P": 6649411,
+        "N": 6648546,
+        "matched": 6641858,
+        "d_plus": 7553,
+        "d_minus": 6688,
+        "cross_cells": 5566366,
+        "cross_ranks": 1031352,
+        "selected_positive": 2948788,
+        "reached_negative": 2941235,
+        "K": 7553
+      }
+    },
+    "500000000": {
+      "band": {
+        "V": -477,
+        "B": 1,
+        "scaled_radius_floor": 1686709365,
+        "previous_exact_K": 2063
+      },
+      "isolated_cells": {
+        "rank_rows": [
+          [
+            2,
+            157,
+            486209,
+            0,
+            0
+          ],
+          [
+            4,
+            2865793,
+            2072845,
+            0,
+            14672
+          ],
+          [
+            6,
+            1885582,
+            2052514,
+            143824,
+            26790
+          ],
+          [
+            8,
+            180483,
+            142608,
+            31988,
+            132873
+          ],
+          [
+            10,
+            1905,
+            2054,
+            1878,
+            3594
+          ],
+          [
+            12,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 177691,
+          "new_neighbors": 0,
+          "deficit": 177691,
+          "positive_local_total": 177691,
+          "active_cells": 5050,
+          "mask_changes": 6707
+        },
+        "reverse": {
+          "signed_same_cell_total": 177930,
+          "new_neighbors": 0,
+          "deficit": 177930,
+          "positive_local_total": 177930,
+          "active_cells": 6160,
+          "mask_changes": 7229
+        },
+        "width": 1686709365,
+        "groups": 76499,
+        "group_edges": 68455,
+        "P": 9498984,
+        "N": 9499223,
+        "matched": 9321293,
+        "d_plus": 177691,
+        "d_minus": 177930,
+        "cross_cells": 0,
+        "cross_ranks": 1539577,
+        "selected_positive": 4933921,
+        "reached_negative": 4756230,
+        "K": 177930
+      },
+      "adjacent_cells": {
+        "rank_rows": [
+          [
+            2,
+            167,
+            557382,
+            0,
+            0
+          ],
+          [
+            4,
+            3169796,
+            2372118,
+            0,
+            0
+          ],
+          [
+            6,
+            2068100,
+            2327540,
+            2913,
+            298
+          ],
+          [
+            8,
+            260504,
+            234017,
+            3749,
+            6596
+          ],
+          [
+            10,
+            2803,
+            3324,
+            327,
+            334
+          ],
+          [
+            12,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "forward": {
+          "signed_same_cell_total": 18201,
+          "new_neighbors": 11211,
+          "deficit": 6990,
+          "positive_local_total": 148148,
+          "active_cells": 11245,
+          "mask_changes": 4120,
+          "potential": {
+            "positive_jumps": 5114503,
+            "negative_jumps": -5096302,
+            "switches_with_shortfall": 2060,
+            "largest_shortfall": 42014,
+            "cell_at_largest_shortfall": 37321,
+            "jump_at_largest_shortfall": 42488,
+            "local_cost_at_largest_shortfall": 474
+          }
+        },
+        "reverse": {
+          "signed_same_cell_total": 18480,
+          "new_neighbors": 11251,
+          "deficit": 7229,
+          "positive_local_total": 109660,
+          "active_cells": 8370,
+          "mask_changes": 3248,
+          "potential": {
+            "positive_jumps": 4780280,
+            "negative_jumps": -4761800,
+            "switches_with_shortfall": 1626,
+            "largest_shortfall": 48744,
+            "cell_at_largest_shortfall": 38353,
+            "jump_at_largest_shortfall": 49232,
+            "local_cost_at_largest_shortfall": 488
+          }
+        },
+        "width": 843354682,
+        "groups": 145636,
+        "group_edges": 381853,
+        "P": 9498984,
+        "N": 9499223,
+        "matched": 9491994,
+        "d_plus": 6990,
+        "d_minus": 7229,
+        "cross_cells": 7912758,
+        "cross_ranks": 1428033,
+        "selected_positive": 5501371,
+        "reached_negative": 5494381,
+        "K": 7229
+      }
+    }
+  },
+  "window_bounds": [
+    {
+      "first": 73291943,
+      "last": 73316942,
+      "cap": 5654,
+      "guaranteed_matching": 1387536
+    },
+    {
+      "first": 73316943,
+      "last": 73341942,
+      "cap": 5680,
+      "guaranteed_matching": 1387992
+    },
+    {
+      "first": 73341943,
+      "last": 73366942,
+      "cap": 5651,
+      "guaranteed_matching": 1388484
+    },
+    {
+      "first": 73366943,
+      "last": 73391942,
+      "cap": 5655,
+      "guaranteed_matching": 1388978
+    },
+    {
+      "first": 73391943,
+      "last": 73416942,
+      "cap": 5603,
+      "guaranteed_matching": 1389481
+    },
+    {
+      "first": 73416943,
+      "last": 73441942,
+      "cap": 5518,
+      "guaranteed_matching": 1389994
+    },
+    {
+      "first": 73441943,
+      "last": 73466942,
+      "cap": 5626,
+      "guaranteed_matching": 1390377
+    },
+    {
+      "first": 73466943,
+      "last": 73491942,
+      "cap": 5617,
+      "guaranteed_matching": 1390866
+    },
+    {
+      "first": 73491943,
+      "last": 73516942,
+      "cap": 5617,
+      "guaranteed_matching": 1391330
+    },
+    {
+      "first": 73516943,
+      "last": 73541942,
+      "cap": 5636,
+      "guaranteed_matching": 1391795
+    },
+    {
+      "first": 73541943,
+      "last": 73566942,
+      "cap": 5645,
+      "guaranteed_matching": 1392250
+    },
+    {
+      "first": 73566943,
+      "last": 73591942,
+      "cap": 5658,
+      "guaranteed_matching": 1392732
+    },
+    {
+      "first": 73591943,
+      "last": 73616942,
+      "cap": 5691,
+      "guaranteed_matching": 1393137
+    },
+    {
+      "first": 73616943,
+      "last": 73641942,
+      "cap": 5642,
+      "guaranteed_matching": 1393607
+    },
+    {
+      "first": 73641943,
+      "last": 73666942,
+      "cap": 5669,
+      "guaranteed_matching": 1394030
+    },
+    {
+      "first": 73666943,
+      "last": 73691942,
+      "cap": 5673,
+      "guaranteed_matching": 1394538
+    },
+    {
+      "first": 73691943,
+      "last": 73716942,
+      "cap": 5759,
+      "guaranteed_matching": 1394961
+    },
+    {
+      "first": 73716943,
+      "last": 73741942,
+      "cap": 5753,
+      "guaranteed_matching": 1395454
+    },
+    {
+      "first": 73741943,
+      "last": 73766942,
+      "cap": 5739,
+      "guaranteed_matching": 1395984
+    },
+    {
+      "first": 73766943,
+      "last": 73791942,
+      "cap": 5820,
+      "guaranteed_matching": 1396387
+    },
+    {
+      "first": 73791943,
+      "last": 73816942,
+      "cap": 5798,
+      "guaranteed_matching": 1396890
+    },
+    {
+      "first": 73816943,
+      "last": 73841942,
+      "cap": 5819,
+      "guaranteed_matching": 1397318
+    },
+    {
+      "first": 73841943,
+      "last": 73866942,
+      "cap": 5761,
+      "guaranteed_matching": 1397846
+    },
+    {
+      "first": 73866943,
+      "last": 73891942,
+      "cap": 5760,
+      "guaranteed_matching": 1398295
+    },
+    {
+      "first": 73891943,
+      "last": 73916942,
+      "cap": 5683,
+      "guaranteed_matching": 1398828
+    },
+    {
+      "first": 73916943,
+      "last": 73941942,
+      "cap": 5659,
+      "guaranteed_matching": 1399271
+    },
+    {
+      "first": 73941943,
+      "last": 73966942,
+      "cap": 5661,
+      "guaranteed_matching": 1399728
+    },
+    {
+      "first": 73966943,
+      "last": 73991942,
+      "cap": 5618,
+      "guaranteed_matching": 1400221
+    },
+    {
+      "first": 73991943,
+      "last": 74016942,
+      "cap": 5570,
+      "guaranteed_matching": 1400678
+    },
+    {
+      "first": 74016943,
+      "last": 74041942,
+      "cap": 5592,
+      "guaranteed_matching": 1401108
+    },
+    {
+      "first": 74041943,
+      "last": 74066942,
+      "cap": 5593,
+      "guaranteed_matching": 1401571
+    },
+    {
+      "first": 74066943,
+      "last": 74091942,
+      "cap": 5575,
+      "guaranteed_matching": 1402001
+    },
+    {
+      "first": 74091943,
+      "last": 74116942,
+      "cap": 5618,
+      "guaranteed_matching": 1402397
+    },
+    {
+      "first": 74116943,
+      "last": 74141942,
+      "cap": 5661,
+      "guaranteed_matching": 1402856
+    },
+    {
+      "first": 74141943,
+      "last": 74166942,
+      "cap": 5555,
+      "guaranteed_matching": 1403386
+    },
+    {
+      "first": 74166943,
+      "last": 74191942,
+      "cap": 5573,
+      "guaranteed_matching": 1403848
+    },
+    {
+      "first": 74191943,
+      "last": 74216942,
+      "cap": 5586,
+      "guaranteed_matching": 1404321
+    },
+    {
+      "first": 74216943,
+      "last": 74241942,
+      "cap": 5455,
+      "guaranteed_matching": 1404817
+    },
+    {
+      "first": 74241943,
+      "last": 74266942,
+      "cap": 5504,
+      "guaranteed_matching": 1405261
+    },
+    {
+      "first": 74266943,
+      "last": 74291942,
+      "cap": 5430,
+      "guaranteed_matching": 1405757
+    },
+    {
+      "first": 74291943,
+      "last": 74291943,
+      "cap": 4076,
+      "guaranteed_matching": 1406604
+    }
+  ],
+  "worst_window_block": {
+    "first": 73766943,
+    "last": 73791942,
+    "cap": 5820,
+    "guaranteed_matching": 1396387
+  }
+}
