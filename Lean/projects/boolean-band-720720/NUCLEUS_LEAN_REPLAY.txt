@@ -1,0 +1,31 @@
+9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+dc75fdf0cc5d1b5c97af42291ad8f68f56a2046af288da15417127931bbd5c3c  AggregateFaces.lean
+2b0be07ced668cf5487b84ecbde05cfc338377957c7c58a1744b660603b5f461  ClippedFaces.lean
+cc58ddc6a1e4ea3d5f25a0cd9409dc63044d42715d6fc4b176bef49628ae7132  PrimeCrystal.lean
+36a6f384e14df3b59a5002b96e936162b6a05ca87b149cc7578993321ab74df2  SquarefreeBandClip.lean
+'FVLT.SquarefreeBandClip.mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.band_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.mem_clippedMultipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.clipped_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.clipped_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.band_core_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS SquarefreeBandClip
+'FVLT.ClippedFaces720720.degree_separates_by_two' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.active_same_degree' depends on axioms: [propext, Quot.sound]
+'FVLT.ClippedFaces720720.abs_face_sum_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.abs_moebius_face_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ClippedFaces
+'FVLT.ClippedFaces720720.crystal_e_f_inverse' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_is_prime_step' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_weight' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_flips_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.no_crystal_edge_in_clip' depends on axioms: [propext, Quot.sound]
+leanchecker PASS PrimeCrystal
+'FVLT.ClippedFaces720720.faceFive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.V_eq_V5_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.cube_budget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.abs_V_le_cube_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.uniform_cube_iff_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS AggregateFaces
