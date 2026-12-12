@@ -1,0 +1,104 @@
+9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Nucleus scratch /tmp/fvlt-policy3-join.bJ36fT7A
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+89771e3fa876998dcf9dd89ae89df66f2c05a9aa94c36d62e7daeb1f201c9f75  ./CellTransport.lean
+09be0284432a0026e184cd57349f8f1f17ba761d9485e095269f40bc7313d6ab  ./CrystalBridge.lean
+adbfca3c56a5d5cf68daadeff9dcc180ac61abf65c25186bfa35c253532be963  ./EndpointSurplusBound.lean
+dfa01d0792f1a1ca4d069a0e884de6d2a1644645b5d9948fafb760d3a986a723  ./HallOverlapExample.lean
+f117a76a1a46188b4084a14718b4516c29e5b1861fa2d4dd4ed12397a24d90b6  ./LargePairBoundary.lean
+a3007208c8a03b5632c8d94c0364c5a0455d58c024ca9303dc398290ae82744e  ./OverlappingHallCuts.lean
+bc26514bdf76ad315694d74b0d481678a677d49a2af1f916b9a0df80723ed834  ./Policy3BandHall.lean
+bcc3b829d6cac0b96a485fbc189b589601c0e1b255cb1f3dd399e237bce3f909  ./ProposalLegal.lean
+fb10d6cccf66c7cfa08d0f78c910b144f6c864c22a6c1cc3d58f66a9250ffa26  ./ReverseGreedyZero.lean
+22a21baa1347edb7ee44dc3415f2281d326ca42d43720bb338128ed7c975667b  ./VernierHall.lean
+d619ef019221f22b55b57d756d813ed8850928afd30cd6cd588a4245a05b2566  ./VernierPhoton.lean
+Build CrystalBridge
+'Ratioque.CrystalBridge.twistedMertens_eq_restore_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.mertens_eq_V_sub_V_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.norm_cexp_I_mul_sub_one_sub_I_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.riemannHypothesis_of_V_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.riemannHypothesis_of_farey_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.everyCharacter_of_allChi_V_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.CrystalBridge.riemannHypothesis_of_everyCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS CrystalBridge
+Build LargePairBoundary
+leanchecker PASS LargePairBoundary
+Build EndpointSurplusBound
+'EndpointSurplusBound.realBandSum_eq_bandSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.bandSum_eq_endpoint_add_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.endpointSum_abs_le_three_halves_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.surplus_cancellation_iff_band_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndpointSurplusBound.realBandCancellation_iff_bandCancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EndpointSurplusBound.square_shell_mean_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSurplusBound.band_cancellation_iff_shell_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS EndpointSurplusBound
+Build OverlappingHallCuts
+'FVLT.OverlappingHallCuts.cutDeficit_eq_exclusive_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.cutDeficit_eq_overlap_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.pairwiseDisjoint_clusterSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.cutDeficit_le_cluster_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.same_cluster_of_shared_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.graphCutDeficit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.all_cut_caps_iff_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.abs_signed_shell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS OverlappingHallCuts
+Build HallOverlapExample
+'FVLT.HallOverlapExample.exact_certificate_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallOverlapExample.shared_neighbor_edges' depends on axioms: [propext]
+'FVLT.HallOverlapExample.instance_of_atlas_overlap_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallOverlapExample.rebuilt_core_demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.HallOverlapExample.rebuilt_core_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS HallOverlapExample
+Build Policy3BandHall
+'FVLT.Policy3BandHall.boundary_abs_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.bandSum_eq_signed_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.mem_negativeNeighbors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.aggregate_cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.assignments_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.abs_bandSum_le_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.bandCancellation_of_uniformHallCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.vCancellation_of_uniformHallCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Policy3BandHall.riemannHypothesis_of_uniformHallCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Policy3BandHall
+Build CellTransport
+'FVLT.CellTransport.card_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CellTransport.quotient_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CellTransport.weighted_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CellTransport.original_cut_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CellTransport.adjacent_cells_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CellTransport.complete_of_shrunken_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS CellTransport
+Build VernierPhoton
+'FVLT.VernierPhoton.one_photon_per_basis_state' depends on axioms: [propext]
+'FVLT.VernierPhoton.vernierKet_amplitude_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_vernierKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_one_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_five_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierPhoton
+Build VernierHall
+'FVLT.VernierPhoton.pair_return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.signed_band_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.band_at_common_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.example_395_phase_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.example_395_exact_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierHall
+Build ReverseGreedyZero
+'FVLT.VernierPhoton.ReverseGreedy.zero_signed_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.ReverseGreedy.reverse_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.ReverseGreedy.unconditional_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ReverseGreedyZero
+Build ProposalLegal
+'FVLT.VernierPhoton.ReverseGreedy.shells_eq_policy3_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.ReverseGreedy.proposal_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.ReverseGreedy.proposal_in_positiveNeighbors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+leanchecker PASS ProposalLegal
