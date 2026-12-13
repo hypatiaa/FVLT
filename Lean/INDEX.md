@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,432 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This source index includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Orbit addressing and moving carriers
+
+One reference speed reaches every offset of every target, at possibly different times, exactly when every relative speed is coprime to the container size. Each prime divisor must leave an unused residue. A genuinely moving reference needs a nonzero vacancy at some prime or a repeated prime factor. The five new modules and the unchanged Container dependency passed local per-module replay. Independent Scout review of the new results is pending. [Theorems and viewer conventions](projects/orbit-addressing/README.md) · [Checks](projects/orbit-addressing/CHECKS.txt) · [Combined oracle](https://hypatiaa.github.io/FVLT/viewers_latest/combined-oracle.html)
 
 ## Prime cube, finite observations and Boolean generation
 
@@ -199,6 +203,15 @@ The frozen FVLT library uses the following upstream sources. The separate joint 
 ## All Lean files
 
 The links below use paths relative to this checkout. The public index links to a fixed Git commit.
+
+### Orbit addressing and moving carriers (5 modules and one shared dependency)
+
+- [Lean/projects/orbit-addressing/FVLT/Rendezvous.lean](projects/orbit-addressing/FVLT/Rendezvous.lean#L52) · theorem family_gcd · replayed
+- [Lean/projects/orbit-addressing/FVLT/ReferenceChoice.lean](projects/orbit-addressing/FVLT/ReferenceChoice.lean#L52) · theorem reference_exists · replayed
+- [Lean/projects/orbit-addressing/FVLT/MovingReference.lean](projects/orbit-addressing/FVLT/MovingReference.lean#L10) · theorem moving_reference · replayed
+- [Lean/projects/orbit-addressing/FVLT/OracleGrid.lean](projects/orbit-addressing/FVLT/OracleGrid.lean#L41) · theorem slider_hit · replayed
+- [Lean/projects/orbit-addressing/FVLT/OracleContinuous.lean](projects/orbit-addressing/FVLT/OracleContinuous.lean#L61) · theorem slider_opposites · replayed
+- [Lean/projects/orbit-addressing/FVLT/Container.lean](projects/orbit-addressing/FVLT/Container.lean#L32) · theorem partition_size · replayed · shared dependency
 
 ### Prime cube, finite observations and Boolean generation (11 modules and one audit driver)
 

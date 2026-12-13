@@ -1,0 +1,62 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+PASS compile FVLT.Container
+PASS compile FVLT.Rendezvous
+PASS compile FVLT.ReferenceChoice
+PASS compile FVLT.MovingReference
+PASS compile FVLT.OracleGrid
+PASS compile FVLT.OracleContinuous
+'FVLT.Container.period_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.period_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.partition_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.cycles_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.observed_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.proper_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.prime_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Container.divisor_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.diagonal' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.reachable' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.all_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.family_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.family_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.unique_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.relative_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.common_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.prime_crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.residue_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.reference_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.reference_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.no_all_speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.moving_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.pen_cancel' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.opposite_clock' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.pen_reachable' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.both_pens' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.pen_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.slider_hit' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.fixture_35' depends on axioms: [propext, Quot.sound]
+'FVLT.Address.fixture_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.mixed_speeds_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.crossing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.forward_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.reverse_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.both_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.slider_opposites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Address.stationary_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS all axiom reports
+replaying FVLT.Container
+PASS replay FVLT.Container
+replaying FVLT.Rendezvous
+PASS replay FVLT.Rendezvous
+replaying FVLT.ReferenceChoice
+PASS replay FVLT.ReferenceChoice
+replaying FVLT.MovingReference
+PASS replay FVLT.MovingReference
+replaying FVLT.OracleGrid
+PASS replay FVLT.OracleGrid
+replaying FVLT.OracleContinuous
+PASS replay FVLT.OracleContinuous
