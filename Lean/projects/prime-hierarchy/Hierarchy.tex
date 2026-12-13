@@ -30,15 +30,17 @@
 \linespread{1.06}\raggedbottom
 \begin{document}
 \thispagestyle{plain}
-{\small\sffamily\color{teal} FVLT \quad COMPANION PAPER \hfill 13 DECEMBER 2026}
+{\small\sffamily\color{teal} FVLT \quad COMPANION PAPER / REVISION 2 \hfill 13 DECEMBER 2026}
 \par\vspace{12pt}
 {\LARGE\bfseries\color{ink}Definitional Complexity and Observational\\[4pt] Invariance in the Prime Cube\par}
 \vspace{4pt}
 {\large Robin Miller \enspace and \enspace Astra (OpenAI ChatGPT)}\par
-Ergo (Amazon), editor of the original paper and proposer of this refinement.
+Ergo (Amazon), editor of the original paper, proposed this refinement and reviewed the first draft.
 \par\medskip
 \textbf{Abstract.}
-The patterns a family realizes on finite windows cannot tell us which descriptions it admits. We compare increasing Boolean algebras by three measures, namely the patterns they realize, their cardinality, and the first stage at which a selection appears. In a relational language for arithmetic, one existential quantifier admits the even-indexed primes. The new family has the same size and finite patterns as the old one. We then construct a diagonal selection outside every finite quantifier depth and locate its first appearance at $L_{\omega+2}$. We separate the Lean proofs of the algebraic and arithmetic results from the set-theoretic arguments concerning constructibility.
+We label the primes $p_0=2,p_1=3,\ldots$ in increasing order and represent each selection by the set of its indices in $\omega$. We compare Boolean algebras by the finite patterns they realize, their cardinality and when a selection first appears. One existential quantifier admits the even-indexed primes while preserving both cardinality and finite patterns. For every computable surjective listing of arithmetic formulas, the associated diagonal index set first appears in $L_{\omega+2}$. If computability is dropped, the possible diagonals are exactly the nonarithmetical sets.
+
+\textbf{Verification scope.} Lean checks the algebraic framework, the first quantifier-depth separation and diagonal omission. The converse about possible diagonals and all identifications with G\"odel's $L$ are written proofs. The 15-module replay includes no implementation of $L$.
 \topic{What does a window see?}
 Write $e(n)=p_n$ for the increasing list of primes starting at $p_0=2$. Identify a selection $A\subseteq\pp$ with its index set $e^{-1}[A]\subseteq\omega$. Let $\D$ consist of the finite selections, including the empty support of $1$. For finite $F\subseteq\pp$, put
 \[
@@ -108,7 +110,7 @@ A primitive parity predicate would move $E$ to depth zero. Our depth counts nest
 The union $H$ is exactly the arithmetically definable subsets of $\omega$ transported to the primes. Identify the free inputs with one variable after renaming bound variables. Conversely, replace arithmetic terms by fresh variables and existentially assert their operation graphs. Natural number parameters can be named by numerals. Arbitrary set parameters would trivialize the question by allowing the selection itself as a parameter.
 \newpage
 \topic{A selection that escapes arithmetic}
-Fix a computable surjective listing $n\mapsto\varphi_n$ of the syntax on the preceding page. For example, decode finite strings in length order over a finite character alphabet, using decimal variable indices and a fixed false formula for invalid strings. Define
+Let $\Phi$ be the formulas of Section 3. Fix a surjection $f:\omega\to\Phi$ and write $\varphi_n=f(n)$. Repetitions are allowed. Define
 \[
  D_f=\{p_n:p_n\notin[\varphi_n]\}.
 \]
@@ -120,7 +122,18 @@ If $D_f=[\varphi_k]$, membership at the single prime $p_k$ is equivalent to its 
 \end{proof}
 This diagonal uses one different coordinate against each proposed description. The agreement diagonal of the original paper tests two fixed selections at every coordinate. Both exploit singletons, with different quantifier orders.
 
-\sub{Locating the first stage}
+\sub{Which selections can a listing produce?}
+In fact, as $f$ ranges over all surjections,
+\[
+ \{D_f:f:\omega\twoheadrightarrow\Phi\}=\mathcal P(\pp)\setminus H.
+\]
+Proposition 4 gives one inclusion. For the other, fix $A\notin H$ and enumerate the syntax as $\psi_0,\psi_1,\ldots$. For every $j$, the symmetric difference $A\mathbin{\triangle}[\psi_j]$ is infinite. Otherwise $A$ would be a finite modification of a member of $H$, and hence in $H$ by Boolean closure and the presence of all finite selections.
+
+At step $j$ choose the least unused index $n$ with $p_n$ in this difference and set $f(n)=\psi_j$. Only finitely many indices have been used, so the choice succeeds. After all steps, fill each unassigned index with a formula that is always false if $p_n\in A$ and always true otherwise. Every formula occurs, and at every index the assigned formula disagrees with $A$. Thus $D_f=A$. This is a set-theoretic construction. It uses both $A$ and the meanings of the formulas.
+\sub{How much information does the diagonal carry?}
+For computable $f$ (using an effective coding of finite syntax), the index set of $D_f$ and the set of true arithmetic sentences are many-one equivalent. Given $n$, substitute the numeral for $n$ at every free input of $\varphi_n$ and negate. The resulting sentence is true exactly when $p_n\in D_f$. In the reverse direction, given a sentence $\sigma$, translate its negation into our syntax and search the listing for that formula. Surjectivity makes this search terminate at some $k$. Since the formula is closed, $p_k\in D_f$ exactly when $\sigma$ is true. Invalid sentence codes may be sent to the index obtained from a fixed false sentence. This argument concerns the index set, so it uses no oracle for the primes.
+\newpage
+\topic{Arithmetic and hereditarily finite sets}
 Use $L_0=\varnothing$, $L_{\alpha+1}=\operatorname{Def}(L_\alpha)$ with finite tuples of parameters, and unions at limits. From now on we identify selections with their index sets. Put
 \[
  S_\alpha=\mathcal P(\omega)\cap L_\alpha,\qquad
@@ -130,16 +143,46 @@ Use $L_0=\varnothing$, $L_{\alpha+1}=\operatorname{Def}(L_\alpha)$ with finite t
 $B_\alpha$ is finite-cofinite through $\alpha=\omega$. For $\alpha\ge\omega+1$, $B_\alpha=S_\alpha$. In particular $B_{\omega+1}=H$.
 \end{thm}
 \begin{proof}
-$L_\omega$ consists of the hereditarily finite sets. At the next stage the finite ordinals are definable as the ordinals of $L_\omega$. Later one may use $\omega$ as a parameter. At each such successor stage, Boolean combinations of defining formulas give relative complements and unions. Finite sets are present throughout these later stages. At limits use increasing unions.
+Write $\mathrm{HF}=L_\omega$. It consists of all hereditarily finite sets, since at each finite stage every subset of the finite domain can be defined by listing its members. Thus only finite selections occur through $L_\omega$. At the next stage $\omega$ is defined by the ordinal predicate over $\mathrm{HF}$. Later it is an available parameter. At each successor from $\omega+1$ onward we can therefore combine definitions by union and by complement relative to $\omega$. Finite selections are already present. Limit stages inherit closure by increasing union. This proves the assertions about Boolean generation.
 
-Arithmetic is interpretable on the finite ordinals of $L_\omega$ using finite graphs to witness addition and multiplication. Conversely, Ackermann's code [2] $c(x)=\sum_{y\in x}2^{c(y)}$ identifies membership with a binary digit test. It bijects the hereditarily finite sets with $\omega$ by recursive decoding. The map $n\mapsto c(n)$ on finite ordinals is computable, hence arithmetically definable. Translate quantified variables to codes and parameters to numerals. This gives both inclusions.
-\end{proof}
-\sub{How much information does the diagonal carry?}
-For computable $f$, the index set of $D_f$ and the set of true arithmetic sentences are many-one equivalent. Given $n$, substitute the numeral for $n$ at every free input of $\varphi_n$ and negate. The resulting sentence is true exactly when $p_n\in D_f$. In the reverse direction, given a sentence $\sigma$, translate its negation into our syntax and search the listing for that formula. Surjectivity makes this search terminate at some $k$. Since the formula is closed, $p_k\in D_f$ exactly when $\sigma$ is true. Invalid sentence codes may be sent to the index obtained from a fixed false sentence. This argument concerns the index set, so it uses no oracle for the primes.
+\textbf{From arithmetic to $\mathrm{HF}$.} The ordinals of $\mathrm{HF}$ are exactly the finite von Neumann ordinals. Each numeral is defined by a fixed finite iteration of successor from the empty set. For ordinals $a,b,c$ let $X\simeq Y$ mean that a bijection from $X$ onto $Y$ exists. Translate the two operation graphs by
+\[
+ a+b=c\ \longmapsto\ ((a\times\{0\})\cup(b\times\{1\}))\simeq c,
+ \qquad
+ ab=c\ \longmapsto\ (a\times b)\simeq c .
+\]
+These are fixed membership formulas, independent of the sizes of $a,b,c$. Use ordered pairs $\langle x,y\rangle=\{\{x\},\{x,y\}\}$ and require a graph with exactly one image per input and exactly one preimage per output. All products and witnessing graphs are hereditarily finite. Conversely any graph satisfying those conditions there is an actual bijection, since the conditions inspect just its pairs and the two finite domains.
+
+Preserve equality and Boolean connectives. Translate $\exists x\,\varphi$ to $\exists x\,(\mathrm{Ord}(x)\land\varphi^*)$. Each natural witness corresponds to its finite ordinal, and every witness on the right is such an ordinal. Induction on formulas now gives truth preservation for every tuple of inputs. Restricting the free input to ordinals defines exactly the desired subset of $\omega$ over $\mathrm{HF}$. Thus $H\subseteq S_{\omega+1}$.
 \newpage
-\topic{Truth tables and gaps in growth}
+\textbf{From $\mathrm{HF}$ to arithmetic.} Use Ackermann's coding [2]
+\[
+ c(x)=\sum_{y\in x}2^{c(y)},\qquad
+ d(m)=\{d(i):\text{bit }i\text{ of }m\text{ is }1\}.
+\]
+Every such $i$ is smaller than $m$, and $d(0)=\varnothing$. Induction on $m$ gives $c(d(m))=m$, since the decoded members have distinct codes. Induction on rank then gives $d(c(x))=x$, since distinct members of $x$ have distinct codes by the induction hypothesis. Thus quantification over all natural codes covers exactly the domain of $\mathrm{HF}$.
+
+Let $A\subseteq\omega$ be defined over $\mathrm{HF}$ by $\theta(x,\bar a)$ with a finite tuple of arbitrary hereditarily finite parameters. Replace each $a_j$ by the numeral for $c(a_j)$. No set parameter survives. Translate equality to equality and $u\in v$ to the test that bit $u$ of $v$ is set, using code variables. This test is arithmetical, for example by expressing $v=q2^{u+1}+2^u+r$ with $r<2^u$. Exponentiation is arithmetically definable by coding a finite sequence of doublings.
+
+The translation commutes with negation and disjunction. For an existential quantifier, code a witness by $c$ in one direction and decode by $d$ in the other. Structural induction therefore yields
+\[
+ \mathrm{HF}\models\theta(x,\bar a)
+ \quad\Longleftrightarrow\quad
+ \mathbb N\models\widehat\theta(c(x),c(\bar a)).
+\]
+The input ordinal $n$ generally has code different from $n$. Its code $g(n)$ is given by $g(0)=0$ and $g(n+1)=g(n)+2^{g(n)}$. The graph of this computable function is arithmetical. Consequently
+\[
+ n\in A\quad\Longleftrightarrow\quad
+ \exists z\,(z=g(n)\land\widehat\theta(z,c(\bar a))).
+\]
+By the syntax translation in Section 3 this is a formula of our language. Hence $S_{\omega+1}\subseteq H$.
+\end{proof}
+\sub{Why the coding matters}
+Using $n$ itself in the translated formula would test the set $d(n)$ in place of the ordinal $n$. For example $c(2)=3$, whereas $d(2)=\{1\}$. The input conversion is essential to the equality of the two families.
+\newpage
+\topic{The first stage of a computable diagonal}
 \begin{thm}
-For the computable listing above, $D_f\in B_{\omega+2}\setminus B_{\omega+1}$. Both stages are countably infinite.
+For every computable surjection $f:\omega\to\Phi$, $D_f\in B_{\omega+2}\setminus B_{\omega+1}$. Both stages are countably infinite.
 \end{thm}
 \begin{proof}
 For each fixed formula code $k$, encode pairs consisting of a subformula occurrence and a tuple of values for the finitely many variable indices used. The set of pairs at which the subformula is true is arithmetical. Indeed, for fixed $k$ one can write a finite disjunction with one translated formula per occurrence. This set therefore belongs to $L_{\omega+1}$.
@@ -148,10 +191,39 @@ Over $L_{\omega+1}$, with $\omega$ as parameter, ask for a set of codes satisfyi
 
 Require the root with every input set to $n$ to be false. This single definition over $L_{\omega+1}$ gives $D_f$ at the next stage. The diagonal proves the lower bound. Both levels are countable because taking definable subsets of a countable structure with finite parameter tuples preserves countability.
 \end{proof}
-\sub{Growth can stop and restart}
+\sub{Where uniformity enters}
+The formula defining the root test is independent of the input. Compute the syntax code of $f(n)$ using its arithmetical graph and quantify over a candidate table $T\subseteq\omega$. For each occurrence $u$ and assignment code $s$, test a biconditional. For instance, if $u$ is $\exists v_i$ with child $w$, the clause reads
+\[
+ \langle u,s\rangle\in T \quad\Longleftrightarrow\quad
+ \exists m\in\omega\ \langle w,s[i\leftarrow m]\rangle\in T .
+\]
+Here pairs and assignments use natural number codes. All quantifiers in the checks other than the choice of $T$ can be restricted to $\omega$. This structure has the standard natural numbers, so the checks have their intended meaning. The table can vary with $n$. We never require a single arithmetical truth predicate for all formulas.
+
+\textbf{Dependence on the listing.} Swapping two entries that are identically true and identically false changes the diagonal at both indices while preserving computability. Theorem 6 gives both diagonals the same first stage. By Section 4, if a nonconstructible real exists, some unrestricted listing even produces a diagonal outside $L$.
+\newpage
+\topic{Gaps and renewed growth}
 Put $\delta=\omega_1^L$. In $L$, condensation places every constructible real in $L_\delta$ [3]. Every earlier level is countable there. Thus above any $\alpha<\delta$ some later stage below $\delta$ adds a real. First appearances of new reals occur at successors, since a limit level is a union.
 
-There are also arbitrarily late gaps below $\delta$ [4]. Work in $L$. Above any given countable stage choose a larger countable one containing witnesses in $L_\delta$ for all existential formulas with parameters from the given stage that hold there. Iterate this enlargement $\omega$ times. At the supremum $\beta$, the witness criterion gives $L_\beta\prec L_\delta$. A real defined over $L_\beta$ with parameters extends by the same definition on natural numbers in $L_\delta$. This extension is constructible, so belongs to $L_\delta$. Elementarity supplies the defined real already in $L_\beta$. Hence $S_{\beta+1}=S_\beta$.
+\textbf{Gap claim.} For every $\alpha<\delta$ there is $\alpha<\beta<\delta$ with $S_{\beta+1}=S_\beta$. We give the argument in $L$ [3,4].
+
+\textbf{Building an elementary level.} Start with $\max(\alpha,\omega+1)<\gamma_0<\delta$. Given $\gamma_n$, consider every first-order membership formula $\psi(x,\bar y)$ and every matching finite tuple $\bar a$ from $L_{\gamma_n}$. Whenever
+\[
+ L_\delta\models\exists x\,\psi(x,\bar a),
+\]
+choose one witness $b_{\psi,\bar a}\in L_\delta$. The matrix $\psi$ may contain arbitrary nested quantifiers. Restricting it to bounded formulas would give no justification for full elementarity.
+
+There are countably many requests in $L$. For each witness choose a level below $\delta$ containing it. Regularity of $\delta=\omega_1^L$ in $L$ gives a single $\gamma_{n+1}<\delta$ strictly above $\gamma_n$ and all these levels. Put $\beta=\sup_{n<\omega}\gamma_n<\delta$. Then $L_\beta=\bigcup_n L_{\gamma_n}$. Every finite parameter tuple in $L_\beta$ lies in one of these levels, and its requested witnesses lie in the next. The Tarski--Vaught test [5] now gives $L_\beta\prec L_\delta$.
+
+\textbf{Bringing the real back.} Take $A\in S_{\beta+1}$ defined over $L_\beta$ by $\theta(n,\bar a)$. Form in $L$ the real
+\[
+ R=\{n\in\omega:L_\delta\models\theta(n,\bar a)\}.
+\]
+Satisfaction for the set structure $L_\delta$ is definable in $L$, and condensation puts $R$ in $L_\delta$. Therefore $L_\delta$ satisfies
+\[
+ \exists r\,(r\subseteq\omega\ \land\
+ \forall n\in\omega\,(n\in r\leftrightarrow\theta(n,\bar a))).
+\]
+Both $\omega$ and $\bar a$ are in $L_\beta$. By elementarity this sentence has a witness there. It equals $A$, since $L_\beta$ is transitive and contains every natural number. This proves the reverse inclusion $S_{\beta+1}\subseteq S_\beta$. The levels and their real sections are unchanged when viewed from $V$.
 \newpage
 \topic{What the ambient universe changes}
 In $L$, each earlier $L_\alpha$ for $\alpha<\delta$ is countable by induction on the countable ordinal $\alpha$. The union of these levels contains all constructible reals. Cantor's theorem in $L$ supplies the matching lower bound of $\aleph_1^L$. The resulting bijection in $L$ remains a bijection in $V$. Thus in the ambient universe
@@ -169,11 +241,12 @@ Here $\delta\le\omega_1^V$, so the terminal size is either countable or $\aleph_
 The terminal family exhausts the cube exactly when every real is constructible. This is a statement about reals alone. A forcing extension with the same ordinals preserves $L$ and each of its stages. Adding a new real gives an omitted selection, even if the size of the continuum is unchanged. Collapsing $\delta$ to countable changes the ambient size of the old family. None of the finite pattern sets change. These implications leave CH undecided.
 
 \sub{Formal scope and references}
-The Lean package proves the general tower statements, the strict ordinal formula, the first arithmetic separation and diagonal omission. The cut lemmas assume stabilization or other stated stage hypotheses. The argument compressing repeated stages, interpretation of syntax, construction of $L$, truth tables, reductions, condensation, gaps and forcing discussion are mathematical arguments outside the replay.
+The Lean package proves the general tower statements, the strict ordinal formula, the first arithmetic separation and diagonal omission. The cut lemmas assume stabilization or other stated stage hypotheses. The replay excludes the converse in Section 4, compression of repeated stages, syntax translations, reductions, and all arguments about $L$ and forcing. See the \href{https://github.com/hypatiaa/FVLT/tree/626314113ce6ff48ad345238002c4d71a0a63c95/Lean/projects/prime-hierarchy}{pinned Lean sources and audit}.
 
 {\small
 [1] R. Miller and Astra, \href{https://hypatiaa.github.io/FVLT/papers/prime-selections/}{Finite observations and the cardinal spectrum of prime selections}, FVLT, 2026. Ergo (Amazon), editor.\par
 [2] R. Kaye and T. L. Wong, \href{https://doi.org/10.1305/ndjfl/1193667707}{On interpretations of arithmetic and set theory}, Notre Dame Journal of Formal Logic 48 (2007), 497--510. See the discussion of Ackermann coding.\par
 [3] T. Jech, \href{https://doi.org/10.1007/3-540-44761-X}{Set Theory}, third millennium edition, Springer, 2003, chapter 13, especially the condensation lemma and its cardinal applications.\par
 [4] M. Soto Quintanilla, \href{https://arxiv.org/abs/2206.10754}{The real numbers in inner models of set theory}, 2022, on gaps and the earlier work of Marek and Srebrny.\par}
+{\small [5] A. Kruckman, \href{https://akruckman.faculty.wesleyan.edu/files/2019/07/Lecture-Notes.pdf}{Model Theory Lecture Notes}, Theorem 4.5, Tarski--Vaught test.\par}
 \end{document}

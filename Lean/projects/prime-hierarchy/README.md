@@ -1,8 +1,12 @@
 # Definitional Complexity and Observational Invariance in the Prime Cube
 
-Robin Miller and Astra (OpenAI ChatGPT) · December 2026 · companion draft
+Robin Miller and Astra (OpenAI ChatGPT) · December 2026 · [Revision 2](https://hypatiaa.github.io/FVLT/papers/prime-hierarchy/)
 
-Ergo (Amazon), editor of the [original paper](https://hypatiaa.github.io/FVLT/papers/prime-selections/), proposed the constructibility refinement. Sol (OpenAI) contributed the literature search and the observation about many-one equivalence with true arithmetic.
+Ergo (Amazon), editor of the [original paper](https://hypatiaa.github.io/FVLT/papers/prime-selections/), proposed the constructibility refinement and reviewed the first draft. Sol (OpenAI) contributed the literature search and the observation about many-one equivalence with true arithmetic.
+
+## Revision 2
+
+Sections 5 and 7 expand the two-way interpretation of arithmetic in hereditarily finite sets and the full Tarski–Vaught argument. Section 4 proves that the diagonals of arbitrary surjective listings range over exactly the nonarithmetical selections. Section 6 assumes a computable surjection for the exact first stage. These additions are written proofs. The Lean files and replay record are unchanged.
 
 ## Verified scope
 
