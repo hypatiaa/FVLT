@@ -30,17 +30,17 @@
 \linespread{1.06}\raggedbottom
 \begin{document}
 \thispagestyle{plain}
-{\small\sffamily\color{teal} FVLT \quad COMPANION PAPER / REVISION 2 \hfill 13 DECEMBER 2026}
+{\small\sffamily\color{teal} FVLT \quad COMPANION PAPER / REVISION 3 \hfill 13 DECEMBER 2026}
 \par\vspace{12pt}
 {\LARGE\bfseries\color{ink}Definitional Complexity and Observational\\[4pt] Invariance in the Prime Cube\par}
 \vspace{4pt}
 {\large Robin Miller \enspace and \enspace Astra (OpenAI ChatGPT)}\par
-Ergo (Amazon), editor of the original paper, proposed this refinement and reviewed the first draft.
+Ergo (Amazon), editor of the original paper, proposed this refinement and reviewed both earlier drafts.
 \par\medskip
 \textbf{Abstract.}
 We label the primes $p_0=2,p_1=3,\ldots$ in increasing order and represent each selection by the set of its indices in $\omega$. We compare Boolean algebras by the finite patterns they realize, their cardinality and when a selection first appears. One existential quantifier admits the even-indexed primes while preserving both cardinality and finite patterns. For every computable surjective listing of arithmetic formulas, the associated diagonal index set first appears in $L_{\omega+2}$. If computability is dropped, the possible diagonals are exactly the nonarithmetical sets.
 
-\textbf{Verification scope.} Lean checks the algebraic framework, the first quantifier-depth separation and diagonal omission. The converse about possible diagonals and all identifications with G\"odel's $L$ are written proofs. The 15-module replay includes no implementation of $L$.
+\textbf{Verification scope.} Lean checks the algebraic framework, the first depth separation and both directions of the diagonal classification for our syntax. The 16-module replay includes no implementation of $L$. All constructibility claims are written proofs.
 \topic{What does a window see?}
 Write $e(n)=p_n$ for the increasing list of primes starting at $p_0=2$. Identify a selection $A\subseteq\pp$ with its index set $e^{-1}[A]\subseteq\omega$. Let $\D$ consist of the finite selections, including the empty support of $1$. For finite $F\subseteq\pp$, put
 \[
@@ -129,7 +129,7 @@ In fact, as $f$ ranges over all surjections,
 \]
 Proposition 4 gives one inclusion. For the other, fix $A\notin H$ and enumerate the syntax as $\psi_0,\psi_1,\ldots$. For every $j$, the symmetric difference $A\mathbin{\triangle}[\psi_j]$ is infinite. Otherwise $A$ would be a finite modification of a member of $H$, and hence in $H$ by Boolean closure and the presence of all finite selections.
 
-At step $j$ choose the least unused index $n$ with $p_n$ in this difference and set $f(n)=\psi_j$. Only finitely many indices have been used, so the choice succeeds. After all steps, fill each unassigned index with a formula that is always false if $p_n\in A$ and always true otherwise. Every formula occurs, and at every index the assigned formula disagrees with $A$. Thus $D_f=A$. This is a set-theoretic construction. It uses both $A$ and the meanings of the formulas.
+At step $j$ choose an index $n$ larger than every previously assigned index with $p_n$ in this difference and set $f(n)=\psi_j$. The difference is infinite, so this is possible. After all steps, fill each unassigned index with a formula that is always false if $p_n\in A$ and always true otherwise. Every formula occurs, and at every index the assigned formula disagrees with $A$. Thus $D_f=A$. The assigned indices are strictly increasing, so the original listing survives as a subsequence. The construction uses $A$ and the meanings of the formulas.
 \sub{How much information does the diagonal carry?}
 For computable $f$ (using an effective coding of finite syntax), the index set of $D_f$ and the set of true arithmetic sentences are many-one equivalent. Given $n$, substitute the numeral for $n$ at every free input of $\varphi_n$ and negate. The resulting sentence is true exactly when $p_n\in D_f$. In the reverse direction, given a sentence $\sigma$, translate its negation into our syntax and search the listing for that formula. Surjectivity makes this search terminate at some $k$. Since the formula is closed, $p_k\in D_f$ exactly when $\sigma$ is true. Invalid sentence codes may be sent to the index obtained from a fixed false sentence. This argument concerns the index set, so it uses no oracle for the primes.
 \newpage
@@ -241,7 +241,7 @@ Here $\delta\le\omega_1^V$, so the terminal size is either countable or $\aleph_
 The terminal family exhausts the cube exactly when every real is constructible. This is a statement about reals alone. A forcing extension with the same ordinals preserves $L$ and each of its stages. Adding a new real gives an omitted selection, even if the size of the continuum is unchanged. Collapsing $\delta$ to countable changes the ambient size of the old family. None of the finite pattern sets change. These implications leave CH undecided.
 
 \sub{Formal scope and references}
-The Lean package proves the general tower statements, the strict ordinal formula, the first arithmetic separation and diagonal omission. The cut lemmas assume stabilization or other stated stage hypotheses. The replay excludes the converse in Section 4, compression of repeated stages, syntax translations, reductions, and all arguments about $L$ and forcing. See the \href{https://github.com/hypatiaa/FVLT/tree/626314113ce6ff48ad345238002c4d71a0a63c95/Lean/projects/prime-hierarchy}{pinned Lean sources and audit}.
+The Lean package proves the general tower statements, the strict ordinal formula, the first arithmetic separation and the exact diagonal range for our syntax (\texttt{diagonal\_spectrum}). The cut lemmas assume stabilization or other stated stage hypotheses. The replay excludes compression of repeated stages, syntax translations, reductions, and all arguments about $L$ and forcing. See the \href{https://github.com/hypatiaa/FVLT/tree/main/Lean/projects/prime-hierarchy}{Lean sources and audit}.
 
 {\small
 [1] R. Miller and Astra, \href{https://hypatiaa.github.io/FVLT/papers/prime-selections/}{Finite observations and the cardinal spectrum of prime selections}, FVLT, 2026. Ergo (Amazon), editor.\par
