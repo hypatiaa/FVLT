@@ -4,6 +4,10 @@ This source index includes theorem modules, statement checks, assembly fragments
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Oracle Access and Arithmetic Diagonals
+
+Every oracle jump strictly enlarges the family of realizable diagonals. At finite levels the separating witnesses can have the same degree as arithmetic truth. [Paper III](https://hypatiaa.github.io/FVLT/papers/oracle-diagonals/) · [Proof scope](projects/oracle-diagonals/README.md) · [Replay](projects/oracle-diagonals/CHECKS.txt)
+
 ## Definitional complexity in the prime cube
 
 One existential quantifier admits the even-indexed primes while cardinality and all finite patterns stay fixed. As surjective listings vary, their diagonals are exactly the nonarithmetical selections. Five new Lean modules passed local replay. The constructibility arguments are written proofs. [Companion paper](https://hypatiaa.github.io/FVLT/papers/prime-hierarchy/) · [Source and scope](projects/prime-hierarchy/README.md) · [Literature review](projects/prime-hierarchy/Sol_Literature.md)
@@ -207,6 +211,15 @@ The frozen FVLT library uses the following upstream sources. The separate joint 
 ## All Lean files
 
 The links below use paths relative to this checkout. The public index links to a fixed Git commit.
+
+### Oracle Access and Arithmetic Diagonals (6 modules)
+
+- [Lean/projects/oracle-diagonals/FVLT/Relative.lean](projects/oracle-diagonals/FVLT/Relative.lean#L73) · theorem search · locally replayed
+- [Lean/projects/oracle-diagonals/FVLT/Realization.lean](projects/oracle-diagonals/FVLT/Realization.lean#L108) · theorem exact_test · locally replayed
+- [Lean/projects/oracle-diagonals/FVLT/Separation.lean](projects/oracle-diagonals/FVLT/Separation.lean#L48) · theorem immune_selector · locally replayed
+- [Lean/projects/oracle-diagonals/FVLT/Jump.lean](projects/oracle-diagonals/FVLT/Jump.lean#L96) · theorem jump_growth · locally replayed
+- [Lean/projects/oracle-diagonals/FVLT/Truth.lean](projects/oracle-diagonals/FVLT/Truth.lean#L91) · theorem recode · locally replayed
+- [Lean/projects/oracle-diagonals/FVLT/ArithmeticDegree.lean](projects/oracle-diagonals/FVLT/ArithmeticDegree.lean#L118) · theorem truth_separation · locally replayed
 
 ### Definitional complexity in the prime cube (5 new modules)
 
