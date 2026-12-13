@@ -1,0 +1,47 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+d13f23b723b8a846827a245b89c10fc7d3f11612
+01a7f1debf19d427d66ee39cb292f150927868476566dbc28be1b3817fa11a01  FVLT/OrdinalDomain.lean
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FVLT.OrdinalDomain
+581f542855d71bccdabe05eb1da33450ad10a4d1dcd35a903fede6131760e6ec  FVLT/HFRelation.lean
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.pair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.edge_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FVLT.HFRelation
+1a73a7b7e8a83db56fdf3af7c97a80bb4e1c159293337595e5fb4f0bb259ead4  FVLT/HFIteration.lean
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.walk_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS FVLT.HFIteration
+2c22bc4662a1fe20158030b4c063e85bd01efcd7835d8f5d124d5cb9e25f18d4  FVLT/HFArithmetic.lean
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.plus_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.times_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.guard_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS FVLT.HFArithmetic
+580a955494507a07f488e1b3ba677ddc97097c103eb9c2622187b13bbed84704  FVLT/HFPurity.lean
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.domain_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_pure' does not depend on any axioms
+PASS FVLT.HFPurity

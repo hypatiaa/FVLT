@@ -1,0 +1,50 @@
+9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+/tmp/fvlt-windows.U2IzaqbH
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+871cd068b5d207d6d6dd28e415240812b7ae78458ab30f79a44cc8eb335810ae  Band.lean
+2b0be07ced668cf5487b84ecbde05cfc338377957c7c58a1744b660603b5f461  ClippedFaces.lean
+54443180bd4b1421929449c124b9fbe984be177bf93b68b1584411ddbce04975  Dyadic.lean
+86fb454b1bb57ce13efd1e5366c39540596021fe8d0f27cc11db8b7e25b9c479  Ordered.lean
+a8dc9f08dde0dd50c7c51976adf1689e91cc5d9b08de5acc6f9c60ec23971d4e  Pad.lean
+cc58ddc6a1e4ea3d5f25a0cd9409dc63044d42715d6fc4b176bef49628ae7132  PrimeCrystal.lean
+4a0eb31d9ff75e1e953b2d2676168865781119707f067df0f9179b3ad4e24b63  Probes.lean
+Checking ClippedFaces
+'FVLT.ClippedFaces720720.degree_separates_by_two' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.active_same_degree' depends on axioms: [propext, Quot.sound]
+'FVLT.ClippedFaces720720.abs_face_sum_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.abs_moebius_face_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ClippedFaces
+Checking PrimeCrystal
+'FVLT.ClippedFaces720720.crystal_e_f_inverse' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_is_prime_step' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_weight' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_flips_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.no_crystal_edge_in_clip' depends on axioms: [propext, Quot.sound]
+leanchecker PASS PrimeCrystal
+Checking Ordered
+'FVLT.Windows.bit_two' depends on axioms: [propext, Quot.sound]
+'FVLT.Windows.high_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Ordered
+Checking Band
+'FVLT.Windows.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Windows.core_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Windows.step_commutes' depends on axioms: [propext]
+'FVLT.Windows.step_twice' depends on axioms: [propext]
+leanchecker PASS Band
+Checking Pad
+'FVLT.Windows.narrow_pad_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Pad
+Checking Dyadic
+'FVLT.Windows.third_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Windows.dyadic_no_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Dyadic
+Checking Probes
+'FVLT.Probes.repeated_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.split_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.formal_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.wheel35' depends on axioms: [propext, Quot.sound]
+'FVLT.Probes.prime_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.silent_but_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.vernier_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Probes
