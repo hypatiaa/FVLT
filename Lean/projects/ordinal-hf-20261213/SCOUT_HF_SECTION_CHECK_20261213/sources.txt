@@ -1,0 +1,45 @@
+/tmp/discipline-stage-check.xh2uOyHQ
+FVLT/ArithmeticSelections.lean: OK
+FVLT/BitArithmeticClosed.lean: OK
+FVLT/BitArithmeticReduction.lean: OK
+FVLT/BooleanGeneration.lean: OK
+FVLT/BooleanPrime.lean: OK
+FVLT/BooleanSpectrum.lean: OK
+FVLT/ConstructibleInitial.lean: OK
+FVLT/DiagonalAgreement.lean: OK
+FVLT/DiagonalClassification.lean: OK
+FVLT/FiniteObservation.lean: OK
+FVLT/HierarchyGrowth.lean: OK
+FVLT/NestedSpectrum.lean: OK
+FVLT/ObservationLimits.lean: OK
+FVLT/OrdinalCodes.lean: OK
+FVLT/OrdinalGraph.lean: OK
+FVLT/PowerGraph.lean: OK
+FVLT/PrimeBoundary.lean: OK
+FVLT/PrimeCardinality.lean: OK
+FVLT/ProperContinuum.lean: OK
+FVLT/SelectionHierarchy.lean: OK
+FVLT/SquarefreeCube.lean: OK
+FVLT/StageCut.lean: OK
+FVLT/HFArithmetic.lean: OK
+FVLT/HFIteration.lean: OK
+FVLT/HFPurity.lean: OK
+FVLT/HFRelation.lean: OK
+FVLT/OrdinalDomain.lean: OK
+FVLT/StageSemantics.lean: OK
+FVLT/FormulaFreeVars.lean: OK
+import FVLT.OrdinalGraph
+
+/-! Free-variable infrastructure and the ordinal-code input bridge for
+arithmetic formulas. -/
+namespace FVLT.PrimeBoundary.Hierarchy.Constructible
+
+open FVLT.PrimeBoundary.Hierarchy.Arith
+open Formula
+
+set_option linter.style.haveILetI false
+
+/-- The free variables of an arithmetic formula. -/
+def freeVars : Formula → Finset ℕ
+  | numeral i _ => {i}
+  | equal i j => {i,j}

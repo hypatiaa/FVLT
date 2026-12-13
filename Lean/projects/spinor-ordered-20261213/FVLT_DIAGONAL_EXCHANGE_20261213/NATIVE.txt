@@ -1,0 +1,34 @@
+/tmp/fvlt-exchange.EDrMOpw6
+23ea4c36518f92cce622fe9922b622cc04c8a6e02682960cf88aa9799274d3a5  diagonal.cpp
+8ef151acb70c1918bf5495da345eaa669dce7aa2186a035e3155928a2b90fb65  exchange.py
+d=1 r=-6274
+d=5 r=-5912
+d=7 r=19345
+d=35 r=-7885
+d=11 r=8393
+d=55 r=-4476
+d=77 r=-5252
+d=385 r=3877
+d=13 r=1213
+d=65 r=-10022
+d=91 r=-1647
+d=455 r=2926
+d=143 r=-5874
+d=715 r=3248
+d=1001 r=3772
+d=5005 r=-1739
+PASS X=70750000000 V=-6307 face=-726 surplus=5186
+common square 62503500049 root 250007 available t 31984
+first t 31300019 last 31365167 first path (48859329659, 49798330229, 50111330419, 50549530685)
+initial net -6307 mass 91855 live_pairs 8358 rows [-6274, -5912, 19345, -7885, 8393, -4476, -5252, 3877, 1213, -10022, -1647, 2926, -5874, 3248, 3772, -1739]
+after 5 net -6307 mass 43685 live_pairs 32443 rows [-6274, -5912, 11460, 0, 3917, 0, -1375, 0, 0, -8809, 0, 1279, -2626, 0, 2033, 0]
+after 7 net -6307 mass 21763 live_pairs 43404 rows [0, -5912, 5186, 0, 2542, 0, 0, 0, 0, -7530, 0, 0, -593, 0, 0, 0]
+diagonal net -6307 mass 11391 live_pairs 48590 rows [0, -726, 0, 0, 2542, 0, 0, 0, 0, -7530, 0, 0, -593, 0, 0, 0]
+after 11 net -6307 mass 11391 live_pairs 48590 rows [0, -726, 0, 0, 2542, 0, 0, 0, 0, -7530, 0, 0, -593, 0, 0, 0]
+after 13 net -6307 mass 10205 live_pairs 49183 rows [0, -726, 0, 0, 1949, 0, 0, 0, 0, -7530, 0, 0, 0, 0, 0, 0]
+to 5 net -6307 mass 8753 live_pairs 49909 rows [0, 0, 0, 0, 1223, 0, 0, 0, 0, -7530, 0, 0, 0, 0, 0, 0]
+to 65 net -6307 mass 6307 live_pairs 51132 rows [0, 0, 0, 0, 0, 0, 0, 0, 0, -6307, 0, 0, 0, 0, 0, 0]
+registered 108571 operations {'reserve1': 7135, 'reserve5': 1223, 'pass5': 24085, 'pass7': 10961, 'open': 8358, 'via1': 10372, 'pass13': 593, 'via1long': 1949, 'finish': 1949, 'via5long': 1223}
+PASS. The unlisted part of each row has signed sum zero by subtraction.
+d8365c4bd3a5a3373237031c97bdc96afe39a89d53e9e221bfd2e29da04ef3b5  events.tsv
+50418b4d21896f5cd8808d6719a22511e39e9ec73705974d32277de3d229df12  terms.tsv

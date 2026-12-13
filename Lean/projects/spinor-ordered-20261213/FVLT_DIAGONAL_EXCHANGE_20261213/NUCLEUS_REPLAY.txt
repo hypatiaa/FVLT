@@ -1,0 +1,117 @@
+9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+/tmp/fvlt-diagonal.O4vjFeBo
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+871cd068b5d207d6d6dd28e415240812b7ae78458ab30f79a44cc8eb335810ae  Band.lean
+2b0be07ced668cf5487b84ecbde05cfc338377957c7c58a1744b660603b5f461  ClippedFaces.lean
+6ff366a4acf47101bfe6bff23ea4111fe43f5f48ccb4374eb993cd94a4e8c495  CofactorLift.lean
+2ef679e6dee31ba94362d7bb1312bdfff1de5eb2c6a1f868047440c56bc244b2  DiagonalExchange.lean
+86fb454b1bb57ce13efd1e5366c39540596021fe8d0f27cc11db8b7e25b9c479  Ordered.lean
+a8dc9f08dde0dd50c7c51976adf1689e91cc5d9b08de5acc6f9c60ec23971d4e  Pad.lean
+cc58ddc6a1e4ea3d5f25a0cd9409dc63044d42715d6fc4b176bef49628ae7132  PrimeCrystal.lean
+4a0eb31d9ff75e1e953b2d2676168865781119707f067df0f9179b3ad4e24b63  Probes.lean
+9b2e34ae6a8cd313b8ac97b29405308cc92f349f594ba5e60c72471740a11b37  Projection.lean
+36a6f384e14df3b59a5002b96e936162b6a05ca87b149cc7578993321ab74df2  SquarefreeBandClip.lean
+86edec5a28c6ac6c1096ca4f2497bd6644205166467e4890bd31a9106d9fa042  SquarePairing.lean
+e5d9e6ad34b4fbfa128a8fcfd8293b343cc678c915a38f8df3f7c160207b0ef9  Triple.lean
+b444f7d58843b6a2669a1dac46cf6936f06d7ae2082e30cf4b1ec22a098acfb4  WholeBand.lean
+Checking ClippedFaces
+'FVLT.ClippedFaces720720.degree_separates_by_two' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.active_same_degree' depends on axioms: [propext, Quot.sound]
+'FVLT.ClippedFaces720720.abs_face_sum_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.abs_moebius_face_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS ClippedFaces
+Checking PrimeCrystal
+'FVLT.ClippedFaces720720.crystal_e_f_inverse' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_is_prime_step' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_weight' depends on axioms: [propext]
+'FVLT.ClippedFaces720720.crystal_f_flips_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.ClippedFaces720720.no_crystal_edge_in_clip' depends on axioms: [propext, Quot.sound]
+leanchecker PASS PrimeCrystal
+Checking SquarefreeBandClip
+'FVLT.SquarefreeBandClip.mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.band_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.mem_clippedMultipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.clipped_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.clipped_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.band_core_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS SquarefreeBandClip
+Checking Ordered
+'FVLT.Windows.bit_two' depends on axioms: [propext, Quot.sound]
+'FVLT.Windows.high_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Ordered
+Checking Band
+'FVLT.Windows.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Windows.core_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Windows.step_commutes' depends on axioms: [propext]
+'FVLT.Windows.step_twice' depends on axioms: [propext]
+leanchecker PASS Band
+Checking Pad
+'FVLT.Windows.narrow_pad_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Pad
+Checking Probes
+'FVLT.Probes.repeated_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.split_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.formal_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.wheel35' depends on axioms: [propext, Quot.sound]
+'FVLT.Probes.prime_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.silent_but_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Probes.vernier_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Probes
+Checking CofactorLift
+'FVLT.CofactorLift.tight_of_active' depends on axioms: [propext, Quot.sound]
+'FVLT.CofactorLift.blocks_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.lift_narrow' depends on axioms: [propext, Quot.sound]
+'FVLT.CofactorLift.lift_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.row_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.recovery_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.signed_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS CofactorLift
+Checking Triple
+'FVLT.CofactorLift.translate_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.carrier_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.carrier_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.active_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.carrier_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.carrier_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.singleton_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.non_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.square_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Triple
+Checking WholeBand
+'FVLT.CofactorLift.clipped_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.read_whole_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.no_single_core_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS WholeBand
+Checking Projection
+'FVLT.CofactorLift.carrier_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.project_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.project_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.project_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.project_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CofactorLift.square_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Projection
+Checking SquarePairing
+'FVLT.SquarePairing.rows_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarePairing.different_core' depends on axioms: [propext, Quot.sound]
+'FVLT.SquarePairing.local_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarePairing.mass_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarePairing.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarePairing.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarePairing.sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS SquarePairing
+Checking DiagonalExchange
+'FVLT.Diagonal.relay_at_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.root_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.singleton_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.corner_masks' depends on axioms: [propext, Quot.sound]
+'FVLT.Diagonal.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.relay_edges' depends on axioms: [propext]
+'FVLT.Diagonal.deposit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.path_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.path_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.path_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Diagonal.count_relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS DiagonalExchange
