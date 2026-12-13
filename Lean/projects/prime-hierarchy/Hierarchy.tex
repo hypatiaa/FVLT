@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,microtype,hyperref}
+\definecolor{ink}{HTML}{153754}
+\definecolor{teal}{HTML}{006A68}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,pdftitle={Definitional Complexity and Observational Invariance in the Prime Cube},pdfauthor={Robin Miller and Astra (OpenAI ChatGPT)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Robin Miller and Astra}
+\fancyhead[R]{\small\color{ink}Definability in the prime cube}
+\fancyfoot[L]{\footnotesize\color{teal}FVLT \enspace / \enspace Research note \enspace / \enspace December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\K}{\mathfrak c}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\alg}{\operatorname{Alg}}
+\newcommand{\obs}{\operatorname{Pat}}
+\newcommand{\topic}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\linespread{1.06}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{teal} FVLT \quad COMPANION PAPER \hfill 13 DECEMBER 2026}
+\par\vspace{12pt}
+{\LARGE\bfseries\color{ink}Definitional Complexity and Observational\\[4pt] Invariance in the Prime Cube\par}
+\vspace{4pt}
+{\large Robin Miller \enspace and \enspace Astra (OpenAI ChatGPT)}\par
+Ergo (Amazon), editor of the original paper and proposer of this refinement.
+\par\medskip
+\textbf{Abstract.}
+The patterns a family realizes on finite windows cannot tell us which descriptions it admits. We compare increasing Boolean algebras by three measures, namely the patterns they realize, their cardinality, and the first stage at which a selection appears. In a relational language for arithmetic, one existential quantifier admits the even-indexed primes. The new family has the same size and finite patterns as the old one. We then construct a diagonal selection outside every finite quantifier depth and locate its first appearance at $L_{\omega+2}$. We separate the Lean proofs of the algebraic and arithmetic results from the set-theoretic arguments concerning constructibility.
+\topic{What does a window see?}
+Write $e(n)=p_n$ for the increasing list of primes starting at $p_0=2$. Identify a selection $A\subseteq\pp$ with its index set $e^{-1}[A]\subseteq\omega$. Let $\D$ consist of the finite selections, including the empty support of $1$. For finite $F\subseteq\pp$, put
+\[
+\obs_F(X)=\{A\cap F:A\in X\}.
+\]
+Every family containing $\D$ realizes every pattern. Indeed, for $U\subseteq F$ the squarefree integer $\prod_{p\in U}p$ supplies exactly $U$.
+
+Consider $E=\{2,5,11,17,23,\ldots\}$, the primes at even indices. On the first six primes the integer $110=2\cdot5\cdot11$ reproduces $E$. On the first eight, $1870=110\cdot17$ does so. No single integer has support $E$.
+
+\sub{The order of the quantifiers}
+For each window we may choose a different witness. Requiring one witness for all windows forces agreement on singletons, hence equality. The first question is about density in the product topology. The second is about membership. We ask when a description first supplies that single witness.
+\newpage
+\topic{Increasing algebras and their size}
+Work in ZFC. Let $I$ be a nonempty linear order and $S_i$ an increasing family of collections of selections. Write $\alg$ for closure under finite Boolean operations and set
+\[
+ B_i=\alg(\D\cup S_i),\qquad B=\bigcup_{i\in I}B_i,\qquad
+ \mu=\sup_{i\in I}|B_i|.
+\]
+\begin{thm}
+All stages and their union have full finite patterns. Furthermore,
+\[
+ B=\alg\Bigl(\D\cup\bigcup_i S_i\Bigr),\qquad
+ |B_i|=\max(\aleph_0,|S_i|),\qquad
+ \mu\le |B|\le \max(|I|,\mu).
+\]
+For a strictly increasing ordinal-indexed chain, equality holds on the right.
+\end{thm}
+\begin{proof}
+Any two members of the union belong to a common stage. That stage supplies their union and complements, proving Boolean closure. The generators give one inclusion in the first equality and monotonicity gives the other. Finite expressions on an infinite alphabet of size $\kappa$ have cardinality $\kappa$. The generators supply the matching lower bound. Each stage embeds in $B$, and the disjoint sum bounds $|B|$ by $|I|\mu$. Since $\mu$ is infinite this is the stated maximum.
+
+For each nonfinal ordinal $i$ choose $A_i\in B_{i+1}\setminus B_i$. For $i<j$, $A_i$ already belongs to $B_j$, whereas $A_j$ is new. If there is a last index, assign it $\varnothing$, which belongs to every stage and was never chosen. This injects $I$ into $B$.
+\end{proof}
+\textbf{Repeated stages.} For any ordinal chain replace $I$ by the order of its distinct levels, keeping the first occurrence of each. Thus $|B|=\max(\mu,|\{B_i:i\in I\}|)$. A constant chain shows why counting all indices can overestimate the answer.
+
+\begin{prop}
+The union is the entire cube exactly when it retains all limits of increasing squarefree divisibility chains.
+\end{prop}
+\begin{proof}
+For any $A$, the products over $A\cap\{p_0,\ldots,p_{n-1}\}$ divide their successors and converge coordinatewise in support to $A$. Their supports lie in every stage. The converse is immediate.
+\end{proof}
+In particular, closure under unions of increasing \emph{families of algebras} must be distinguished from requiring the resulting algebra to contain limits of its \emph{members}.
+\newpage
+\topic{Quantifier depth on prime indices}
+Use variables $v_i$ for $i\in\omega$. Atomic formulas have the following forms, with $m$ a numeral.
+\[
+ v_i=m,\quad v_i=v_j,\quad v_i+v_j=v_k,\quad v_iv_j=v_k.
+\]
+Allow negation, disjunction and existential quantification over natural numbers. At input $n$ initialize every variable to $n$. A quantifier changes its bound variable locally. Thus a formula $\varphi$ describes a selection $[\varphi]$ by testing $n$ at $p_n$. Let $H_d$ collect the meanings of formulas of quantifier nesting depth at most $d$ and put $H=\bigcup_d H_d$.
+
+\begin{thm}
+Each $H_d$ is a countably infinite Boolean algebra containing $\D$. So is $H$. Moreover,
+\[
+ H_0=\{A:A\text{ or }A^c\text{ is finite}\}
+ \ \subsetneq\ H_1,\qquad E\in H_1\setminus H_0 .
+\]
+\end{thm}
+\begin{proof}
+Negation preserves depth and disjunction takes the maximum. Numerals name every singleton. Finite syntax over a countable alphabet gives the upper bound, even for the union. At depth zero the four atom types define a singleton, the full set, the indices solving $2n=n$, and those solving $n^2=n$. Their Boolean combinations are finite or cofinite. Conversely singletons and complements generate all such sets. The formula
+\[
+ \exists v_1\ (v_1+v_1=v_0)
+\]
+defines $E$. Both the even and odd indices are infinite.
+\end{proof}
+\sub{What depends on the language?}
+A primitive parity predicate would move $E$ to depth zero. Our depth counts nested quantifiers, including repeated quantifiers of the same kind. It does not count alternations in prenex form. We make no claim here that every adjacent pair of these depth levels differs.
+
+The union $H$ is exactly the arithmetically definable subsets of $\omega$ transported to the primes. Identify the free inputs with one variable after renaming bound variables. Conversely, replace arithmetic terms by fresh variables and existentially assert their operation graphs. Natural number parameters can be named by numerals. Arbitrary set parameters would trivialize the question by allowing the selection itself as a parameter.
+\newpage
+\topic{A selection that escapes arithmetic}
+Fix a computable surjective listing $n\mapsto\varphi_n$ of the syntax on the preceding page. For example, decode finite strings in length order over a finite character alphabet, using decimal variable indices and a fixed false formula for invalid strings. Define
+\[
+ D_f=\{p_n:p_n\notin[\varphi_n]\}.
+\]
+\begin{prop}
+$D_f\notin H$ for every surjective listing, even a noncomputable one.
+\end{prop}
+\begin{proof}
+If $D_f=[\varphi_k]$, membership at the single prime $p_k$ is equivalent to its own negation.
+\end{proof}
+This diagonal uses one different coordinate against each proposed description. The agreement diagonal of the original paper tests two fixed selections at every coordinate. Both exploit singletons, with different quantifier orders.
+
+\sub{Locating the first stage}
+Use $L_0=\varnothing$, $L_{\alpha+1}=\operatorname{Def}(L_\alpha)$ with finite tuples of parameters, and unions at limits. From now on we identify selections with their index sets. Put
+\[
+ S_\alpha=\mathcal P(\omega)\cap L_\alpha,\qquad
+ B_\alpha=\alg(\D\cup S_\alpha).
+\]
+\begin{thm}
+$B_\alpha$ is finite-cofinite through $\alpha=\omega$. For $\alpha\ge\omega+1$, $B_\alpha=S_\alpha$. In particular $B_{\omega+1}=H$.
+\end{thm}
+\begin{proof}
+$L_\omega$ consists of the hereditarily finite sets. At the next stage the finite ordinals are definable as the ordinals of $L_\omega$. Later one may use $\omega$ as a parameter. At each such successor stage, Boolean combinations of defining formulas give relative complements and unions. Finite sets are present throughout these later stages. At limits use increasing unions.
+
+Arithmetic is interpretable on the finite ordinals of $L_\omega$ using finite graphs to witness addition and multiplication. Conversely, Ackermann's code [2] $c(x)=\sum_{y\in x}2^{c(y)}$ identifies membership with a binary digit test. It bijects the hereditarily finite sets with $\omega$ by recursive decoding. The map $n\mapsto c(n)$ on finite ordinals is computable, hence arithmetically definable. Translate quantified variables to codes and parameters to numerals. This gives both inclusions.
+\end{proof}
+\sub{How much information does the diagonal carry?}
+For computable $f$, the index set of $D_f$ and the set of true arithmetic sentences are many-one equivalent. Given $n$, substitute the numeral for $n$ at every free input of $\varphi_n$ and negate. The resulting sentence is true exactly when $p_n\in D_f$. In the reverse direction, given a sentence $\sigma$, translate its negation into our syntax and search the listing for that formula. Surjectivity makes this search terminate at some $k$. Since the formula is closed, $p_k\in D_f$ exactly when $\sigma$ is true. Invalid sentence codes may be sent to the index obtained from a fixed false sentence. This argument concerns the index set, so it uses no oracle for the primes.
+\newpage
+\topic{Truth tables and gaps in growth}
+\begin{thm}
+For the computable listing above, $D_f\in B_{\omega+2}\setminus B_{\omega+1}$. Both stages are countably infinite.
+\end{thm}
+\begin{proof}
+For each fixed formula code $k$, encode pairs consisting of a subformula occurrence and a tuple of values for the finitely many variable indices used. The set of pairs at which the subformula is true is arithmetical. Indeed, for fixed $k$ one can write a finite disjunction with one translated formula per occurrence. This set therefore belongs to $L_{\omega+1}$.
+
+Over $L_{\omega+1}$, with $\omega$ as parameter, ask for a set of codes satisfying the recursive truth clauses for the formula listed at $n$. Check the atoms by arithmetic, negation by reversal and disjunction by either child. At an existential node require a true child for some replacement value of the bound variable, and conversely. All coding and syntax checks are uniform arithmetic tests. The preceding paragraph supplies a table for each input. External induction on the finite syntax tree proves agreement of all valid tables on all relevant pairs.
+
+Require the root with every input set to $n$ to be false. This single definition over $L_{\omega+1}$ gives $D_f$ at the next stage. The diagonal proves the lower bound. Both levels are countable because taking definable subsets of a countable structure with finite parameter tuples preserves countability.
+\end{proof}
+\sub{Growth can stop and restart}
+Put $\delta=\omega_1^L$. In $L$, condensation places every constructible real in $L_\delta$ [3]. Every earlier level is countable there. Thus above any $\alpha<\delta$ some later stage below $\delta$ adds a real. First appearances of new reals occur at successors, since a limit level is a union.
+
+There are also arbitrarily late gaps below $\delta$ [4]. Work in $L$. Above any given countable stage choose a larger countable one containing witnesses in $L_\delta$ for all existential formulas with parameters from the given stage that hold there. Iterate this enlargement $\omega$ times. At the supremum $\beta$, the witness criterion gives $L_\beta\prec L_\delta$. A real defined over $L_\beta$ with parameters extends by the same definition on natural numbers in $L_\delta$. This extension is constructible, so belongs to $L_\delta$. Elementarity supplies the defined real already in $L_\beta$. Hence $S_{\beta+1}=S_\beta$.
+\newpage
+\topic{What the ambient universe changes}
+In $L$, each earlier $L_\alpha$ for $\alpha<\delta$ is countable by induction on the countable ordinal $\alpha$. The union of these levels contains all constructible reals. Cantor's theorem in $L$ supplies the matching lower bound of $\aleph_1^L$. The resulting bijection in $L$ remains a bijection in $V$. Thus in the ambient universe
+\[
+ B_\delta=L\cap\mathcal P(\omega),\qquad
+ |B_\alpha|^V=
+ \begin{cases}
+ \aleph_0 & \alpha<\delta,\\
+ |\delta|^V & \alpha\ge\delta .
+ \end{cases}
+\]
+Here $\delta\le\omega_1^V$, so the terminal size is either countable or $\aleph_1^V$. It is strictly intermediate exactly when $\omega_1^L=\omega_1^V$ and $\aleph_1^V<2^{\aleph_0}$ in $V$. The unrestricted spectrum of [1] allows any intermediate size that exists. This particular hierarchy can reach only the first uncountable cardinal as an intermediate size.
+
+\sub{Membership versus cardinality}
+The terminal family exhausts the cube exactly when every real is constructible. This is a statement about reals alone. A forcing extension with the same ordinals preserves $L$ and each of its stages. Adding a new real gives an omitted selection, even if the size of the continuum is unchanged. Collapsing $\delta$ to countable changes the ambient size of the old family. None of the finite pattern sets change. These implications leave CH undecided.
+
+\sub{Formal scope and references}
+The Lean package proves the general tower statements, the strict ordinal formula, the first arithmetic separation and diagonal omission. The cut lemmas assume stabilization or other stated stage hypotheses. The argument compressing repeated stages, interpretation of syntax, construction of $L$, truth tables, reductions, condensation, gaps and forcing discussion are mathematical arguments outside the replay.
+
+{\small
+[1] R. Miller and Astra, \href{https://hypatiaa.github.io/FVLT/papers/prime-selections/}{Finite observations and the cardinal spectrum of prime selections}, FVLT, 2026. Ergo (Amazon), editor.\par
+[2] R. Kaye and T. L. Wong, \href{https://doi.org/10.1305/ndjfl/1193667707}{On interpretations of arithmetic and set theory}, Notre Dame Journal of Formal Logic 48 (2007), 497--510. See the discussion of Ackermann coding.\par
+[3] T. Jech, \href{https://doi.org/10.1007/3-540-44761-X}{Set Theory}, third millennium edition, Springer, 2003, chapter 13, especially the condensation lemma and its cardinal applications.\par
+[4] M. Soto Quintanilla, \href{https://arxiv.org/abs/2206.10754}{The real numbers in inner models of set theory}, 2022, on gaps and the earlier work of Marek and Srebrny.\par}
+\end{document}

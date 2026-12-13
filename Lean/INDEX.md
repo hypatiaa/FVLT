@@ -4,6 +4,10 @@ This source index includes theorem modules, statement checks, assembly fragments
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Definitional complexity in the prime cube
+
+One existential quantifier admits the even-indexed primes while cardinality and all finite patterns stay fixed. A diagonal selection escapes every arithmetic formula. Four new Lean modules passed local replay. The constructibility arguments are written proofs. [Companion paper](https://hypatiaa.github.io/FVLT/papers/prime-hierarchy/) · [Source and scope](projects/prime-hierarchy/README.md) · [Literature review](projects/prime-hierarchy/Sol_Literature.md)
+
 ## Orbit addressing and moving carriers
 
 One reference speed reaches every offset of every target, at possibly different times, exactly when every relative speed is coprime to the container size. Each prime divisor must leave an unused residue. A genuinely moving reference needs a nonzero vacancy at some prime or a repeated prime factor. The five new modules and the unchanged Container dependency passed local per-module replay. Independent Scout review of the new results is pending. [Theorems and viewer conventions](projects/orbit-addressing/README.md) · [Checks](projects/orbit-addressing/CHECKS.txt) · [Combined oracle](https://hypatiaa.github.io/FVLT/viewers_latest/combined-oracle.html)
@@ -203,6 +207,13 @@ The frozen FVLT library uses the following upstream sources. The separate joint 
 ## All Lean files
 
 The links below use paths relative to this checkout. The public index links to a fixed Git commit.
+
+### Definitional complexity in the prime cube (4 new modules)
+
+- [Lean/projects/prime-hierarchy/FVLT/SelectionHierarchy.lean](projects/prime-hierarchy/FVLT/SelectionHierarchy.lean#L100) · theorem ordinal_size · locally replayed
+- [Lean/projects/prime-hierarchy/FVLT/HierarchyGrowth.lean](projects/prime-hierarchy/FVLT/HierarchyGrowth.lean#L26) · theorem strict_countable_tower · locally replayed
+- [Lean/projects/prime-hierarchy/FVLT/ArithmeticSelections.lean](projects/prime-hierarchy/FVLT/ArithmeticSelections.lean#L161) · theorem anti_omitted · locally replayed
+- [Lean/projects/prime-hierarchy/FVLT/StageCut.lean](projects/prime-hierarchy/FVLT/StageCut.lean#L30) · theorem intermediate_at_cut · locally replayed
 
 ### Orbit addressing and moving carriers (5 modules and one shared dependency)
 
