@@ -75,6 +75,20 @@ Indeed the remaining squarefree 5 and 7 parts are unrestricted. Terms with repea
 
 A sufficient independent estimate would bound \(G+2D\) uniformly by \(C_\varepsilon X^{1/2+\varepsilon}\). The \(e=1\) term already contains a growing coprime Möbius band. Width, idempotence and the local pairing identities do not supply that estimate. A direct bound on the four-pass residual could exploit cancellation between these four groups.
 
+## A diagonal obstruction at 70,750,000,000
+
+The [large-cutoff run](SCALE.txt) uses the summatory Möbius recurrence restricted to integers coprime to 30030, grouped by integer quotient. It reproduces five controls and tests ten further points of the form \(1,2,5\) times powers of ten from \(10^9\) through \(10^{12}\). All ten pass. At \(10^{12}\) the masses are \(259106,77518,59646,58800,58800\) and the signed sum is \(-58800\). These are sparse tests.
+
+The same run then searches for a positive \(D\) on a grid spaced by 250 million above 500 million. The first grid hit is \(X=70750000000\). An [independent computation](DIAGONAL.txt) reproduces all 16 rows via ordinary Mertens sums and a sum over 30030-smooth dilations. The first face alone gives
+
+| Rows \(1,5,7,35\) | 1 | 5 | 7 | 35 |
+|---|---:|---:|---:|---:|
+| After within-row cancellation | −6274 | −5912 | 19345 | −7885 |
+| After 5 | −6274 | −5912 | 11460 | 0 |
+| After 7 | 0 | −5912 | 5186 | 0 |
+
+Row 7 has only rows 1 and 35 as neighbors within this face. Together they can pay at most \(6274+7885=14159\). At least \(19345-14159=5186\) positive units remain regardless of edge order if matches use only this face's edges and the net row balances. Row 5 is diagonally opposite. The face has net \(-726\), yet its residual mass is \(11098\). This rules out extrapolating \(D=0\) from the exhaustive range. It leaves the square-root budget intact. Across all faces \(G=11391,\ D=5186,\ U_2=21763,\ U_4=20577,\ V=-6307\). The search stops at the first grid hit and makes no claim about the first integer failure.
+
 ## Why a fixed wheel alone cannot settle the exponent
 
 Here is a written equivalence for the exponent, separate from the Lean accounting. Define \(V_b\) as above with coprimality modulus \(b\). For a prime \(p\nmid b\), split off the multiples of \(p\). Square multiples contribute zero, so
@@ -98,6 +112,8 @@ python -B replay.py
 python -B sweep.py
 python -B prefix.py
 python -B run_witness.py
+python -B scale.py
+python -B diagonal.py
 ```
 
 [Direct sweep](SWEEP.txt) · [Independent prefix computation](PREFIX.txt) · [Disjoint pairs](WITNESS.txt) · [Lean receipt](NUCLEUS_REPLAY.txt)
