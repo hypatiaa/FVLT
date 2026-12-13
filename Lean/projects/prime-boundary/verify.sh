@@ -9,7 +9,7 @@ out=$(mktemp -d)
 echo "Build directory $out"
 mkdir "$out/FVLT"
 export LEAN_PATH="$out:${LEAN_PATH:?Run under lake env in the pinned Mathlib checkout}"
-for f in PrimeCardinality SquarefreeCube PrimeBoundary FiniteObservation ObservationLimits; do
+for f in PrimeCardinality SquarefreeCube PrimeBoundary FiniteObservation ObservationLimits BooleanGeneration BooleanPrime BooleanSpectrum; do
   lean -DautoImplicit=false -DwarningAsError=true -o "$out/FVLT/$f.olean" "FVLT/$f.lean" | tee "$out/$f.log"
   grep -q 'depends on axioms' "$out/$f.log"
   if grep 'depends on axioms' "$out/$f.log" | grep -Ev '\[propext, Classical.choice(, Quot.sound)?\]$'; then
@@ -17,7 +17,7 @@ for f in PrimeCardinality SquarefreeCube PrimeBoundary FiniteObservation Observa
     exit 1
   fi
 done
-for f in PrimeCardinality SquarefreeCube PrimeBoundary FiniteObservation ObservationLimits; do
+for f in PrimeCardinality SquarefreeCube PrimeBoundary FiniteObservation ObservationLimits BooleanGeneration BooleanPrime BooleanSpectrum; do
   leanchecker -v "FVLT.$f"
   echo "PASS FVLT.$f"
 done

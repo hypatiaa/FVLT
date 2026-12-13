@@ -1,6 +1,6 @@
 Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Build directory /tmp/tmp.tub2dhfr1Y
+Build directory /tmp/tmp.J4RQDURLIS
 'FVLT.PrimeBoundary.sparse_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.product_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.cube_card' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,6 +26,17 @@ Build directory /tmp/tmp.tub2dhfr1Y
 'FVLT.PrimeBoundary.closed_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.cardinal_of_chain_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.escaping_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finiteParts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.generated_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.squarefree_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finite_boolean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finite_boolean_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.boolean_sigma_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.with_finite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.boolean_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.ch_iff_no_intermediate_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying FVLT.PrimeCardinality
 PASS FVLT.PrimeCardinality
 replaying FVLT.SquarefreeCube
@@ -36,3 +47,9 @@ replaying FVLT.FiniteObservation
 PASS FVLT.FiniteObservation
 replaying FVLT.ObservationLimits
 PASS FVLT.ObservationLimits
+replaying FVLT.BooleanGeneration
+PASS FVLT.BooleanGeneration
+replaying FVLT.BooleanPrime
+PASS FVLT.BooleanPrime
+replaying FVLT.BooleanSpectrum
+PASS FVLT.BooleanSpectrum

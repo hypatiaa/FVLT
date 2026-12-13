@@ -1,5 +1,7 @@
 # FVLT · From finite prime support to the continuum
 
+Start with [Boolean generation and the cardinal spectrum](BOOLEAN.md) for the three new modules. The bundle includes the five previous modules unchanged.
+
 See [What finite observations determine](OBSERVATIONS.md) for the two additional modules on finite patterns, closure and limits of squarefree divisibility chains.
 
 The entry point is [FVLT/PrimeBoundary.lean](FVLT/PrimeBoundary.lean), theorem `FVLT.PrimeBoundary.prime_boundary`. All three claims are proved without a Schanuel or continuum hypothesis. Only Mathlib is required.
