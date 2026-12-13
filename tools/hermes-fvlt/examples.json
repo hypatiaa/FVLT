@@ -1,0 +1,384 @@
+{
+  "LeanVectorTranslator": {
+    "operation": "catalog"
+  },
+  "RankShellTransport": {
+    "cutoff": 10000,
+    "policy": 1,
+    "radius": 120,
+    "recompute": true
+  },
+  "LongCoreCharge": {
+    "mode": "saved",
+    "cutoff": 259573633
+  },
+  "SignedCofactorReadout": {
+    "x": 1000,
+    "mode": "fresh"
+  },
+  "EvenShellImbalance": {
+    "cutoff": 10000,
+    "radius": 120,
+    "mode": "fixed",
+    "limit": 2
+  },
+  "DirichletLFunction": {
+    "character": "chi4",
+    "s_re": 2,
+    "cutoffs": [
+      10
+    ]
+  },
+  "LocalNormFibre": {
+    "p": 3,
+    "depth": 1
+  },
+  "RandomPick": {
+    "mode": "int",
+    "low": 12,
+    "high": 12
+  },
+  "VirasoroReadout": {
+    "mode": "hilbert_example",
+    "cutoff": 1
+  },
+  "IndexCalculus": {
+    "N": 12
+  },
+  "Prop5_2TupleInspector": {
+    "marked": {
+      "rows": [
+        "u",
+        "v"
+      ],
+      "cols": [
+        "y1"
+      ],
+      "values": [
+        [
+          1
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    "completion_candidates": {
+      "rows": [
+        "u",
+        "v"
+      ],
+      "cols": [
+        "dependent",
+        "extra"
+      ],
+      "values": [
+        [
+          2,
+          0
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          1
+        ]
+      ]
+    },
+    "source_form": {
+      "rows": [
+        "u",
+        "v"
+      ],
+      "cols": [
+        "u",
+        "v"
+      ],
+      "values": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "target_form": {
+      "rows": [
+        "a",
+        "b"
+      ],
+      "cols": [
+        "a",
+        "b"
+      ],
+      "values": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "arrow": {
+      "rows": [
+        "a",
+        "b"
+      ],
+      "cols": [
+        "u",
+        "v"
+      ],
+      "values": [
+        [
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "return_map": {
+      "rows": [
+        "u",
+        "v"
+      ],
+      "cols": [
+        "u",
+        "v"
+      ],
+      "values": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "comparison": {
+      "rows": [
+        "u",
+        "v"
+      ],
+      "cols": [
+        "u",
+        "v"
+      ],
+      "values": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "normalization": {
+      "w0": 2,
+      "B_xi": 3,
+      "C": 6
+    },
+    "chain_current": {
+      "rows": [
+        "h"
+      ],
+      "cols": [
+        "u",
+        "v"
+      ],
+      "values": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "chain_next": {
+      "rows": [
+        "h'"
+      ],
+      "cols": [
+        "u",
+        "v"
+      ],
+      "values": [
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "GarciaPhaseTorus": {},
+  "ScaleBudgetProbe": {
+    "parameters": {
+      "b_p": 16,
+      "D": 64,
+      "n_d": 63,
+      "card_t": 8,
+      "dimS": 8
+    },
+    "constraints": [
+      "p5_1.rank"
+    ]
+  },
+  "OperatorSymmetry": {
+    "mode": "signal",
+    "signal": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "operation": "mirror"
+  },
+  "PadicCartanCosetProbe": {
+    "p": 3
+  },
+  "GramPairing": {
+    "gram": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "marked": [
+      [
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "transporter": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        "1/2"
+      ]
+    ]
+  },
+  "FockDegreewiseProjection": {
+    "n1": 720,
+    "n2": 1001,
+    "terms": [
+      {
+        "labels": [
+          1721,
+          9167
+        ],
+        "re": 1
+      },
+      {
+        "labels": [
+          9167,
+          1721
+        ],
+        "re": 1
+      }
+    ]
+  },
+  "DualFockCRT": {
+    "n1": 720,
+    "n2": 1001,
+    "modes1": [
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "modes2": [
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "AlpogeCharacterProjection": {
+    "N": 12,
+    "subgroup_order": 3
+  },
+  "ConductorTransfer": {
+    "N": 12,
+    "modes": [
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "FourierComb": {
+    "N": 12
+  },
+  "FareyFordOrbit": {
+    "fraction": "1/3"
+  },
+  "RamanujanSpectrum": {
+    "N": 12
+  },
+  "DivisorCAT0": {
+    "N": 720
+  },
+  "KashiwaraCrystal": {
+    "N": 12
+  },
+  "FactorOracleWalk": {
+    "N": 12
+  },
+  "ArithmeticFourierEnergy": {
+    "X": 30
+  },
+  "MertensPen": {
+    "N": 12
+  },
+  "GaussPen": {
+    "q": 5
+  },
+  "CayleyHorocycleDisk": {
+    "n": 5
+  },
+  "FractionLink": {
+    "N": 12
+  },
+  "RosettePickerAutomaton": {
+    "W": 12
+  },
+  "AtomCoxeterWalk": {
+    "N": 30,
+    "steps": 8
+  },
+  "CurvatureSpherePen": {
+    "p": 3,
+    "q": 7,
+    "steps": 8
+  }
+}
