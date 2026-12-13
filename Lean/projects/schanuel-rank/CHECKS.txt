@@ -1,0 +1,31 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+OpenAI modules compiled from source
+OAI/NumberTheory/Transcendence/Shared/TatePeriod.lean
+OAI/NumberTheory/Transcendence/Basic.lean
+OAI/NumberTheory/Transcendence/Shared/Logs.lean
+OAI/NumberTheory/Transcendence/Shared/PrimeLogs.lean
+FVLT lean -DautoImplicit=false, final #print axioms
+'FVLT.rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.of_schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.of_log_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.prime_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.via_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.via_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.pair_trdeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v, per-module replay against imports, final successful runs
+starting Rank
+replaying FVLT.Rank
+passed Rank
+starting Prime
+replaying FVLT.Prime
+passed Prime
+starting Example
+replaying FVLT.Example
+passed Example
+starting Interfaces
+replaying FVLT.Interfaces
+passed Interfaces
+Parallel replay exceeded memory. Final serial checks used complete imported module data.
+FromSchanuel and FromLogs are source candidates only.
