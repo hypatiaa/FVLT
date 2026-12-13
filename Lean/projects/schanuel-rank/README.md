@@ -2,7 +2,11 @@
 
 Robin Miller’s logarithmic lift, with a Lean 4 proof of the reduction to Schanuel.
 
-## Result
+## Cardinal extension
+
+[The cardinal proof](CARDINAL.md) allows arbitrary families of finitely supported rational rows, with no common finite support. It proves the identity under the same finite hypothesis. For all prime logarithms and $i\pi$ together the conditional transcendence degree is $\aleph_0$. The bound on the row dimension and the agreement with finite lifts and finite rank are unconditional.
+
+## Finite result
 
 Choose distinct primes $p_j$ and a finite rational matrix $A$ with one angular column indexed by `none` and one column `some j` per prime. For each row form the specified logarithm
 
@@ -30,7 +34,7 @@ The Lean field is an intermediate field of the complex numbers. The right side i
 3. `FVLT/Prime.lean` uses OpenAI’s actual `Shared.PrimeLogs` dependency. It restricts to distinct primes and rescales the $2\pi\mathrm i$ coordinate by $1/2$. The submodule `logSpace` handles rational combinations. These facts discharge both side conditions on the coordinates.
 4. `FVLT/Interfaces.lean` gives `FVLT.via_full` and `FVLT.via_logs` with the respective input statements as explicit parameters. `FVLT/Example.lean` proves the rank of the rows $(18/25,2)$ and $(-18/25,2)$ by an exact rational inverse, and their transcendence degree conditional on Schanuel. The prime is 5, so these lift the radius-25 conjugate pair.
 
-**Local checks.** The four modules above compiled against Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 and the four OpenAI modules in the Shared.PrimeLogs import tree. See CHECKS.txt for the axiom and replay reports. An explicit hypothesis does not appear in the axiom report. The report therefore certifies the reduction, without establishing the input conjecture.
+**Local checks.** The four finite modules and the three cardinal modules compiled against Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 and the four OpenAI modules in the Shared.PrimeLogs import tree. See CHECKS.txt for the axiom and replay reports. An explicit hypothesis does not appear in the axiom report. The report therefore certifies the reduction, without establishing the input conjecture.
 
 **Pending integration.** `FVLT/FromLogs.lean` and `FVLT/FromSchanuel.lean` are candidate applications to the named solution theorems. Their signatures were inspected at the pinned revision. Neither large dependency tree was built here. No Comparator challenge stubs are used.
 
@@ -44,4 +48,4 @@ bash verify.sh /path/to/math/lean logs
 bash verify.sh /path/to/math/lean full
 ```
 
-The core route retains the hypotheses. The logs route targets [algebraicIndependent_logarithms](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean). The full route targets [schanuel](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean). The logs route has the smaller import tree. Check the final named theorem and its axiom report before recording either integration as verified.
+The core route checks all seven modules with the hypotheses explicit. The two additional import modules currently target the finite theorem only. The logs route targets [algebraicIndependent_logarithms](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean). The full route targets [schanuel](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean). The logs route has the smaller import tree. Check the final named theorem and its axiom report before recording either integration as verified.

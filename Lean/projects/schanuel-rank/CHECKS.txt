@@ -29,3 +29,22 @@ replaying FVLT.Interfaces
 passed Interfaces
 Parallel replay exceeded memory. Final serial checks used complete imported module data.
 FromSchanuel and FromLogs are source candidates only.
+
+Cardinal extension: lean -DautoImplicit=false
+'FVLT.cardinal_rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.prime_span_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.cardinal_via_schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.cardinal_via_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.primeCoords_aleph0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.finite_lifts_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.finite_rank_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Per-module leanchecker -v
+starting CardinalRank
+replaying FVLT.CardinalRank
+passed CardinalRank
+starting CardinalPrime
+replaying FVLT.CardinalPrime
+passed CardinalPrime
+starting CardinalFinite
+replaying FVLT.CardinalFinite
+passed CardinalFinite

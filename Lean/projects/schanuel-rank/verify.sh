@@ -18,7 +18,7 @@ lake build "OAI.NumberTheory.Transcendence.$target" Mathlib.RingTheory.Algebraic
 out=$(mktemp -d)
 echo "Output directory $out"
 mkdir -p "$out/FVLT"
-for name in Rank Prime Interfaces Example $extra; do
+for name in Rank Prime Interfaces Example CardinalRank CardinalPrime CardinalFinite $extra; do
   cp "$here/FVLT/$name.lean" "$out/FVLT/"
   lake env bash -ec 'export LEAN_PATH="$1:$LEAN_PATH"; cd "$1"; lean -DautoImplicit=false -o "FVLT/$2.olean" "FVLT/$2.lean"' _ "$out" "$name" 2>&1 | tee "$out/$name.log"
   grep -q 'depends on axioms' "$out/$name.log"
@@ -26,6 +26,6 @@ for name in Rank Prime Interfaces Example $extra; do
     echo "Inspect nonstandard axiom report or ordering" >&2; exit 1
   fi
 done
-for name in Rank Prime Interfaces Example $extra; do
+for name in Rank Prime Interfaces Example CardinalRank CardinalPrime CardinalFinite $extra; do
   lake env bash -ec 'export LEAN_PATH="$1:$LEAN_PATH"; cd "$1"; LEAN_NUM_THREADS=1 leanchecker -v "FVLT.$2"' _ "$out" "$name"
 done
