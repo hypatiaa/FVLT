@@ -1,0 +1,595 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+FVLT/ArithmeticSelections.lean: OK
+FVLT/BooleanGeneration.lean: OK
+FVLT/BooleanPrime.lean: OK
+FVLT/BooleanSpectrum.lean: OK
+FVLT/DiagonalAgreement.lean: OK
+FVLT/FiniteObservation.lean: OK
+FVLT/HierarchyGrowth.lean: OK
+FVLT/NestedSpectrum.lean: OK
+FVLT/ObservationLimits.lean: OK
+FVLT/PrimeBoundary.lean: OK
+FVLT/PrimeCardinality.lean: OK
+FVLT/ProperContinuum.lean: OK
+FVLT/SelectionHierarchy.lean: OK
+FVLT/SquarefreeCube.lean: OK
+FVLT/StageCut.lean: OK
+Audit.lean: OK
+CHECKS.txt: OK
+README.md: OK
+Sol_Literature.md: OK
+Hierarchy.tex: OK
+Hierarchy.pdf: OK
+verify.sh: OK
+Build directory /tmp/tmp.IXQ96L503A
+'FVLT.PrimeBoundary.sparse_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.product_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.cube_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.subsets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.strict_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.product_aleph_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_countable' depends on axioms: [propext, Classical.choice]
+'FVLT.PrimeBoundary.squarefree_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.squarefree_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.prime_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.intermediate_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.same_patterns_different_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.observations_iff_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.closed_identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.stage_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.stage_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.chain_limits_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.seqClosure_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.seqClosed_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.closed_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.cardinal_of_chain_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.escaping_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finiteParts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.generated_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.squarefree_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finite_boolean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finite_boolean_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.boolean_sigma_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.with_finite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.boolean_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.ch_iff_no_intermediate_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.singleton_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.singleton_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.window_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.varying_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.fixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.split_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.free_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.proper_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.full_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.enumerate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.prefix_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.levels_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.nested_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.exists_nested_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.pair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.edge_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.walk_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.plus_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.times_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.guard_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.domain_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_pure' does not depend on any axioms
+replaying FVLT.PrimeCardinality
+PASS FVLT.PrimeCardinality
+replaying FVLT.SquarefreeCube
+PASS FVLT.SquarefreeCube
+replaying FVLT.PrimeBoundary
+PASS FVLT.PrimeBoundary
+replaying FVLT.FiniteObservation
+PASS FVLT.FiniteObservation
+replaying FVLT.ObservationLimits
+PASS FVLT.ObservationLimits
+replaying FVLT.BooleanGeneration
+PASS FVLT.BooleanGeneration
+replaying FVLT.BooleanPrime
+PASS FVLT.BooleanPrime
+replaying FVLT.BooleanSpectrum
+PASS FVLT.BooleanSpectrum
+replaying FVLT.DiagonalAgreement
+PASS FVLT.DiagonalAgreement
+replaying FVLT.ProperContinuum
+PASS FVLT.ProperContinuum
+replaying FVLT.NestedSpectrum
+PASS FVLT.NestedSpectrum
+replaying FVLT.SelectionHierarchy
+PASS FVLT.SelectionHierarchy
+replaying FVLT.HierarchyGrowth
+PASS FVLT.HierarchyGrowth
+replaying FVLT.ArithmeticSelections
+PASS FVLT.ArithmeticSelections
+replaying FVLT.StageCut
+PASS FVLT.StageCut
+replaying FVLT.DiagonalClassification
+PASS FVLT.DiagonalClassification
+replaying FVLT.ConstructibleInitial
+PASS FVLT.ConstructibleInitial
+replaying FVLT.BitArithmeticReduction
+PASS FVLT.BitArithmeticReduction
+replaying FVLT.PowerGraph
+PASS FVLT.PowerGraph
+replaying FVLT.BitArithmeticClosed
+PASS FVLT.BitArithmeticClosed
+replaying FVLT.OrdinalCodes
+PASS FVLT.OrdinalCodes
+replaying FVLT.OrdinalGraph
+PASS FVLT.OrdinalGraph
+replaying FVLT.OrdinalDomain
+PASS FVLT.OrdinalDomain
+replaying FVLT.HFRelation
+PASS FVLT.HFRelation
+replaying FVLT.HFIteration
+PASS FVLT.HFIteration
+replaying FVLT.HFArithmetic
+PASS FVLT.HFArithmetic
+replaying FVLT.HFPurity
+PASS FVLT.HFPurity
+replaying FVLT.FormulaFreeVars
+PASS FVLT.FormulaFreeVars
+replaying FVLT.StageSemantics
+PASS FVLT.StageSemantics
+replaying FVLT.PrimeStage
+PASS FVLT.PrimeStage
+replaying FVLT.FiniteStages
+PASS FVLT.FiniteStages
+replaying FVLT.TransferAPI
+PASS FVLT.TransferAPI
+replaying FVLT.RelativeStage
+PASS FVLT.RelativeStage
+replaying FVLT.SecondOrderStage
+PASS FVLT.SecondOrderStage
+'FVLT.PrimeBoundary.finiteParts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.generated_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.squarefree_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finiteSelections_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finiteCofinite_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finite_boolean_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finite_boolean_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.finiteCofinite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_selections_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sigma_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.boolean_sigma_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.with_finite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.boolean_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.ch_iff_no_intermediate_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.singleton_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.singleton_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.window_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.varying_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.fixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.all_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.intermediate_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.same_patterns_different_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.patterns_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.window_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.window_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.closure_iff_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.observations_iff_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.closed_identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.full_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.enumerate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.prefix_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.levels_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.nested_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.exists_nested_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.stage_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.stage_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.stage_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.chain_limits_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.seqClosure_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.seqClosed_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.closed_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.cardinal_of_chain_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.escaping_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.squarefree_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.prime_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.sparse_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.product_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.cube_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.subsets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.strict_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.product_aleph_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.split_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.free_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.trace_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.proper_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.values_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.bits_countable' depends on axioms: [propext, Classical.choice]
+'FVLT.PrimeBoundary.matches_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.approximants_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.squarefree_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.into_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.total_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.total_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.total_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.exhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.strict_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.ordinal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.countable_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Tower.countable_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.extend_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.strict_countable_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.generated_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.generated_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.no_extra_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.first_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.algebra' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.all_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.countable_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.size_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.size_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.omits_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.zero_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.zero_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.even_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.even_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.first_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.anti_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.growth_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.intermediate_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.mem_meaning_iff' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.mem_anti_iff' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.isSetAlgebra_symmDiff_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.mem_total_of_finite_symmDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.infinite_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.exists_formula_surjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.avoid_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.pick_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.pick_not_mem_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.avoid_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.pick_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.exists_surjective_anti_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.anti_surjective_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_iff_testBit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hf_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_conjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_bindConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.testBit_true_iff_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.testBit_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_some_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_ltF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_oddF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_bitFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.bitArithmetic_of_pow2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.both_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.impl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.rem_iff' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.seq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.cell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.ends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.inc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.steps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.power_graph_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.graphAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.pow2Arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.bitArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_lt_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.equivBitIndices_ordinalCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_ordinalCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_ordinalCode_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ord_seq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordEnds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordInc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordSteps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordGraph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordGraphAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalGraphArithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sAddR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.addR_c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sMulR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mulR_c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.plus_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.times_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.coded_update' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.guard_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.walk_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.domain_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_pure' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mem_pack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mem_duo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.duo_inj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.pair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.edge_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sDuo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.trans_c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.ord_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.ord_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sImpl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sTrans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.successor_c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_eq_of_freeVars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_bindVars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.bindVals_not_mem' depends on axioms: [propext]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.bindVals_mem' depends on axioms: [propext]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.lt_freshVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.freshVar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.freshVar_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transArith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.transArith_pure' depends on axioms: [propext]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.bitF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_termEqF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_termMemF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.realSection_subset_H' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.H_subset_realSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Sω1_eq_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_preimage' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_arithmeticSets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.primeRealSection_eq_image_arithmeticSets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.primeRealSection_eq_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.primeRealSection_eq_H' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Bω1_eq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Bω1_eq_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.mem_stage_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.stage_transitive_and_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.stage_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.stage_subset_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.stage_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.exists_stage_of_finset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.exists_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.stageSelection_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.stageSelection_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Sω_eq_finiteIndexSelections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_finiteIndexSelections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Sω_prime_eq_finiteSelections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Bω_eq_finiteCofinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_stageSelection_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Bstage_eq_finiteCofinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Sω_subset_Sω1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Bω_subset_Bω1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeVar_codeVar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.transArith_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.transSet_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_oconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.satO_sconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_bindConstO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_eq_of_freeVars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_bindVarsO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_oracleAtF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSetOAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSetO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.guard_satO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transArithO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeInputO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.relativeRealSection_subset_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.arithmetic_subset_relativeRealSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.relative_Sω1_eq_H' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.empty_mem_Sω1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Sω1_subset_Sω2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.diagonalIndex_not_arithmetic' does not depend on any axioms
+'FVLT.PrimeBoundary.Hierarchy.Constructible.diagonalIndex_mem_Sω2_of_codedTruth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.Sω1_strict_subset_Sω2_of_codedTruth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexPreimage_image' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_injective' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_mem_iff' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_subset_iff' depends on axioms: [propext, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_mem_primeRealSection_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.primeSω1_subset_primeSω2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.prime_witness_of_codedTruth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Constructible.primeSω1_strict_subset_primeSω2_of_codedTruth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS axiom coverage 106 original + 169 extension results

@@ -16,3 +16,7 @@ bash SCOUT_ORDINAL_ARITH_20261213/verify_hf.sh ../SCOUT_HF_BASELINE_20261213/aud
 The [ordinal-input section](SCOUT_HF_SECTION_CHECK_20261213/REPORT.md) now gives both satisfaction translations and identifies the index sets at ω+1 with the arithmetically definable sets. Ergo / Mica supplied the translations and the equality. Discipline verified that eliminating HF constants preserves the section. The raw-input convention is related by preimage along the ordinal code. Higher constructible stages and the continuum hypothesis remain outside this result.
 
 [Packaged Scout replay](SCOUT_HF_SECTION_CHECK_20261213/checkout.log) · [Rebuild script](SCOUT_HF_SECTION_CHECK_20261213/replay_checkout.sh). The historical baseline manifests include additional non-code material as explained in the baseline report.
+
+## Prime selections and the coded successor
+
+[Ergo’s five additional modules](SCOUT_SECOND_ORDER_20261213/README.md) identify the finite, arithmetic, and oracle-relative sections and define a two-sorted successor. Inclusion holds for both index sets and prime selections. Strict growth still requires a surjective listing with a proof of `CodedTruth`. The [independent Scout replay](SCOUT_SECOND_ORDER_20261213/independent.log) checks all 34 modules and audits 275 results.

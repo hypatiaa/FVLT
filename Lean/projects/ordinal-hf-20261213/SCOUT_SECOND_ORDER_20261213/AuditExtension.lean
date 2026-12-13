@@ -1,0 +1,187 @@
+import FVLT.DiagonalClassification
+import FVLT.ConstructibleInitial
+import FVLT.BitArithmeticReduction
+import FVLT.PowerGraph
+import FVLT.BitArithmeticClosed
+import FVLT.OrdinalCodes
+import FVLT.OrdinalGraph
+import FVLT.HFPurity
+import FVLT.FormulaFreeVars
+import FVLT.StageSemantics
+import FVLT.PrimeStage
+import FVLT.FiniteStages
+import FVLT.TransferAPI
+import FVLT.RelativeStage
+import FVLT.SecondOrderStage
+
+set_option pp.oneline true
+
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.mem_meaning_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.mem_anti_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.isSetAlgebra_symmDiff_mem
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.mem_total_of_finite_symmDiff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.infinite_disagreement
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.exists_formula_surjection
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.avoid_succ
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.pick_mem
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.pick_not_mem_avoid
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.avoid_mono
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.pick_injective
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.exists_surjective_anti_eq
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.anti_surjective_image
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_iff_testBit
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_lt
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hf_ext
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_irrefl
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_wf
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_zero
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_conjunction
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_bindConst
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.testBit_true_iff_div
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.testBit_true_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_some_conj
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_ltF
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_oddF
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_bitFormula
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.bitArithmetic_of_pow2
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.both_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.all_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.impl_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.rem_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.read_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.seq_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.cell_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.ends_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.inc_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.steps_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.graph_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.power_graph_exists
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.PowerGraph.graphAt_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.pow2Arithmetic
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.bitArithmetic
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_eq_sum
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_lt_succ
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_strictMono
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalCode_injective
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.equivBitIndices_ordinalCode
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_ordinalCode
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.hfMem_ordinalCode_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ord_seq_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordEnds_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordInc_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordSteps_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordGraph_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordGraphAt_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.ordinalGraphArithmetic
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sAddR
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.addR_c
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sMulR
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mulR_c
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.plus_sat
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.times_sat
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.coded_update
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.guard_sat
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sWalk
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.walk_correct
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.domain_pure
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.add_pure
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mul_pure
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.num_pure
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mem_pack
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.mem_duo
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.duo_inj
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.pair_eq
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.edge_graph
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sDuo
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sPair
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sEdge
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.trans_c
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.ord_c
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.ord_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sBoth
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sImpl
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sIff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sAll
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sMem
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sEq
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sTrans
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sOrd
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sZero
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.sSucc
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Discipline.successor_c
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_eq_of_freeVars
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_bindVars
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.bindVals_not_mem
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.bindVals_mem
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.lt_freshVar
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.freshVar_pos
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.freshVar_not_mem
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeInput
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transArith
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.transArith_pure
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.bitF_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_termEqF
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_termMemF
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSetAt
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSet
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.realSection_subset_H
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.H_subset_realSection
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Sω1_eq_H
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_preimage
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_arithmeticSets
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.primeRealSection_eq_image_arithmeticSets
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.primeRealSection_eq_total
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.primeRealSection_eq_H
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Bω1_eq_total
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Bω1_eq_H
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.mem_stage_succ
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.stage_transitive_and_mono
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.stage_transitive
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.stage_subset_succ
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.stage_mono
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.exists_stage_of_finset
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.exists_stage
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.stageSelection_mono
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.stageSelection_finite
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Sω_eq_finiteIndexSelections
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_finiteIndexSelections
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Sω_prime_eq_finiteSelections
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Bω_eq_finiteCofinite
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_stageSelection_subset
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Bstage_eq_finiteCofinite
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Sω_subset_Sω1
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Bω_subset_Bω1
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeVar
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeVar_codeVar
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.transArith_correct
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.transSet_correct
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_oconj
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.satO_sconj
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_bindConstO
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_eq_of_freeVars
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holdsO_bindVarsO
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_oracleAtF
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSetOAt
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transSetO
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.guard_satO
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_transArithO
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.holds_codeInputO
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.relativeRealSection_subset_arithmetic
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.arithmetic_subset_relativeRealSection
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.relative_Sω1_eq_H
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.empty_mem_Sω1
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Sω1_subset_Sω2
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.diagonalIndex_not_arithmetic
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.diagonalIndex_mem_Sω2_of_codedTruth
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.Sω1_strict_subset_Sω2_of_codedTruth
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexPreimage_image
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_injective
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_mem_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_subset_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.indexImage_mem_primeRealSection_iff
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.primeSω1_subset_primeSω2
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.prime_witness_of_codedTruth
+#print axioms FVLT.PrimeBoundary.Hierarchy.Constructible.primeSω1_strict_subset_primeSω2_of_codedTruth
