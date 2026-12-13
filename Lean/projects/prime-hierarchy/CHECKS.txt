@@ -1,5 +1,5 @@
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Build directory /tmp/tmp.ca5Vg87Dh1
+Build directory /tmp/tmp.C48z1mgG5S
 'FVLT.PrimeBoundary.sparse_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.product_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.cube_card' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -86,6 +86,8 @@ replaying FVLT.ArithmeticSelections
 PASS FVLT.ArithmeticSelections
 replaying FVLT.StageCut
 PASS FVLT.StageCut
+replaying FVLT.DiagonalSpectrum
+PASS FVLT.DiagonalSpectrum
 'FVLT.PrimeBoundary.finiteParts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.generated_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.squarefree_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -192,4 +194,9 @@ PASS FVLT.StageCut
 'FVLT.PrimeBoundary.Hierarchy.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.Hierarchy.growth_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FVLT.PrimeBoundary.Hierarchy.intermediate_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS axiom coverage 106
+'FVLT.PrimeBoundary.Hierarchy.Arith.unbounded_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.reserve_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.realize_with_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.realize_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PrimeBoundary.Hierarchy.Arith.diagonal_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom coverage 111

@@ -1,3 +1,4 @@
+import FVLT.DiagonalSpectrum
 import FVLT.ArithmeticSelections
 import FVLT.StageCut
 import FVLT.ObservationLimits
@@ -108,3 +109,8 @@ import FVLT.NestedSpectrum
 #print axioms FVLT.PrimeBoundary.Hierarchy.at_cut
 #print axioms FVLT.PrimeBoundary.Hierarchy.growth_below
 #print axioms FVLT.PrimeBoundary.Hierarchy.intermediate_at_cut
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.unbounded_disagreement
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.reserve_indices
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.realize_with_subsequence
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.realize_diagonal
+#print axioms FVLT.PrimeBoundary.Hierarchy.Arith.diagonal_spectrum
