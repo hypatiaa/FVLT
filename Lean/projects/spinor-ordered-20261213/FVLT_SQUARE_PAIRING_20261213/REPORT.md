@@ -15,7 +15,7 @@ The prime \(60013\) and \(60023=193\cdot311\) have opposite signs. They have exa
 | 7 | 420091 | 420161 | 0 |
 | 11 | 660143 | 660253 | 0 |
 
-Both contributions of the first cofactor are thus paid by the second one. This pairing occurred in the actual deterministic run. It was not prescribed as a special case. The [witness](WITNESS.txt) records the pairs, a digest of all the pairs, and the 89 surviving denominators. The [constructor](witness.py) checks disjointness and exact coverage against the direct band, including all signs. It processes the cofactors in increasing order in each row and cancels the most recent available opposite term. Only the endpoints of an unmatched pair change, so its units cannot be used twice.
+Both contributions of the first cofactor are thus paid by the second one. This pairing occurred in the actual deterministic run. The [witness](WITNESS.txt) records these two pairs, a digest of all the pairs, and the 89 surviving denominators. The [constructor](witness.py) checks disjointness and exact coverage against the direct band, including all signs. It processes the cofactors in increasing order in each row and cancels the most recent available opposite term. The two matched denominators leave the available pool immediately.
 
 ## Ordered pairing
 
@@ -43,7 +43,7 @@ The [Nucleus receipt](NUCLEUS_REPLAY.txt) covers 12 modules on Lean 4.36.0, trus
 
 ## Two independent counts
 
-[Sweep](sweep.cpp) uses a prime sieve, adding the new endpoint and removing the old endpoint at each cutoff. It checks the signed total against the direct sum after every change and reconstructs the cofactor rows independently at twelve landmarks. [Prefix check](prefix.cpp) uses divisor inversion on integers coprime to 30030, forms row sums by prefix differences, and implements the pair choice by comparisons. It recomputes all five failure counts and the extrema. The sweep selects the least square in the band whose root is coprime to 30030 when one exists. No such square is available for the first 287 cutoffs in total, so the budget there is an arithmetic control only. A valid square exists throughout the tested interval starting at 720720.
+[Sweep](sweep.cpp) uses a prime sieve, adding the new endpoint and removing the old endpoint at each cutoff. It checks the signed total against the direct sum after every change and reconstructs the cofactor rows independently at twelve landmarks. [Prefix check](prefix.cpp) uses divisor inversion on integers coprime to 30030, forms row sums by prefix differences, and implements the pair choice by comparisons. It recomputes all five failure counts and the extrema. The sweep selects the least square in the band whose root is coprime to 30030 when one exists. At \(X=1\) the code counts \(1^2\). At \(2\le X\le288\) there is no eligible square. The first nontrivial one is \(17^2=289\). Every cutoff from 289 through 500,000,000 has a nontrivial eligible square. All 83 four-pass failures occur in the arithmetic controls before 289.
 
 | X | Unsigned inputs | Within rows \(U_0\) | 5 | 7 | 11 | 13 | \(V\) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -74,6 +74,20 @@ A useful point to stop the sweep is after 5 and 7. Group the residuals by \(e\mi
 Indeed the remaining squarefree 5 and 7 parts are unrestricted. Terms with repeated prime factors contribute zero. Write \(G=\sum_{e\mid143}|t_e|\) and \(D\) for the total minority-sign mass left in the four groups. Then \(U_2=G+2D\) exactly. This regrouping is a written derivation. The prefix run checks the grouping numerically. In the scan \(D>0\) at 5,565 cutoffs, with maximum 2. From 720720 onward through the tested maximum it is zero. This is not a sign theorem.
 
 A sufficient independent estimate would bound \(G+2D\) uniformly by \(C_\varepsilon X^{1/2+\varepsilon}\). The \(e=1\) term already contains a growing coprime Möbius band. Width, idempotence and the local pairing identities do not supply that estimate. A direct bound on the four-pass residual could exploit cancellation between these four groups.
+
+## Why a fixed wheel alone cannot settle the exponent
+
+Here is a written equivalence for the exponent, separate from the Lean accounting. Define \(V_b\) as above with coprimality modulus \(b\). For a prime \(p\nmid b\), split off the multiples of \(p\). Square multiples contribute zero, so
+\[
+V_b(X)=V_{bp}(X)-V_{bp}(\lfloor X/p\rfloor),\qquad
+V_{bp}(X)=\sum_{j\ge0}V_b(\lfloor X/p^j\rfloor).
+\]
+The sum terminates since \(V_b(0)=0\). If a bound \(|V_6(Y)|\le C Y^\alpha\) were available for every positive integer \(Y\), with \(\alpha>0\), iterating over the four primes and using \(r_d(X)=\mu(d)V_{30030}(\lfloor X/d\rfloor)\) would give
+\[
+|V_6(X)|\le U_4(X)\le U_0(X)
+\le C X^\alpha\prod_{p\mid5005}\frac{1+p^{-\alpha}}{1-p^{-\alpha}}.
+\]
+Conversely, any upper bound on \(U_4\) controls \(|V_6|\) directly. Thus at a fixed positive exponent the all-cutoff big-O estimates are equivalent up to constants. This argument supplies no initial bound on \(V_6\). The finite savings concern the actual constants and the explicit disjoint matching.
 
 ## Reproduction
 
