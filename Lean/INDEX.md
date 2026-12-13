@@ -1,8 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,420 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,425 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
+
+## Finite observations and limits in the prime cube
+
+Two collections of prime selections realize the same patterns on every finite window exactly when they have the same closure. Any collection containing the squarefree integers and retaining the limits of their divisibility chains fills the Boolean cube. All five modules passed per-module kernel replay using Mathlib alone. [Cardinalities and density](projects/prime-boundary/) · [Observation and limit theorems](projects/prime-boundary/OBSERVATIONS.md) · [Replay record](projects/prime-boundary/CHECKS.txt)
 
 ## Schanuel and the rank of logarithmic lifts
 
@@ -195,6 +199,18 @@ The frozen FVLT library uses the following upstream sources. The separate joint 
 ## All Lean files
 
 The links below use paths relative to this checkout. The public index links to a fixed Git commit.
+
+### Prime cube, finite observations and limits (5)
+
+- [Lean/projects/prime-boundary/FVLT/PrimeCardinality.lean](projects/prime-boundary/FVLT/PrimeCardinality.lean#L29) · theorem strict_jump · replayed
+
+- [Lean/projects/prime-boundary/FVLT/SquarefreeCube.lean](projects/prime-boundary/FVLT/SquarefreeCube.lean#L89) · theorem squarefree_dense · replayed
+
+- [Lean/projects/prime-boundary/FVLT/PrimeBoundary.lean](projects/prime-boundary/FVLT/PrimeBoundary.lean#L21) · theorem prime_boundary · replayed
+
+- [Lean/projects/prime-boundary/FVLT/FiniteObservation.lean](projects/prime-boundary/FVLT/FiniteObservation.lean#L85) · theorem observations_iff_closure · replayed
+
+- [Lean/projects/prime-boundary/FVLT/ObservationLimits.lean](projects/prime-boundary/FVLT/ObservationLimits.lean#L41) · theorem chain_limits_iff_full · replayed
 
 ### Schanuel and logarithmic lifts (9)
 
