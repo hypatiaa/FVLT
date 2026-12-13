@@ -1,0 +1,16 @@
+246e2afea4880b0a2dbbceda38c47014f151cc26e17a127a32e456f56b9f5139  prefix.cpp
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+check 79 signed -7 U2 13 grouped 13 lost_pairs 0 U4 13
+check 143 signed -6 U2 12 grouped 12 lost_pairs 0 U4 12
+check 720719 signed 89 U2 261 grouped 261 lost_pairs 0 U4 89
+check 73791943 signed -2739 U2 2739 grouped 2739 lost_pairs 0 U4 2739
+check 179914391 signed -5431 U2 5503 grouped 5503 lost_pairs 0 U4 5431
+check 390347126 signed 0 U2 2378 grouped 2378 lost_pairs 0 U4 1732
+stage 0 U fails 499999953 first 43 last 500000000 worst_from_720720 4147 at 792697 worst_excursion 19097 at 69582830
+stage 1 U fails 4366360 first 43 last 8875093 worst_from_720720 1516 at 929462 worst_excursion 5344 at 68271631
+stage 2 U fails 17152 first 43 last 43113 worst_from_720720 653 at 832801 worst_excursion 3144 at 69571906
+stage 3 U fails 210 first 43 last 1138 worst_from_720720 394 at 832766 worst_excursion 2771 at 70510109
+stage 4 U fails 83 first 43 last 143 worst_from_720720 5431 at 179914391 worst_excursion 2739 at 73791943
+grouped fails 16709 first 61 last 43113 worst_from_720720 653 at 832801 worst_excursion 3144 at 69571906
+2*defect fails 0 first 0 last 0 worst_from_720720 0 at 720720 worst_excursion 0 at 68226537
+U2 strictly looser on 5565 cutoffs max extra pairs 2 at 455

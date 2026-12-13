@@ -1,0 +1,89 @@
+# Pairing signed cofactors at the square
+
+13 December 2026 · Robin Miller's FVLT, following the cofactor lift on the 720720 Boolean crystal.
+
+**Finite result.** A fixed order of four local cancellations leaves at most \(\lfloor\sqrt X\rfloor\) unsigned units at every integer \(144\le X\le500,000,000\). The first two passes alone do so from \(43,114\) through \(500,000,000\). The Lean theorem proves the accounting for any cutoff. Two native computations check the finite ranges. The all-cutoff estimate remains open.
+
+## What cancels at 601²
+
+At \(X=720720\) the destination is \(601^2=361201\) in the band \((360360,720720]\). Its own Möbius value is zero. It receives the signed entries of the source denominators unchanged. A square in the destination does not multiply the transported weights by zero.
+
+The prime \(60013\) and \(60023=193\cdot311\) have opposite signs. They have exactly the same two active divisors on the squarefree wheel \(B=5005\).
+
+| Row | Positive term | Negative term | Net |
+|---|---:|---:|---:|
+| 7 | 420091 | 420161 | 0 |
+| 11 | 660143 | 660253 | 0 |
+
+Both contributions of the first cofactor are thus paid by the second one. This pairing occurred in the actual deterministic run. It was not prescribed as a special case. The [witness](WITNESS.txt) records the pairs, a digest of all the pairs, and the 89 surviving denominators. The [constructor](witness.py) checks disjointness and exact coverage against the direct band, including all signs. It processes the cofactors in increasing order in each row and cancels the most recent available opposite term. Only the endpoints of an unmatched pair change, so its units cannot be used twice.
+
+## Ordered pairing
+
+For each \(d\mid B\), start with the row
+
+\[
+r_d(X)=\sum_{\substack{X/2<md\le X\\(m,30030)=1}}\mu(md).
+\]
+
+Inside a row, cancel opposite signs. Treat each remaining unit as one denominator. Carry the residuals through axes \(p=5,7,11,13\), in that order. For each \(p\nmid d\) with \(d\mid B\), compare the balances \(a,b\) at \(d,pd\). Put
+\[
+ t=\min(a^+,(-b)^+)-\min(b^+,(-a)^+),\qquad
+ (a,b)\longmapsto(a-t,b+t).
+\]
+This uses no target value or population total. Each pass consists of eight disjoint edges. A core with both \(md\) and \(mpd\) in this band would require a ratio less than 2, so every cross-row match changes the cofactor. The rule uses the projected cube adjacency, not the earlier rank-policy Hall graph.
+
+Let \(U_j\) denote total absolute residual after \(j\) passes. Let \(V\) be the coprime-six Möbius band. [SquarePairing.lean](SquarePairing.lean) proves the following.
+
+- **rows_project** identifies the true signed input with the cofactor projection entry, including at a square.
+- **different_core** and **legal** check the cofactor separation and the 32 crystal edges.
+- **local_cancel**, **mass_update**, and **account** prove that each match uses two units once and preserves the signed sum, for arbitrary edge lists.
+- **sweep_bound** gives \(|V(X)|\le U_4(X)\) and \(U_4+2\,\#\mathrm{pairs}=U_0\). The same accounting applies to any prefix of the list.
+
+The [Nucleus receipt](NUCLEUS_REPLAY.txt) covers 12 modules on Lean 4.36.0, trust zero, warnings as errors, leanchecker, and standard axiom reports. No RH, GRH, or independent cancellation input is used. The large integer computations are separate from the Lean replay.
+
+## Two independent counts
+
+[Sweep](sweep.cpp) uses a prime sieve, adding the new endpoint and removing the old endpoint at each cutoff. It checks the signed total against the direct sum after every change and reconstructs the cofactor rows independently at twelve landmarks. [Prefix check](prefix.cpp) uses divisor inversion on integers coprime to 30030, forms row sums by prefix differences, and implements the pair choice by comparisons. It recomputes all five failure counts and the extrema. The sweep selects the least square in the band whose root is coprime to 30030 when one exists. No such square is available for the first 287 cutoffs in total, so the budget there is an arithmetic control only. A valid square exists throughout the tested interval starting at 720720.
+
+| X | Unsigned inputs | Within rows \(U_0\) | 5 | 7 | 11 | 13 | \(V\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 720720 | 109533 | 3837 | 1155 | 261 | 89 | 89 | 89 |
+| 73791943 | 11215059 | 19055 | 4843 | 2739 | 2739 | 2739 | −2739 |
+| 259573633 | 39450432 | 26438 | 5240 | 1694 | 1646 | 406 | −406 |
+| 500000000 | 75990939 | 32075 | 8759 | 2911 | 575 | 477 | −477 |
+
+At 720720 there are 52,848 within-row pairs and 1,874 additional pairs across the four passes. Row 11 retains 45 positive terms and row 13 retains 44. At the excursion peak the four surviving negative rows are 1, 77, 91 and 143 with magnitudes 2416, 49, 171 and 103.
+
+| Stage | Cutoffs exceeding the unit budget | Last failure |
+|---|---:|---:|
+| Within rows | 499999953 | 500000000 |
+| After 5 | 4366360 | 8875093 |
+| After 7 | 17152 | 43113 |
+| After 11 | 210 | 1138 |
+| After 13 | 83 | 143 |
+
+Across all 9,547,662 excursion cutoffs the first pass already suffices. For the full four passes the peak ratio there is \(2739/\sqrt{73791943}\). Over \(720720\le X\le 500000000\) the largest ratio is \(5431/\sqrt{179914391}\), about 0.405. The algorithm leaves both signs at 69,978,897 cutoffs in the full scan. At \(390347126\), \(V=0\) while \(U_4=1732\). Thus these budgets have a real cost even where the signed total vanishes.
+
+## The arithmetic estimate still needed
+
+A useful point to stop the sweep is after 5 and 7. Group the residuals by \(e\mid143\), so each group contains rows \(e,5e,7e,35e\). Its signed sum is unchanged by those two passes. Stripping the 11 and 13 components gives exactly
+\[
+ t_e=\mu(e)\,V_{858}(\lfloor X/e\rfloor),\qquad
+ V_{858}(Y)=\sum_{\substack{Y/2<k\le Y\\(k,858)=1}}\mu(k).
+\]
+Indeed the remaining squarefree 5 and 7 parts are unrestricted. Terms with repeated prime factors contribute zero. Write \(G=\sum_{e\mid143}|t_e|\) and \(D\) for the total minority-sign mass left in the four groups. Then \(U_2=G+2D\) exactly. This regrouping is a written derivation. The prefix run checks the grouping numerically. In the scan \(D>0\) at 5,565 cutoffs, with maximum 2. From 720720 onward through the tested maximum it is zero. This is not a sign theorem.
+
+A sufficient independent estimate would bound \(G+2D\) uniformly by \(C_\varepsilon X^{1/2+\varepsilon}\). The \(e=1\) term already contains a growing coprime Möbius band. Width, idempotence and the local pairing identities do not supply that estimate. A direct bound on the four-pass residual could exploit cancellation between these four groups.
+
+## Reproduction
+
+Use the sibling pinned FVLT packages in the layout named by [replay.py](replay.py). Run the following from this directory with SSH access to Nucleus. Each proof or C++ build runs in separate scratch. The witness runs from stdin.
+
+```text
+python -B replay.py
+python -B sweep.py
+python -B prefix.py
+python -B run_witness.py
+```
+
+[Direct sweep](SWEEP.txt) · [Independent prefix computation](PREFIX.txt) · [Disjoint pairs](WITNESS.txt) · [Lean receipt](NUCLEUS_REPLAY.txt)
