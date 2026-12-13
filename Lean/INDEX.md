@@ -1,12 +1,12 @@
 # FVLT Lean source index
 
-This index covers 1,428 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
+This index covers 1,432 Lean file paths. It includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
 ## Prime cube, finite observations and Boolean generation
 
-Two collections of prime selections realize the same patterns on every finite window exactly when they have the same closure. Any collection containing the squarefree integers and retaining the limits of their divisibility chains fills the Boolean cube. Starting with finite selections, finite Boolean operations generate the finite-cofinite algebra. Countable unions generate every prime subset. With additional generators, a set algebra containing every finite selection can have any cardinality from ℵ₀ through 𝔠. [Boolean generation and the CH equivalence](projects/prime-boundary/BOOLEAN.md) · All eight modules passed per-module kernel replay using Mathlib alone. [Cardinalities and density](projects/prime-boundary/) · [Observation and limit theorems](projects/prime-boundary/OBSERVATIONS.md) · [Replay record](projects/prime-boundary/CHECKS.txt)
+Two collections of prime selections realize the same patterns on every finite window exactly when they have the same closure. Any collection containing the squarefree integers and retaining the limits of their divisibility chains fills the Boolean cube. Starting with finite selections, finite Boolean operations generate the finite-cofinite algebra. Countable unions generate every prime subset. With additional generators, a set algebra containing every finite selection can have any cardinality from ℵ₀ through 𝔠. [Boolean generation and the CH equivalence](projects/prime-boundary/BOOLEAN.md) · [Diagonal and nested spectrum](projects/prime-boundary/) · All eleven modules passed per-module kernel replay using Mathlib alone. [Cardinalities and density](projects/prime-boundary/) · [Observation and limit theorems](projects/prime-boundary/OBSERVATIONS.md) · [Replay record](projects/prime-boundary/CHECKS.txt)
 
 ## Schanuel and the rank of logarithmic lifts
 
@@ -200,7 +200,7 @@ The frozen FVLT library uses the following upstream sources. The separate joint 
 
 The links below use paths relative to this checkout. The public index links to a fixed Git commit.
 
-### Prime cube, finite observations and Boolean generation (8)
+### Prime cube, finite observations and Boolean generation (11 modules and one audit driver)
 
 - [Lean/projects/prime-boundary/FVLT/BooleanGeneration.lean](projects/prime-boundary/FVLT/BooleanGeneration.lean#L37) · theorem generated_card · replayed
 
@@ -217,6 +217,10 @@ The links below use paths relative to this checkout. The public index links to a
 - [Lean/projects/prime-boundary/FVLT/FiniteObservation.lean](projects/prime-boundary/FVLT/FiniteObservation.lean#L85) · theorem observations_iff_closure · replayed
 
 - [Lean/projects/prime-boundary/FVLT/ObservationLimits.lean](projects/prime-boundary/FVLT/ObservationLimits.lean#L41) · theorem chain_limits_iff_full · replayed
+- [Lean/projects/prime-boundary/FVLT/DiagonalAgreement.lean](projects/prime-boundary/FVLT/DiagonalAgreement.lean#L21) · theorem singleton_diagonal · replayed
+- [Lean/projects/prime-boundary/FVLT/ProperContinuum.lean](projects/prime-boundary/FVLT/ProperContinuum.lean#L87) · theorem proper_continuum · replayed
+- [Lean/projects/prime-boundary/FVLT/NestedSpectrum.lean](projects/prime-boundary/FVLT/NestedSpectrum.lean#L58) · theorem nested_spectrum · replayed
+- [Lean/projects/prime-boundary/Audit.lean](projects/prime-boundary/Audit.lean) · axiom reports for all 72 results
 
 ### Schanuel and logarithmic lifts (9)
 
