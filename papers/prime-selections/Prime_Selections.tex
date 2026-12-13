@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,microtype,hyperref}
+\definecolor{ink}{HTML}{153754}
+\definecolor{teal}{HTML}{006A68}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,pdftitle={Finite observations and the cardinal spectrum of prime selections},pdfauthor={Robin Miller and Astra (OpenAI ChatGPT)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Robin Miller and Astra}
+\fancyhead[R]{\small\color{ink}Finite observations and prime selections}
+\fancyfoot[L]{\footnotesize\color{teal}FVLT \enspace / \enspace Research note \enspace / \enspace December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\K}{\mathfrak c}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\alg}{\operatorname{Alg}}
+\newcommand{\obs}{\operatorname{Pat}}
+\newcommand{\topic}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\linespread{1.06}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{teal} FVLT \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\vspace{14pt}
+{\LARGE\bfseries\color{ink} Finite observations and the cardinal\\[4pt] spectrum of prime selections\par}
+\vspace{5pt}
+{\large Robin Miller \enspace and \enspace Astra (OpenAI ChatGPT)}\par
+\vspace{5pt}
+\textbf{Abstract.}
+A squarefree integer answers a yes-or-no question at each prime. We ask how much of a family of such answers can be recovered from the patterns it realizes on every finite set of primes. Two families have identical observations exactly when their closures in the product topology agree. Starting from the squarefree integers, finite Boolean operations generate a countable algebra, whereas limits of divisibility chains and countable unions each give every prime selection. More generally, among Boolean algebras with these same observations and containing all finite selections, the possible cardinalities are exactly the cardinals from $\aleph_0$ through $2^{\aleph_0}$. The absence of a strictly intermediate size is equivalent to the continuum hypothesis. We give elementary proofs and a guide to eight accompanying Lean modules.
+
+\topic{A question about divisibility}
+Ask whether an integer is divisible by each of $2,3,5,7,11$. The integer $110$ answers yes, no, yes, no, yes. So does the infinite selection consisting of the first, third, fifth and every subsequent odd-indexed prime (indexing from one). Adding more questions may disqualify $110$, but some squarefree integer will always answer the enlarged finite list correctly.
+
+What happens if we know \emph{every} finite list of answers available from a family? The answer depends on whether the family must retain limits. The following three families give exactly the same finite answers. Write $\pp$ for the primes and $\K=2^{\aleph_0}$.
+
+\begin{center}
+\small\begin{tabular}{@{}llr@{}}
+\toprule
+Starting with finite selections & Smallest resulting family & Size\\
+\midrule
+Keep the original selections & Finite subsets of $\pp$ & $\aleph_0$\\
+Allow finite Boolean operations & Finite or cofinite subsets & $\aleph_0$\\
+Retain divisibility-chain limits & All subsets of $\pp$ & $\K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proofs combine standard facts about products, set algebras and infinite cardinals. The arithmetic presentation makes the witnesses explicit, down to a sequence of integers for each missing selection.\par The distinction is between finding a witness for each finite list and finding one witness for the entire infinite list. This difference of quantifiers will account for both the topological result and its arithmetic example.
+
+\newpage
+\topic{Squarefree integers as points of a cube}
+Let $\C=\{0,1\}^{\pp}$ carry the product topology, with each factor discrete. We identify a set $A\subseteq\pp$ with its characteristic function $1_A$. Thus $\C$ and the power set $\mathcal P(\pp)$ describe the same selections. Write $\D=[\pp]^{<\omega}$ for the finite selections. For a positive squarefree integer $m$, define
+\[
+ b(m)(p)=1\quad\Longleftrightarrow\quad p\mid m.
+\]
+We include $1$, which codes the empty selection. The number $0$ is excluded.
+
+\begin{prop}
+The map $b$ is a bijection from the positive squarefree integers onto $\D$. It takes divisibility to inclusion. Moreover $\D$ is countably infinite and dense in $\C$, and $|\C|=\K$.
+\end{prop}
+\begin{proof}
+A finite set $F$ gives the squarefree integer $m_F=\prod_{p\in F}p$. Unique factorization shows that its prime support is exactly $F$ and that the two maps are inverse. Every exponent is zero or one, so $m_F\mid m_G$ exactly when $F\subseteq G$. The domain is a subset of the positive integers and contains every prime.
+
+A basic open set prescribes a pattern $u\colon S\to\{0,1\}$ on a finite window $S\subseteq\pp$. Take $F=\{p\in S:u(p)=1\}$. The product $m_F$ satisfies the positive tests and avoids every prime prescribed absent. Thus every basic open set meets $\D$. Finally $\pp$ is countably infinite, so its power set has size $2^{\aleph_0}$.
+\end{proof}
+
+\sub{The same distinction for rational exponent rows}
+The original arithmetic motivation also allows rational entries. Write $\mathbb Q^{(\pp)}$ for the finitely supported rows and $\mathbb Q^{\pp}$ for arbitrary rows. Then
+\[
+ |\mathbb Q^{(\pp)}|=\aleph_0
+ \quad<\quad |\mathbb Q^{\pp}|=\K.
+\]
+Indeed, the first space is a countable union of countable finite-coordinate spaces and includes infinitely many unit rows. Binary rows give the lower bound for the product. Sending each row to its graph, a subset of the countable set $\pp\times\mathbb Q$, gives the upper bound.
+
+These equalities count rows. They do not compute a vector-space dimension. Ordinary positive rational numbers have finitely supported \emph{integer} valuations. The unrestricted product allows infinitely many nonzero coordinates without requiring convergence of any infinite product of primes.
+
+\newpage
+\topic{Exactly what finite observations determine}
+For a family $X\subseteq\C$ and a finite window $S\subseteq\pp$, define
+\[
+ \obs_S(X)=\{x|_S:x\in X\}.
+\]
+The observation records which patterns occur. It discards their multiplicities and the identities of witnesses across different windows. The empty window gives an empty pattern set for the empty family and a singleton pattern set for every nonempty family.
+
+\begin{thm}[Finite observations]
+For arbitrary $X,Y\subseteq\C$,
+\[
+ \bigl(\forall S\in\D,\ \obs_S(X)=\obs_S(Y)\bigr)
+ \quad\Longleftrightarrow\quad \overline X=\overline Y.
+\]
+In particular, these observations uniquely determine a closed family among closed families.
+\end{thm}
+\begin{proof}
+The cylinder $[x]_S=\{y:y|_S=x|_S\}$ is a basic neighborhood of $x$. As $S$ ranges over the finite windows, these cylinders form a neighborhood basis. Consequently
+\[
+ x\in\overline X
+ \quad\Longleftrightarrow\quad
+ \forall S\in\D\ \exists y\in X\quad y|_S=x|_S. \tag{1}
+\]
+Equality of all pattern sets now gives equality of closures. Conversely, if $x\in\overline X$, (1) gives $x|_S\in\obs_S(X)$ for each $S$. Hence $\obs_S(\overline X)=\obs_S(X)$, proving the reverse implication. For closed families the closure equals the family itself.
+\end{proof}
+
+\sub{Where the witnesses change}
+Consider $x=1_{\pp}$, the selection of all primes. For any finite $S$, the product of the primes in $S$ realizes $x|_S$. But no positive integer is divisible by all primes. For $X=\D$, the right side of (1) holds while
+\[
+ \exists y\in X\ \forall S\in\D\quad y|_S=x|_S
+\]
+fails. Indeed, the singleton windows would force $y=x$.
+
+For a single point whose identity is retained across queries, the singleton answers recover every coordinate. For a family, even all joint finite patterns may leave membership unresolved. Every $X$ with $\D\subseteq X\subseteq\C$ has $\obs_S(X)=\{0,1\}^S$. This includes the two endpoints, whose cardinalities differ by Cantor's theorem.
+
+\newpage
+\topic{Which closure rules force the whole cube?}
+Given $A\subseteq\pp$, consider the sequence of ordinary squarefree integers
+\[
+ m_n(A)=\prod_{\substack{p\in A\\p<n}}p,\qquad n=0,1,2,\ldots .
+\]
+The strict cutoff permits repetitions. A family $X$ \emph{retains chain limits} if every convergent sequence $b(a_n)$ in $X$ with $a_n$ squarefree and $a_n\mid a_{n+1}$ has its limit in $X$. Convergence here concerns the prime coordinates.
+
+\begin{thm}[Divisibility chains]
+Suppose $\D\subseteq X\subseteq\C$. Then $X$ retains chain limits if and only if $X=\C$. Each of the conditions that $X$ be closed or sequentially closed is also equivalent to $X=\C$.
+\end{thm}
+\begin{proof}
+Fix any $A\subseteq\pp$. The supports of $m_n(A)$ increase, so $m_n(A)\mid m_{n+1}(A)$. For each $p$ the coordinate $b(m_n(A))(p)$ agrees with $1_A(p)$ whenever $n>p$. This gives convergence to $1_A$ in the product topology. Every stage belongs to $X$ by the containment hypothesis. Retaining chain limits therefore puts every $1_A$ in $X$. The full cube is closed, a closed family is sequentially closed, and sequential closure under limits includes these particular chains.
+\end{proof}
+
+This proof supplies a witness for every proper $X$ containing $\D$. Choose a missing selection and its cutoff chain converges outside $X$. Without the containment hypothesis the closed family $\{\varnothing\}$ already disproves the conclusion.
+
+\sub{Boolean operations on the primes}
+A set algebra contains the empty set and is closed under complements relative to $\pp$ and finite unions. Write $\alg(H)$ for the least such algebra containing $H$ and $\sigma(H)$ for the least one also closed under countable unions [1].
+\begin{prop}
+$\alg(\D)=\FC(\pp)=\{A:A\text{ or }\pp\setminus A\text{ is finite}\}$, whereas $\sigma(\D)=\mathcal P(\pp)$.
+\end{prop}
+\begin{proof}
+Complements force every cofinite set. The displayed family is already an algebra, since a finite union of finite sets is finite and a union with a cofinite member is cofinite. For the second assertion, each subset of $\pp$ is a countable union of singleton sets.
+\end{proof}
+The finite-cofinite algebra is countably infinite because it is the union of $\D$ and its image under complementation. The $\sigma$-algebra here lives on $\pp$. Topological closure acts on families of points in $\C$. They reach the same endpoint from $\D$ by different operations.
+
+\newpage
+\topic{The cardinal spectrum of Boolean generation}
+The least algebra containing $\D$ is countable. How large can an algebra become if we allow additional generators while keeping the same finite observations? We use ordinary cardinal arithmetic with choice.
+
+\begin{lem}[Counting finite Boolean expressions]
+Let $U$ be any set. If $\G\subseteq\mathcal P(U)$ is infinite, then $|\alg(\G)|=|\G|$.
+\end{lem}
+\begin{proof}
+Put $\lambda=|\G|$ and let $L$ consist of the generators and their complements. Then $|L|=\lambda$. For any infinite set of size $\lambda$, the collection of its finite subsets has size $\lambda$. Singletons give the lower bound, and finite sequences give the upper bound $\sum_{n<\omega}\lambda^n=\lambda$.
+
+Each finite Boolean expression has a disjunctive normal form
+\[
+ \bigcup_{F\in H}\ \bigcap_{A\in F} A,
+ \qquad H\in\bigl[[L]^{<\omega}\bigr]^{<\omega}.
+\]
+Indeed, list the finitely many generators occurring in the expression and take one intersection of literals for each truth assignment making it true. The empty intersection denotes $U$ and the empty union denotes $\varnothing$. Applying the finite-subset count twice bounds the number of codes by $\lambda$. Different codes may agree as sets. The generators themselves give the matching lower bound.
+\end{proof}
+
+\begin{thm}[Spectrum]
+For any $\G\subseteq\mathcal P(\pp)$, including the empty family,
+\[
+ |\alg(\D\cup\G)|=\max(\aleph_0,|\G|). \tag{2}
+\]
+For each cardinal $\kappa$ there exists a set algebra $\B$ on $\pp$ containing $\D$ with $|\B|=\kappa$ if and only if $\aleph_0\leq\kappa\leq\K$. Every such algebra realizes every finite pattern.
+\end{thm}
+\begin{proof}
+The union in (2) is infinite and has the stated maximum as its cardinality. Apply the lemma. The inclusions $\D\subseteq\B\subseteq\mathcal P(\pp)$ give the necessary bounds. Conversely, if the bounds hold, choose a subfamily $\G$ of $\mathcal P(\pp)$ of size $\kappa$. Equation (2) gives an algebra of exactly that size. All finite patterns occur because it contains $\D$.
+\end{proof}
+
+For example, adjoining the odd-indexed primes adds an infinite, coinfinite selection to the finite-cofinite algebra. Every resulting member differs by finitely many primes from one of $\varnothing$, the odd-indexed primes, the even-indexed primes or $\pp$. Indeed these finite modifications form an algebra, and each modification can be made using finite selections. The algebra has grown strictly in inclusion while remaining countable.
+
+The quantifier over $\kappa$ is important. This construction realizes every cardinal that exists in the interval. It does not supply a cardinal strictly between the endpoints.
+
+\newpage
+\topic{The continuum hypothesis and proper families}
+\begin{cor}
+The continuum hypothesis (CH) is equivalent to the assertion that no algebra of prime selections containing $\D$ has size strictly between $\aleph_0$ and $\K$.
+\end{cor}
+\begin{proof}
+If $\K=\aleph_1$, no cardinal lies strictly between $\aleph_0$ and $\K$. Conversely, if CH fails, then $\aleph_0<\aleph_1<\K$. The spectrum theorem applied to $\aleph_1$ produces the required intermediate algebra.
+\end{proof}
+
+The observation theorem identifies which families have identical data. The spectrum theorem determines which cardinalities can occur among the algebras under consideration. Whether there is an intermediate cardinal is the classical set-theoretic question. The relative consistency results of G\"odel and Cohen imply that, if ZFC is consistent, ZFC proves neither CH nor its negation [2]. The formalization proves the equivalence above. It does not formalize those independence results.
+
+\sub{A proper family at the upper endpoint}
+Partition $\pp=E\sqcup F$ by even and odd indices in the increasing enumeration. Both parts are infinite. Consider
+\[
+ \B_* = \{A\subseteq\pp:A\cap F\text{ is finite or cofinite in }F\}.
+\]
+Restriction to $F$ respects unions and relative complements, so $\B_*$ is an algebra containing $\D$. Every subset of $E$ belongs to it, giving $|\B_*|=\K$. Yet a selection consisting of every other member of $F$ is missing. Its finite cutoffs form a divisibility chain whose limit escapes $\B_*$. Thus even a dense algebra of continuum size can fail to retain chain limits.
+
+\sub{A nested version of the spectrum}
+The same construction realizes all allowed sizes inside a single proper algebra. Enumerate $\mathcal P(E)$ without repetition as $(A_\xi)_{\xi<\K}$, identifying each cardinal with its initial ordinal. For $\aleph_0\leq\kappa\leq\K$ put
+\[
+ \B_\kappa=\alg\bigl(\D\cup\{A_\xi:\xi<\kappa\}\bigr).
+\]
+Each $\B_\kappa$ lies inside $\B_*$ and has size $\kappa$ by (2). For $\kappa<\lambda$, containment is strict by cardinality. All have the same finite observations. At $\K$ we recover $\B_*$, since any permissible trace on $F$ is finite or is $F$ minus a finite set, and $F=\pp\setminus E$. These two constructions are deductions in this paper beyond the accompanying Lean declarations.
+
+\newpage
+\topic{Formal correspondence and reproducibility}
+The eight modules in [3] use the namespace \texttt{FVLT.PrimeBoundary}. In Lean a point is a function from \texttt{Nat.Primes} to \texttt{Bool}. Passing to the set of true coordinates identifies this type with the selections used in the Boolean arguments. The declaration \texttt{squarefree\_supports} verifies the passage for the arithmetic image.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Principal declarations\\
+\midrule
+\texttt{PrimeCardinality} & \texttt{sparse\_card}, \texttt{product\_card}, \texttt{cube\_card}\\
+\texttt{SquarefreeCube} & \texttt{bits\_range}, \texttt{squarefree\_dense}\\
+\texttt{PrimeBoundary} & \texttt{squarefree\_image\_card}, \texttt{prime\_boundary}\\
+\texttt{FiniteObservation} & \texttt{observations\_iff\_closure}, \texttt{closed\_identifiable}\\
+\texttt{ObservationLimits} & \texttt{chain\_limits\_iff\_full}, \texttt{escaping\_chain}\\
+\texttt{BooleanGeneration} & \texttt{finiteParts\_card}, \texttt{generated\_card}\\
+\texttt{BooleanPrime} & \texttt{finite\_boolean\_closure}, \texttt{sigma\_full}\\
+\texttt{BooleanSpectrum} & \texttt{boolean\_spectrum}, \texttt{ch\_iff\_no\_intermediate\_algebra}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean uses prime windows below a numerical cutoff to prove the reverse implication in (1). Its Boolean counting proof applies Mathlib's finite normal form. The arguments require neither logarithm independence nor Schanuel's conjecture. The primes give explicit arithmetic witnesses. Replacing them by another countably infinite index set preserves the topological and cardinal arguments.
+
+\sub{Verification record}
+The project checksums matched. All eight modules compiled successfully under Lean 4.34.1 with zero warnings and zero errors. Each passed kernel replay with \texttt{leanchecker} against its imported environment. A separate driver checked all 52 named theorem and lemma declarations. The only axioms reported were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. This record covers the project modules. Fresh transitive replay of the full dependency tree and independent external review are outside its scope.
+
+\sub{References and source}
+\small
+[1] \href{https://encyclopediaofmath.org/wiki/Algebra_of_sets}{Algebra of sets}. \emph{Encyclopedia of Mathematics}. Definitions of algebras and $\sigma$-algebras of sets.
+
+[2] Peter Koellner. \href{https://plato.stanford.edu/entries/continuum-hypothesis/}{The Continuum Hypothesis}. \emph{Stanford Encyclopedia of Philosophy}, 2013, especially Section 1.
+
+[3] Robin Miller. \href{https://github.com/hypatiaa/FVLT/tree/59de35d6330aa0991aeaea327e03f7868fb77654/Lean/projects/prime-boundary}{FVLT, Lean project \texttt{prime-boundary}}. Source and replay script.\\
+FVLT \texttt{59de35d6330aa0991aeaea327e03f7868fb77654}\\
+Mathlib \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}
+\end{document}
