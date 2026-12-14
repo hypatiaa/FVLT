@@ -24,3 +24,7 @@ The [ordinal-input section](SCOUT_HF_SECTION_CHECK_20261213/REPORT.md) now gives
 ## Strict growth and comparison
 
 [Formula coding and stage comparison](SCOUT_CODED_TRUTH_20261213/README.md) supply coded truth for the explicit formula listing and prove strict growth for the coded sections and their prime selections. This checkpoint proves one inclusion of the parameter domains. Identifying the successor languages remains open. [Independent Scout replay](SCOUT_CODED_TRUTH_20261213/independent.log) covers 36 modules and 351 named results.
+
+## Equality of parameter domains
+
+[RawBridge](SCOUT_RAW_BRIDGE_20261213/README.md) proves the converse inclusion and [Sω1 = L1](SCOUT_RAW_BRIDGE_20261213/FVLT/RawBridge.lean#L116). The [incremental Scout replay](SCOUT_RAW_BRIDGE_20261213/independent.log) checks one more module and 11 additional results. The successor stage identification still requires a comparison of the formula languages.
