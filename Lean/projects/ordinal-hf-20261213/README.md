@@ -19,4 +19,8 @@ The [ordinal-input section](SCOUT_HF_SECTION_CHECK_20261213/REPORT.md) now gives
 
 ## Prime selections and the coded successor
 
-[Ergo’s five additional modules](SCOUT_SECOND_ORDER_20261213/README.md) identify the finite, arithmetic, and oracle-relative sections and define a two-sorted successor. Inclusion holds for both index sets and prime selections. Strict growth still requires a surjective listing with a proof of `CodedTruth`. The [independent Scout replay](SCOUT_SECOND_ORDER_20261213/independent.log) checks all 34 modules and audits 275 results.
+[Ergo’s five additional modules](SCOUT_SECOND_ORDER_20261213/README.md) identify the finite, arithmetic, and oracle-relative sections and define a two-sorted successor. Inclusion holds for both index sets and prime selections. This first proof of strict growth requires a surjective listing with a proof of `CodedTruth`. The [independent Scout replay](SCOUT_SECOND_ORDER_20261213/independent.log) checks all 34 modules and audits 275 results.
+
+## Strict growth and comparison
+
+[Formula coding and stage comparison](SCOUT_CODED_TRUTH_20261213/README.md) supply coded truth for the explicit formula listing and prove strict growth for the coded sections and their prime selections. This checkpoint proves one inclusion of the parameter domains. Identifying the successor languages remains open. [Independent Scout replay](SCOUT_CODED_TRUTH_20261213/independent.log) covers 36 modules and 351 named results.
