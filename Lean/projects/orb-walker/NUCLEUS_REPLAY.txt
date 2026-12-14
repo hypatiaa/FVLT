@@ -1,0 +1,28 @@
+Nucleus scratch /tmp/orbwalker-clean.or1wPyGV
+9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+7b490390817c2ff2c5cad6cb9813a18275c303af68bc0369b460e97cadeece7c  FockCheck.lean
+d619ef019221f22b55b57d756d813ed8850928afd30cd6cd588a4245a05b2566  VernierPhoton.lean
+f4ffcc9822902f42d186f4b82166ba6af2c95dc6378656057239d7aaf29c5a4d  Walker.lean
+leanchecker PASS FockCheck
+'FVLT.VernierPhoton.one_photon_per_basis_state' depends on axioms: [propext]
+'FVLT.VernierPhoton.vernierKet_amplitude_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_vernierKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_one_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_five_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierPhoton
+'Serena.Walker.joint_labels' does not depend on any axioms
+'Serena.Walker.tick_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.particle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.light_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.light_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.tick_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.other_site_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.return_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Walker
