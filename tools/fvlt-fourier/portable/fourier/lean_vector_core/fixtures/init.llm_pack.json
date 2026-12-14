@@ -1,0 +1,786 @@
+{
+  "format": "lean-vector-llm-pack/0.2.2",
+  "theorem_count": 8,
+  "theorems": [
+    {
+      "name": "Eq.symm",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [
+        "u"
+      ],
+      "parameters": [
+        {
+          "name": "α",
+          "raw_name": "α",
+          "binder": "implicit",
+          "type": "Sort u",
+          "is_hypothesis": false
+        },
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [
+        {
+          "name": "h",
+          "raw_name": "h",
+          "binder": "default",
+          "type": "a = b",
+          "is_hypothesis": true
+        }
+      ],
+      "binders": [
+        {
+          "name": "α",
+          "raw_name": "α",
+          "binder": "implicit",
+          "type": "Sort u",
+          "is_hypothesis": false
+        },
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "h",
+          "raw_name": "h",
+          "binder": "default",
+          "type": "a = b",
+          "is_hypothesis": true
+        }
+      ],
+      "conclusion": "b = a",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Eq.rec",
+          "summary": "Rewrite `a` to `b` along equality `h` starting from reflexivity on `a` (`Eq.rec`)."
+        }
+      ],
+      "unfolded_helpers": [],
+      "allowed_symbols": [
+        "Eq.symm",
+        "Eq",
+        "Eq.rec",
+        "rfl"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Eq.symm` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "Eq.trans",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [
+        "u"
+      ],
+      "parameters": [
+        {
+          "name": "α",
+          "raw_name": "α",
+          "binder": "implicit",
+          "type": "Sort u",
+          "is_hypothesis": false
+        },
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "c",
+          "raw_name": "c",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [
+        {
+          "name": "h₁",
+          "raw_name": "h₁",
+          "binder": "default",
+          "type": "a = b",
+          "is_hypothesis": true
+        },
+        {
+          "name": "h₂",
+          "raw_name": "h₂",
+          "binder": "default",
+          "type": "b = c",
+          "is_hypothesis": true
+        }
+      ],
+      "binders": [
+        {
+          "name": "α",
+          "raw_name": "α",
+          "binder": "implicit",
+          "type": "Sort u",
+          "is_hypothesis": false
+        },
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "c",
+          "raw_name": "c",
+          "binder": "implicit",
+          "type": "α",
+          "is_hypothesis": false
+        },
+        {
+          "name": "h₁",
+          "raw_name": "h₁",
+          "binder": "default",
+          "type": "a = b",
+          "is_hypothesis": true
+        },
+        {
+          "name": "h₂",
+          "raw_name": "h₂",
+          "binder": "default",
+          "type": "b = c",
+          "is_hypothesis": true
+        }
+      ],
+      "conclusion": "a = c",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Eq.rec",
+          "summary": "Rewrite `b` to `c` along equality `h₂` starting from `h₁` (`Eq.rec`)."
+        }
+      ],
+      "unfolded_helpers": [],
+      "allowed_symbols": [
+        "Eq.trans",
+        "Eq",
+        "Eq.rec"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Eq.trans` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "And.comm",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [],
+      "parameters": [
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [],
+      "binders": [
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        }
+      ],
+      "conclusion": "a ∧ b ↔ b ∧ a",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Iff.intro",
+          "summary": "Prove equivalence `a ∧ b ↔ b ∧ a` by proving both directions (`Iff.intro`):"
+        },
+        {
+          "step_id": "S1.1",
+          "rule": "And.symm",
+          "summary": "Forward (`→`): Apply `And.symm` to swap `a ∧ b` into `b ∧ a`."
+        },
+        {
+          "step_id": "S1.2",
+          "rule": "And.symm",
+          "summary": "Backward (`←`): Apply `And.symm` to swap `b ∧ a` into `a ∧ b`."
+        }
+      ],
+      "unfolded_helpers": [],
+      "allowed_symbols": [
+        "And.comm",
+        "Iff",
+        "And",
+        "Iff.intro",
+        "And.symm"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `And.comm` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "Or.symm",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [],
+      "parameters": [
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [
+        {
+          "name": "a_1",
+          "raw_name": "a._@._internal._hyg.0",
+          "binder": "default",
+          "type": "a ∨ b",
+          "is_hypothesis": true
+        }
+      ],
+      "binders": [
+        {
+          "name": "a",
+          "raw_name": "a",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        },
+        {
+          "name": "b",
+          "raw_name": "b",
+          "binder": "implicit",
+          "type": "Prop",
+          "is_hypothesis": false
+        },
+        {
+          "name": "a_1",
+          "raw_name": "a._@._internal._hyg.0",
+          "binder": "default",
+          "type": "a ∨ b",
+          "is_hypothesis": true
+        }
+      ],
+      "conclusion": "b ∨ a",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Or.rec",
+          "summary": "Proceed by case analysis on `a_1 : a ∨ b` (`Or.rec`):"
+        },
+        {
+          "step_id": "S1.1",
+          "rule": "Or.inr",
+          "summary": "Left case (`a`): Inject into right disjunct of `b ∨ a` (`Or.inr`)."
+        },
+        {
+          "step_id": "S1.2",
+          "rule": "Or.inl",
+          "summary": "Right case (`b`): Inject into left disjunct of `b ∨ a` (`Or.inl`)."
+        }
+      ],
+      "unfolded_helpers": [],
+      "allowed_symbols": [
+        "Or.symm",
+        "Or",
+        "Or.rec",
+        "Or.inr",
+        "Or.inl"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Or.symm` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "Nat.add_zero",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [],
+      "parameters": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [],
+      "binders": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "conclusion": "n + 0 = n",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "rfl",
+          "summary": "The goal holds directly by reflexivity (`rfl` on `n + 0`)."
+        }
+      ],
+      "unfolded_helpers": [],
+      "allowed_symbols": [
+        "Nat.add_zero",
+        "Nat",
+        "Eq",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "rfl"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Nat.add_zero` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "Nat.add_comm",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [],
+      "parameters": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "m",
+          "raw_name": "m",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [],
+      "binders": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "m",
+          "raw_name": "m",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "conclusion": "n + m = m + n",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Nat.brecOn",
+          "summary": "Prove motive `fun x : Nat => ∀ x_1 : Nat, x_1 + x = x + x_1` by well-founded structural recursion / induction on `m : Nat` (`Nat.brecOn`), instantiated at `n`:"
+        },
+        {
+          "step_id": "S1.1",
+          "rule": "match_case",
+          "summary": "Base case (`m = 0`) with `n_1 : Nat`:"
+        },
+        {
+          "step_id": "S1.1.1",
+          "rule": "Eq.symm",
+          "summary": "Apply symmetry of equality (`Eq.symm`) to `Nat.zero_add n_1` (`0 + n_1 = n_1 + 0` → `n_1 + 0 = 0 + n_1`)."
+        },
+        {
+          "step_id": "S1.2",
+          "rule": "match_case",
+          "summary": "Inductive step (`m = succ m'`) with `n_1 : Nat`, `m_1 : Nat`:"
+        },
+        {
+          "step_id": "S1.2.1",
+          "rule": "let",
+          "summary": "Establish `this : n_1 + m_1 + 1 = m_1 + n_1 + 1` := `congrArg(Nat.succ, ih.1 n_1 : n_1 + m_1 = m_1 + n_1)` (via congruence `congrArg Nat.succ` on `ih.1 n_1`)."
+        },
+        {
+          "step_id": "S1.2.2",
+          "rule": "Eq.mpr",
+          "summary": "Transport `this` (`n_1 + (m_1 + 1) = m_1 + n_1 + 1` → `n_1 + (m_1 + 1) = m_1 + 1 + n_1`) by congruence using `Nat.succ_add m_1 n_1` (`(m_1 + 1) + n_1 = m_1 + n_1 + 1`) (`Eq.mpr`)."
+        }
+      ],
+      "unfolded_helpers": [
+        "Nat.add_comm._f",
+        "_private.Init.Data.Nat.Basic.0.Nat.add_comm.match_1_1"
+      ],
+      "allowed_symbols": [
+        "Nat.add_comm",
+        "Nat",
+        "Eq",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "Nat.brecOn",
+        "Nat.add_comm._f",
+        "Nat.below",
+        "_private.Init.Data.Nat.Basic.0.Nat.add_comm.match_1_1",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Eq.symm",
+        "Nat.zero_add",
+        "Nat.succ",
+        "congrArg",
+        "PProd",
+        "Eq.mpr",
+        "id",
+        "Nat.succ_add",
+        "Nat.casesOn",
+        "match_case",
+        "let"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Nat.add_comm` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "Nat.add_assoc",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [],
+      "parameters": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "m",
+          "raw_name": "m",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "k",
+          "raw_name": "k",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [],
+      "binders": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "m",
+          "raw_name": "m",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "k",
+          "raw_name": "k",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "conclusion": "n + m + k = n + (m + k)",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Nat.brecOn",
+          "summary": "Prove motive `fun x : Nat => ∀ x_1 : Nat, ∀ x_2 : Nat, x_1 + x_2 + x = x_1 + (x_2 + x)` by well-founded structural recursion / induction on `k : Nat` (`Nat.brecOn`), instantiated at `n`, `m`:"
+        },
+        {
+          "step_id": "S1.1",
+          "rule": "match_case",
+          "summary": "Base case (`k = 0`) with `x : Nat`, `x_1 : Nat`:"
+        },
+        {
+          "step_id": "S1.1.1",
+          "rule": "rfl",
+          "summary": "The goal holds directly by reflexivity (`rfl` on `x + x_1 + 0`)."
+        },
+        {
+          "step_id": "S1.2",
+          "rule": "match_case",
+          "summary": "Inductive step (`k = succ k'`) with `n_1 : Nat`, `m_1 : Nat`, `k_1 : Nat`:"
+        },
+        {
+          "step_id": "S1.2.1",
+          "rule": "congrArg",
+          "summary": "Apply congruence (`congrArg` with `Nat.succ`) to `ih.1 n_1 m_1` (`n_1 + m_1 + k_1 = n_1 + (m_1 + k_1)`)."
+        }
+      ],
+      "unfolded_helpers": [
+        "Nat.add_assoc._f",
+        "_private.Init.Data.Nat.Basic.0.Nat.add_assoc.match_1_1"
+      ],
+      "allowed_symbols": [
+        "Nat.add_assoc",
+        "Nat",
+        "Eq",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "Nat.brecOn",
+        "Nat.add_assoc._f",
+        "Nat.below",
+        "_private.Init.Data.Nat.Basic.0.Nat.add_assoc.match_1_1",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "rfl",
+        "Nat.succ",
+        "congrArg",
+        "Nat.add",
+        "PProd",
+        "Nat.casesOn",
+        "match_case"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Nat.add_assoc` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    },
+    {
+      "name": "Nat.mul_comm",
+      "kind": "theorem",
+      "packet_format": "lean-decl-vector/2",
+      "roundtrip_exact": true,
+      "universe_parameters": [],
+      "parameters": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "m",
+          "raw_name": "m",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "hypotheses": [],
+      "binders": [
+        {
+          "name": "n",
+          "raw_name": "n",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        },
+        {
+          "name": "m",
+          "raw_name": "m",
+          "binder": "default",
+          "type": "Nat",
+          "is_hypothesis": false
+        }
+      ],
+      "conclusion": "n * m = m * n",
+      "steps": [
+        {
+          "step_id": "S1",
+          "rule": "Nat.brecOn",
+          "summary": "Prove motive `fun x : Nat => ∀ x_1 : Nat, x_1 * x = x * x_1` by well-founded structural recursion / induction on `m : Nat` (`Nat.brecOn`), instantiated at `n`:"
+        },
+        {
+          "step_id": "S1.1",
+          "rule": "match_case",
+          "summary": "Base case (`m = 0`) with `n_1 : Nat`:"
+        },
+        {
+          "step_id": "S1.1.1",
+          "rule": "Eq.rec",
+          "summary": "Rewrite `0` to `n_1 * 0` along equality `symm(Nat.mul_zero n_1)` starting from reflexivity on `0` (`Eq.rec`)."
+        },
+        {
+          "step_id": "S1.1.2",
+          "rule": "Eq.rec",
+          "summary": "Then rewrite `0` to `0 * n_1` along equality `symm(Nat.zero_mul n_1)` (`Eq.rec`)."
+        },
+        {
+          "step_id": "S1.2",
+          "rule": "match_case",
+          "summary": "Inductive step (`m = succ m'`) with `n_1 : Nat`, `m_1 : Nat`:"
+        },
+        {
+          "step_id": "S1.2.1",
+          "rule": "Eq.rec",
+          "summary": "Rewrite `m_1 * n_1` to `n_1 * m_1` along equality `symm(ih.1 n_1)` starting from reflexivity on `m_1 * n_1` (`Eq.rec`)."
+        },
+        {
+          "step_id": "S1.2.2",
+          "rule": "Eq.rec",
+          "summary": "Then rewrite `m_1 * n_1 + n_1` to `(m_1 + 1) * n_1` along equality `symm(Nat.succ_mul m_1 n_1)` (`Eq.rec`)."
+        },
+        {
+          "step_id": "S1.2.3",
+          "rule": "Eq.rec",
+          "summary": "Then rewrite `n_1 * m_1 + n_1` to `n_1 * (m_1 + 1)` along equality `symm(Nat.mul_succ n_1 m_1)` (`Eq.rec`)."
+        }
+      ],
+      "unfolded_helpers": [
+        "Nat.mul_comm._f",
+        "_private.Init.Data.Nat.Basic.0.Nat.mul_comm.match_1_1"
+      ],
+      "allowed_symbols": [
+        "Nat.mul_comm",
+        "Nat",
+        "Eq",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "Nat.brecOn",
+        "Nat.mul_comm._f",
+        "Nat.below",
+        "_private.Init.Data.Nat.Basic.0.Nat.mul_comm.match_1_1",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Eq.rec",
+        "rfl",
+        "Eq.symm",
+        "Nat.mul_zero",
+        "Nat.zero_mul",
+        "Nat.succ",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "PProd",
+        "Nat.succ_mul",
+        "Nat.mul_succ",
+        "Nat.casesOn",
+        "match_case"
+      ],
+      "axioms_or_sorry_flags": [],
+      "kernel_receipt": {
+        "module": "Init",
+        "leanVersion": "4.35.0",
+        "kernelRechecked": true,
+        "transitiveAxioms": []
+      },
+      "grounding_prompt": "Explain Lean theorem `Nat.mul_comm` in clear mathematical English using ONLY the Proof IR steps below. Cite step IDs in brackets (e.g. `[S1]`, `[S1.1]`) and only reference Lean constants present in `allowed_symbols`. Free-form prose requires semantic review. Do NOT invent any external lemma or tactic step absent from `steps`."
+    }
+  ]
+}

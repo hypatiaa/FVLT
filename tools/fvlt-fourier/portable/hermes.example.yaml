@@ -1,0 +1,5 @@
+mcp_servers:
+  fvlt-fourier:
+    command: "/ABSOLUTE/PATH/TO/python"
+    args: ["-B", "/ABSOLUTE/PATH/mcp_server.py"]
+    timeout: 3600

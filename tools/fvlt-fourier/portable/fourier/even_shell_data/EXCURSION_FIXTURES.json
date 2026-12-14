@@ -1,0 +1,1705 @@
+{
+  "format": "fvlt-even-shell-excursion-1",
+  "start_cutoff": 68226537,
+  "end_cutoff": 77774198,
+  "number_of_cutoffs": 9547662,
+  "byte_format": "dp+1 + 3*(dn+1) + 9*(dk+1) + 27*(boundary+2); one byte per cutoff after start",
+  "signed_band": "2*(positive-negative)+boundary",
+  "unmatched_weight": "2*(positive+negative-2*matched)+abs(boundary)",
+  "traces": [
+    {
+      "radius": 8192,
+      "file": "EXCURSION_RADIUS_8192.bin.gz",
+      "sha256": "38514682fa5bb3446c726888039086681784403676e7d9b35a2ab75fba9eebdf",
+      "start_state": {
+        "positive": 1295389,
+        "negative": 1295389,
+        "matched": 1293253,
+        "boundary": 0
+      }
+    },
+    {
+      "radius": 9000,
+      "file": "EXCURSION_RADIUS_9000.bin.gz",
+      "sha256": "8be04b6c9129faa8e91080c89ebe7bbd0abc388a7628b3be0ac651b00d174767",
+      "start_state": {
+        "positive": 1295389,
+        "negative": 1295389,
+        "matched": 1293537,
+        "boundary": 0
+      }
+    }
+  ],
+  "radius_summaries": [
+    {
+      "radius": 1024,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 77014058,
+      "worst_weight": 72305
+    },
+    {
+      "radius": 2048,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 77169671,
+      "worst_weight": 34262
+    },
+    {
+      "radius": 4096,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 68283659,
+      "worst_weight": 16626
+    },
+    {
+      "radius": 6144,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 68297569,
+      "worst_weight": 12225
+    },
+    {
+      "radius": 7168,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 68416673,
+      "worst_weight": 10575
+    },
+    {
+      "radius": 8192,
+      "failures": 1315226,
+      "first_failure": 68226537,
+      "worst_cutoff": 68499094,
+      "worst_weight": 9271
+    },
+    {
+      "radius": 8259,
+      "failures": 799185,
+      "first_failure": 68226537,
+      "worst_cutoff": 68499094,
+      "worst_weight": 9167
+    },
+    {
+      "radius": 8500,
+      "failures": 320160,
+      "first_failure": 68247482,
+      "worst_cutoff": 68511953,
+      "worst_weight": 8817
+    },
+    {
+      "radius": 8800,
+      "failures": 55993,
+      "first_failure": 68468374,
+      "worst_cutoff": 68511953,
+      "worst_weight": 8457
+    },
+    {
+      "radius": 9000,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 68511953,
+      "worst_weight": 8213
+    },
+    {
+      "radius": 9216,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 68511953,
+      "worst_weight": 7949
+    },
+    {
+      "radius": 9500,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 68511953,
+      "worst_weight": 7589
+    },
+    {
+      "radius": 10000,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 68511953,
+      "worst_weight": 6869
+    },
+    {
+      "radius": 12288,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 68733517,
+      "worst_weight": 4199
+    },
+    {
+      "radius": 16384,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 72501415,
+      "worst_weight": 3175
+    },
+    {
+      "radius": 32768,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 73828021,
+      "worst_weight": 2740
+    }
+  ],
+  "points": [
+    {
+      "radius": 1024,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1279223,
+      "fixed_weight": 64664,
+      "optimal_pairs": 1279223,
+      "optimal_weight": 64664
+    },
+    {
+      "radius": 1024,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1383662,
+      "fixed_weight": 69755,
+      "optimal_pairs": 1383707,
+      "optimal_weight": 69575
+    },
+    {
+      "radius": 1024,
+      "x": 77014058,
+      "V": -1121,
+      "positive": 1461851,
+      "negative": 1462411,
+      "boundary": -1,
+      "fixed_pairs": 1444055,
+      "fixed_weight": 72305,
+      "optimal_pairs": 1444091,
+      "optimal_weight": 72161
+    },
+    {
+      "radius": 1024,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1458506,
+      "fixed_weight": 72032,
+      "optimal_pairs": 1458535,
+      "optimal_weight": 71916
+    },
+    {
+      "radius": 2048,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1287569,
+      "fixed_weight": 31280,
+      "optimal_pairs": 1287598,
+      "optimal_weight": 31164
+    },
+    {
+      "radius": 2048,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1392869,
+      "fixed_weight": 32927,
+      "optimal_pairs": 1392938,
+      "optimal_weight": 32651
+    },
+    {
+      "radius": 2048,
+      "x": 77169671,
+      "V": -1478,
+      "positive": 1464671,
+      "negative": 1465411,
+      "boundary": 2,
+      "fixed_pairs": 1456476,
+      "fixed_weight": 34262,
+      "optimal_pairs": 1456517,
+      "optimal_weight": 34098
+    },
+    {
+      "radius": 2048,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1468047,
+      "fixed_weight": 33868,
+      "optimal_pairs": 1468118,
+      "optimal_weight": 33584
+    },
+    {
+      "radius": 4096,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1291289,
+      "fixed_weight": 16400,
+      "optimal_pairs": 1291410,
+      "optimal_weight": 15916
+    },
+    {
+      "radius": 4096,
+      "x": 68283659,
+      "V": -290,
+      "positive": 1296373,
+      "negative": 1296519,
+      "boundary": 2,
+      "fixed_pairs": 1292290,
+      "fixed_weight": 16626,
+      "optimal_pairs": 1292443,
+      "optimal_weight": 16014
+    },
+    {
+      "radius": 4096,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1396929,
+      "fixed_weight": 16687,
+      "optimal_pairs": 1397006,
+      "optimal_weight": 16379
+    },
+    {
+      "radius": 4096,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1472269,
+      "fixed_weight": 16980,
+      "optimal_pairs": 1472419,
+      "optimal_weight": 16380
+    },
+    {
+      "radius": 6144,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1292415,
+      "fixed_weight": 11896,
+      "optimal_pairs": 1292500,
+      "optimal_weight": 11556
+    },
+    {
+      "radius": 6144,
+      "x": 68297569,
+      "V": -327,
+      "positive": 1296636,
+      "negative": 1296800,
+      "boundary": 1,
+      "fixed_pairs": 1293662,
+      "fixed_weight": 12225,
+      "optimal_pairs": 1293818,
+      "optimal_weight": 11601
+    },
+    {
+      "radius": 6144,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1398158,
+      "fixed_weight": 11771,
+      "optimal_pairs": 1398236,
+      "optimal_weight": 11459
+    },
+    {
+      "radius": 6144,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1473715,
+      "fixed_weight": 11196,
+      "optimal_pairs": 1473938,
+      "optimal_weight": 10304
+    },
+    {
+      "radius": 7168,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1292868,
+      "fixed_weight": 10084,
+      "optimal_pairs": 1292911,
+      "optimal_weight": 9912
+    },
+    {
+      "radius": 7168,
+      "x": 68416673,
+      "V": -489,
+      "positive": 1298855,
+      "negative": 1299100,
+      "boundary": 1,
+      "fixed_pairs": 1296334,
+      "fixed_weight": 10575,
+      "optimal_pairs": 1296609,
+      "optimal_weight": 9475
+    },
+    {
+      "radius": 7168,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1398614,
+      "fixed_weight": 9947,
+      "optimal_pairs": 1398687,
+      "optimal_weight": 9655
+    },
+    {
+      "radius": 7168,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474220,
+      "fixed_weight": 9176,
+      "optimal_pairs": 1474481,
+      "optimal_weight": 8132
+    },
+    {
+      "radius": 8192,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293253,
+      "fixed_weight": 8544,
+      "optimal_pairs": 1293255,
+      "optimal_weight": 8536
+    },
+    {
+      "radius": 8192,
+      "x": 68499094,
+      "V": -725,
+      "positive": 1300282,
+      "negative": 1300645,
+      "boundary": 1,
+      "fixed_pairs": 1298146,
+      "fixed_weight": 9271,
+      "optimal_pairs": 1298445,
+      "optimal_weight": 8075
+    },
+    {
+      "radius": 8192,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1398976,
+      "fixed_weight": 8499,
+      "optimal_pairs": 1399039,
+      "optimal_weight": 8247
+    },
+    {
+      "radius": 8192,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474569,
+      "fixed_weight": 7780,
+      "optimal_pairs": 1474873,
+      "optimal_weight": 6564
+    },
+    {
+      "radius": 8259,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293279,
+      "fixed_weight": 8440,
+      "optimal_pairs": 1293279,
+      "optimal_weight": 8440
+    },
+    {
+      "radius": 8259,
+      "x": 68499094,
+      "V": -725,
+      "positive": 1300282,
+      "negative": 1300645,
+      "boundary": 1,
+      "fixed_pairs": 1298172,
+      "fixed_weight": 9167,
+      "optimal_pairs": 1298469,
+      "optimal_weight": 7979
+    },
+    {
+      "radius": 8259,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1398999,
+      "fixed_weight": 8407,
+      "optimal_pairs": 1399060,
+      "optimal_weight": 8163
+    },
+    {
+      "radius": 8259,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474592,
+      "fixed_weight": 7688,
+      "optimal_pairs": 1474897,
+      "optimal_weight": 6468
+    },
+    {
+      "radius": 8500,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293369,
+      "fixed_weight": 8080,
+      "optimal_pairs": 1293369,
+      "optimal_weight": 8080
+    },
+    {
+      "radius": 8500,
+      "x": 68247482,
+      "V": -158,
+      "positive": 1295731,
+      "negative": 1295811,
+      "boundary": 2,
+      "fixed_pairs": 1293706,
+      "fixed_weight": 8262,
+      "optimal_pairs": 1293706,
+      "optimal_weight": 8262
+    },
+    {
+      "radius": 8500,
+      "x": 68511953,
+      "V": -811,
+      "positive": 1300485,
+      "negative": 1300891,
+      "boundary": 1,
+      "fixed_pairs": 1298484,
+      "fixed_weight": 8817,
+      "optimal_pairs": 1298801,
+      "optimal_weight": 7549
+    },
+    {
+      "radius": 8500,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1399077,
+      "fixed_weight": 8095,
+      "optimal_pairs": 1399137,
+      "optimal_weight": 7855
+    },
+    {
+      "radius": 8500,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474670,
+      "fixed_weight": 7376,
+      "optimal_pairs": 1474984,
+      "optimal_weight": 6120
+    },
+    {
+      "radius": 8800,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293471,
+      "fixed_weight": 7672,
+      "optimal_pairs": 1293471,
+      "optimal_weight": 7672
+    },
+    {
+      "radius": 8800,
+      "x": 68468374,
+      "V": -620,
+      "positive": 1299757,
+      "negative": 1300068,
+      "boundary": 2,
+      "fixed_pairs": 1297844,
+      "fixed_weight": 8276,
+      "optimal_pairs": 1298118,
+      "optimal_weight": 7180
+    },
+    {
+      "radius": 8800,
+      "x": 68511953,
+      "V": -811,
+      "positive": 1300485,
+      "negative": 1300891,
+      "boundary": 1,
+      "fixed_pairs": 1298574,
+      "fixed_weight": 8457,
+      "optimal_pairs": 1298903,
+      "optimal_weight": 7141
+    },
+    {
+      "radius": 8800,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1399168,
+      "fixed_weight": 7731,
+      "optimal_pairs": 1399226,
+      "optimal_weight": 7499
+    },
+    {
+      "radius": 8800,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474761,
+      "fixed_weight": 7012,
+      "optimal_pairs": 1475087,
+      "optimal_weight": 5708
+    },
+    {
+      "radius": 9000,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293537,
+      "fixed_weight": 7408,
+      "optimal_pairs": 1293539,
+      "optimal_weight": 7400
+    },
+    {
+      "radius": 9000,
+      "x": 68511953,
+      "V": -811,
+      "positive": 1300485,
+      "negative": 1300891,
+      "boundary": 1,
+      "fixed_pairs": 1298635,
+      "fixed_weight": 8213,
+      "optimal_pairs": 1298971,
+      "optimal_weight": 6869
+    },
+    {
+      "radius": 9000,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1399231,
+      "fixed_weight": 7479,
+      "optimal_pairs": 1399287,
+      "optimal_weight": 7255
+    },
+    {
+      "radius": 9000,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474819,
+      "fixed_weight": 6780,
+      "optimal_pairs": 1475153,
+      "optimal_weight": 5444
+    },
+    {
+      "radius": 9216,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293605,
+      "fixed_weight": 7136,
+      "optimal_pairs": 1293615,
+      "optimal_weight": 7096
+    },
+    {
+      "radius": 9216,
+      "x": 68511953,
+      "V": -811,
+      "positive": 1300485,
+      "negative": 1300891,
+      "boundary": 1,
+      "fixed_pairs": 1298701,
+      "fixed_weight": 7949,
+      "optimal_pairs": 1299047,
+      "optimal_weight": 6565
+    },
+    {
+      "radius": 9216,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1399300,
+      "fixed_weight": 7203,
+      "optimal_pairs": 1399354,
+      "optimal_weight": 6987
+    },
+    {
+      "radius": 9216,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474887,
+      "fixed_weight": 6508,
+      "optimal_pairs": 1475227,
+      "optimal_weight": 5148
+    },
+    {
+      "radius": 9500,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293695,
+      "fixed_weight": 6776,
+      "optimal_pairs": 1293718,
+      "optimal_weight": 6684
+    },
+    {
+      "radius": 9500,
+      "x": 68511953,
+      "V": -811,
+      "positive": 1300485,
+      "negative": 1300891,
+      "boundary": 1,
+      "fixed_pairs": 1298791,
+      "fixed_weight": 7589,
+      "optimal_pairs": 1299150,
+      "optimal_weight": 6153
+    },
+    {
+      "radius": 9500,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1399394,
+      "fixed_weight": 6827,
+      "optimal_pairs": 1399446,
+      "optimal_weight": 6619
+    },
+    {
+      "radius": 9500,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1474979,
+      "fixed_weight": 6140,
+      "optimal_pairs": 1475329,
+      "optimal_weight": 4740
+    },
+    {
+      "radius": 10000,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1293875,
+      "fixed_weight": 6056,
+      "optimal_pairs": 1293902,
+      "optimal_weight": 5948
+    },
+    {
+      "radius": 10000,
+      "x": 68511953,
+      "V": -811,
+      "positive": 1300485,
+      "negative": 1300891,
+      "boundary": 1,
+      "fixed_pairs": 1298971,
+      "fixed_weight": 6869,
+      "optimal_pairs": 1299334,
+      "optimal_weight": 5417
+    },
+    {
+      "radius": 10000,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1399561,
+      "fixed_weight": 6159,
+      "optimal_pairs": 1399611,
+      "optimal_weight": 5959
+    },
+    {
+      "radius": 10000,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1475137,
+      "fixed_weight": 5508,
+      "optimal_pairs": 1475508,
+      "optimal_weight": 4024
+    },
+    {
+      "radius": 12288,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1294520,
+      "fixed_weight": 3476,
+      "optimal_pairs": 1294520,
+      "optimal_weight": 3476
+    },
+    {
+      "radius": 12288,
+      "x": 68733517,
+      "V": -1029,
+      "positive": 1304696,
+      "negative": 1305211,
+      "boundary": 1,
+      "fixed_pairs": 1303904,
+      "fixed_weight": 4199,
+      "optimal_pairs": 1304357,
+      "optimal_weight": 2387
+    },
+    {
+      "radius": 12288,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1400093,
+      "fixed_weight": 4031,
+      "optimal_pairs": 1400147,
+      "optimal_weight": 3815
+    },
+    {
+      "radius": 12288,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1475694,
+      "fixed_weight": 3280,
+      "optimal_pairs": 1476128,
+      "optimal_weight": 1544
+    },
+    {
+      "radius": 16384,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1294953,
+      "fixed_weight": 1744,
+      "optimal_pairs": 1294953,
+      "optimal_weight": 1744
+    },
+    {
+      "radius": 16384,
+      "x": 72501415,
+      "V": -2321,
+      "positive": 1376131,
+      "negative": 1377292,
+      "boundary": 1,
+      "fixed_pairs": 1375918,
+      "fixed_weight": 3175,
+      "optimal_pairs": 1376131,
+      "optimal_weight": 2323
+    },
+    {
+      "radius": 16384,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1400364,
+      "fixed_weight": 2947,
+      "optimal_pairs": 1400416,
+      "optimal_weight": 2739
+    },
+    {
+      "radius": 16384,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1476239,
+      "fixed_weight": 1100,
+      "optimal_pairs": 1476480,
+      "optimal_weight": 136
+    },
+    {
+      "radius": 32768,
+      "x": 68226537,
+      "V": 0,
+      "positive": 1295389,
+      "negative": 1295389,
+      "boundary": 0,
+      "fixed_pairs": 1294954,
+      "fixed_weight": 1740,
+      "optimal_pairs": 1295389,
+      "optimal_weight": 0
+    },
+    {
+      "radius": 32768,
+      "x": 73791943,
+      "V": -2739,
+      "positive": 1400416,
+      "negative": 1401785,
+      "boundary": -1,
+      "fixed_pairs": 1400416,
+      "fixed_weight": 2739,
+      "optimal_pairs": 1400416,
+      "optimal_weight": 2739
+    },
+    {
+      "radius": 32768,
+      "x": 73828021,
+      "V": -2736,
+      "positive": 1401071,
+      "negative": 1402440,
+      "boundary": 2,
+      "fixed_pairs": 1401071,
+      "fixed_weight": 2740,
+      "optimal_pairs": 1401071,
+      "optimal_weight": 2740
+    },
+    {
+      "radius": 32768,
+      "x": 77774198,
+      "V": 0,
+      "positive": 1476514,
+      "negative": 1476514,
+      "boundary": 0,
+      "fixed_pairs": 1476240,
+      "fixed_weight": 1096,
+      "optimal_pairs": 1476514,
+      "optimal_weight": 0
+    }
+  ],
+  "optimal_square_root_checkpoints": [
+    {
+      "x": 68226537,
+      "exact_root_radius_weight": 8440,
+      "minimum_integer_radius": 8401,
+      "weight_at_minimum": 8256,
+      "weight_at_previous_radius": 8264
+    },
+    {
+      "x": 73791943,
+      "exact_root_radius_weight": 7751,
+      "minimum_integer_radius": 7917,
+      "weight_at_minimum": 8587,
+      "weight_at_previous_radius": 8591
+    },
+    {
+      "x": 77774198,
+      "exact_root_radius_weight": 5684,
+      "minimum_integer_radius": 6817,
+      "weight_at_minimum": 8816,
+      "weight_at_previous_radius": 8828
+    }
+  ],
+  "stratum_bins": [
+    {
+      "class": "gcd",
+      "x": 68226537,
+      "key": "1",
+      "positive": 1295234,
+      "negative": 1295216,
+      "signed_weight": 36
+    },
+    {
+      "class": "gcd",
+      "x": 68226537,
+      "key": "5",
+      "positive": 155,
+      "negative": 173,
+      "signed_weight": -36
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "2",
+      "positive": 589349,
+      "negative": 589888,
+      "signed_weight": -1078
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "4",
+      "positive": 589362,
+      "negative": 588358,
+      "signed_weight": 2008
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "6",
+      "positive": 108847,
+      "negative": 109325,
+      "signed_weight": -956
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "8",
+      "positive": 3723,
+      "negative": 3700,
+      "signed_weight": 46
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "10",
+      "positive": 3650,
+      "negative": 3698,
+      "signed_weight": -96
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "12",
+      "positive": 436,
+      "negative": 402,
+      "signed_weight": 68
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "14",
+      "positive": 12,
+      "negative": 9,
+      "signed_weight": 6
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "key": "16",
+      "positive": 10,
+      "negative": 9,
+      "signed_weight": 2
+    },
+    {
+      "class": "primitive_rank",
+      "x": 68226537,
+      "key": "2",
+      "positive": 41,
+      "negative": 162615,
+      "signed_weight": -325148
+    },
+    {
+      "class": "primitive_rank",
+      "x": 68226537,
+      "key": "4",
+      "positive": 831535,
+      "negative": 605547,
+      "signed_weight": 451976
+    },
+    {
+      "class": "primitive_rank",
+      "x": 68226537,
+      "key": "6",
+      "positive": 425875,
+      "negative": 494893,
+      "signed_weight": -138036
+    },
+    {
+      "class": "primitive_rank",
+      "x": 68226537,
+      "key": "8",
+      "positive": 37801,
+      "negative": 32133,
+      "signed_weight": 11336
+    },
+    {
+      "class": "primitive_rank",
+      "x": 68226537,
+      "key": "10",
+      "positive": 137,
+      "negative": 201,
+      "signed_weight": -128
+    },
+    {
+      "class": "total_rank",
+      "x": 68226537,
+      "key": "2",
+      "positive": 0,
+      "negative": 162615,
+      "signed_weight": -325230
+    },
+    {
+      "class": "total_rank",
+      "x": 68226537,
+      "key": "4",
+      "positive": 831490,
+      "negative": 605394,
+      "signed_weight": 452192
+    },
+    {
+      "class": "total_rank",
+      "x": 68226537,
+      "key": "6",
+      "positive": 425933,
+      "negative": 495027,
+      "signed_weight": -138188
+    },
+    {
+      "class": "total_rank",
+      "x": 68226537,
+      "key": "8",
+      "positive": 37829,
+      "negative": 32151,
+      "signed_weight": 11356
+    },
+    {
+      "class": "total_rank",
+      "x": 68226537,
+      "key": "10",
+      "positive": 137,
+      "negative": 202,
+      "signed_weight": -130
+    },
+    {
+      "class": "gcd",
+      "x": 73791943,
+      "key": "1",
+      "positive": 1400244,
+      "negative": 1401597,
+      "signed_weight": -2706
+    },
+    {
+      "class": "gcd",
+      "x": 73791943,
+      "key": "5",
+      "positive": 172,
+      "negative": 188,
+      "signed_weight": -32
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "2",
+      "positive": 637326,
+      "negative": 638084,
+      "signed_weight": -1516
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "4",
+      "positive": 637154,
+      "negative": 636809,
+      "signed_weight": 690
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "6",
+      "positive": 117454,
+      "negative": 118420,
+      "signed_weight": -1932
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "8",
+      "positive": 4016,
+      "negative": 4031,
+      "signed_weight": -30
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "10",
+      "positive": 3970,
+      "negative": 3996,
+      "signed_weight": -52
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "12",
+      "positive": 472,
+      "negative": 420,
+      "signed_weight": 104
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "14",
+      "positive": 13,
+      "negative": 12,
+      "signed_weight": 2
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "16",
+      "positive": 11,
+      "negative": 12,
+      "signed_weight": -2
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "key": "18",
+      "positive": 0,
+      "negative": 1,
+      "signed_weight": -2
+    },
+    {
+      "class": "primitive_rank",
+      "x": 73791943,
+      "key": "2",
+      "positive": 48,
+      "negative": 174348,
+      "signed_weight": -348600
+    },
+    {
+      "class": "primitive_rank",
+      "x": 73791943,
+      "key": "4",
+      "positive": 894984,
+      "negative": 653650,
+      "signed_weight": 482668
+    },
+    {
+      "class": "primitive_rank",
+      "x": 73791943,
+      "key": "6",
+      "positive": 463527,
+      "negative": 537870,
+      "signed_weight": -148686
+    },
+    {
+      "class": "primitive_rank",
+      "x": 73791943,
+      "key": "8",
+      "positive": 41699,
+      "negative": 35679,
+      "signed_weight": 12040
+    },
+    {
+      "class": "primitive_rank",
+      "x": 73791943,
+      "key": "10",
+      "positive": 158,
+      "negative": 238,
+      "signed_weight": -160
+    },
+    {
+      "class": "total_rank",
+      "x": 73791943,
+      "key": "2",
+      "positive": 0,
+      "negative": 174348,
+      "signed_weight": -348696
+    },
+    {
+      "class": "total_rank",
+      "x": 73791943,
+      "key": "4",
+      "positive": 894938,
+      "negative": 653483,
+      "signed_weight": 482910
+    },
+    {
+      "class": "total_rank",
+      "x": 73791943,
+      "key": "6",
+      "positive": 463591,
+      "negative": 538017,
+      "signed_weight": -148852
+    },
+    {
+      "class": "total_rank",
+      "x": 73791943,
+      "key": "8",
+      "positive": 41729,
+      "negative": 35698,
+      "signed_weight": 12062
+    },
+    {
+      "class": "total_rank",
+      "x": 73791943,
+      "key": "10",
+      "positive": 158,
+      "negative": 239,
+      "signed_weight": -162
+    },
+    {
+      "class": "gcd",
+      "x": 77774198,
+      "key": "1",
+      "positive": 1476337,
+      "negative": 1476310,
+      "signed_weight": 54
+    },
+    {
+      "class": "gcd",
+      "x": 77774198,
+      "key": "5",
+      "positive": 177,
+      "negative": 204,
+      "signed_weight": -54
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "2",
+      "positive": 672168,
+      "negative": 671958,
+      "signed_weight": 420
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "4",
+      "positive": 671515,
+      "negative": 670768,
+      "signed_weight": 1494
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "6",
+      "positive": 123878,
+      "negative": 124810,
+      "signed_weight": -1864
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "8",
+      "positive": 4248,
+      "negative": 4238,
+      "signed_weight": 20
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "10",
+      "positive": 4175,
+      "negative": 4268,
+      "signed_weight": -186
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "12",
+      "positive": 505,
+      "negative": 444,
+      "signed_weight": 122
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "14",
+      "positive": 14,
+      "negative": 14,
+      "signed_weight": 0
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "16",
+      "positive": 11,
+      "negative": 13,
+      "signed_weight": -4
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "key": "18",
+      "positive": 0,
+      "negative": 1,
+      "signed_weight": -2
+    },
+    {
+      "class": "primitive_rank",
+      "x": 77774198,
+      "key": "2",
+      "positive": 46,
+      "negative": 182598,
+      "signed_weight": -365104
+    },
+    {
+      "class": "primitive_rank",
+      "x": 77774198,
+      "key": "4",
+      "positive": 940659,
+      "negative": 687334,
+      "signed_weight": 506650
+    },
+    {
+      "class": "primitive_rank",
+      "x": 77774198,
+      "key": "6",
+      "positive": 490934,
+      "negative": 568092,
+      "signed_weight": -154316
+    },
+    {
+      "class": "primitive_rank",
+      "x": 77774198,
+      "key": "8",
+      "positive": 44704,
+      "negative": 38228,
+      "signed_weight": 12952
+    },
+    {
+      "class": "primitive_rank",
+      "x": 77774198,
+      "key": "10",
+      "positive": 171,
+      "negative": 262,
+      "signed_weight": -182
+    },
+    {
+      "class": "total_rank",
+      "x": 77774198,
+      "key": "2",
+      "positive": 0,
+      "negative": 182598,
+      "signed_weight": -365196
+    },
+    {
+      "class": "total_rank",
+      "x": 77774198,
+      "key": "4",
+      "positive": 940605,
+      "negative": 687154,
+      "signed_weight": 506902
+    },
+    {
+      "class": "total_rank",
+      "x": 77774198,
+      "key": "6",
+      "positive": 491003,
+      "negative": 568249,
+      "signed_weight": -154492
+    },
+    {
+      "class": "total_rank",
+      "x": 77774198,
+      "key": "8",
+      "positive": 44735,
+      "negative": 38250,
+      "signed_weight": 12970
+    },
+    {
+      "class": "total_rank",
+      "x": 77774198,
+      "key": "10",
+      "positive": 171,
+      "negative": 263,
+      "signed_weight": -184
+    }
+  ],
+  "stratum_points": [
+    {
+      "class": "gcd",
+      "x": 68226537,
+      "unmatched_weight": 72,
+      "nonempty_bins": 2
+    },
+    {
+      "class": "gap",
+      "x": 68226537,
+      "unmatched_weight": 4260,
+      "nonempty_bins": 8
+    },
+    {
+      "class": "primitive_kernel",
+      "x": 68226537,
+      "unmatched_weight": 5181556,
+      "nonempty_bins": 2590778
+    },
+    {
+      "class": "primitive_rank",
+      "x": 68226537,
+      "unmatched_weight": 926624,
+      "nonempty_bins": 5
+    },
+    {
+      "class": "total_rank",
+      "x": 68226537,
+      "unmatched_weight": 927096,
+      "nonempty_bins": 5
+    },
+    {
+      "class": "gcd",
+      "x": 73791943,
+      "unmatched_weight": 2739,
+      "nonempty_bins": 2
+    },
+    {
+      "class": "gap",
+      "x": 73791943,
+      "unmatched_weight": 4331,
+      "nonempty_bins": 9
+    },
+    {
+      "class": "primitive_kernel",
+      "x": 73791943,
+      "unmatched_weight": 5604403,
+      "nonempty_bins": 2802201
+    },
+    {
+      "class": "primitive_rank",
+      "x": 73791943,
+      "unmatched_weight": 992155,
+      "nonempty_bins": 5
+    },
+    {
+      "class": "total_rank",
+      "x": 73791943,
+      "unmatched_weight": 992683,
+      "nonempty_bins": 5
+    },
+    {
+      "class": "gcd",
+      "x": 77774198,
+      "unmatched_weight": 108,
+      "nonempty_bins": 2
+    },
+    {
+      "class": "gap",
+      "x": 77774198,
+      "unmatched_weight": 4112,
+      "nonempty_bins": 9
+    },
+    {
+      "class": "primitive_kernel",
+      "x": 77774198,
+      "unmatched_weight": 5906056,
+      "nonempty_bins": 2953028
+    },
+    {
+      "class": "primitive_rank",
+      "x": 77774198,
+      "unmatched_weight": 1039204,
+      "nonempty_bins": 5
+    },
+    {
+      "class": "total_rank",
+      "x": 77774198,
+      "unmatched_weight": 1039744,
+      "nonempty_bins": 5
+    }
+  ],
+  "stratum_summaries": [
+    {
+      "class": "gcd",
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 73828021,
+      "worst_weight": 2740
+    },
+    {
+      "class": "gap",
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 72277367,
+      "worst_weight": 6226
+    },
+    {
+      "class": "primitive_kernel",
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 77774153,
+      "worst_weight": 5906059
+    },
+    {
+      "class": "primitive_rank",
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 77763019,
+      "worst_weight": 1039202
+    },
+    {
+      "class": "total_rank",
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 77763019,
+      "worst_weight": 1039742
+    }
+  ],
+  "grouped_radius_summaries": [
+    {
+      "class": "gcd",
+      "radius": 8192,
+      "failures": 5936462,
+      "first_failure": 68226537,
+      "worst_cutoff": 68499094,
+      "worst_weight": 9935
+    },
+    {
+      "class": "gcd",
+      "radius": 9000,
+      "failures": 326009,
+      "first_failure": 68265014,
+      "worst_cutoff": 68511953,
+      "worst_weight": 8857
+    },
+    {
+      "class": "gcd",
+      "radius": 12288,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 68733517,
+      "worst_weight": 4831
+    },
+    {
+      "class": "gcd",
+      "radius": 16384,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 72501415,
+      "worst_weight": 3755
+    },
+    {
+      "class": "gcd",
+      "radius": 32768,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 73828021,
+      "worst_weight": 3280
+    },
+    {
+      "class": "gcd",
+      "radius": 65536,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 73828021,
+      "worst_weight": 3140
+    },
+    {
+      "class": "gcd",
+      "radius": 131072,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 73828021,
+      "worst_weight": 3012
+    },
+    {
+      "class": "gap",
+      "radius": 8192,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 75988849,
+      "worst_weight": 41055
+    },
+    {
+      "class": "gap",
+      "radius": 9000,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 75989405,
+      "worst_weight": 37872
+    },
+    {
+      "class": "gap",
+      "radius": 12288,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 75260917,
+      "worst_weight": 28685
+    },
+    {
+      "class": "gap",
+      "radius": 16384,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 75260917,
+      "worst_weight": 22461
+    },
+    {
+      "class": "gap",
+      "radius": 32768,
+      "failures": 9547662,
+      "first_failure": 68226537,
+      "worst_cutoff": 72279199,
+      "worst_weight": 12460
+    },
+    {
+      "class": "gap",
+      "radius": 65536,
+      "failures": 113711,
+      "first_failure": 70886803,
+      "worst_cutoff": 72277367,
+      "worst_weight": 8718
+    },
+    {
+      "class": "gap",
+      "radius": 131072,
+      "failures": 0,
+      "first_failure": 0,
+      "worst_cutoff": 70510091,
+      "worst_weight": 7636
+    }
+  ]
+}

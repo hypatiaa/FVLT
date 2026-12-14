@@ -1,0 +1,13 @@
+# FVLT Fourier 0.23.0
+
+Choose one archive per client. Both serve the 40 names in catalog.json over newline-delimited MCP stdio. The Hermes edition adds a worker skill and YAML configuration.
+
+Extract the entire directory. Use Python 3.11 or newer in a virtual environment. Run python -m pip install -r requirements.txt and point the client to that interpreter and the absolute path of the top-level mcp_server.py. Merge the example entry into your client configuration, replacing both placeholders. Restart the connection and check tools/list. Run python -B mcp_server.py for a direct stdio connection.
+
+For Hermes merge hermes.example.yaml under the active profile's mcp_servers key. Copy skills/fvlt-fourier into the profile's skills directory. Reload the profile and use tool_search for CrystalClip. The skill is optional.
+
+Node.js 18+ on PATH supports shell and rank computations. The policy 3 fresh C++ computation needs a compatible compiler. DirichletLFunction needs SageMath with PARI. Set FVLT_SAGE_PYTHON to a Sage interpreter or provide sage on PATH. An existing user-configured Sage SSH alias may also be used by that tool. The archives include no credentials.
+
+StageReplay verify and DagExport verify check saved source hashes, graph integrity, module digests, and axiom sets. See RELEASE.md for the evidence scope. FormulaAudit emit_lean writes a new temporary regression. For optional external Stage jobs, set FVLT_ALLOW_STAGE_RUNNER=1 and FVLT_STAGE_RUNNER to an absolute executable path in the server environment. The executable receives JSON on stdin with operation (replay or export), source_dir and archive_sha256. It must return a JSON object with that same archive_sha256 and its report on stdout within 3400 seconds. Configure your own runner for a remote host and set a 3600 second client timeout. External reports are runner-supplied. No remote runner is bundled.
+
+See CRYSTAL_ROUTING.md and VERNIER_CROSS_SPECTRUM.md for exact examples. Check SHA256SUMS inside the extracted folder before use.

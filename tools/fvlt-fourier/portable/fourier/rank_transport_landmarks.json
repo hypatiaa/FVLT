@@ -1,0 +1,850 @@
+[
+  {
+    "cutoff": 73791943,
+    "policy": 1,
+    "operation": "radius",
+    "boundary": -1,
+    "signed_remainder": -2739,
+    "sqrt_budget_floor": 8590,
+    "unrestricted": {
+      "signed_excess": {
+        "2": -174300,
+        "4": 241334,
+        "6": -74343,
+        "8": 6020,
+        "10": -80
+      },
+      "matching_by_rank": {
+        "2->2": 48,
+        "4->4": 653650,
+        "6->6": 463527,
+        "8->8": 35679,
+        "10->10": 158,
+        "4->2": 174300,
+        "4->6": 67034,
+        "8->6": 6020
+      },
+      "absolute_unmatched": 2739
+    },
+    "radius": 9000,
+    "optimum": {
+      "matched_pairs": 1398919,
+      "absolute_unmatched": 8727,
+      "rank_counts": {
+        "2": {
+          "positive": 48,
+          "negative": 174348
+        },
+        "4": {
+          "positive": 894984,
+          "negative": 653650
+        },
+        "6": {
+          "positive": 463527,
+          "negative": 537870
+        },
+        "8": {
+          "positive": 41699,
+          "negative": 35679
+        },
+        "10": {
+          "positive": 158,
+          "negative": 238
+        }
+      },
+      "matching_by_rank": {
+        "2->2": 48,
+        "4->4": 653650,
+        "4->2": 174256,
+        "4->6": 65985,
+        "6->6": 463527,
+        "8->8": 35416,
+        "8->6": 6019,
+        "10->10": 18
+      },
+      "min_vertex_cover": 1398919,
+      "hall_by_rank": {
+        "2": {
+          "positive_reachable": 17,
+          "negative_neighbors": 87401
+        },
+        "4": {
+          "positive_reachable": 448932,
+          "negative_neighbors": 326916
+        },
+        "6": {
+          "positive_reachable": 232085,
+          "negative_neighbors": 268549
+        },
+        "8": {
+          "positive_reachable": 18323,
+          "negative_neighbors": 15134
+        },
+        "10": {
+          "positive_reachable": 140,
+          "negative_neighbors": 0
+        }
+      },
+      "example_by_route": {
+        "2->2": {
+          "positive_center_squared": 1383085686819575,
+          "negative_center_squared": 1382431966344899
+        },
+        "4->4": {
+          "positive_center_squared": 1361316660800621,
+          "negative_center_squared": 1361313340160399
+        },
+        "4->2": {
+          "positive_center_squared": 1362568387784255,
+          "negative_center_squared": 1361907577857023
+        },
+        "4->6": {
+          "positive_center_squared": 1371763443155621,
+          "negative_center_squared": 1371292813202837
+        },
+        "6->6": {
+          "positive_center_squared": 1361322859339877,
+          "negative_center_squared": 1361313782912195
+        },
+        "8->8": {
+          "positive_center_squared": 1361371119878165,
+          "negative_center_squared": 1361445504768437
+        },
+        "8->6": {
+          "positive_center_squared": 1362976159109045,
+          "negative_center_squared": 1362999860893583
+        },
+        "10->10": {
+          "positive_center_squared": 1712807866082885,
+          "negative_center_squared": 1713525079194005
+        }
+      },
+      "unmatched_positive": 1497,
+      "unmatched_negative": 2866
+    },
+    "within_sqrt": false
+  },
+  {
+    "cutoff": 73791943,
+    "policy": 0,
+    "operation": "unrestricted",
+    "boundary": -1,
+    "signed_remainder": -2739,
+    "sqrt_budget_floor": 8590,
+    "unrestricted": {
+      "signed_excess": {
+        "2": -174300,
+        "4": 241334,
+        "6": -74343,
+        "8": 6020,
+        "10": -80
+      },
+      "matching_by_rank": {
+        "2->2": 48,
+        "4->4": 653650,
+        "6->6": 463527,
+        "8->8": 35679,
+        "10->10": 158,
+        "4->2": 174300,
+        "4->6": 67034
+      },
+      "absolute_unmatched": 26819
+    }
+  },
+  {
+    "cutoff": 73791943,
+    "policy": 1,
+    "operation": "unrestricted",
+    "boundary": -1,
+    "signed_remainder": -2739,
+    "sqrt_budget_floor": 8590,
+    "unrestricted": {
+      "signed_excess": {
+        "2": -174300,
+        "4": 241334,
+        "6": -74343,
+        "8": 6020,
+        "10": -80
+      },
+      "matching_by_rank": {
+        "2->2": 48,
+        "4->4": 653650,
+        "6->6": 463527,
+        "8->8": 35679,
+        "10->10": 158,
+        "4->2": 174300,
+        "4->6": 67034,
+        "8->6": 6020
+      },
+      "absolute_unmatched": 2739
+    }
+  },
+  {
+    "cutoff": 1000000,
+    "policy": 1,
+    "operation": "critical",
+    "boundary": 2,
+    "signed_remainder": 86,
+    "sqrt_budget_floor": 1000,
+    "unrestricted": {
+      "signed_excess": {
+        "2": -4091,
+        "4": 5261,
+        "6": -1176,
+        "8": 48
+      },
+      "matching_by_rank": {
+        "4->4": 10213,
+        "6->6": 3451,
+        "8->8": 36,
+        "4->2": 4091,
+        "4->6": 1170,
+        "8->6": 6
+      },
+      "absolute_unmatched": 86
+    },
+    "critical": {
+      "status": "attained",
+      "minimum_integer_radius": 721,
+      "exact_radius": {
+        "a": 987676204757,
+        "b": 986245623797,
+        "formula": "sqrt(a)-sqrt(b)"
+      },
+      "threshold_edge": [
+        {
+          "q": 993817,
+          "r": 993821,
+          "sign": -1,
+          "primitive_rank": 4,
+          "center_squared": 987676204757
+        },
+        {
+          "q": 993097,
+          "r": 993101,
+          "sign": 1,
+          "primitive_rank": 4,
+          "center_squared": 986245623797
+        }
+      ],
+      "approximate_radius": 720.0000000014591,
+      "required_pairs": 18739,
+      "at": {
+        "matched_pairs": 18739,
+        "absolute_unmatched": 998,
+        "rank_counts": {
+          "2": {
+            "positive": 0,
+            "negative": 4091
+          },
+          "4": {
+            "positive": 15474,
+            "negative": 10213
+          },
+          "6": {
+            "positive": 3451,
+            "negative": 4627
+          },
+          "8": {
+            "positive": 84,
+            "negative": 36
+          }
+        },
+        "matching_by_rank": {
+          "4->4": 10202,
+          "4->2": 4001,
+          "4->6": 1077,
+          "6->6": 3387,
+          "8->6": 64,
+          "8->8": 8
+        },
+        "min_vertex_cover": 18739,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 0,
+            "negative_neighbors": 1761
+          },
+          "4": {
+            "positive_reachable": 6788,
+            "negative_neighbors": 4384
+          },
+          "6": {
+            "positive_reachable": 1612,
+            "negative_neighbors": 2022
+          },
+          "8": {
+            "positive_reachable": 37,
+            "negative_neighbors": 0
+          }
+        },
+        "example_by_route": {
+          "4->4": {
+            "positive_center_squared": 250013000165,
+            "negative_center_squared": 250007000045
+          },
+          "4->2": {
+            "positive_center_squared": 250374139867,
+            "negative_center_squared": 250109011877
+          },
+          "4->6": {
+            "positive_center_squared": 251063127835,
+            "negative_center_squared": 250505255021
+          },
+          "6->6": {
+            "positive_center_squared": 250187034965,
+            "negative_center_squared": 250019000357
+          },
+          "8->6": {
+            "positive_center_squared": 252545446517,
+            "negative_center_squared": 252319354595
+          },
+          "8->8": {
+            "positive_center_squared": 558582843455,
+            "negative_center_squared": 559583290805
+          }
+        },
+        "unmatched_positive": 270,
+        "unmatched_negative": 228
+      },
+      "strictly_below": {
+        "matched_pairs": 18738,
+        "absolute_unmatched": 1002,
+        "rank_counts": {
+          "2": {
+            "positive": 0,
+            "negative": 4091
+          },
+          "4": {
+            "positive": 15474,
+            "negative": 10213
+          },
+          "6": {
+            "positive": 3451,
+            "negative": 4627
+          },
+          "8": {
+            "positive": 84,
+            "negative": 36
+          }
+        },
+        "matching_by_rank": {
+          "4->4": 10201,
+          "4->2": 4001,
+          "4->6": 1077,
+          "6->6": 3387,
+          "8->6": 64,
+          "8->8": 8
+        },
+        "min_vertex_cover": 18738,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 0,
+            "negative_neighbors": 1761
+          },
+          "4": {
+            "positive_reachable": 6790,
+            "negative_neighbors": 4385
+          },
+          "6": {
+            "positive_reachable": 1612,
+            "negative_neighbors": 2022
+          },
+          "8": {
+            "positive_reachable": 37,
+            "negative_neighbors": 0
+          }
+        },
+        "example_by_route": {
+          "4->4": {
+            "positive_center_squared": 250013000165,
+            "negative_center_squared": 250007000045
+          },
+          "4->2": {
+            "positive_center_squared": 250374139867,
+            "negative_center_squared": 250109011877
+          },
+          "4->6": {
+            "positive_center_squared": 251063127835,
+            "negative_center_squared": 250505255021
+          },
+          "6->6": {
+            "positive_center_squared": 250187034965,
+            "negative_center_squared": 250019000357
+          },
+          "8->6": {
+            "positive_center_squared": 252545446517,
+            "negative_center_squared": 252319354595
+          },
+          "8->8": {
+            "positive_center_squared": 558582843455,
+            "negative_center_squared": 559583290805
+          }
+        },
+        "unmatched_positive": 271,
+        "unmatched_negative": 229
+      }
+    }
+  },
+  {
+    "cutoff": 6494029,
+    "policy": 1,
+    "operation": "critical",
+    "boundary": 1,
+    "signed_remainder": 685,
+    "sqrt_budget_floor": 2548,
+    "unrestricted": {
+      "signed_excess": {
+        "2": -20625,
+        "4": 27580,
+        "6": -7004,
+        "8": 391
+      },
+      "matching_by_rank": {
+        "2->2": 4,
+        "4->4": 63021,
+        "6->6": 31698,
+        "8->8": 1140,
+        "4->2": 20625,
+        "4->6": 6955,
+        "8->6": 49
+      },
+      "absolute_unmatched": 685
+    },
+    "critical": {
+      "status": "attained",
+      "minimum_integer_radius": 2620,
+      "exact_radius": {
+        "a": 33995639814083,
+        "b": 33965106105677,
+        "formula": "sqrt(a)-sqrt(b)"
+      },
+      "threshold_edge": [
+        {
+          "q": 5830577,
+          "r": 5830579,
+          "sign": -1,
+          "primitive_rank": 2,
+          "center_squared": 33995639814083
+        },
+        {
+          "q": 5827957,
+          "r": 5827961,
+          "sign": 1,
+          "primitive_rank": 4,
+          "center_squared": 33965106105677
+        }
+      ],
+      "approximate_radius": 2619.0000002574184,
+      "required_pairs": 123027,
+      "at": {
+        "matched_pairs": 123027,
+        "absolute_unmatched": 2545,
+        "rank_counts": {
+          "2": {
+            "positive": 4,
+            "negative": 20629
+          },
+          "4": {
+            "positive": 90601,
+            "negative": 63021
+          },
+          "6": {
+            "positive": 31698,
+            "negative": 38702
+          },
+          "8": {
+            "positive": 1531,
+            "negative": 1140
+          }
+        },
+        "matching_by_rank": {
+          "2->2": 4,
+          "4->4": 63018,
+          "4->2": 20593,
+          "4->6": 6275,
+          "6->6": 31696,
+          "8->8": 883,
+          "8->6": 558
+        },
+        "min_vertex_cover": 123027,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 2,
+            "negative_neighbors": 11615
+          },
+          "4": {
+            "positive_reachable": 50783,
+            "negative_neighbors": 35197
+          },
+          "6": {
+            "positive_reachable": 17815,
+            "negative_neighbors": 21331
+          },
+          "8": {
+            "positive_reachable": 602,
+            "negative_neighbors": 252
+          }
+        },
+        "example_by_route": {
+          "2->2": {
+            "positive_center_squared": 11767918593575,
+            "negative_center_squared": 11751334832483
+          },
+          "4->4": {
+            "positive_center_squared": 10543138880399,
+            "negative_center_squared": 10543502549767
+          },
+          "4->2": {
+            "positive_center_squared": 10558262425103,
+            "negative_center_squared": 10546704409757
+          },
+          "4->6": {
+            "positive_center_squared": 10649949257467,
+            "negative_center_squared": 10635040621877
+          },
+          "6->6": {
+            "positive_center_squared": 10543372667135,
+            "negative_center_squared": 10543333702499
+          },
+          "8->8": {
+            "positive_center_squared": 10544015594021,
+            "negative_center_squared": 10553648855035
+          },
+          "8->6": {
+            "positive_center_squared": 10562578000135,
+            "negative_center_squared": 10570860653795
+          }
+        },
+        "unmatched_positive": 807,
+        "unmatched_negative": 465
+      },
+      "strictly_below": {
+        "matched_pairs": 123026,
+        "absolute_unmatched": 2549,
+        "rank_counts": {
+          "2": {
+            "positive": 4,
+            "negative": 20629
+          },
+          "4": {
+            "positive": 90601,
+            "negative": 63021
+          },
+          "6": {
+            "positive": 31698,
+            "negative": 38702
+          },
+          "8": {
+            "positive": 1531,
+            "negative": 1140
+          }
+        },
+        "matching_by_rank": {
+          "2->2": 4,
+          "4->4": 63018,
+          "4->2": 20592,
+          "4->6": 6275,
+          "6->6": 31696,
+          "8->8": 883,
+          "8->6": 558
+        },
+        "min_vertex_cover": 123026,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 2,
+            "negative_neighbors": 11615
+          },
+          "4": {
+            "positive_reachable": 50784,
+            "negative_neighbors": 35197
+          },
+          "6": {
+            "positive_reachable": 17815,
+            "negative_neighbors": 21331
+          },
+          "8": {
+            "positive_reachable": 602,
+            "negative_neighbors": 252
+          }
+        },
+        "example_by_route": {
+          "2->2": {
+            "positive_center_squared": 11767918593575,
+            "negative_center_squared": 11751334832483
+          },
+          "4->4": {
+            "positive_center_squared": 10543138880399,
+            "negative_center_squared": 10543502549767
+          },
+          "4->2": {
+            "positive_center_squared": 10558262425103,
+            "negative_center_squared": 10546704409757
+          },
+          "4->6": {
+            "positive_center_squared": 10649949257467,
+            "negative_center_squared": 10635040621877
+          },
+          "6->6": {
+            "positive_center_squared": 10543372667135,
+            "negative_center_squared": 10543333702499
+          },
+          "8->8": {
+            "positive_center_squared": 10544015594021,
+            "negative_center_squared": 10553648855035
+          },
+          "8->6": {
+            "positive_center_squared": 10562578000135,
+            "negative_center_squared": 10570860653795
+          }
+        },
+        "unmatched_positive": 808,
+        "unmatched_negative": 466
+      }
+    }
+  },
+  {
+    "cutoff": 73791943,
+    "policy": 1,
+    "operation": "critical",
+    "boundary": -1,
+    "signed_remainder": -2739,
+    "sqrt_budget_floor": 8590,
+    "unrestricted": {
+      "signed_excess": {
+        "2": -174300,
+        "4": 241334,
+        "6": -74343,
+        "8": 6020,
+        "10": -80
+      },
+      "matching_by_rank": {
+        "2->2": 48,
+        "4->4": 653650,
+        "6->6": 463527,
+        "8->8": 35679,
+        "10->10": 158,
+        "4->2": 174300,
+        "4->6": 67034,
+        "8->6": 6020
+      },
+      "absolute_unmatched": 2739
+    },
+    "critical": {
+      "status": "attained",
+      "minimum_integer_radius": 9125,
+      "exact_radius": {
+        "a": 1631719508124295,
+        "b": 1630982471659751,
+        "formula": "sqrt(a)-sqrt(b)"
+      },
+      "approximate_radius": 9124.000000198115,
+      "required_pairs": 1398954,
+      "at": {
+        "matched_pairs": 1398954,
+        "absolute_unmatched": 8587,
+        "rank_counts": {
+          "2": {
+            "positive": 48,
+            "negative": 174348
+          },
+          "4": {
+            "positive": 894984,
+            "negative": 653650
+          },
+          "6": {
+            "positive": 463527,
+            "negative": 537870
+          },
+          "8": {
+            "positive": 41699,
+            "negative": 35679
+          },
+          "10": {
+            "positive": 158,
+            "negative": 238
+          }
+        },
+        "matching_by_rank": {
+          "2->2": 48,
+          "4->4": 653650,
+          "4->2": 174254,
+          "4->6": 66014,
+          "6->6": 463527,
+          "8->8": 35422,
+          "8->6": 6021,
+          "10->10": 18
+        },
+        "min_vertex_cover": 1398954,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 17,
+            "negative_neighbors": 87409
+          },
+          "4": {
+            "positive_reachable": 448963,
+            "negative_neighbors": 326956
+          },
+          "6": {
+            "positive_reachable": 232079,
+            "negative_neighbors": 268556
+          },
+          "8": {
+            "positive_reachable": 18261,
+            "negative_neighbors": 15077
+          },
+          "10": {
+            "positive_reachable": 140,
+            "negative_neighbors": 0
+          }
+        },
+        "example_by_route": {
+          "2->2": {
+            "positive_center_squared": 1383085686819575,
+            "negative_center_squared": 1382431966344899
+          },
+          "4->4": {
+            "positive_center_squared": 1361316660800621,
+            "negative_center_squared": 1361313340160399
+          },
+          "4->2": {
+            "positive_center_squared": 1362578797265621,
+            "negative_center_squared": 1361907577857023
+          },
+          "4->6": {
+            "positive_center_squared": 1371774109925957,
+            "negative_center_squared": 1371286592006765
+          },
+          "6->6": {
+            "positive_center_squared": 1361322859339877,
+            "negative_center_squared": 1361313782912195
+          },
+          "8->8": {
+            "positive_center_squared": 1361371119878165,
+            "negative_center_squared": 1361445504768437
+          },
+          "8->6": {
+            "positive_center_squared": 1362976159109045,
+            "negative_center_squared": 1362989892828245
+          },
+          "10->10": {
+            "positive_center_squared": 1712807866082885,
+            "negative_center_squared": 1713525079194005
+          }
+        },
+        "unmatched_positive": 1462,
+        "unmatched_negative": 2831
+      },
+      "strictly_below": {
+        "matched_pairs": 1398953,
+        "absolute_unmatched": 8591,
+        "rank_counts": {
+          "2": {
+            "positive": 48,
+            "negative": 174348
+          },
+          "4": {
+            "positive": 894984,
+            "negative": 653650
+          },
+          "6": {
+            "positive": 463527,
+            "negative": 537870
+          },
+          "8": {
+            "positive": 41699,
+            "negative": 35679
+          },
+          "10": {
+            "positive": 158,
+            "negative": 238
+          }
+        },
+        "matching_by_rank": {
+          "2->2": 48,
+          "4->4": 653650,
+          "4->2": 174254,
+          "4->6": 66013,
+          "6->6": 463527,
+          "8->8": 35422,
+          "8->6": 6021,
+          "10->10": 18
+        },
+        "min_vertex_cover": 1398953,
+        "hall_by_rank": {
+          "2": {
+            "positive_reachable": 17,
+            "negative_neighbors": 87409
+          },
+          "4": {
+            "positive_reachable": 448964,
+            "negative_neighbors": 326956
+          },
+          "6": {
+            "positive_reachable": 232079,
+            "negative_neighbors": 268556
+          },
+          "8": {
+            "positive_reachable": 18261,
+            "negative_neighbors": 15077
+          },
+          "10": {
+            "positive_reachable": 140,
+            "negative_neighbors": 0
+          }
+        },
+        "example_by_route": {
+          "2->2": {
+            "positive_center_squared": 1383085686819575,
+            "negative_center_squared": 1382431966344899
+          },
+          "4->4": {
+            "positive_center_squared": 1361316660800621,
+            "negative_center_squared": 1361313340160399
+          },
+          "4->2": {
+            "positive_center_squared": 1362578797265621,
+            "negative_center_squared": 1361907577857023
+          },
+          "4->6": {
+            "positive_center_squared": 1371774109925957,
+            "negative_center_squared": 1371286592006765
+          },
+          "6->6": {
+            "positive_center_squared": 1361322859339877,
+            "negative_center_squared": 1361313782912195
+          },
+          "8->8": {
+            "positive_center_squared": 1361371119878165,
+            "negative_center_squared": 1361445504768437
+          },
+          "8->6": {
+            "positive_center_squared": 1362976159109045,
+            "negative_center_squared": 1362989892828245
+          },
+          "10->10": {
+            "positive_center_squared": 1712807866082885,
+            "negative_center_squared": 1713525079194005
+          }
+        },
+        "unmatched_positive": 1463,
+        "unmatched_negative": 2832
+      },
+      "threshold_edge": [
+        {
+          "q": 40394545,
+          "r": 40394551,
+          "sign": 1,
+          "primitive_rank": 4,
+          "center_squared": 1631719508124295
+        },
+        {
+          "q": 40385419,
+          "r": 40385429,
+          "sign": -1,
+          "primitive_rank": 4,
+          "center_squared": 1630982471659751
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+---
+name: fvlt-fourier
+description: Explore exact Fourier energy, divisor lattices, finite cancellation, and Lean Stage evidence with the FVLT Fourier MCP tools.
+---
+
+Use tool_search with a name from catalog.json, then tool_describe and tool_call using the discovered name. Inspect the schema first. Report parameters, denominators, and exact values.
+
+- VernierCrossSpectrum with {"x":1418,"w":2} gives R_w = 2756. Distinguish full conductor energy from Ramanujan-line energy.
+- CrystalClip with {"primes":[5,7,11,101]} gives eta = 53/4896.
+- MinimumRouting with {"policy":"fixed"} gives 5912 reopenings at the supplied row capacities. Free routing allows survivor locations to change.
+- StageReplay with {"operation":"verify"} checks saved evidence offline. DagExport with {"operation":"lookup","name":"stageIdentification"} follows dependent-to-prerequisite edges.
+- FormulaAudit with {"operation":"controls"} checks constructor handling. Generated Lean needs compilation. Ask before writing a regression or invoking an external runner.
+- For the complete set, use the server's tools/list. Keep finite results distinct from uniform bounds and disclose any missing optional backend.

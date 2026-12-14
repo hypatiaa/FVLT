@@ -1,3 +1,11 @@
+# FVLT Fourier MCP tools · v0.23.0
+
+[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.23.0) · [Install the 40-tool server](portable/README.md) · [All 40 names](portable/catalog.json)
+
+Run the server from [portable/mcp_server.py](portable/mcp_server.py). Both editions include VernierCrossSpectrum, CrystalClip, MinimumRouting, StageReplay, FormulaAudit, and DagExport. The Hermes ZIP also includes the profile skill and YAML example.
+
+The earlier 34-tool source and browser instructions follow for compatibility.
+
 # FVLT Fourier MCP tools · v0.22.1
 
 Thirty-four read-only instruments for exploring signals, measurements, divisor lattices, and Lean theorems. Use the same computations from an MCP client or the command line. Conductor transfer follows a signal between Fourier sectors. Dual Fock measures products and sums on coprime shells. Gram pairing compares an actual change with the change visible through a chosen set of probes.
