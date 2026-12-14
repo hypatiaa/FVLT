@@ -15,8 +15,12 @@
         const version = match[1].split(".").map(Number);
         const difference = version.findIndex((part, i) => part !== current[i]);
         if (difference < 0 || version[difference] < current[difference]) continue;
-        const url = project + release.tag_name + "/fvlt-fourier-" + match[1] + ".zip";
-        if (!release.assets.some(asset => asset.browser_download_url === url)) continue;
+        const prefix = project + release.tag_name + "/fvlt-fourier-";
+        const url = prefix + "mcp-" + match[1] + ".zip";
+        const hermes = prefix + "hermes-" + match[1] + ".zip";
+        const assets = new Set(release.assets.map(asset => asset.browser_download_url));
+        if (!assets.has(url) || !assets.has(hermes)) continue;
+        document.getElementById("hermes-download").href = hermes;
         current = version;
         versionLabel.textContent = match[1];
         download.href = url;
