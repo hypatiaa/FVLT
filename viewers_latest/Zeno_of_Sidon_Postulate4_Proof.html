@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeno of Sidon and the Unproved Right Angle — Lean 4 Formalization</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9e7e2;
+    color: #1d2430;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 9.6pt;
+    line-height: 1.38;
+  }
+  .page {
+    position: relative;
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.58in 0.66in 0.55in;
+    margin: 0 auto;
+    background: #fffdf9;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+  .footer {
+    position: absolute;
+    bottom: 0.24in;
+    left: 0.66in;
+    right: 0.66in;
+    border-top: 1px solid #c7c2b8;
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    color: #6d7280;
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+  }
+  h1, h2, h3 { font-family: Arial, Helvetica, sans-serif; color: #17243a; margin: 0 0 0.45em; line-height: 1.2; }
+  h1 { font-size: 28pt; letter-spacing: -0.02em; }
+  h2 { font-size: 15.5pt; border-bottom: 2px solid #b68a4a; padding-bottom: 4px; margin-bottom: 0.5em; }
+  h3 { font-size: 10.8pt; margin-top: 0.95em; }
+  p { margin: 0.4em 0 0.6em; }
+  .subtitle { font-size: 14pt; color: #4d596d; font-style: italic; }
+  .meta { font-family: Arial, sans-serif; font-size: 9.5pt; color: #596171; line-height: 1.6; }
+  .rule { height: 3px; background: linear-gradient(90deg, #9c6b2f, #d7b56d, transparent); margin: 18px 0 22px; }
+  .abstract { border-left: 4px solid #9c6b2f; padding: 10px 14px; background: #f5efe3; margin: 16px 0; }
+  .theorem {
+    border: 1px solid #b7c2d6; border-left: 5px solid #345a8a; background: #f0f4fa;
+    padding: 11px 14px; margin: 12px 0; border-radius: 3px;
+  }
+  .theorem .label { font-family: Arial, sans-serif; font-weight: 700; color: #294b77; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  .claim { border: 1px solid #c6b28c; background: #faf4e8; padding: 11px 14px; border-radius: 3px; margin: 12px 0; }
+  .scope { border: 1px solid #bbbdca; background: #f4f4f7; padding: 11px 14px; border-radius: 3px; margin: 12px 0; }
+  .math { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+  .display { display: block; text-align: center; margin: 10px 0; font-size: 11.3pt; white-space: normal; }
+  .code {
+    font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    font-size: 7.9pt; line-height: 1.32; background: #f4f1eb; border: 1px solid #d9d3c8;
+    padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .code.lean { background: #f1f4f8; border-color: #ccd4df; }
+  .small { font-size: 9pt; color: #4f5868; }
+  .tiny { font-size: 8pt; color: #636b78; }
+  ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .diagram { display: block; margin: 8px auto 4px; max-width: 100%; }
+  .caption { text-align: center; font-family: Arial, sans-serif; font-size: 8.4pt; color: #5e6572; margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 8.8pt; margin: 8px 0; }
+  th, td { border: 1px solid #ccd0d8; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #edf1f6; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 9px; font-family: Arial, sans-serif; font-size: 8pt; font-weight: 700; }
+  .pass { background: #e2f1e5; color: #206133; border: 1px solid #9fc7a9; }
+  .center { text-align: center; }
+  .big-number { font-family: Arial, sans-serif; font-size: 34pt; font-weight: 800; color: #294b77; }
+  .hash { font-family: "Cascadia Code", Consolas, monospace; font-size: 7.4pt; overflow-wrap: anywhere; }
+  .no-break { page-break-inside: avoid; }
+a{color:#244e89}
+@media screen and (max-width:830px){
+ body{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+ .page{width:100%;padding:22px 16px;min-height:0}
+ .two-col{grid-template-columns:minmax(0,1fr)}
+ .footer{position:static;margin-top:20px}
+ .math{white-space:normal}
+ .diagram{height:auto}
+ table{table-layout:fixed}
+ .code{font-size:12px}
+ h1{font-size:30px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<section class="page">
+  <div class="rule"></div>
+  <h1 style="font-size:31pt;">Zeno of Sidon and<br>the Unproved Right Angle</h1>
+  <p class="subtitle">A model-theoretic independence argument formalized in Lean 4</p>
+  <div class="rule"></div>
+  <p class="meta">December 16, 2026</p>
+
+  <div class="abstract">
+    <strong>Abstract.</strong>
+    Euclid’s Postulate 4 says that all right angles are equal. This note proves, inside a precisely delimited
+    formal fragment of Euclid’s angle and congruence language, that the postulate is not derivable from
+    Euclid’s Definition 10, the equivalence properties of congruence, and leg symmetry. The proof constructs
+    two models: the ordinary Euclidean plane, where Postulate 4 holds, and a translation-invariant
+    taxicab (<span class="math">ℓ₁</span>) rigid-motion plane, where two angles satisfying Definition 10 are
+    nevertheless noncongruent. A companion Y-junction model formalizes Zeno of Sidon’s reported objection
+    that Euclid silently assumes two straight lines cannot share a sub-segment.
+  </div>
+
+  <div class="theorem">
+    <div class="label">Main formal result</div>
+    <div class="display math">postulate4_unprovable : ¬ (∀ M : EuclidWithoutP4, M.Postulate4)</div>
+    <p style="margin:4px 0 0;">
+      In Lean’s logic, a hypothetical universal proof of Postulate 4 from the specified axioms is refuted by an
+      explicit countermodel. Thus <strong>Postulate 4 is independent of the formalized fragment
+      <span class="math">EuclidWithoutP4</span></strong>.
+    </p>
+  </div>
+
+  <h3>Verification at a glance</h3>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Lean toolchain</td><td>Lean 4.35.0, pure core; empty import list</td></tr>
+    <tr><td>Strict kernel replay</td><td><span class="badge pass">PASS · 389 / 389 constants</span></td></tr>
+    <tr><td>Partial / unsafe / <span class="math">sorry</span></td><td>0 / 0 / 0</td></tr>
+    <tr><td>Axioms</td><td><span class="math">propext</span>, <span class="math">Quot.sound</span></td></tr>
+    <tr><td>Source SHA-256</td><td class="hash">eef1c07067518dd764f62dc668ee18deba170d6ef55cafd8c0c30c1560798e93</td></tr>
+  </table>
+
+  <p class="small">
+    <strong>Scope caution.</strong> This is a precise logical independence result, not a claim that Zeno of Sidon
+    stated Postulate 4 in these terms, nor that taxicab geometry satisfies every Euclidean postulate.
+    Section 1 states the historical and axiomatic boundaries carefully.
+  </p>
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>1</span></div>
+</section>
+
+<!-- PAGE 2: HISTORY AND SCOPE -->
+<section class="page">
+  <h2>1 · The historical question, and the exact scope of the proof</h2>
+
+  <p>
+    <strong>Zeno of Sidon</strong> (c. 150–75 BCE) was an Epicurean philosopher, not the earlier
+    <strong>Zeno of Elea</strong> of Achilles-and-the-tortoise fame. Proclus’s <em>Commentary on the First Book
+    of Euclid’s Elements</em> preserves criticisms associated with Zeno concerning gaps in Euclid’s reasoning.
+    The best-known example concerns <strong>Book I, Proposition 1</strong>, the construction of an equilateral
+    triangle on a given segment: the diagram appears to settle questions that the stated axioms do not.
+  </p>
+
+  <p>
+    In particular, the drawn circles are taken to meet; two lines are taken not to share a whole segment and then
+    separate; and metric information is introduced without being derived from the displayed assumptions.
+    Euclid’s <strong>Postulate 4</strong>, “all right angles are equal to one another,” belongs to this same
+    family of foundational questions. It is an explicit postulate, not a proposition Euclid proves from
+    Postulates 1–3.
+  </p>
+
+  <div class="scope">
+    <strong>What this document proves — and what it does not.</strong>
+    <ul>
+      <li><strong>Proved:</strong> Postulate 4 is not derivable from the formalized system
+        <span class="math">EuclidWithoutP4</span>, whose axioms are an involutive opposite-ray operation,
+        equivalence properties of angle congruence, leg symmetry, and Definition 10 of a right angle.</li>
+      <li><strong>Proved:</strong> the displayed Y-junction model refutes the assertion that line existence plus
+        nontriviality alone prevent two lines from sharing a segment.</li>
+      <li><strong>Not proved:</strong> that the taxicab countermodel satisfies all five Euclidean postulates, or
+        that full Euclidean geometry minus Postulate 4 is consistent with every other Euclidean theorem.</li>
+      <li><strong>Not asserted:</strong> that Zeno personally formulated Postulate 4 independence or anticipated
+        taxicab geometry. The connection is conceptual and Zeno-inspired; the formal argument is ours.</li>
+    </ul>
+  </div>
+
+  <h3>Why “assumed without proof” needs a model, not a quotation</h3>
+  <p>
+    To show that a statement is not a consequence of a set of axioms, it is not enough to observe that Euclid did
+    not write a proof. One must exhibit a structure satisfying the other axioms while falsifying the statement.
+    That is the method used here. The resulting theorem is stronger than a historical assertion about a missing
+    paragraph, but narrower than independence from all of Euclid’s geometry.
+  </p>
+
+  <div class="claim">
+    <strong>Formal question.</strong>
+    Does every abstract angle plane equipped with congruence, supplementary angles, and right angles in the sense
+    of Definition 10 satisfy
+    <span class="display math">∀ a b, RightAngle(a) → RightAngle(b) → Cong(a, b) ?</span>
+    The Lean answer is <strong>no</strong>, witnessed by <span class="math">taxicabModel</span>.
+  </div>
+
+  <h3>Root-of-unity coda</h3>
+  <p>
+    There is a conceptual bridge to the companion Euclidean-tensor video project. A right angle need not be
+    imported as an unexplained primitive or as a <span class="math">90°</span> convention. In roots-of-unity
+    language, a quarter-turn is the exact algebraic object <span class="math">i = ζ₄ = e<sup>2πi/4</sup></span>,
+    with <span class="math">i² = −1</span>. The formal independence result and the roots-of-unity construction
+    answer different questions, but both separate <em>algebraic structure</em> from geometric scaffolding.
+  </p>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>2</span></div>
+</section>
+
+<!-- PAGE 3: FORMAL FRAMEWORK -->
+<section class="page">
+  <h2>2 · The formal angle plane <span class="math">EuclidWithoutP4</span></h2>
+
+  <p>
+    The Lean development uses only the Lean 4.35.0 core library. It declares a type <span class="math">Ray</span>,
+    an opposite-ray map <span class="math">neg</span>, and a binary relation
+    <span class="math">Cong</span> on ordered pairs of rays (angles). These fields encode exactly the fragment
+    whose deductive strength we test.
+  </p>
+
+  <div class="code lean">structure EuclidWithoutP4 where
+  Ray : Type
+  neg : Ray → Ray
+  neg_neg : ∀ r, neg (neg r) = r
+  Cong : (Ray × Ray) → (Ray × Ray) → Prop
+  cong_refl : ∀ a, Cong a a
+  cong_symm : ∀ {a b}, Cong a b → Cong b a
+  cong_trans : ∀ {a b c}, Cong a b → Cong b c → Cong a c
+  cong_swap : ∀ r₁ r₂, Cong (r₁, r₂) (r₂, r₁)</div>
+
+  <p>
+    The supplementary angle extends the first leg through the vertex while leaving the second leg fixed:
+  </p>
+  <div class="display math">supp(r₁, r₂) := (r₂, neg r₁).</div>
+
+  <div class="theorem">
+    <div class="label">Euclid, Book I, Definition 10 (formalized)</div>
+    <div class="display math">IsRightAngle M a := M.Cong a (M.supp a).</div>
+    <p style="margin:4px 0 0;">
+      An angle is right precisely when it is congruent to its own supplement. No numerical angle measure and no
+      <span class="math">90°</span> constant occurs anywhere in the development.
+    </p>
+  </div>
+
+  <div class="theorem">
+    <div class="label">Euclid, Book I, Postulate 4 (formalized)</div>
+    <div class="display math">Postulate4 M := ∀ a b, M.IsRightAngle a → M.IsRightAngle b → M.Cong a b.</div>
+  </div>
+
+  <h3>Exact integer rays and the Euclidean witness</h3>
+  <p>
+    Both models use nonzero integer vectors
+    <span class="math">v = (v<sub>x</sub>, v<sub>y</sub>) ∈ ℤ² \ {(0,0)}</span> as rays from a vertex.
+    The positive-ray relation is
+    <span class="math">SameRay(u,v)</span> iff <span class="math">u<sub>x</sub>v<sub>y</sub> = u<sub>y</sub>v<sub>x</sub></span>
+    and <span class="math">u · v &gt; 0</span>. This makes congruence invariant under positive rescaling of a ray.
+  </p>
+
+  <p>
+    In <span class="math">euclideanModel</span>, congruence is equality of signed squared cosine. Writing
+    <span class="math">‖u‖² = u · u</span>, the nontrivial equality in
+    <span class="math">EucCong((u,v),(u′,v′))</span> is
+  </p>
+  <span class="display math">(u · v)² ‖u′‖² ‖v′‖² = (u′ · v′)² ‖u‖² ‖v‖², &nbsp;&nbsp; with matching dot-product signs.</span>
+  <p>
+    Lean proves <span class="math">EucCong</span> is an equivalence relation, that it satisfies leg symmetry, and
+    that it identifies exactly <span class="math">u · v = 0</span> with the right-angle condition.
+    Consequently:</p>
+  <div class="code lean">theorem euclidean_postulate4 : euclideanModel.Postulate4</div>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>3</span></div>
+</section>
+
+<!-- PAGE 4: TAXICAB MODEL -->
+<section class="page">
+  <h2>3 · The taxicab countermodel</h2>
+
+  <p>
+    To defeat a universal proof, we change the allowed rigid motions. The <strong>taxicab</strong>
+    (Manhattan) metric on <span class="math">ℤ²</span> is
+    <span class="math">d₁(p,q) = |p<sub>x</sub> − q<sub>x</sub>| + |p<sub>y</sub> − q<sub>y</sub>|</span>.
+    Its linear isometries form the order-eight dihedral group
+    <span class="math">D₄ = {id, rot1, rot2, rot3, refX, refY, refDiag, refAnti}</span>,
+    generated by signed coordinate swaps and reflections.
+  </p>
+
+  <div class="code lean">def TaxicabCong (a b : Vec2 × Vec2) : Prop :=
+  ∃ g : D4,
+    (SameRay (g.act a.1) b.1 ∧ SameRay (g.act a.2) b.2) ∨
+    (SameRay (g.act a.1) b.2 ∧ SameRay (g.act a.2) b.1)</div>
+
+  <p>
+    Thus two angles are congruent exactly when one <span class="math">ℓ₁</span>-isometry carries the positive rays
+    of one onto those of the other, in either order. Group inversion and multiplication verify that this is an
+    equivalence relation. The crucial feature is that <strong>these motions preserve axis-alignment</strong>:
+    a ray with <span class="math">x = 0 ∨ y = 0</span> stays axis-aligned under every element of
+    <span class="math">D₄</span> and under positive rescaling.
+  </p>
+
+  <div class="two-col">
+    <div>
+      <svg class="diagram" width="315" height="230" viewBox="0 0 315 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2c3e5c"/></marker>
+          <pattern id="grid1" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e3e5ea" stroke-width="1"/></pattern>
+        </defs>
+        <rect x="0" y="0" width="315" height="230" fill="url(#grid1)"/>
+        <line x1="158" y1="15" x2="158" y2="215" stroke="#9fa8b8" stroke-width="1"/>
+        <line x1="15" y1="115" x2="300" y2="115" stroke="#9fa8b8" stroke-width="1"/>
+        <line x1="158" y1="115" x2="286" y2="115" stroke="#2c3e5c" stroke-width="3" marker-end="url(#arr1)"/>
+        <line x1="158" y1="115" x2="158" y2="7" stroke="#2c3e5c" stroke-width="3" marker-end="url(#arr1)"/>
+        <line x1="158" y1="115" x2="30" y2="115" stroke="#a34b4b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr1)"/>
+        <path d="M 198 115 A 40 40 0 0 0 158 75" fill="none" stroke="#b47a2c" stroke-width="2"/>
+        <text x="230" y="130" font-size="14" fill="#2c3e5c" font-family="serif">e₁</text>
+        <text x="166" y="24" font-size="14" fill="#2c3e5c" font-family="serif">e₂</text>
+        <text x="14" y="132" font-size="14" fill="#a34b4b" font-family="serif">−e₁</text>
+        <text x="105" y="222" font-size="12" fill="#4a5160" font-family="sans-serif">refY: (x,y) ↦ (−x,y)</text>
+      </svg>
+      <div class="caption">Figure 1a. Axis right angle ∠(e₁,e₂) and its supplement. Reflection <span class="math">refY</span> supplies the congruence.</div>
+    </div>
+    <div>
+      <svg class="diagram" width="315" height="230" viewBox="0 0 315 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2c3e5c"/></marker>
+          <pattern id="grid2" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e3e5ea" stroke-width="1"/></pattern>
+        </defs>
+        <rect x="0" y="0" width="315" height="230" fill="url(#grid2)"/>
+        <line x1="158" y1="15" x2="158" y2="215" stroke="#9fa8b8" stroke-width="1"/>
+        <line x1="15" y1="115" x2="300" y2="115" stroke="#9fa8b8" stroke-width="1"/>
+        <line x1="158" y1="115" x2="266" y2="7" stroke="#2c3e5c" stroke-width="3" marker-end="url(#arr2)"/>
+        <line x1="158" y1="115" x2="50" y2="7" stroke="#2c3e5c" stroke-width="3" marker-end="url(#arr2)"/>
+        <line x1="158" y1="115" x2="50" y2="223" stroke="#a34b4b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
+        <path d="M 203 69 A 77 77 0 0 0 113 69" fill="none" stroke="#b47a2c" stroke-width="2"/>
+        <text x="246" y="36" font-size="14" fill="#2c3e5c" font-family="serif">d₁</text>
+        <text x="26" y="36" font-size="14" fill="#2c3e5c" font-family="serif">d₂</text>
+        <text x="8" y="222" font-size="14" fill="#a34b4b" font-family="serif">−d₁</text>
+        <text x="70" y="222" font-size="12" fill="#4a5160" font-family="sans-serif">refAnti: (x,y) ↦ (−y,−x)</text>
+      </svg>
+      <div class="caption">Figure 1b. Diagonal right angle ∠(d₁,d₂) and its supplement, using reflection <span class="math">refAnti</span>.</div>
+    </div>
+  </div>
+
+  <p>
+    These are genuinely two right angles under Definition 10, but <strong>no <span class="math">ℓ₁</span>-isometry
+    maps one to the other</strong>. The first legs <span class="math">e₁ = (1,0)</span> and
+    <span class="math">e₂ = (0,1)</span> are axis-aligned, while
+    <span class="math">d₁ = (1,1)</span> and <span class="math">d₂ = (−1,1)</span> have both coordinates nonzero.
+    Axis-alignment is invariant under <span class="math">D₄</span> and <span class="math">SameRay</span>, so the
+    asserted congruence is impossible.
+  </p>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>4</span></div>
+</section>
+
+<!-- PAGE 5: MAIN THEOREMS -->
+<section class="page">
+  <h2>4 · Both are right angles; they are not congruent</h2>
+
+  <p>
+    The four central Lean statements below are proved by exact integer arithmetic and finite case splits.
+    No floating point, numerical angle measure, or geometric approximation is used.
+  </p>
+
+  <div class="code lean">theorem axis_is_right : taxicabModel.IsRightAngle (e1, e2) := by
+  refine ⟨.refY, Or.inr ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩⟩
+
+theorem diag_is_right : taxicabModel.IsRightAngle (d1, d2) := by
+  refine ⟨.refAnti, Or.inr ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩⟩</div>
+
+  <p>
+    In <span class="math">axis_is_right</span>, the right disjunct of the leg-swap clause is used:
+    <span class="math">refY</span> sends the axis angle’s first leg to the supplement’s second leg and vice versa.
+    In <span class="math">diag_is_right</span>, <span class="math">refAnti</span> plays the same role.
+  </p>
+
+  <div class="code lean">theorem axis_not_cong_diag : ¬ taxicabModel.Cong (e1, e2) (d1, d2) := by
+  rintro ⟨g, ⟨h1, _⟩ | ⟨h1, _⟩⟩
+  · have hax := D4.preserves_axis g e1 (Or.inr rfl)
+    have hd := sameRay_preserves_axis h1 hax
+    rcases hd with h | h &lt;;&gt; simp [d1] at h
+  · have hax := D4.preserves_axis g e1 (Or.inr rfl)
+    have hd := sameRay_preserves_axis h1 hax
+    rcases hd with h | h &lt;;&gt; simp [d2] at h</div>
+
+  <p>
+    Both branches reduce to the contradiction that an axis-aligned ray would need to be positively equivalent
+    to a diagonal ray. Hence:</p>
+  <div class="code lean">theorem taxicab_not_postulate4 : ¬ taxicabModel.Postulate4 := by
+  intro hp4
+  exact axis_not_cong_diag
+    (hp4 (e1, e2) (d1, d2) axis_is_right diag_is_right)</div>
+
+  <div class="theorem">
+    <div class="label">Independence Theorem</div>
+    <div class="code lean" style="background:transparent;border:none;padding:4px 0;font-size:9pt;">theorem postulate4_independent :
+    (∃ M : EuclidWithoutP4, M.Postulate4) ∧
+    (∃ M : EuclidWithoutP4, ¬ M.Postulate4) :=
+  ⟨⟨euclideanModel, euclidean_postulate4⟩,
+   ⟨taxicabModel, taxicab_not_postulate4⟩⟩</div>
+    <p style="margin:4px 0 0;">
+      The same axioms admit a model of Postulate 4 and a model of its negation. Therefore no sound proof can
+      derive Postulate 4 from <span class="math">EuclidWithoutP4</span> alone.
+    </p>
+  </div>
+
+  <div class="code lean">theorem postulate4_unprovable : ¬ (∀ M : EuclidWithoutP4, M.Postulate4) := by
+  intro hall
+  exact taxicab_not_postulate4 (hall taxicabModel)</div>
+
+  <h3>Interpretation, without overstatement</h3>
+  <p>
+    The countermodel is not offered as a new metric angle measure on the continuous Euclidean plane. It is an
+    exact <strong>algebraic congruence geometry</strong> whose allowed motions are the rigid motions of the
+    integer taxicab metric. Its role is logical: it separates the two right-angle witnesses while satisfying the
+    formalized axioms. This proves independence of the precise fragment encoded in
+    <span class="math">EuclidWithoutP4</span>, and no more.
+  </p>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>5</span></div>
+</section>
+
+<!-- PAGE 6: SEGMENT SHARING -->
+<section class="page">
+  <h2>5 · Zeno’s segment-sharing objection as a Y-junction</h2>
+
+  <p>
+    The companion formalization addresses a separate gap associated with Zeno of Sidon: Euclid I.1 uses the
+    assumption that two distinct straight lines cannot share a sub-segment and then diverge. We isolate a minimal
+    incidence fragment with a point type, a line type, an incidence relation, existence of a line through any two
+    points (Postulate 1), and nontrivial lines.
+  </p>
+
+  <div class="code lean">structure LineSystem where
+  Pt : Type
+  Line : Type
+  On : Pt → Line → Prop
+  postulate1 : ∀ p q : Pt, ∃ l : Line, On p l ∧ On q l
+  nontrivial : ∀ l : Line, ∃ p q : Pt, p ≠ q ∧ On p l ∧ On q l
+
+def LineSystem.NoSegmentSharing (L : LineSystem) : Prop :=
+  ∀ l₁ l₂ : L.Line, ∀ p q : L.Pt,
+    p ≠ q → L.On p l₁ → L.On q l₁ → L.On p l₂ → L.On q l₂ → l₁ = l₂</div>
+
+  <svg class="diagram" width="560" height="215" viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="560" height="215" fill="#fbfaf6"/>
+    <line x1="60" y1="160" x2="400" y2="160" stroke="#3b4a66" stroke-width="5" stroke-linecap="round"/>
+    <line x1="400" y1="160" x2="500" y2="55" stroke="#3b4a66" stroke-width="4" stroke-linecap="round"/>
+    <line x1="60" y1="160" x2="400" y2="160" stroke="#a34b4b" stroke-width="2" stroke-linecap="round" stroke-dasharray="8,5" opacity="0.9"/>
+    <line x1="400" y1="160" x2="505" y2="190" stroke="#a34b4b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="100" cy="160" r="6" fill="#2c6a48"/>
+    <circle cx="340" cy="160" r="6" fill="#2c6a48"/>
+    <circle cx="500" cy="55" r="6" fill="#2c6a48"/>
+    <circle cx="505" cy="190" r="6" fill="#a34b4b"/>
+    <text x="90" y="187" font-size="17" font-family="serif" fill="#1d2430">a</text>
+    <text x="335" y="187" font-size="17" font-family="serif" fill="#1d2430">b</text>
+    <text x="508" y="53" font-size="17" font-family="serif" fill="#1d2430">c</text>
+    <text x="513" y="202" font-size="17" font-family="serif" fill="#a34b4b">d</text>
+    <text x="115" y="142" font-size="13" font-family="sans-serif" fill="#5d6572">shared segment [a,b] = l₁ ∩ l₂</text>
+    <text x="385" y="36" font-size="13" font-family="sans-serif" fill="#3b4a66">l₁ branches to c</text>
+    <text x="368" y="211" font-size="13" font-family="sans-serif" fill="#a34b4b">l₂ branches to d</text>
+  </svg>
+  <div class="caption">Figure 2. The finite Y-junction <span class="math">zenoYModel</span>: two “straight lines” share the segment a–b and then separate.</div>
+
+  <p>
+    The model has four points <span class="math">{a,b,c,d}</span> and three lines: a left branch through
+    <span class="math">{a,b,c}</span>, a right branch through <span class="math">{a,b,d}</span>, and a cross-line
+    through <span class="math">{c,d}</span>. Every pair of points lies on a line, and every line has at least two
+    points. But the left and right branches are distinct and both contain <span class="math">a</span> and
+    <span class="math">b</span>.
+  </p>
+
+  <div class="code lean">theorem zeno_segment_sharing_unprovable : ¬ (∀ L : LineSystem, L.NoSegmentSharing) := by
+  intro hall
+  have h := hall zenoYModel .leftBranch .rightBranch .a .b
+    (fun h =&gt; by cases h) trivial trivial trivial trivial
+  cases h</div>
+
+  <p>
+    This is the precise logical content of “the drawing assumed what it did not state” for the segment-sharing
+    step: the missing prohibition is an additional axiom, not a consequence of the two displayed incidence
+    assumptions. As with Postulate 4, the claim is deliberately limited to the formal fragment under study.
+  </p>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>6</span></div>
+</section>
+
+<!-- PAGE 7: VERIFICATION & ARTIFACTS -->
+<section class="page">
+  <h2>6 · Verification, artifacts, and reproduction</h2>
+
+  <h3>Strict kernel replay</h3>
+  <p>
+    The completed source is <span class="math">ZenoPostulate4.lean</span> (653 lines), with namespace
+    <span class="math">ZenoOfSidon</span>. It imports nothing and was compiled with Lean 4.35.0 on
+    Linux using <span class="math">lean -j1 -s65536 -M6400 -D Elab.async=false</span>.
+    The independent replay checker audited every target constant, including compiler-generated declarations.
+  </p>
+
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Verdict</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td>Kernel replay completed</td><td>true</td></tr>
+    <tr><td>Target / audited constants</td><td>389 / 389</td></tr>
+    <tr><td>Partial / unsafe constants</td><td>0 / 0</td></tr>
+    <tr><td>Imports</td><td>empty</td></tr>
+    <tr><td>Axioms</td><td>propext, Quot.sound</td></tr>
+    <tr><td>Source SHA-256</td><td class="hash">eef1c07067518dd764f62dc668ee18deba170d6ef55cafd8c0c30c1560798e93</td></tr>
+    <tr><td>Olean SHA-256</td><td class="hash">bfc3db8af044fa3bd272f65fe88395226fcee427b22f09124370fd536114f3b2</td></tr>
+    <tr><td>Checker SHA-256</td><td class="hash">c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f</td></tr>
+  </table>
+
+  <h3>Check the proof</h3>
+  <p><a href="https://github.com/hypatiaa/FVLT/blob/a21a39d3814620f5a1d321afdfde73ca3a720b23/Lean/projects/tensor-geometry-transfer/zeno/ZenoPostulate4.lean">Lean source</a> &middot; <a href="https://github.com/hypatiaa/FVLT/blob/a21a39d3814620f5a1d321afdfde73ca3a720b23/Lean/projects/tensor-geometry-transfer/zeno/ZenoPostulate4.receipt.json">Replay receipt</a></p>
+  <p>Download the source and run the following with Lean 4.35.0.</p>
+  <div class="code">lean ZenoPostulate4.lean</div>
+  <p>This command checks the source. The archived receipt records a separate kernel replay of the target module. It excludes a full dependency replay.</p>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>7</span></div>
+</section>
+
+<!-- PAGE 8: MEANING & REFERENCES -->
+<section class="page">
+  <h2>7 · Reading the proof without the machinery</h2>
+
+  <h3>What the formal terms mean in plain language</h3>
+  <ul>
+    <li><strong>“All right angles equal” is Postulate 4.</strong> In the Lean file it is a defined predicate,
+      so it can be tested in multiple models rather than silently assumed.</li>
+    <li><strong>Euclidean model:</strong> perpendicularity makes every right angle congruent.</li>
+    <li><strong>Taxicab model:</strong> two different shapes satisfy the supplementary-angle test, yet no allowed
+      rigid motion carries one to the other.</li>
+    <li><strong>Y-junction model:</strong> two distinct lines share a segment, so the incidence axioms used do not
+      forbid the configuration.</li>
+  </ul>
+
+  <h3>References and provenance</h3>
+  <ol class="small">
+    <li>Euclid, <em>Elements</em>, Book I: Definition 10; Postulates 1 and 4; Proposition 1.</li>
+    <li>Proclus, <em>Commentary on the First Book of Euclid’s Elements</em>, passages preserving objections
+      associated with Zeno of Sidon.</li>
+    <li>Lean source: <span class="math">ZenoPostulate4.lean</span>, namespace
+      <span class="math">ZenoOfSidon</span>, pure core Lean 4.35.0, December 16, 2026.</li>
+
+  </ol>
+
+  <div class="claim">
+    <strong>Bottom line.</strong>
+    The formal development shows that equality of right angles is not a logical consequence of the precise
+    angle-congruence fragment encoded here, and that segment non-sharing is not a consequence of the displayed
+    incidence assumptions. The proofs are model constructions, verified end-to-end by the Lean kernel — not
+    claims based on visual diagrams.
+  </div>
+
+  <p class="tiny">
+    Prepared December 16, 2026. Historical statements are bounded to the Proclus/Zeno tradition discussed in the
+    text. Mathematical claims refer only to the named Lean definitions and theorems. Receipt
+    <span class="math">full_dependency_replay = false</span>; the module has no imports, so the audited target
+    constants constitute the entire development apart from the Lean core prelude.
+  </p>
+
+  <div class="footer"><span>Zeno of Sidon &amp; the Unproved Right Angle</span><span>8</span></div>
+</section>
+
+</body>
+</html>
