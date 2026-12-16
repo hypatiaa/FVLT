@@ -1,0 +1,16 @@
+16 December 2026 | Local Lean replay
+Lean 4.35.0 x86_64-w64-windows-gnu eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+ZenoPostulate4.lean   eef1c07067518dd764f62dc668ee18deba170d6ef55cafd8c0c30c1560798e93
+HilbertPairing.lean   292a27dc9962ce22156344aefc00cb9611e9b2a8f2b208780b43d560913d8373
+
+Run from this directory with LEAN_PATH set to this directory.
+lean -j2 -o ZenoPostulate4.olean ZenoPostulate4.lean  PASS
+leanchecker -v ZenoPostulate4                        PASS
+lean -j2 -o HilbertPairing.olean HilbertPairing.lean  PASS
+leanchecker -v HilbertPairing                        PASS
+
+#print axioms summary in FVLT.HilbertPairing
+uniqueJoin_iff, fork, paired_symmetry, pairing_lost, proper, average_independent
+All six report no axioms.
+This local check covers the two named modules only. The degreewise Fock
+results linked in the companion have their own earlier kernel receipts.
