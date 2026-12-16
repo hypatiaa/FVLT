@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Euclidean Tensor Geometry × FVLT Curvature Explorer</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface2: #1f2431;
+    --border: #2c3347;
+    --text: #e6e9f2;
+    --muted: #98a2b8;
+    --accent: #7aa2f7;
+    --accent2: #9ece6a;
+    --accent3: #e0af68;
+    --accent4: #bb9af7;
+    --danger: #f7768e;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  header {
+    padding: 18px 24px 12px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #141824 0%, #0f1117 100%);
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 24px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(122,162,247,0.08); }
+  .tab-btn.active {
+    color: var(--text);
+    background: var(--bg);
+    border-color: var(--border);
+    position: relative;
+    top: 1px;
+  }
+  main { padding: 20px 24px 40px; max-width: 1180px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(320px, 1.25fr) minmax(280px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    font-weight: 650;
+  }
+  .card h3 {
+    margin: 14px 0 6px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .subtle { color: var(--muted); font-size: 0.84rem; margin: 0 0 12px; }
+  canvas {
+    width: 100%;
+    display: block;
+    background: #0b0d13;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  button.pill {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  button.pill:hover { border-color: var(--accent); color: var(--accent); }
+  button.pill.active { background: rgba(122,162,247,0.18); border-color: var(--accent); color: #fff; }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 68px;
+    gap: 10px;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 0.84rem;
+  }
+  .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mono { font-family: var(--mono); font-size: 0.82rem; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .stat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .stat .label { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .val { font-family: var(--mono); font-size: 1.05rem; font-weight: 650; margin-top: 2px; color: var(--text); }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+  .b-cat1 { background: rgba(224,175,104,0.18); color: var(--accent3); border: 1px solid rgba(224,175,104,0.4); }
+  .b-cat0 { background: rgba(122,162,247,0.18); color: var(--accent); border: 1px solid rgba(122,162,247,0.4); }
+  .b-catm1 { background: rgba(187,154,247,0.18); color: var(--accent4); border: 1px solid rgba(187,154,247,0.4); }
+  .b-exact { background: rgba(158,206,106,0.18); color: var(--accent2); border: 1px solid rgba(158,206,106,0.4); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .callout {
+    background: rgba(122,162,247,0.08);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85rem;
+    margin: 12px 0;
+  }
+  .callout.warn {
+    background: rgba(224,175,104,0.08);
+    border-left-color: var(--accent3);
+  }
+  code {
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Euclidean Tensor Geometry × FVLT Curvature Explorer</h1>
+  <p>Strassen’s asymptotic spectrum (Wigderson–Zuiddam) · <code>euclid_tensor.pdf</code> (OpenAI, Dec 14, 2026) · FVLT v3.5.0 (<code>DivisorCAT0</code>, <code>AtomCoxeterWalk</code>, <code>CurvatureSpherePen</code>)</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="t1">1. Planar Mean Width &amp; CAT(+1) Directions</button>
+  <button class="tab-btn" data-tab="t2">2. Adelic Rank-Drop &amp; Frequency Windows</button>
+  <button class="tab-btn" data-tab="t3">3. FVLT CAT(+1)/CAT(0)/CAT(-1) Bridge &amp; Lean Map</button>
+</div>
+
+<main>
+  <!-- TAB 1 -->
+  <section id="t1" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Placed Tensor Sites in CAT(0) Plane ℝ²</h2>
+        <p class="subtle">Drag any site (dot) to see the convex hull, half-perimeter mean width <code>W(S)</code>, and support function <code>h_S(n)</code> along direction <code>n</code> on the CAT(+1) unit circle <code>S¹</code>.</p>
+        <div class="controls">
+          <button class="pill active" onclick="loadPreset('tri', this)">Unit Triangle (perim3 = 1.5)</button>
+          <button class="pill" onclick="loadPreset('seg', this)">Wire Segment (W = 1)</button>
+          <button class="pill" onclick="loadPreset('n30', this)">FVLT N=30 (2·3·5)</button>
+          <button class="pill" onclick="loadPreset('n210', this)">FVLT N=210 (2·3·5·7)</button>
+          <button class="pill" onclick="loadPreset('n720', this)">FVLT N=720 (2⁴·3²·5)</button>
+          <button class="pill" onclick="loadPreset('n2310', this)">FVLT N=2310 (5 primes)</button>
+        </div>
+        <canvas id="planeCanvas" width="640" height="440"></canvas>
+        <div class="slider-row">
+          <span>Phase a/N on S¹ (ζ = e<sup>2πi·a/N</sup>)</span>
+          <input id="thetaSlider" type="range" min="0" max="24" value="2" />
+          <span class="mono" id="thetaVal">1/12</span>
+        </div>
+        <div class="slider-row">
+          <span>Alphabet size q (wire bits)</span>
+          <input id="qSlider" type="range" min="2" max="16" value="2" />
+          <span class="mono" id="qVal">q = 2</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live Tensor Price &amp; Mean Width</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="label">Half-Perimeter W(S)</div>
+            <div class="val" id="statW">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">Perimeter of conv(S)</div>
+            <div class="val" id="statPerim">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">Shared-label cost W(S)·log₂ q</div>
+            <div class="val" id="statCost">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">Support h_S(n) at ζ</div>
+            <div class="val" id="statSupport">—</div>
+          </div>
+        </div>
+
+        <div class="callout" id="presetNote">
+          <strong>Why half-perimeter?</strong> On 3 sites, 2 copies of a shared bit can be built from all 3 pairwise wires once each (cost <code>d₁₂ + d₂₃ + d₃₁</code>). Amortized cost per bit is <code>(d₁₂ + d₂₃ + d₃₁)/2 = W(S)</code> (<code>Tensor/Price.lean: perim3</code>).
+        </div>
+
+        <h3>Exact Lean Correspondence</h3>
+        <ul style="margin:6px 0; padding-left:18px; font-size:0.84rem; color:var(--muted);">
+          <li><code>Tensor/Price.lean</code>: sites in <code>Plane = ℝ²</code>, wire cost <code>dist(a,b)·log₂ q</code>, <code>perim3</code>.</li>
+          <li><code>TensorRate/MeanWidth.lean</code>: <code>support S u = max_{x∈S} ⟨u,x⟩</code>, <code>normalConeAtZero</code> (CAT(+1) link), <code>meanWidth = √(2π) ∫ support ∂stdGaussian</code>.</li>
+          <li><code>DivisorCAT0</code> (FVLT): for squarefree atoms (<code>30, 210, 2310</code>), the 2D Minkowski half-perimeter equals the CAT(0) box mean width <code>Ω(N)</code>; for prime powers (<code>720 = 2⁴·3²·5</code>), <code>W_box = 7</code> while 2D half-perimeter is <code>2.4538</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="t2" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Opening Matrix Rank-Drop (Thm 1.3 Specialization)</h2>
+        <p class="subtle">For a rank-<code>q</code> integer matrix with Smith factors <code>d₁,…,d_q</code>, compare total <code>p</code>-adic loss against <code>λ · log ‖T‖_F</code>. Slide <code>λ</code> from 0 (product formula) to ∞ (rank drop mod <code>p</code>).</p>
+        <div class="controls">
+          <button class="pill active" onclick="setSmith([1, 6, 12], this)">diag(1, 6, 12)</button>
+          <button class="pill" onclick="setSmith([1, 8, 27], this)">diag(1, 2³, 3³)</button>
+          <button class="pill" onclick="setSmith([1, 30, 720], this)">diag(1, 30, 720)</button>
+          <button class="pill" onclick="setSmith([1, 1, 2, 4, 8], this)">diag(1,1,2,4,8)</button>
+        </div>
+        <div class="slider-row">
+          <span>Scale λ &gt; 0</span>
+          <input id="lamSlider" type="range" min="0.1" max="12" step="0.1" value="1.0" />
+          <span class="mono" id="lamVal">1.0</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="label">Total Adelic Loss Σ_p</div>
+            <div class="val" id="adelicLoss">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">Archimedean Cap λ·log‖T‖_F</div>
+            <div class="val" id="archCap">—</div>
+          </div>
+        </div>
+        <div id="primeBreakdown" class="mono" style="background:var(--surface2); padding:10px; border-radius:8px; border:1px solid var(--border); font-size:0.8rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Polynomial Window Capacity (Thm 13.7, Fig 1.1)</h2>
+        <p class="subtle">Reading a rectangular window of height <code>H</code> on <code>[r_min, r_max]</code> on a polynomial <code>P(x)</code> with minimal nonconstant rescaled valuation <code>α</code> costs <code>∫ (H - α/r)_+ dr/r</code> (log-frequency axis).</p>
+        <canvas id="winCanvas" width="520" height="240"></canvas>
+        <div class="slider-row">
+          <span>Window height H</span>
+          <input id="hSlider" type="range" min="0.2" max="2.5" step="0.05" value="1.0" />
+          <span class="mono" id="hVal">1.00</span>
+        </div>
+        <div class="slider-row">
+          <span>Min valuation α</span>
+          <input id="aSlider" type="range" min="0" max="6" step="0.1" value="2.0" />
+          <span class="mono" id="aVal">2.0</span>
+        </div>
+        <div class="slider-row">
+          <span>Upper radius r_max</span>
+          <input id="rmaxSlider" type="range" min="2" max="32" step="1" value="8" />
+          <span class="mono" id="rmaxVal">8</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="label">Exact Window Increment / σ(I)</div>
+            <div class="val" id="winArea">—</div>
+          </div>
+          <div class="stat">
+            <div class="label">Full Capacity H·log(r_max/r_min)</div>
+            <div class="val" id="winFull">—</div>
+          </div>
+        </div>
+        <div class="callout">
+          At <code>H=1, r∈[1,8], α=2</code> (Fig. 1.1 of <code>euclid_tensor.pdf</code>): area = <code>log 4 - 3/4 ≈ 0.6363</code>. When <code>α = 0</code>, any nonconstant polynomial (even <code>x^k</code>) attains <strong>full capacity</strong> in the <code>N→∞</code> then <code>b→∞</code> limit.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="t3" class="panel">
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Live-Verified FVLT Geometry vs. <code>euclid_tensor.pdf</code> (Exact Controls)</h2>
+      <p class="subtle">All numbers below are exact outputs from <code>mcp__fvlt_fourier__DivisorCAT0</code>, <code>AtomCoxeterWalk</code>, and <code>CurvatureSpherePen</code> (FVLT v3.5.0).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Atom / Tiling</th>
+            <th>Regime</th>
+            <th>FVLT Tool Measurement (Exact)</th>
+            <th>Relation to <code>euclid_tensor.pdf</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">N = 30 = 2·3·5<br>{5,3} dodecahedron</td>
+            <td><span class="badge b-cat1">CAT(+1)</span></td>
+            <td><code>DivisorCAT0</code>: <code>W_box = 3</code>, 2D half-perim = <code>3.0</code> (<strong>equal</strong>), f-vec <code>[8,12,6,1]</code>.<br><code>AtomCoxeterWalk</code>: <code>CAT(+1)_sphere_{3,4}</code>.<br><code>CurvatureSpherePen(5,3)</code>: 20 V, 30 E, 60 flags.</td>
+            <td>Matches the <strong>CAT(+1) spherical link</strong> of directions <code>S¹</code> and <code>normalConeAtZero</code> in <code>TensorRate/MeanWidth.lean</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono">N = 210 = 2·3·5·7<br>{4,4} Z[i] plane</td>
+            <td><span class="badge b-cat0">CAT(0)</span></td>
+            <td><code>DivisorCAT0</code>: <code>W_box = 4</code>, 2D half-perim = <code>4.0</code> (<strong>equal</strong>), f-vec <code>[16,32,24,8,1]</code>.<br><code>AtomCoxeterWalk</code>: <code>CAT(0)_flat_{4,4}</code>.<br><code>CurvatureSpherePen(4,4)</code>: exact <code>Z[i]</code> walk (<code>d²=58</code> at 30 steps).</td>
+            <td>Matches the <strong>CAT(0) Euclidean placement space</strong> <code>ℝ²</code>, joint convexity (<code>Lemma 2.1</code>), and Hadamard/CAT(0) citations (<code>[16]</code> Hirai, <code>[18]</code> Kleiner–Leeb).</td>
+          </tr>
+          <tr>
+            <td class="mono">N = 720 = 2⁴·3²·5¹<br>Lk(6) vertex link</td>
+            <td><span class="badge b-cat0">CAT(0) box</span><br><span class="badge b-cat1">CAT(1) link</span></td>
+            <td><code>DivisorCAT0</code>: <code>W_box = 7 = Ω(720)</code>, 2D half-perim = <code>2.453811</code> (<strong>not equal!</strong>), f-vec <code>[30,59,38,8]</code>.<br><code>Lk(6) = S⁰ * S⁰ * pt</code> (5 V, 4 facets).</td>
+            <td>Sharp register check: ambient <code>ω(N)</code>-box mean width equals <code>Ω(N)</code>, while 2D Def 9.7 projection compresses prime powers via <code>2 sin(π/(a+1))</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono">N = 2310 = 2·3·5·7·11<br>{3,7} Poincaré disk</td>
+            <td><span class="badge b-catm1">CAT(-1)</span></td>
+            <td><code>DivisorCAT0</code>: <code>W_box = 5</code>, 2D half-perim = <code>5.0</code> (<strong>equal</strong>), f-vec <code>[32,80,80,40,10,1]</code>.<br><code>AtomCoxeterWalk</code>: <code>CAT(-1)_hyperbolic_{5,4}</code>.<br><code>CurvatureSpherePen(3,7)</code>: <code>SU(1,1)</code> drift <code>0.2215/step</code>.</td>
+            <td>FVLT crosses into spatial CAT(-1) at <code>ω(N) ≥ 5</code>; <code>euclid_tensor.pdf</code> keeps spatial sites flat (CAT(0)) while using multiplicative/logarithmic scaling <code>dr/r</code> and <code>r ~ qr</code> folding.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn" style="margin-top:14px;">
+        <strong>Register Separation (FVLT v3.5.0 Contract):</strong> Shared Strassen semiring structure and Gaussian mean width (= half-perimeter) are <strong>exact mathematical overlaps</strong>. Intrinsic divisor complexes / exact-conductor Fourier energy (FVLT) and adelic $v$-adic tensor restriction laws with nonprincipal ultrafilters (<code>euclid_tensor.pdf</code>, conditional on <code>[19, Thm A.1]</code>) remain <strong>distinct registers</strong> — do not conflate them.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lean Module Map in <code>openai/math/lean/OAI/NumberTheory/Transcendence/</code></h2>
+      <table>
+        <thead>
+          <tr><th>Concept in <code>euclid_tensor.pdf</code></th><th>Lean File(s)</th><th>Key Declarations</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Placed tensors, wires, half-perimeter</td><td class="mono">Tensor/Price.lean</td><td class="mono">Plane, Wires.cost, perim3, TP, Width</td></tr>
+          <tr><td>Strassen spectral points &amp; rates</td><td class="mono">TensorRate/Basic.lean, Comparison.lean</td><td class="mono">IsPoint, Rates, SoftEq, MinimalPrice, Spectral</td></tr>
+          <tr><td>Gaussian mean width &amp; normal cone</td><td class="mono">TensorRate/MeanWidth.lean, TriangleWidthLawProofs.lean</td><td class="mono">support, normalConeAtZero, meanWidth, TriangleWidthLaw</td></tr>
+          <tr><td>Joint convexity (Lemma 2.1)</td><td class="mono">TensorRate/JointConvexityProofs.lean, Schanuel/ExteriorCost/</td><td>Exterior identity <code>δ_uv Id = D_v L_u + L_u D_v</code></td></tr>
+          <tr><td>Adelic comparison &amp; Newton cuts</td><td class="mono">Arith/Adelic/, Schanuel/TensorHeight/, WeightCut/</td><td>Simultaneous prime laws &amp; height bounds</td></tr>
+          <tr><td>Temperatures, Bose law, windows, jets</td><td class="mono">Schanuel/{ThermalPrice,Window,JetBound}/, Tensor/Sensor/</td><td>Directional cone values, tent sensors, Witt jets</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 't2') drawWindow();
+  });
+});
+
+// ================= TAB 1: PLANAR MEAN WIDTH =================
+const canvas = document.getElementById('planeCanvas');
+const ctx = canvas.getContext('2d');
+let points = [];
+let draggingIdx = -1;
+const SCALE = 120; // pixels per unit
+const CX = canvas.width / 2;
+const CY = canvas.height / 2;
+
+function toScreen(p) { return { x: CX + p.x * SCALE, y: CY - p.y * SCALE }; }
+function toWorld(sx, sy) { return { x: (sx - CX) / SCALE, y: (CY - sy) / SCALE }; }
+
+function minkowskiEnvelope(exps) {
+  // Def 9.7 2D Minkowski sum of unit-scaled segments at angles k*pi/m with lengths 2*sin(pi/(a+1))?
+  // For squarefree (a=1): n_j = 2, edge length = 1 (each segment of length 1 contributes 2 to perimeter -> 1 to half-perim).
+  // Specifically, sum of segments of length L_j at angle j*pi/m has perimeter 2 * sum L_j, half-perimeter = sum L_j.
+  // From DivisorCAT0: perimeter_2d = 2 * sum sin(pi / n_j) * 2? Wait: for a=1, n_j=2, sin(pi/2)=1, 2*sum sin(pi/n_j) = 2*m,
+  // wait: N=30 has perimeter_2d = 6.0 (2*3 = 6), N=720 has n_j=[5,3,2], 2*(sin(pi/5)+sin(pi/3)+sin(pi/2)) = 2*(0.587785+0.866025+1) = 4.907621!
+  const m = exps.length;
+  const segs = exps.map((a, idx) => {
+    const nj = a + 1;
+    const len = Math.sin(Math.PI / nj); // each segment contributes 2*len to perimeter, len to half-perimeter
+    const ang = (idx * Math.PI) / m;
+    return { dx: len * Math.cos(ang), dy: len * Math.sin(ang) };
+  });
+  // Zonogon vertices: trace 2m edges around perimeter
+  let verts = [];
+  let x = 0, y = 0;
+  for (let i = 0; i < 2 * m; i++) {
+    verts.push({ x, y });
+    const s = segs[i % m];
+    const sign = i < m ? 1 : -1;
+    x += sign * s.dx;
+    y += sign * s.dy;
+  }
+  // Center
+  const mx = verts.reduce((a, v) => a + v.x, 0) / verts.length;
+  const my = verts.reduce((a, v) => a + v.y, 0) / verts.length;
+  return verts.map((v, i) => ({ x: v.x - mx, y: v.y - my, label: `v${i+1}` }));
+}
+
+const PRESET_NOTES = {
+  tri: '<strong>Unit Equilateral Triangle:</strong> 3 sites at distance 1. Two copies of a shared bit use all 3 pairwise wires once (total cost 3), so 1 bit costs <code>W(S) = 3/2 = 1.5</code> (<code>Tensor/Price.lean: perim3</code>).',
+  seg: '<strong>Two-Site Wire:</strong> A segment of length <code>d = 1</code> counts twice in the perimeter (<code>2d</code>), giving <code>W(S) = d = 1</code>. This is why a binary wire costs <code>dist(a,b)·log₂ q</code>.',
+  n30: '<strong>FVLT N = 30 = 2·3·5 (squarefree, CAT(+1) skin):</strong> Def 9.7 2D Minkowski zonogon has perimeter <code>6.000</code> and half-perimeter <code>W = 3.000 = Ω(30) = W_box</code> (exact match!).',
+  n210: '<strong>FVLT N = 210 = 2·3·5·7 (squarefree, CAT(0) skin):</strong> Def 9.7 2D Minkowski zonogon has perimeter <code>8.000</code> and half-perimeter <code>W = 4.000 = Ω(210) = W_box</code> (exact match!).',
+  n720: '<strong>FVLT N = 720 = 2⁴·3²·5¹ (non-squarefree):</strong> Prime powers shrink the Def 9.7 2D edge lengths to <code>sin(π/(a+1))</code>, giving 2D perimeter <code>4.9076</code> and half-perimeter <code>2.4538</code> ≠ <code>W_box = Ω(720) = 7</code>.',
+  n2310: '<strong>FVLT N = 2310 = 2·3·5·7·11 (squarefree, CAT(-1) skin):</strong> Def 9.7 2D Minkowski decagon has perimeter <code>10.000</code> and half-perimeter <code>W = 5.000 = Ω(2310) = W_box</code> (exact match!).'
+};
+
+function loadPreset(name, btn) {
+  document.querySelectorAll('#t1 .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'tri') {
+    const h = Math.sqrt(3) / 2;
+    points = [
+      { x: -0.5, y: -h / 3, label: 'x' },
+      { x: 0.5, y: -h / 3, label: 'y' },
+      { x: 0, y: (2 * h) / 3, label: 'z' }
+    ];
+  } else if (name === 'seg') {
+    points = [
+      { x: -0.5, y: 0, label: 'x' },
+      { x: 0.5, y: 0, label: 'y' }
+    ];
+  } else if (name === 'n30') {
+    points = minkowskiEnvelope([1, 1, 1]);
+  } else if (name === 'n210') {
+    points = minkowskiEnvelope([1, 1, 1, 1]);
+  } else if (name === 'n720') {
+    points = minkowskiEnvelope([4, 2, 1]);
+  } else if (name === 'n2310') {
+    points = minkowskiEnvelope([1, 1, 1, 1, 1]);
+  }
+  document.getElementById('presetNote').innerHTML = PRESET_NOTES[name];
+  drawPlane();
+}
+
+function convexHull(pts) {
+  if (pts.length <= 1) return pts.slice();
+  const s = pts.slice().sort((a, b) => a.x === b.x ? a.y - b.y : a.x - b.x);
+  const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lower = [];
+  for (const p of s) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 1e-9) lower.pop();
+    lower.push(p);
+  }
+  const upper = [];
+  for (let i = s.length - 1; i >= 0; i--) {
+    const p = s[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 1e-9) upper.pop();
+    upper.push(p);
+  }
+  upper.pop(); lower.pop();
+  return lower.concat(upper);
+}
+
+function drawPlane() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // Grid
+  ctx.strokeStyle = '#1b2030';
+  ctx.lineWidth = 1;
+  for (let x = CX % SCALE; x < canvas.width; x += SCALE) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = CY % SCALE; y < canvas.height; y += SCALE) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+  // Axes
+  ctx.strokeStyle = '#2d354d';
+  ctx.beginPath(); ctx.moveTo(0, CY); ctx.lineTo(canvas.width, CY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CX, 0); ctx.lineTo(CX, canvas.height); ctx.stroke();
+
+  const hull = convexHull(points);
+  let perim = 0;
+  if (hull.length === 2) {
+    perim = 2 * Math.hypot(hull[1].x - hull[0].x, hull[1].y - hull[0].y);
+  } else if (hull.length >= 3) {
+    for (let i = 0; i < hull.length; i++) {
+      const a = hull[i], b = hull[(i + 1) % hull.length];
+      perim += Math.hypot(b.x - a.x, b.y - a.y);
+    }
+  }
+  const W = perim / 2;
+
+  // Draw hull fill
+  if (hull.length >= 2) {
+    ctx.fillStyle = 'rgba(122, 162, 247, 0.14)';
+    ctx.strokeStyle = '#7aa2f7';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const p0 = toScreen(hull[0]);
+    ctx.moveTo(p0.x, p0.y);
+    for (let i = 1; i < hull.length; i++) {
+      const pi = toScreen(hull[i]);
+      ctx.lineTo(pi.x, pi.y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Direction n = e^{2πi * k/24} on S^1 (CAT(+1) link, roots-of-unity register)
+  const kPhase = parseInt(document.getElementById('thetaSlider').value, 10);
+  const NPhase = 24;
+  const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+  const g = gcd(kPhase, NPhase);
+  const phaseLabel = kPhase === 0 ? '0 (1)' : (kPhase === NPhase ? '1 (1)' : `${kPhase / g}/${NPhase / g} turn`);
+  const rad = (2 * Math.PI * kPhase) / NPhase;
+  const nx = Math.cos(rad), ny = Math.sin(rad);
+  let maxDot = -Infinity, maxPt = points[0];
+  for (const p of points) {
+    const d = p.x * nx + p.y * ny;
+    if (d > maxDot) { maxDot = d; maxPt = p; }
+  }
+
+  // Draw direction ray from origin
+  const rayEnd = toScreen({ x: nx * 1.45, y: ny * 1.45 });
+  ctx.strokeStyle = '#e0af68';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(rayEnd.x, rayEnd.y); ctx.stroke();
+
+  // Draw supporting hyperplane n · x = maxDot
+  const px = nx * maxDot, py = ny * maxDot;
+  const tx = -ny, ty = nx;
+  const L1 = toScreen({ x: px - tx * 3, y: py - ty * 3 });
+  const L2 = toScreen({ x: px + tx * 3, y: py + ty * 3 });
+  ctx.strokeStyle = 'rgba(224, 175, 104, 0.75)';
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(L1.x, L1.y); ctx.lineTo(L2.x, L2.y); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Draw points
+  points.forEach((p, idx) => {
+    const sp = toScreen(p);
+    const isMax = p === maxPt;
+    ctx.fillStyle = isMax ? '#e0af68' : '#9ece6a';
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, isMax ? 7 : 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0f1117'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#e6e9f2';
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText(p.label || `p${idx+1}`, sp.x + 9, sp.y - 6);
+  });
+
+  // Update stats
+  const q = parseInt(document.getElementById('qSlider').value, 10);
+  document.getElementById('thetaVal').textContent = phaseLabel;
+  document.getElementById('qVal').textContent = `q = ${q}`;
+  document.getElementById('statW').textContent = W.toFixed(4);
+  document.getElementById('statPerim').textContent = perim.toFixed(4);
+  document.getElementById('statCost').textContent = (W * Math.log2(q)).toFixed(4) + ' bits';
+  document.getElementById('statSupport').textContent = maxDot.toFixed(4);
+}
+
+canvas.addEventListener('mousedown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+  for (let i = 0; i < points.length; i++) {
+    const sp = toScreen(points[i]);
+    if (Math.hypot(sp.x - sx, sp.y - sy) < 14) { draggingIdx = i; break; }
+  }
+});
+window.addEventListener('mouseup', () => { draggingIdx = -1; });
+canvas.addEventListener('mousemove', e => {
+  if (draggingIdx < 0) return;
+  const rect = canvas.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+  const w = toWorld(sx, sy);
+  points[draggingIdx].x = Math.max(-2.4, Math.min(2.4, w.x));
+  points[draggingIdx].y = Math.max(-1.6, Math.min(1.6, w.y));
+  drawPlane();
+});
+document.getElementById('thetaSlider').addEventListener('input', drawPlane);
+document.getElementById('qSlider').addEventListener('input', drawPlane);
+
+// ================= TAB 2: ADELIC RANK-DROP & WINDOWS =================
+let smith = [1, 6, 12];
+
+function factorize(n) {
+  const out = {};
+  let d = 2;
+  while (d * d <= n) {
+    while (n % d === 0) { out[d] = (out[d] || 0) + 1; n /= d; }
+    d++;
+  }
+  if (n > 1) out[n] = (out[n] || 0) + 1;
+  return out;
+}
+
+function setSmith(arr, btn) {
+  smith = arr;
+  document.querySelectorAll('#t2 .pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  updateAdelic();
+}
+
+function updateAdelic() {
+  const lam = parseFloat(document.getElementById('lamSlider').value);
+  document.getElementById('lamVal').textContent = lam.toFixed(1);
+  const q = smith.length;
+  const frob = Math.sqrt(smith.reduce((a, d) => a + d * d, 0));
+  const cap = lam * Math.log(frob);
+  const primeSet = new Set();
+  const facs = smith.map(d => {
+    const f = factorize(d);
+    Object.keys(f).forEach(p => primeSet.add(parseInt(p, 10)));
+    return f;
+  });
+  const primes = Array.from(primeSet).sort((a, b) => a - b);
+  let totalLoss = 0;
+  let lines = [`Smith factors: [${smith.join(', ')}], q = ${q}, ||T||_F = ${frob.toFixed(3)}`];
+  for (const p of primes) {
+    let denom = 0;
+    let rankModP = 0;
+    for (const f of facs) {
+      const vp = f[p] || 0;
+      if (vp === 0) rankModP++;
+      denom += Math.pow(p, -lam * vp);
+    }
+    const lossP = Math.log(q / denom);
+    totalLoss += lossP;
+    lines.push(`  p = ${String(p).padStart(2)}: rank mod p = ${rankModP}/${q} | denom = ${denom.toFixed(4)} | loss_p = ${lossP.toFixed(4)}`);
+  }
+  lines.push(`  Ratio (loss / cap) = ${(totalLoss / cap * 100).toFixed(1)}%  (≤ 100% always)`);
+  document.getElementById('adelicLoss').textContent = totalLoss.toFixed(4);
+  document.getElementById('archCap').textContent = cap.toFixed(4);
+  document.getElementById('primeBreakdown').textContent = lines.join('\n');
+}
+document.getElementById('lamSlider').addEventListener('input', updateAdelic);
+
+function drawWindow() {
+  const wc = document.getElementById('winCanvas');
+  const g = wc.getContext('2d');
+  const H = parseFloat(document.getElementById('hSlider').value);
+  const alpha = parseFloat(document.getElementById('aSlider').value);
+  const rmin = 1.0;
+  const rmax = parseFloat(document.getElementById('rmaxSlider').value);
+  document.getElementById('hVal').textContent = H.toFixed(2);
+  document.getElementById('aVal').textContent = alpha.toFixed(1);
+  document.getElementById('rmaxVal').textContent = rmax.toFixed(0);
+
+  g.clearRect(0, 0, wc.width, wc.height);
+  const padL = 44, padR = 18, padT = 18, padB = 30;
+  const W = wc.width - padL - padR;
+  const Ht = wc.height - padT - padB;
+  const maxY = 2.6;
+  const xOf = r => padL + (Math.log(r / rmin) / Math.log(rmax / rmin)) * W;
+  const yOf = y => padT + Ht - (Math.min(y, maxY) / maxY) * Ht;
+
+  // Axes
+  g.strokeStyle = '#2d354d';
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(padL, padT); g.lineTo(padL, padT + Ht); g.lineTo(padL + W, padT + Ht);
+  g.stroke();
+
+  // Compute exact integral of (H - alpha/r)_+ dr/r on [rmin, rmax]
+  // Cut point r0 = alpha / H
+  let area = 0;
+  const r0 = alpha > 0 ? alpha / H : 0;
+  const lo = Math.max(rmin, r0);
+  if (lo < rmax) {
+    area = H * Math.log(rmax / lo) - alpha * (1 / lo - 1 / rmax);
+  }
+  const full = H * Math.log(rmax / rmin);
+
+  // Shaded area above alpha/r up to H
+  if (lo < rmax) {
+    g.fillStyle = 'rgba(158, 206, 106, 0.28)';
+    g.beginPath();
+    g.moveTo(xOf(lo), yOf(H));
+    g.lineTo(xOf(rmax), yOf(H));
+    const steps = 120;
+    for (let i = steps; i >= 0; i--) {
+      const r = lo * Math.pow(rmax / lo, i / steps);
+      g.lineTo(xOf(r), yOf(alpha / r));
+    }
+    g.closePath();
+    g.fill();
+  }
+
+  // Rectangle top H
+  g.strokeStyle = '#7aa2f7';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(xOf(rmin), yOf(H)); g.lineTo(xOf(rmax), yOf(H));
+  g.stroke();
+
+  // Curve alpha / r
+  g.strokeStyle = '#f7768e';
+  g.lineWidth = 2;
+  g.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const r = rmin * Math.pow(rmax / rmin, i / 120);
+    const x = xOf(r), y = yOf(alpha / r);
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.stroke();
+
+  // Labels
+  g.fillStyle = '#98a2b8';
+  g.font = '11px ui-monospace, monospace';
+  g.fillText(`r=1`, padL - 6, padT + Ht + 16);
+  g.fillText(`r=${rmax}`, padL + W - 26, padT + Ht + 16);
+  g.fillText(`H=${H.toFixed(2)}`, 4, yOf(H) + 4);
+  g.fillStyle = '#f7768e';
+  g.fillText(`α/r`, padL + 8, Math.max(padT + 12, yOf(Math.min(maxY - 0.15, alpha)) + 14));
+
+  document.getElementById('winArea').textContent = area.toFixed(4);
+  document.getElementById('winFull').textContent = full.toFixed(4);
+}
+['hSlider', 'aSlider', 'rmaxSlider'].forEach(id => {
+  document.getElementById(id).addEventListener('input', drawWindow);
+});
+
+// Init
+loadPreset('tri', document.querySelector('#t1 .pill'));
+updateAdelic();
+drawWindow();
+</script>
+</body>
+</html>
