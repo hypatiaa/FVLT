@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Euclidean Tensor Geometry × FVLT Curvature Explorer</title>
+<title>Simultaneous adelic comparison and arithmetic tensor geometry · FVLT Curvature Explorer</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -195,12 +195,20 @@
     font-family: var(--mono);
     font-size: 0.8rem;
   }
+  a {color: #8fcaff; text-underline-offset: 3px}
+  a:hover, a:focus-visible {color: #9ece6a}
+  .table-scroll {overflow-x:auto; max-width:100%}
+  .table-scroll table {min-width: 690px}
+  .card, .panel {min-width:0; overflow-wrap:anywhere}
+  @media(max-width:480px){header h1{font-size:1.32rem;line-height:1.25;text-wrap:balance}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Euclidean Tensor Geometry × FVLT Curvature Explorer</h1>
-  <p>Strassen’s asymptotic spectrum (Wigderson–Zuiddam) · <code>euclid_tensor.pdf</code> (OpenAI, Dec 14, 2026) · FVLT v3.5.0 (<code>DivisorCAT0</code>, <code>AtomCoxeterWalk</code>, <code>CurvatureSpherePen</code>)</p>
+  <h1>Simultaneous adelic comparison and arithmetic tensor geometry</h1>
+  <p>FVLT Curvature Explorer · <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">OpenAI paper</a> · December 14, 2026</p>
+  <p><a href="https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/tensor-geometry-transfer/GeometryTransfer.lean">FVLT Lean source</a> · <a href="https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/tensor-geometry-transfer/GeometryTransfer.kernel.json">Kernel receipt</a> · <a href="https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/tensor-geometry-transfer/README.md">Proof scope</a></p>
+  <p>Strassen’s asymptotic spectrum (Wigderson–Zuiddam) · FVLT v3.5.0</p>
 </header>
 
 <div class="tabs">
@@ -262,10 +270,10 @@
           <strong>Why half-perimeter?</strong> On 3 sites, 2 copies of a shared bit can be built from all 3 pairwise wires once each (cost <code>d₁₂ + d₂₃ + d₃₁</code>). Amortized cost per bit is <code>(d₁₂ + d₂₃ + d₃₁)/2 = W(S)</code> (<code>Tensor/Price.lean: perim3</code>).
         </div>
 
-        <h3>Exact Lean Correspondence</h3>
+        <h3>Related Lean results</h3>
         <ul style="margin:6px 0; padding-left:18px; font-size:0.84rem; color:var(--muted);">
-          <li><code>Tensor/Price.lean</code>: sites in <code>Plane = ℝ²</code>, wire cost <code>dist(a,b)·log₂ q</code>, <code>perim3</code>.</li>
-          <li><code>TensorRate/MeanWidth.lean</code>: <code>support S u = max_{x∈S} ⟨u,x⟩</code>, <code>normalConeAtZero</code> (CAT(+1) link), <code>meanWidth = √(2π) ∫ support ∂stdGaussian</code>.</li>
+          <li><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Tensor/Price.lean"><code>Tensor/Price.lean</code></a>: sites in <code>Plane = ℝ²</code>, wire cost <code>dist(a,b)·log₂ q</code>, <code>perim3</code>.</li>
+          <li><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/MeanWidth.lean"><code>TensorRate/MeanWidth.lean</code></a>: <code>support S u = max_{x∈S} ⟨u,x⟩</code>, <code>normalConeAtZero</code> (CAT(+1) link), <code>meanWidth = √(2π) ∫ support ∂stdGaussian</code>.</li>
           <li><code>DivisorCAT0</code> (FVLT): for squarefree atoms (<code>30, 210, 2310</code>), the 2D Minkowski half-perimeter equals the CAT(0) box mean width <code>Ω(N)</code>; for prime powers (<code>720 = 2⁴·3²·5</code>), <code>W_box = 7</code> while 2D half-perimeter is <code>2.4538</code>.</li>
         </ul>
       </div>
@@ -332,7 +340,7 @@
           </div>
         </div>
         <div class="callout">
-          At <code>H=1, r∈[1,8], α=2</code> (Fig. 1.1 of <code>euclid_tensor.pdf</code>): area = <code>log 4 - 3/4 ≈ 0.6363</code>. When <code>α = 0</code>, any nonconstant polynomial (even <code>x^k</code>) attains <strong>full capacity</strong> in the <code>N→∞</code> then <code>b→∞</code> limit.
+          At <code>H=1, r∈[1,8], α=2</code> (Fig. 1.1 of <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">the paper</a>): area = <code>log 4 - 3/4 ≈ 0.6363</code>. When <code>α = 0</code>, any nonconstant polynomial (even <code>x^k</code>) attains <strong>full capacity</strong> in the <code>N→∞</code> then <code>b→∞</code> limit.
         </div>
       </div>
     </div>
@@ -341,15 +349,15 @@
   <!-- TAB 3 -->
   <section id="t3" class="panel">
     <div class="card" style="margin-bottom:18px;">
-      <h2>Live-Verified FVLT Geometry vs. <code>euclid_tensor.pdf</code> (Exact Controls)</h2>
-      <p class="subtle">All numbers below are exact outputs from <code>mcp__fvlt_fourier__DivisorCAT0</code>, <code>AtomCoxeterWalk</code>, and <code>CurvatureSpherePen</code> (FVLT v3.5.0).</p>
-      <table>
+      <h2>FVLT geometry and the paper’s tensor geometry</h2>
+      <p class="subtle">Recorded measurements from <code>mcp__fvlt_fourier__DivisorCAT0</code>, <code>AtomCoxeterWalk</code>, and <code>CurvatureSpherePen</code> (FVLT v3.5.0).</p>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
           <tr>
             <th>Atom / Tiling</th>
             <th>Regime</th>
-            <th>FVLT Tool Measurement (Exact)</th>
-            <th>Relation to <code>euclid_tensor.pdf</code></th>
+            <th>FVLT measurement</th>
+            <th>Relation to <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">the paper</a></th>
           </tr>
         </thead>
         <tbody>
@@ -357,7 +365,7 @@
             <td class="mono">N = 30 = 2·3·5<br>{5,3} dodecahedron</td>
             <td><span class="badge b-cat1">CAT(+1)</span></td>
             <td><code>DivisorCAT0</code>: <code>W_box = 3</code>, 2D half-perim = <code>3.0</code> (<strong>equal</strong>), f-vec <code>[8,12,6,1]</code>.<br><code>AtomCoxeterWalk</code>: <code>CAT(+1)_sphere_{3,4}</code>.<br><code>CurvatureSpherePen(5,3)</code>: 20 V, 30 E, 60 flags.</td>
-            <td>Matches the <strong>CAT(+1) spherical link</strong> of directions <code>S¹</code> and <code>normalConeAtZero</code> in <code>TensorRate/MeanWidth.lean</code>.</td>
+            <td>Matches the <strong>CAT(+1) spherical link</strong> of directions <code>S¹</code> and <code>normalConeAtZero</code> in <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/MeanWidth.lean"><code>TensorRate/MeanWidth.lean</code></a>.</td>
           </tr>
           <tr>
             <td class="mono">N = 210 = 2·3·5·7<br>{4,4} Z[i] plane</td>
@@ -375,31 +383,33 @@
             <td class="mono">N = 2310 = 2·3·5·7·11<br>{3,7} Poincaré disk</td>
             <td><span class="badge b-catm1">CAT(-1)</span></td>
             <td><code>DivisorCAT0</code>: <code>W_box = 5</code>, 2D half-perim = <code>5.0</code> (<strong>equal</strong>), f-vec <code>[32,80,80,40,10,1]</code>.<br><code>AtomCoxeterWalk</code>: <code>CAT(-1)_hyperbolic_{5,4}</code>.<br><code>CurvatureSpherePen(3,7)</code>: <code>SU(1,1)</code> drift <code>0.2215/step</code>.</td>
-            <td>FVLT crosses into spatial CAT(-1) at <code>ω(N) ≥ 5</code>; <code>euclid_tensor.pdf</code> keeps spatial sites flat (CAT(0)) while using multiplicative/logarithmic scaling <code>dr/r</code> and <code>r ~ qr</code> folding.</td>
+            <td>FVLT crosses into spatial CAT(-1) at <code>ω(N) ≥ 5</code>; <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">the paper</a> keeps spatial sites flat (CAT(0)) while using multiplicative/logarithmic scaling <code>dr/r</code> and <code>r ~ qr</code> folding.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="callout warn" style="margin-top:14px;">
-        <strong>Register Separation (FVLT v3.5.0 Contract):</strong> Shared Strassen semiring structure and Gaussian mean width (= half-perimeter) are <strong>exact mathematical overlaps</strong>. Intrinsic divisor complexes / exact-conductor Fourier energy (FVLT) and adelic $v$-adic tensor restriction laws with nonprincipal ultrafilters (<code>euclid_tensor.pdf</code>, conditional on <code>[19, Thm A.1]</code>) remain <strong>distinct registers</strong> — do not conflate them.
+        <strong>Register Separation (FVLT v3.5.0 Contract):</strong> Shared Strassen semiring structure and Gaussian mean width (= half-perimeter) are <strong>exact mathematical overlaps</strong>. Intrinsic divisor complexes / exact-conductor Fourier energy (FVLT) and adelic $v$-adic tensor restriction laws with nonprincipal ultrafilters (<a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">the paper</a>, conditional on <code>[19, Thm A.1]</code>) remain <strong>distinct registers</strong> — do not conflate them.
       </div>
     </div>
 
     <div class="card">
-      <h2>Lean Module Map in <code>openai/math/lean/OAI/NumberTheory/Transcendence/</code></h2>
-      <table>
+      <h2>Lean sources for the explorer</h2>
+      <p class="subtle">FVLT’s <a href="https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/tensor-geometry-transfer/GeometryTransfer.lean">GeometryTransfer.lean</a> proves finite results about divisor boxes, sums of axis widths, and signed prefixes. See the <a href="https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/tensor-geometry-transfer/GeometryTransfer.kernel.json">kernel receipt</a> and <a href="https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/tensor-geometry-transfer/README.md">scope of the FVLT proofs</a>.</p>
+      <p class="subtle">The table links to related OpenAI Lean modules. The curvature comparisons and interactive plots are illustrations. The linked proofs cover specific results.</p>
+      <div class="table-scroll" tabindex="0"><table>
         <thead>
-          <tr><th>Concept in <code>euclid_tensor.pdf</code></th><th>Lean File(s)</th><th>Key Declarations</th></tr>
+          <tr><th>Concept in <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">the paper</a></th><th>Lean File(s)</th><th>Key Declarations</th></tr>
         </thead>
         <tbody>
-          <tr><td>Placed tensors, wires, half-perimeter</td><td class="mono">Tensor/Price.lean</td><td class="mono">Plane, Wires.cost, perim3, TP, Width</td></tr>
-          <tr><td>Strassen spectral points &amp; rates</td><td class="mono">TensorRate/Basic.lean, Comparison.lean</td><td class="mono">IsPoint, Rates, SoftEq, MinimalPrice, Spectral</td></tr>
-          <tr><td>Gaussian mean width &amp; normal cone</td><td class="mono">TensorRate/MeanWidth.lean, TriangleWidthLawProofs.lean</td><td class="mono">support, normalConeAtZero, meanWidth, TriangleWidthLaw</td></tr>
-          <tr><td>Joint convexity (Lemma 2.1)</td><td class="mono">TensorRate/JointConvexityProofs.lean, Schanuel/ExteriorCost/</td><td>Exterior identity <code>δ_uv Id = D_v L_u + L_u D_v</code></td></tr>
-          <tr><td>Adelic comparison &amp; Newton cuts</td><td class="mono">Arith/Adelic/, Schanuel/TensorHeight/, WeightCut/</td><td>Simultaneous prime laws &amp; height bounds</td></tr>
-          <tr><td>Temperatures, Bose law, windows, jets</td><td class="mono">Schanuel/{ThermalPrice,Window,JetBound}/, Tensor/Sensor/</td><td>Directional cone values, tent sensors, Witt jets</td></tr>
+          <tr><td>Placed tensors, wires, half-perimeter</td><td class="mono"><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Tensor/Price.lean">Tensor/Price.lean</a></td><td class="mono">Plane, Wires.cost, perim3, TP, Width</td></tr>
+          <tr><td>Strassen spectral points &amp; rates</td><td class="mono"><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/Basic.lean">TensorRate/Basic.lean</a><br><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/Comparison.lean">TensorRate/Comparison.lean</a></td><td class="mono">IsPoint, Rates, SoftEq, MinimalPrice, Spectral</td></tr>
+          <tr><td>Gaussian mean width &amp; normal cone</td><td class="mono"><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/MeanWidth.lean">TensorRate/MeanWidth.lean</a><br><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/TriangleWidthLawProofs.lean">TensorRate/TriangleWidthLawProofs.lean</a></td><td class="mono">support, normalConeAtZero, meanWidth, TriangleWidthLaw</td></tr>
+          <tr><td>Joint convexity (Lemma 2.1)</td><td class="mono"><a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/TensorRate/JointConvexityProofs.lean">TensorRate/JointConvexityProofs.lean</a><br><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Schanuel/ExteriorCost">Schanuel/ExteriorCost</a></td><td>Exterior identity <code>δ_uv Id = D_v L_u + L_u D_v</code></td></tr>
+          <tr><td>Adelic comparison &amp; Newton cuts</td><td class="mono"><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Arith/Adelic">Arith/Adelic</a><br><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight">Schanuel/TensorHeight</a><br><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Schanuel/WeightCut">Schanuel/WeightCut</a></td><td>Simultaneous prime laws &amp; height bounds</td></tr>
+          <tr><td>Temperatures, Bose law, windows, jets</td><td class="mono"><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice">Schanuel/ThermalPrice</a><br><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Schanuel/Window">Schanuel/Window</a><br><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Schanuel/JetBound">Schanuel/JetBound</a><br><a href="https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Tensor/Sensor">Tensor/Sensor</a></td><td>Directional cone values, tent sensors, Witt jets</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 </main>
