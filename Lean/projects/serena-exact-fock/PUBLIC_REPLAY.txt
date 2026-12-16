@@ -1,0 +1,96 @@
+16 December 2026 | FVLT public-source check
+Nine .lean sources and their manifest retrieved anonymously at FVLT 8923b833a95a853f565ec9cf68dfb46c6870e373.
+New temporary directory. Prebuilt Physlib 9dca6d9983e26ee5c4f7d78fb76cc866ce4b37f0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+No private archive imports. Target replay only.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Serena.Arithmetic.scan' depends on axioms: [propext]
+'Serena.Arithmetic.scan_spec' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.firstPrime' depends on axioms: [propext]
+'Serena.Arithmetic.legal_least' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.route' depends on axioms: [propext]
+'Serena.Arithmetic.policy_square' depends on axioms: [propext]
+'Serena.Arithmetic.reaches' depends on axioms: [propext, Quot.sound]
+leanchecker PASS Route
+'Serena.Arithmetic.plan' depends on axioms: [propext]
+'Serena.Arithmetic.finish' does not depend on any axioms
+'Serena.Arithmetic.ticks' does not depend on any axioms
+'Serena.Arithmetic.Legal' depends on axioms: [propext]
+'Serena.Arithmetic.planned' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.Walk.time' does not depend on any axioms
+'Serena.Arithmetic.Walk.residue' does not depend on any axioms
+'Serena.Arithmetic.fraction' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.fraction_exact' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.Walk.turn' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.wrapped' does not depend on any axioms
+'Serena.Arithmetic.frame' does not depend on any axioms
+'Serena.Arithmetic.recover' depends on axioms: [propext]
+'Serena.Arithmetic.roundtrip' depends on axioms: [propext]
+'Serena.Arithmetic.square' does not depend on any axioms
+'Serena.Arithmetic.sample' depends on axioms: [propext, Quot.sound]
+'Serena.Arithmetic.lost' depends on axioms: [propext, Quot.sound]
+leanchecker PASS ArithmeticWalk
+'Serena.ExactFock.same_photon' depends on axioms: [propext]
+'Serena.ExactFock.tooth_one' does not depend on any axioms
+'Serena.ExactFock.tooth_seven' depends on axioms: [propext]
+'Serena.ExactFock.ccr' depends on axioms: [propext, Quot.sound]
+'Serena.ExactFock.ccr_right' depends on axioms: [propext, Quot.sound]
+'Serena.ExactFock.mixed' depends on axioms: [Quot.sound]
+'Serena.ExactFock.count' depends on axioms: [propext]
+'Serena.ExactFock.finite' does not depend on any axioms
+'Serena.ExactFock.one_particle' depends on axioms: [propext, Quot.sound]
+'Serena.ExactFock.walker_count' depends on axioms: [propext, Quot.sound]
+'Serena.ExactFock.present' depends on axioms: [propext]
+'Serena.ExactFock.recover_turn' depends on axioms: [propext, Quot.sound]
+leanchecker PASS ExactFock
+leanchecker PASS FockCheck
+'FVLT.VernierPhoton.one_photon_per_basis_state' depends on axioms: [propext]
+'FVLT.VernierPhoton.vernierKet_amplitude_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_vernierKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.relativePhase_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_one_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.tooth_five_first_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS VernierPhoton
+'Serena.Walker.joint_labels' does not depend on any axioms
+'Serena.Walker.tick_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.particle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.light_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.light_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.tick_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.other_site_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.return_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Walker
+'Serena.Walker.scan_spec' depends on axioms: [propext, Quot.sound]
+'Serena.Walker.firstPrime' depends on axioms: [propext]
+'Serena.Walker.legal_least' depends on axioms: [propext, Quot.sound]
+'Serena.Walker.policy_square' depends on axioms: [propext]
+'Serena.Walker.reaches' depends on axioms: [propext, Quot.sound]
+'Serena.Walker.no_endpoint_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.one_bit_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.elapsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.phase_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.tooth_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Branch
+'Rat.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rat.divInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Real.linearOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Real.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complex.exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VernierPhoton.beat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.atSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Walker.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Arithmetic.cast_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Arithmetic.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Arithmetic.read_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.Arithmetic.actual_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Realize
+'Serena.ExactFock.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.ExactFock.evalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.ExactFock.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serena.ExactFock.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS Evaluate

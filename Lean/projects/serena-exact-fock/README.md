@@ -1,5 +1,7 @@
 # Serena's arithmetic walker
 
+[Build the nine proofs from public sources](PUBLIC_BUILD.md) · [Replay results](PUBLIC_REPLAY.txt). The Serena namespace is defined here. No access to a private archive is required.
+
 14 December 2026 · Robin Miller and Discipline · Lean 4.36.0 on Nucleus
 
 [Arithmetic source](ArithmeticWalk.lean) · [Selector](Route.lean) · [Fock translation](Realize.lean) · [Replay and dependency paths](NUCLEUS_REPLAY.txt)

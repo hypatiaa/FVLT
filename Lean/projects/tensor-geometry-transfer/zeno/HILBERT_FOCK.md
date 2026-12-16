@@ -123,6 +123,8 @@ In the conventional normalized occupation basis wᵐ/√(m!), creation and annih
 
 ### The exact arithmetic walker
 
+[Public build instructions](../../serena-exact-fock/PUBLIC_BUILD.md) · The Serena namespace is defined in the public FVLT proof sources. All nine walker modules can be checked without private archive access.
+
 [ExactFock.lean](https://github.com/hypatiaa/FVLT/blob/a21a39d3814620f5a1d321afdfde73ca3a720b23/Lean/projects/serena-exact-fock/ExactFock.lean) stores integers indexed by two occupations m,n and a phase tag j modulo q. Degree bounds give polynomials. The number operator multiplies a coefficient by m+n. The tag can change while the particle count stays fixed. The two terms have occupations (1,0) with tag 0 and (0,1) with tag r. The declarations walker_count, present, and recover_turn certify the count, a nonzero coefficient, and recovery of the rational turn r/q.
 
 At tooth one the two routes through 240 and 360 give tags 10 and 25 on a wheel of 35. At tooth seven both reduce to zero because 7·10 and 7·25 are multiples of 35. A coarser measurement can make the two states agree. The formal examples tooth_one and tooth_seven show exactly where this happens.
