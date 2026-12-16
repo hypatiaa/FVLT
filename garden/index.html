@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Garden of Mathematics · Four rooms, one dot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6e9;color:#183f37;font:17px/1.45 system-ui}main{max-width:990px;margin:auto;padding:4vw 5vw}header,nav,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}a{color:#185a50}small{font:bold 12px monospace;letter-spacing:.12em}h1{font:normal clamp(36px,6vw,66px)/1 Georgia;margin:26px 0 18px}button{border:1px solid #bfc9b7;border-radius:10px;background:#fffdf6;color:inherit;min-height:44px;padding:8px 14px;font:inherit;cursor:pointer}button[aria-pressed=true],#undo{background:#164d41;color:white}button:disabled{opacity:.4;cursor:default}section{background:white;border-radius:22px;margin:16px 0;padding:20px}#game{display:grid;grid-template-columns:1fr 1fr;gap:24px}#board{display:flex;flex-direction:column;justify-content:center;gap:16px}b{font-size:21px}.grid{display:grid;gap:4px}.cell{border-radius:8px;display:grid;place-items:center;background:#edf2eb;min-height:37px;font:600 15px monospace}.here{background:#184e41;color:#fff;outline:3px solid #f5bb46}.move{display:grid;grid-template-columns:48px auto 48px;align-items:center;text-align:center;font-weight:600;margin:10px 0}.move button{font-size:22px}.trail{overflow-wrap:anywhere}#ask{background:#164d41;color:#fff5dc;font:22px/1.4 Georgia}#build{padding-top:12px}select{font:inherit;padding:8px}footer{font-size:14px;margin:25px 0}summary{cursor:pointer} @media(max-width:650px){#game{grid-template-columns:1fr}section{padding:15px}nav button{flex:1;padding:5px}#ask{font-size:19px}}
+</style>
+<main><header><small>THE GARDEN OF MATHEMATICS</small><a href="#spiral">Jump to the helix ↓</a></header>
+<h1>How many rooms?</h1>
+<nav id="pages"></nav><div id="build" hidden></div>
+<section id="ask" aria-live="polite"></section>
+<section id="game"><div><div id="board"></div></div><div><small id="title"></small><h2 id="room"></h2><div id="moves"></div>
+<div class="row"><button id="undo">Undo</button><button id="reset">Start over</button></div><p class="trail" id="path"></p>
+<details><summary>Count the rooms</summary><p id="count"></p></details></div></section>
+<section id="spiral"><a href="#pages" style="float:right">Boxes ↑</a><small>THE SAME WALK · HELIX VIEW</small>
+<h2 id="hTitle"></h2>
+<div class="duo"><div><svg id="coil" viewBox="0 0 340 340" role="img" aria-label="Helix Atlas projection with the route marked in green"></svg>
+<label>Turn the view <input type="range" id="angle" min="0" max="360" value="25"></label></div>
+<div><p id="height"></p><p id="hint"></p><div class="row" id="twins"></div><p id="legal" aria-live="polite"></p>
+<details><summary>What do the lines mean?</summary><p>Each color has its own winding staircase. Every forward step climbs one floor. The green line follows your moves. Only the dots are rooms. The dotted pole runs up from 1.</p></details></div></div></section>
+<style>.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}#coil{width:100%;background:#f5f7ef;border-radius:16px}#angle{vertical-align:middle;max-width:55%;accent-color:#164d41}#height{font-weight:bold}#twins button{min-width:54px}@media(max-width:650px){.duo{grid-template-columns:1fr}}</style>
+<details><summary>Serena’s next puzzle</summary><p>Build a box with three stops in every direction. Now make a different box with exactly twelve rooms. Can you explain why your design works?</p><p>Follow a red step in the box and on the helix. Can you find the move that undoes it?</p></details>
+<footer>Serena · Scripted practice. Changing boxes starts a new trail. No progress is saved. <a href="#pages">Back to the boxes ↑</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),colors=['Red','Blue','Gold'],ink=['#b33232','#205bad','#926210'],pages={'720':[5,3,2],'900':[3,3,3],'30':[2,2,2],'1001':[2,2,2],'Build':[2,2,2]};
+let key,P,L,T,seen=new Set;
+const value=e=>e.reduce((n,x,i)=>n*P[i]**x,1);
+function openPage(k){key=k;P=k==='1001'?[7,11,13]:[2,3,5];L=pages[k];T=[[0,0,0]];seen.clear();$('build').hidden=k!=='Build';for(let b of $('pages').children)b.setAttribute('aria-pressed',b.textContent===k);draw()}
+for(const k of ['720','900','30','1001','Build']){let b=document.createElement('button');b.textContent=k;b.onclick=()=>openPage(k);$('pages').append(b)}
+colors.forEach((c,i)=>{let label=document.createElement('label');label.textContent=c+' stops ';let s=document.createElement('select');for(let j=2;j<=[5,4,3][i];j++)s.add(new Option(j,j));s.onchange=()=>{pages.Build[i]=+s.value;openPage('Build')};label.append(s);$('build').append(label,' ');
+let r=document.createElement('div');r.className='move';r.style.color=ink[i];for(let d of [-1,1]){let b=document.createElement('button');b.textContent=d<0?'−':'+';b.setAttribute('aria-label',c+(d<0?' back':' forward'));b.onclick=()=>{let e=T.at(-1).slice();e[i]+=d;T.push(e);draw()};r.append(b);if(d<0)r.append(document.createElement('span'))}$('moves').append(r)})
+function draw(){
+let e=T.at(-1),n=value(e),N=value(L.map(x=>x-1)),[a,b,c]=L;
+$('board').innerHTML='';
+for(let z=0;z<c;z++){let layer=document.createElement('div');layer.innerHTML='<small>TRAY '+(z+1)+' / '+c+'</small>';let g=document.createElement('div');g.className='grid';g.style.gridTemplateColumns='repeat('+a+',1fr)';
+for(let y=b-1;y>=0;y--)for(let x=0;x<a;x++){let v=value([x,y,z]);g.innerHTML+='<div class="cell '+(v===n?'here':'')+'">'+v+'</div>'}layer.append(g);$('board').append(layer)}
+$('title').textContent='BOX '+N+' · '+L.join(' × ');$('room').textContent='You’re in room '+n;
+colors.forEach((s,i)=>{let [m,l,p]=$('moves').children[i].children;m.disabled=!e[i];p.disabled=e[i]===L[i]-1;l.textContent=s+' ×'+P[i]+'  ('+e[i]+'/'+(L[i]-1)+')'})
+$('undo').disabled=T.length===1;$('path').textContent=T.map(value).join(' → ');$('count').textContent=a+' across × '+b+' up × '+c+' trays = '+a*b*c+' rooms. The largest label is '+N+'.';
+if(n===6&&T.length===3)seen.add(value(T[1]));
+let q=key==='720'?(n===6?(seen.size===2?'You found both ways! If I saw only 6, could I tell which color came first? Try 900 next.':'You made 6. Start over and reach it in two steps with a different first color.'):(n===1?'Can you get to 6 in two moves? Try a red + or a blue +. The minus buttons undo one color.':'Red goes across, blue goes up, and gold changes trays. Can you find 6?')):key==='900'?(n===30?'Every color can move both ways here. Why does 900 have fewer rooms than 720?':'Find the room where every color can go both forward and backward.'):key==='Build'?'Choose the number of stops. I’ll find the box number. Can you make twelve rooms?':'Switch between 30 and 1001. Try red + and blue + in each. What changed and what stayed the same?';
+$('ask').textContent='Serena — '+q;helix()}
+function helix(){
+ const tau=2*Math.PI,A=+$('angle').value*tau/360,H=L.reduce((a,b)=>a+b-1,0),e=T.at(-1),n=value(e),cube=L.every(x=>x===3);
+ const pts=[];for(let i=0;i<L[0];i++)for(let j=0;j<L[1];j++)for(let k=0;k<L[2];k++)pts.push([i,j,k]);
+ // Helix Atlas divisorPosition, ascending prime order and positive winding.
+ function pos(u){let x=0,y=0,h=0;u.forEach((v,i)=>{let p=tau*i/3,t=p+tau*v/L[i];x+=(Math.cos(t)-Math.cos(p))/L[i];y+=(Math.sin(t)-Math.sin(p))/L[i];h+=v});return [x,y,h]}
+ function project([x,y,h]){return [x*Math.cos(A)-y*Math.sin(A),-h+(x*Math.sin(A)+y*Math.cos(A))*.48]}
+ const links=[],all=pts.map(pos);
+ function arc(u,i,d){return Array.from({length:17},(_,s)=>{let w=u.slice();w[i]+=d*s/16;return pos(w)})}
+ for(let u of pts)u.forEach((v,i)=>{if(v+1<L[i]){let path=arc(u,i,1);links.push([path,ink[i]]);all.push(...path)}});
+ const scale=Math.min(150/Math.max(.01,...all.map(v=>Math.abs(project(v)[0]))),145/Math.max(...all.map(v=>Math.abs(project(v)[1]+H/2))));
+ function xy(v){let [x,y]=project(v);return [170+scale*x,170+scale*(y+H/2)]}
+ const line=(path,color,w,op)=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+w+'" opacity="'+op+'" points="'+path.map(xy).join(' ')+'"/>';
+ const dot=(v,r,c)=>{let [x,y]=xy(v);return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'};
+ let svg='<path d="M170 10V330" stroke="#8ba49c" stroke-dasharray="3 5"/>';
+ for(let [path,color] of links)svg+=line(path,color,1.2,.29);
+ for(let i=1;i<T.length;i++){let u=T[i-1],j=u.findIndex((v,k)=>v!==T[i][k]);svg+=line(arc(u,j,T[i][j]-u[j]),'#125446',3.5,1)}
+ for(let u of pts)svg+=dot(pos(u),3.3,'#47695f');
+ $('coil').innerHTML=svg+dot(pos(e),10,'#efac22')+dot(pos(e),6,'#164d41');
+ $('hTitle').textContent=cube?'Four rooms, one dot':'Can you follow the staircase?';
+ $('height').textContent='Room '+n+' · Floor '+pos(e)[2]+' · Address ('+e.join(', ')+')';
+ $('hint').textContent=cube?'Serena — Try each room below. The path changes, but the marker ends on the same dot. Which room lets you step both ways in every color?':'Serena — Go up one red step and one blue step. Try them in reverse order. Then open 900 for a surprise.';
+ $('twins').replaceChildren();
+ if(cube)for(let v of [18,20,30,75]){let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-label','Room '+v);b.setAttribute('aria-pressed',n===v);b.onclick=()=>{let target=pts.find(u=>value(u)===v);T=[[0,0,0]];target.forEach((a,i)=>{for(let j=0;j<a;j++){let w=T.at(-1).slice();w[i]++;T.push(w)}});draw();Array.from($('twins').children).find(x=>x.textContent===String(v)).focus({preventScroll:true})};$('twins').append(b)}
+ $('legal').textContent=colors.map((s,i)=>s+' '+(e[i]===0?' +':e[i]===L[i]-1?' −':' ±')).join('  ·  ')+(cube&&n===30?' — All six moves work!':'')
+}
+$('angle').oninput=helix;
+$('undo').onclick=()=>{if(T.length>1)T.pop();draw()};$('reset').onclick=()=>{T=[[0,0,0]];draw()};openPage(location.hash==='#720'?'720':'900')
+</script></html>
