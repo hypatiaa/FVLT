@@ -35,3 +35,7 @@ An upper bound \(M_X-m_X\ll_\varepsilon X^{1/2+\varepsilon}\) uniform in \(X\) w
 The FVLT file is an independent adaptation of the two credited geometric arguments. `divisorExponentBox_mul` and `divisorAxisWidthSum_mul` prove the finite box and unit-axis-sum identities. `abs_signedPrefix_le_oscillation` bounds every prefix, and `exists_signedPrefix_sub_eq_oscillation` proves that the oscillation is attained by a pair of prefixes. The identification of geometric width with those readings uses the linked OpenAI lemmas.
 
 Nucleus compiled the file with warnings as errors and strictly replayed 19 target constants against Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The audit found zero unsafe or partial declarations. The axioms are `propext`, `Classical.choice`, and `Quot.sound`. [FVLT Lean](GeometryTransfer.lean) · [Build log](GeometryTransfer.build.log) · [Kernel receipt](GeometryTransfer.kernel.json) · [Checksums](SHA256SUMS.txt)
+
+## Related geometry
+
+[Zeno of Sidon and Euclid's fourth postulate](zeno/README.md) compares two notions of angle congruence and gives a separate incidence counterexample.
