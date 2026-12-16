@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two wires, one square · Garden of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6e9;color:#153f37;font:17px/1.45 system-ui}main{max-width:940px;margin:auto;padding:22px clamp(14px,4vw,40px)}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}a{color:#125548}small{font:bold 12px monospace;letter-spacing:.11em}h1{font:normal clamp(33px,6vw,62px)/1.05 Georgia;margin:26px 0 10px}h2{font:normal 26px Georgia;margin:0 0 10px}p{margin:8px 0 14px}article,aside,details{background:white;padding:clamp(14px,3vw,24px);border-radius:20px}section{display:grid;grid-template-columns:1fr 1.05fr;gap:14px;margin:17px 0}article{text-align:center}svg{display:block;width:100%;max-height:315px;margin:auto}button{border:1px solid #aec6bb;border-radius:12px;background:#fffdf6;color:inherit;min-height:46px;padding:9px 13px;font:600 16px system-ui;cursor:pointer}button:hover{border-color:#153f37}button[aria-pressed=true],.go{background:#164d41;color:white}.row button{flex:1}button:focus-visible,a:focus-visible{outline:3px solid #eea122;outline-offset:2px}aside{background:#14483f;color:#fff9eb}aside small{color:#aee6d5}aside p{font:22px/1.35 Georgia}aside button{color:#164d41}#note{font:16px/1.45 system-ui;color:#ffe2a1}#choices{display:flex;flex-wrap:wrap;gap:8px}#choices button{flex:1}table{width:100%;margin-top:20px;font-variant-numeric:tabular-nums;text-align:center;border-collapse:collapse}th,td{padding:8px 3px;border-bottom:1px solid #ffffff42}th:first-child{text-align:left}th{font-size:14px}#caption{font-size:15px;margin:6px 0 0}summary{cursor:pointer;font-weight:bold}details{margin:12px 0}footer{font-size:14px;margin-top:20px}.u{color:#006f68}.v{color:#aa460c}#compare{margin:12px 0}#compare div{height:10px;background:#ffffff29;border-radius:5px;margin:5px 0 12px}#compare i{display:block;height:100%;background:#ffca65;border-radius:5px}#compare div:first-of-type i{background:#96e7dc}#note:empty{display:none}
+@media(max-width:660px){section{grid-template-columns:1fr;gap:10px}svg{height:205px}aside p{font-size:19px}h1{margin-top:18px}button{padding:8px}#intro{font-size:15px}table{margin-top:12px}}
+</style></head>
+<body><main><nav><a href="./">← Garden of Mathematics</a><small>PUZZLE 02</small></nav>
+<h1>Two wires, one square</h1>
+<p id="intro">The <b class="u">teal wire U</b> and <b class="v">orange wire V</b> each carry a choice of two colors. Slide a pretend wall through the square. A wire crossing it scores <b>2</b>. A wire staying on one side scores <b>1</b>.</p>
+<section><article>
+<div class="row"><button id="vertical">↕ Vertical wall</button><button id="horizontal">↔ Horizontal wall</button></div>
+<svg viewBox="0 0 300 260" role="img" aria-labelledby="desc">
+<title id="desc"></title><rect x="50" y="30" width="200" height="200" fill="#f8f8ef" stroke="#b6c7be" stroke-width="2"/>
+<rect id="half" x="50" y="30" fill="#dcebe3"/>
+<path id="wall" stroke="#243a36" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M50 30H250" stroke="#00847b" stroke-width="9"/>
+<path id="orange" stroke="#d76720" stroke-width="9"/>
+<g fill="#fff" stroke="#193f37" stroke-width="3"><circle cx="50" cy="30" r="9"/><circle cx="250" cy="30" r="9"/><circle cx="50" cy="230" r="9"/><circle cx="250" cy="230" r="9"/></g>
+<g font-family="system-ui" font-size="19" font-weight="bold"><text x="18" y="36" fill="#00736d">U</text><text id="v" fill="#aa460c">V</text></g>
+<g fill="#ffe3a0" stroke="#153f37" stroke-width="2"><circle id="hitU" cx="150" cy="30" r="8"/><circle id="hitV" r="8"/></g>
+</svg><p id="caption"></p></article>
+<aside><small id="step"></small><div aria-live="polite"><p id="question"></p><div id="choices"></div><p id="note"></p></div>
+<table><thead><tr><th>Wire</th><th>Vertical</th><th>Horizontal</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table><div id="compare"></div></aside></section>
+<div class="row"><button id="reset">Start over</button><button id="turn">Turn orange parallel</button></div>
+<details><summary>Why does a wire on one side get 1?</summary>
+<p>Think of two friends on opposite sides of the wall. If the wire crosses, they must agree on one of two labels. When the wire stays on one side, there’s only one thing to tell the other side, whatever color was chosen. No color needs to cross.</p>
+<p>Mathematicians arrange the two sides as rows and columns of a matrix. A crossing binary wire gives a two-by-two identity matrix of rank 2. A wire entirely on one side gives a nonzero matrix of rank 1.</p></details>
+<details><summary>Why take a square root? What breaks?</summary>
+<p>Imagine a rectangle whose sides are the two wall readings. Its area is their product. A square with the same area has side √(vertical × horizontal). This is the geometric mean.</p>
+<p>Combining here means keeping the two games in separate labelled blocks, a direct sum U ⊕ V. Their matrix ranks add at each cut. It is different from playing both independently at once, where ranks multiply.</p>
+<p>With perpendicular wires the scores are √2 and √2. Their sum is √8. The combined score is √9. Compare areas 8 and 9 to settle it without rounding. Parallel wires give √(4 × 2) = 2√2, so the order of operations works in that case.</p>
+<p>These are the two midlines in <a href="https://github.com/kr1staps237/random-papers/blob/main/Euclidean_Tensor_Geometry_Explained.pdf">Example 10, page 10</a>. The full Gaussian average uses many cuts. Its strict inequality follows separately from Jensen’s inequality when the rank ratio varies. The numbers above belong to the two-cut game.</p></details>
+<footer>Serena · Scripted guidance · No progress saved · <a href="./">Back to Four Rooms, One Dot</a></footer>
+</main><script>
+const el=id=>document.getElementById(id);
+let cut=0,parallel=false,done,phase;
+function ranks(c){return [c?1:2,parallel?(c?1:2):(c?2:1)]}
+function plot(){
+ const vert=!cut, [u,v]=ranks(cut);
+ el('vertical').setAttribute('aria-pressed',vert);el('horizontal').setAttribute('aria-pressed',!vert);
+ el('half').setAttribute('width',vert?100:200);el('half').setAttribute('height',vert?200:100);
+ el('wall').setAttribute('d',vert?'M150 6V254':'M20 130H280');
+ el('orange').setAttribute('d',parallel?'M50 230H250':'M250 30V230');
+ el('v').setAttribute('x',270);el('v').setAttribute('y',parallel?236:58);
+ el('hitV').setAttribute('cx',parallel?150:250);el('hitV').setAttribute('cy',parallel?230:130);
+ el('hitU').style.display=u===2?'':'none';el('hitV').style.display=v===2?'':'none';
+ el('caption').textContent=(u===2?v===2?'Both wires cross.':'Only teal crosses.':v===2?'Only orange crosses.':'Neither wire crosses.');
+ el('desc').textContent=(vert?'Vertical':'Horizontal')+' wall. Teal runs along the top, orange along the '+(parallel?'bottom. ':'right. ')+el('caption').textContent;
+}
+function show(){
+ plot();el('note').textContent='';el('choices').replaceChildren();el('compare').replaceChildren();
+ el('turn').textContent=parallel?'Turn orange upright':'Turn orange parallel';
+ const known=done.every(Boolean),result=phase===2;
+ let html='';
+ for(let i=0;i<3;i++){
+  const a=[0,1].map(c=>{let r=ranks(c);return i===2?r[0]+r[1]:r[i]});
+  html+='<tr><th>'+['U · Teal','V · Orange','U ⊕ V'][i]+'</th>'+a.map((x,c)=>'<td>'+(done[c]&&(i<2||result)?x:'—')+'</td>').join('')+'<td>'+(i<2?(known?'√2':'—'):(result?(parallel?'√8':'3'):'—'))+'</td></tr>'
+ }
+ el('rows').innerHTML=html;
+ el('step').textContent='SERENA · '+(result?'DISCOVERY':known?'3 / 3':done.some(Boolean)?'2 / 3':'1 / 3');
+ function say(t){el('question').textContent=t}
+ function button(t,f){let b=document.createElement('button');b.textContent=t;b.onclick=f;el('choices').append(b)}
+ if(!known){
+  if(done[cut]){say('You’ve recorded this wall. What changes if you turn it?');button('Try the other wall',()=>{cut=1-cut;show()});return}
+  say('Look at the dashed wall. What do teal and orange score, in that order?');
+  for(let pair of ['2, 1','1, 2','2, 2','1, 1'])button(pair,()=>{
+   if(ranks(cut).join(', ')!==pair){el('note').textContent='Look for gold dots. Give 2 to each wire with a dot and 1 to each without.';return}
+   done[cut]=true;phase=done.every(Boolean)?1:0;show()
+  })
+ }else if(!result){
+  say('Each wire scores √(2 × 1) = √2 across the walls. What if we add down each column first, then take the square root of their product?');
+  for(let t of ['Smaller','Same','Bigger'])button(t,()=>{phase=2;show();el('note').textContent=(t===(parallel?'Same':'Bigger')?'You got it! ':'You picked “'+t+'”. ')+(parallel?'Both wires now have the same readings.':'The two orders give different answers. Try turning orange parallel.')})
+ }else{
+  say(parallel?'Now the scores tie! The columns add to 4 and 2. Their product is 8, exactly the square of 2√2.':'Together wins! Both columns add to 3. The combined score is √(3 × 3) = 3. Separately the wires give √8, just under 3.');
+  el('compare').innerHTML='Separately · 2√2 ≈ 2.828<div><i style="width:'+100*Math.sqrt(8)/3+'%"></i></div>Together · '+(parallel?'√8 ≈ 2.828':'3')+'<div><i style="width:'+(parallel?100*Math.sqrt(8)/3:100)+'%"></i></div>';
+  button(parallel?'Compare upright':'Compare parallel',()=>{parallel=!parallel;show()})
+ }
+}
+function start(){done=[false,false];phase=0;cut=0;show()}
+el('vertical').onclick=()=>{cut=0;show()};el('horizontal').onclick=()=>{cut=1;show()};
+el('reset').onclick=()=>{parallel=false;start()};el('turn').onclick=()=>{parallel=!parallel;start()};start()
+</script></body></html>
