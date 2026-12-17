@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twisting sheet · Garden of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163f38;background:#faf6eb;font:16px/1.45 system-ui}main{max-width:1100px;padding:22px clamp(14px,4vw,42px) 46px;margin:auto}a{color:#155949}nav,.row,.controls,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,.tag,th{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}h1,h2,p{margin:0}h1{font:normal clamp(36px,6vw,60px)/1.04 Georgia;letter-spacing:-.035em;margin:24px 0 10px}h2{font:normal 26px Georgia;margin-bottom:10px}button,select{font:600 15px system-ui;min-height:44px;border:1px solid #b5c9be;border-radius:11px;background:#fffdf6;color:inherit;padding:8px 13px;cursor:pointer}button[aria-pressed=true],button:hover:enabled,.primary{background:#164d41;color:white}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #db8813;outline-offset:3px}#restart{border:0;text-decoration:underline;background:transparent;color:inherit;padding:0 4px}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:21px 0 14px}article,details,aside{border-radius:20px;background:#fff;min-width:0;padding:18px}article{box-shadow:0 2px 0 #1045360a}.stage{background:#0d302f;border-radius:16px;overflow:hidden;position:relative;color:#fff6e1}#view{display:block;width:100%;aspect-ratio:1.25;touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}.stage .row{padding:13px 15px 0;color:#9cd9c8}.stage .row span{font:14px monospace;color:#ffe4a0}.stage p{font-size:13px;text-align:center;color:#bcdbd2;padding:0 6px 12px}.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.meters div{border-radius:12px;background:#e1f4ea;padding:10px 12px;color:#00635d}.meters div+div{background:#ffecda;color:#97400e}.meters strong{display:block;font:normal 27px Georgia;font-variant-numeric:tabular-nums}.meters span{font-size:13px}label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600}input{flex:1;min-width:0;width:60px;accent-color:#126859;min-height:30px}output{font-family:monospace;min-width:32px;text-align:right}#twirl{width:100px}.controls label{flex:1}.tabs{margin:13px 0 8px}.tabs button{flex:auto;padding:8px 10px}.rhs{display:flex;flex-direction:column;gap:14px;min-width:0}aside{background:#164d41;color:#fff7df}aside small{color:#aee5d3}aside p{font:21px/1.35 Georgia;margin:9px 0 13px}#choices{display:flex;flex-wrap:wrap;gap:7px}#choices button{color:#164d41;background:#fff9e7;flex:auto}#choices button.next{background:#ffcc77}#feedback{font-size:15px;color:#ffe1a1}#feedback:not(:empty){margin-top:10px}#readout{font-size:14px;min-height:42px}table{border-collapse:collapse;width:100%;margin:10px 0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:8px 3px;border-bottom:1px solid #e2e9e2}th{letter-spacing:.015em;font-size:11px}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(1){color:#007066}tbody tr:nth-child(2){color:#a74209}tbody tr:last-child{font-weight:bold}#sum{background:#fbf4df;border-radius:10px;padding:10px;margin:12px 0 8px;font-size:15px}#guide a{color:#fff4d3}#guide{scroll-margin-top:12px}.help{font-size:14px;color:#46655e}.grow{margin-bottom:14px}#chain{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px auto;flex-wrap:wrap;font:24px Georgia}#chain b{background:#ffe6aa;border-radius:12px;padding:6px 11px}#chain i{display:block;border-top:3px solid #00877e;flex:1;max-width:100px}#chain i:last-of-type{border-color:#dc641d}.grow .row button{flex:auto}details{margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{margin-top:24px;font-size:14px}#phoneGuide{display:none}#slice[hidden]{display:none}
+@media(max-width:740px){.layout{grid-template-columns:1fr;gap:12px;margin-top:13px}article,aside,details{padding:13px}main{padding-top:12px}h1{margin-top:10px}.meters div{padding:7px 9px}.meters strong{font-size:23px}.stage .row{padding:10px 10px 0}#phoneGuide{display:inline}#view{max-height:350px}nav{font-size:14px}.tabs{margin:8px 0}.tabs button{font-size:14px}#intro{font-size:15px}.stage p{font-size:12px}#chain{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+<style>
+#view{aspect-ratio:1.18}#k{min-height:44px}#ko{min-width:43px}#legend{font-size:13px;display:flex;justify-content:center;gap:16px;padding:2px 0 10px}#legend span:before{content:'';display:inline-block;width:24px;border-top:3px solid #ffdc83;vertical-align:middle;margin-right:6px}#legend span+span:before{border-top:3px dashed white}#map{width:100%;display:block}#sum{font-weight:600}#marks{display:flex;gap:6px;margin:6px 0}#marks button{flex:auto;padding:5px}#hint{margin-top:6px;color:#49695c;font-size:14px}#summary{display:flex;gap:8px;padding:10px 0 0}#summary div{flex:1;background:#fcf1d4;padding:8px;border-radius:10px}#summary div+div{background:#e1f3ed}#summary b{display:block;font:24px Georgia}#summary small{letter-spacing:.02em}#guide{margin:0}#compare{margin:14px 0}#guide button:hover{color:#164d41}#top{scroll-margin-top:8px}#flatmap{margin-top:14px}#step{color:#99ead3}#marks button[aria-pressed=true]{background:#164d41} @media(max-width:400px){#marks button,.tabs button{font-size:13px;padding:5px}#summary small{font-size:10px}.tabs{gap:4px}#twirl{width:80px}}
+</style></head><body><main>
+<nav><a href="./">← Garden of Mathematics</a><small>Puzzle 05</small><button id="restart">Start over</button></nav>
+<h1>The twisting sheet</h1>
+<p id="intro">A wire can take a shortcut through the air. An ant must stay on the sheet. How far will each travel? <a id="phoneGuide" href="#guide">Play with Serena ↓</a></p>
+<div class="layout"><article id="top">
+<div class="stage"><div class="row"><small id="shape">Flat sheet</small><span id="badge"></span></div>
+<canvas id="view" role="img" aria-label="A flexible grid with three Farey beads, straight wires, and paths on the sheet"></canvas>
+<div id="legend"><span>On the sheet</span><span>Through air</span></div></div>
+<div id="summary"><div><small>Sheet · estimate</small><b id="surface"></b></div><div><small>Wire length</small><b id="wire"></b></div></div>
+<div class="controls"><label>Twist <input id="k" type="range" min="0" max="10" step=".05" value="0"><output id="ko"></output></label><button id="twirl" class="primary">▶ Play</button></div>
+<div id="marks"><button data-k="0">Flat</button><button data-k="1">1 turn</button><button data-k="5">5 turns</button><button data-k="10">10 turns</button></div>
+<div class="tabs" id="routes"><button data-i="2">Both legs</button><button data-i="0">Teal · U</button><button data-i="1">Orange · V</button></div>
+<label>Camera <input type="range" min="-180" max="180" value="-22" id="yaw"><output id="deg"></output></label>
+<p class="help">Drag sideways to look around. Twist counts turns per unit height. The glassy sheet lets you see through it.</p>
+</article>
+<div class="rhs">
+<aside id="guide"><small id="step"></small><p id="prompt"></p><div id="choices"></div><div id="feedback" aria-live="polite"></div></aside>
+<article><h2>How long is the trip?</h2>
+<p class="help">Follow the beads from 1/3 to 2/5 to 1/2. Both trips must stop at the middle bead.</p>
+<table><thead><tr><th>Leg</th><th>Flat</th><th>Wire</th><th>Sheet ≈</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="sum"></div><p class="help">Flat keeps the starting distance for comparison. Sheet estimates the shortest route along the twisted surface.</p>
+</article>
+<article><h2>Look down the pole</h2><canvas id="map" role="img" aria-label="Top view of the same paths around the central axis"></canvas><p class="help">Height disappears in this view. Watch the gold path dip toward the pole, where a turn costs less.</p></article></div></div>
+<details><summary>Why does the sheet stretch?</summary>
+<p>Imagine a ruler anchored to a vertical pole. Slide it up the pole and rotate it as it rises. All those straight rulers sweep out a helicoid. The grid stretches like rubber. An ordinary piece of paper cannot do this by bending alone.</p>
+<p>A fraction a/c places a bead at radius r = 1/c and height t = a/c. At twist k its coordinates are (r cos(2πkt), r sin(2πkt), t). Each horizontal grid line keeps its length. A tiny vertical step at radius r grows by a factor of √(1 + (2πkr)²).</p>
+<p>The drawing shows the positive side from height 0.10 to 0.75, with radius up to 0.58. Turning the camera leaves all distances unchanged.</p></details>
+<details><summary>How do we find the ant’s path?</summary>
+<p>We measure each straight wire by ordinary 3D distance. On the sheet, squared distance for a tiny step is ds² = dr² + (1 + (2πkr)²) dt². Between beads we minimize the sum of these step lengths using 768 equal height intervals and midpoint radii. The gold route and its length are numerical approximations. The decimal places help compare small changes.</p>
+<p>At 10 turns the orange endpoints differ by exactly one revolution because 1/2 − 2/5 = 1/10. The wire regains its flat length. Its interior cuts through space, so the ant cannot follow it on the sheet.</p></details>
+<footer>Serena · Scripted guidance · No progress saved · <a href="twist.html">Puzzle 04 · The twisting wires</a></footer>
+</main><script>
+const $=id=>document.getElementById(id), tau=Math.PI*2, beads=[[1/3,1/3],[1/5,2/5],[1/2,1/2]],names=['1/3','2/5','1/2'];
+const cache=new Map();let pick=2,k=0,legs=[],anim=0,stage=0;
+function xyz(r,t,w){return [r*Math.cos(w*t),r*Math.sin(w*t),t]}
+function solve(j,k,n=768){
+ const [a,t]=beads[j],[b,u]=beads[j+1],h=(u-t)/n,w=tau*k,q=w*h/2;
+ const r=Float64Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+ const diag=new Float64Array(n+1),off=diag.slice(),v=diag.slice();
+ // Each interval contributes the norm of (delta r, q times the radius sum, h).
+ function length(s=0){
+  let total=0;
+  for(let i=0;i<n;i++){
+   const x=r[i]+s*v[i],y=r[i+1]+s*v[i+1];
+   total+=Math.hypot(y-x,q*(x+y),h)
+  }
+  return total
+ }
+ for(let iter=0;k&&iter<60;iter++){
+  diag.fill(0);v.fill(0);
+  for(let i=0;i<n;i++){
+   const d=r[i+1]-r[i],m=q*(r[i]+r[i+1]),L=Math.hypot(d,m,h),A=(q*m-d)/L,B=(q*m+d)/L;
+   v[i]-=A;v[i+1]-=B;diag[i]+=(1+q*q-A*A)/L;diag[i+1]+=(1+q*q-B*B)/L;off[i]=(q*q-1-A*B)/L
+  }
+  v[0]=v[n]=0;
+  for(let i=2;i<n;i++){const z=off[i-1]/diag[i-1];diag[i]-=z*off[i-1];v[i]-=z*v[i-1]}
+  let norm=0;
+  for(let i=n-1;i>0;i--){v[i]=(v[i]-off[i]*v[i+1])/diag[i];norm=Math.max(norm,Math.abs(v[i]))}
+  if(norm<1e-10)break;
+  let s=1,old=length();
+  while(s>1e-10&&length(s)>old)s/=2;
+  for(let i=1;i<n;i++)r[i]+=s*v[i];
+  if(norm*s<1e-10)break
+ }
+ const pts=Array.from(r,(x,i)=>xyz(x,t+i*h,w));
+ return {pts,wire:Math.hypot(...pts[0].map((x,i)=>x-pts[n][i])),flat:Math.hypot(b-a,u-t),surface:length(),min:Math.min(...r)}
+}
+function paint(top){
+ const c=$(top?'map':'view'),g=c.getContext('2d'),W=c.clientWidth,H=top?Math.min(W*.78,300):c.clientHeight,D=Math.min(3,devicePixelRatio||1);
+ if(top)c.style.height=H+'px';
+ c.width=Math.round(W*D);c.height=Math.round(H*D);g.scale(D,D);
+ const angle=+$('yaw').value*tau/360,C=Math.cos(angle),S=Math.sin(angle),w=k*tau;
+ const scale=top?H*.83:Math.min(W*.78,H*.9),tilt=.28;
+ function P([x,y,z]){
+  const X=x*C-y*S,Y=x*S+y*C;
+  return [W/2+scale*(X-(top?0:.26*Math.max(0,1-4*k)*C)),H/2-scale*(top?Y:(z-.425)*.96+tilt*Y)]
+ }
+ function line(p,col,l=1,fill='',dash=[]){
+  g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=l;g.setLineDash(dash);
+  if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.stroke();g.setLineDash([])
+ }
+ function circle([x,y],r,col){g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=col;g.fill()}
+ if(top){
+  for(let r of [.2,1/3,.5])line(Array.from({length:101},(_,i)=>P(xyz(r,i/100,tau))),'#bbd6cd');
+  circle(P([0,0,0]),4,'#123730')
+ }else{
+  for(let x=7;x<W;x+=18)for(let y=7;y<H;y+=18)circle([x,y],.8,'#ffffff18');
+  line([P([0,0,-.04]),P([0,0,.89])],'#bceedd88',1.5,'',[4,3]);
+  const N=208;
+  let prev;
+  for(let i=0;i<=N;i++){
+   const t=.1+.65*i/N,p=P([0,0,t]),e=P(xyz(.58,t,w));
+   if(prev)line([prev[0],prev[1],e,p],'transparent',0,'rgba(65,197,177,'+(.12+.09*Math.cos(w*t+angle))+')');
+   if(i%8===0)line([p,e],'#baffed44',1);
+   prev=[p,e]
+  }
+  for(let r of [.1,.2,.26,1/3,.42,.5,.58])line(Array.from({length:N+1},(_,i)=>P(xyz(r,.1+.65*i/N,w))),r===.58?'#87dccdcc':'#95e6d655',r===.58?1.6:1)
+ }
+ const dots=beads.map(([r,t])=>P(xyz(r,t,w)));
+ legs.forEach((leg,i)=>{
+  if(pick!==2&&pick!==i)return;
+  const path=leg.pts.filter((_,n)=>n%4===0).map(P),ends=dots.slice(i,i+2);
+  line(path,'#3c2919',5);line(path,top?'#ca680b':'#ffdb79',3.3);
+  line(ends,top?'#fff':'#0d302f',4,'',[6,5]);line(ends,top?'#153e3b':'#fff',2,'',[6,5])
+ });
+ const used=[];
+ dots.forEach(([x,y],i)=>{
+  let col=['#67e8cc','#fff9de','#ff9656'][i];
+  if(!top){
+   let best=Infinity,b;
+   for(let d of [26,48,70])for(let j=0;j<12;j++){
+    const u=Math.min(W-20,Math.max(20,x+d*Math.cos(tau*j/12))),v=Math.min(H-12,Math.max(12,y+d*Math.sin(tau*j/12)));
+    const cost=d+used.concat(dots).filter(([a,b])=>Math.abs(a-u)<40&&Math.abs(b-v)<23).length*500;
+    if(cost<best){best=cost;b=[u,v]}
+   }
+   used.push(b);line([[x,y],b],col);g.fillStyle='#0d302f';g.fillRect(b[0]-18,b[1]-11,36,22);g.fillStyle=col;g.font='bold 15px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(names[i],...b)
+  }
+  circle([x,y],top?6:8,'#09302e');circle([x,y],top?4:6,col)
+ })
+}
+function view(){ $('deg').textContent=$('yaw').value+'°';paint(false);paint(true) }
+const fmt=x=>x.toFixed(4);
+function update(){
+ k=+$('k').value;if(!cache.has(k))cache.set(k,[solve(0,k),solve(1,k)]);legs=cache.get(k);
+ const total={};for(let x of ['flat','wire','surface'])total[x]=legs[0][x]+legs[1][x];
+ const leg=pick===2?total:legs[pick];
+ $('ko').textContent=k.toFixed(2);$('shape').textContent=k?'Helicoid':'Flat sheet';
+ $('badge').textContent=['Teal · U','Orange · V','Both legs'][pick];
+ for(let id of ['surface','wire'])$(id).textContent=fmt(leg[id]);
+ $('rows').innerHTML=[...legs,total].map((v,i)=>'<tr><td>'+['U · Teal','V · Orange','Both'][i]+'</td>'+['flat','wire','surface'].map(x=>'<td>'+fmt(v[x])+'</td>').join('')+'</tr>').join('');
+ $('sum').textContent=k?$('badge').textContent+' · The ant travels about '+(100*(leg.surface/leg.wire-1)).toFixed(1)+'% farther.':'On the flat sheet the ant and the wire agree.';
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pick));
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ view()
+}
+function pause(){cancelAnimationFrame(anim);anim=0;$('twirl').textContent='▶ Play'}
+function show(x,i=pick){pause();pick=i;$('k').value=x;update()}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(+b.dataset.k));
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(k,+b.dataset.i));
+$('k').oninput=()=>show(+$('k').value);
+$('twirl').onclick=()=>{
+ if(anim)return pause();
+ const start=performance.now(),initial=k===10?0:k;
+ $('twirl').textContent='Ⅱ Pause';
+ function frame(t){$('k').value=Math.min(10,initial+(t-start)/1600);if(+$('k').value!==k)update();if(k>=10)pause();else anim=requestAnimationFrame(frame)}
+ anim=requestAnimationFrame(frame)
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('yaw').oninput=view;
+let drag;
+$('view').onpointerdown=e=>{drag=[e.clientX,+$('yaw').value];$('view').setPointerCapture(e.pointerId)};
+$('view').onpointermove=e=>{if(drag){$('yaw').value=(drag[1]+Math.round(360*(e.clientX-drag[0])/$('view').clientWidth)+3780)%360-180;view()}};
+$('view').onpointerup=$('view').onpointercancel=()=>drag=null;
+const tasks=[
+ [0,2,'Start flat. Can the ant take the same path as the wire?',['Yes','No'],0,'The straight line lies on the sheet. Now let’s twist it.','Look at the two lengths when Twist is zero.'],
+ [5,1,'At five turns, which route lets you cut straight through the air?',['Gold path','Dashed wire'],1,'The orange beads sit half a turn apart. The wire takes a shortcut. The ant bends toward the pole.','Trace the white dashes between 2/5 and 1/2.'],
+ [10,1,'At ten turns, which orange length has returned to its flat value?',['Both','Wire only','Neither'],1,'A whole turn lines up the beads again. The ant still has to go around. You found the hidden turn!','Compare the three numbers in the orange row.']
+];
+function ask(i){
+ stage=i;const [x,j,q,answers,right,yes,no]=tasks[i];show(x,j);
+ $('step').textContent='Serena · '+(i+1)+' / 3';$('prompt').textContent=q;$('choices').replaceChildren();$('feedback').textContent='';
+ function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('choices').append(b)}
+ answers.forEach((a,m)=>button(a,()=>{
+  show(x,j);$('feedback').textContent=m===right?yes:no;
+  if(m===right){$('choices').replaceChildren();button(i===2?'Play again':'Next →',()=>ask((i+1)%3));$('choices').firstChild.className='next';button('View paths ↑',()=>document.getElementById('top').scrollIntoView())}
+ }));
+ button('See the sheet ↑',()=>{show(x,j);$('top').scrollIntoView()})
+}
+$('restart').onclick=()=>{$('yaw').value=-22;ask(0)};
+ask(0);new ResizeObserver(view).observe($('view'));
+</script></body></html>
