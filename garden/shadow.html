@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of a shadow · Garden of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6e9;color:#143e36;font:17px/1.45 system-ui}main{max-width:1020px;margin:auto;padding:22px clamp(14px,4vw,40px)}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#125548}small{font:bold 12px monospace;letter-spacing:.105em}h1{font:normal clamp(35px,6vw,60px)/1.08 Georgia;margin:18px 0 10px}p{margin:8px 0 14px}button{font:600 16px system-ui;background:#fffdf6;border:1px solid #a9c2b6;color:#153f37;border-radius:12px;min-height:45px;padding:9px 13px;cursor:pointer}button:hover{border-color:#153f37}button[aria-pressed=true],.go{background:#164d41;color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f3af38;outline-offset:2px}.row button{flex:1}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}article,details,aside{background:white;padding:18px;border-radius:20px;min-width:0}article{display:flex;flex-direction:column}svg{width:100%;height:auto;display:block;margin:auto;touch-action:pan-y;cursor:grab}svg text{font-family:system-ui;font-size:14px;font-weight:600;paint-order:stroke;stroke:white;stroke-width:4;stroke-linejoin:round}label{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;min-height:45px}input{flex:1;min-width:0;accent-color:#116a58;height:32px}output{min-width:38px;text-align:right}aside{background:#154b40;color:#fff8e8}aside small{color:#a5e4cb}aside p{font:22px/1.32 Georgia}#feedback{font:16px/1.45 system-ui;color:#ffe2a1;margin:10px 0 0}#feedback:empty{display:none}#answers{display:flex;gap:8px;flex-wrap:wrap}#answers button{flex:auto}#answers .next{background:#ffcf73}.measures{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;gap:7px}.measures div{background:#eee9d9;border-radius:14px;padding:10px;text-align:center;font-size:14px}.measures strong{display:block;font:28px Georgia;margin-top:4px}#meter{background:#ffdf93}details{margin:14px 0}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:20px}.legend{font-size:14px;text-align:center;margin:4px 0}.teal{color:#006d64}.orange{color:#a3410f}.reset{background:transparent;border:0;text-decoration:underline}.control{margin-top:auto}#lamp{background:#112f30;border-radius:15px;cursor:crosshair}#lamp text{stroke:#112f30;fill:#fff4d7}#lamp .gold{fill:#ffd57b}#dial{padding-top:8px}#lampWrap{position:relative}#lampWrap small{display:block;margin-bottom:12px}#outcome{font-size:15px}#jump{display:none}
+@media(max-width:690px){section{grid-template-columns:1fr;gap:10px}article,aside{padding:14px}main{padding-top:12px}#cube{height:244px}#lamp{max-height:280px}aside p{font-size:20px}#jump{display:inline-block}button{padding:9px 10px}.measures div{font-size:13px;padding:9px 3px}.measures strong{font-size:24px}#intro{font-size:16px}}[id]{scroll-margin-top:10px}
+@media(max-width:690px){section.focusRoom #room{order:2}}
+</style></head>
+<body><main><nav><a href="./">← Garden of Mathematics</a><small>PUZZLE 03</small></nav>
+<h1>The price of a shadow</h1>
+<p id="intro">How far is <b class="teal">18</b> from <b class="orange">30</b>? In the 900 cube, you can walk the edges, fly straight across, or measure a shadow.</p>
+<nav><a href="#lampWrap" id="jump">Try the flashlight ↓</a><a href="#guide">Play with Serena ↓</a><button class="reset" id="reset">Start over</button></nav>
+<section>
+<article id="room">
+<div class="row"><button id="box" aria-pressed="true">Cube</button><button id="helix" aria-pressed="false">Helix</button></div>
+<svg id="cube" viewBox="0 0 360 306" role="img" aria-label="The 27 rooms of 900. Rotate to follow the path from 18 through 6 to 30."></svg>
+<div class="control"><p class="legend" id="route"></p>
+<label>Turn view <input type="range" id="turn" min="0" max="360" value="32"><output id="yaw"></output></label>
+<div class="row"><button id="walk">Walk one step</button><button id="fly">Fly direct</button></div>
+<p id="outcome" aria-live="polite">Start at 18. Follow the green path.</p></div></article>
+<article id="lampWrap"><small>FLASHLIGHT · THE MIDDLE SLICE</small>
+<svg id="lamp" viewBox="0 0 360 304" role="img" aria-label="A flashlight casts the two rooms onto a ruler. Drag sideways to turn it."></svg>
+<div class="control"><label id="dial">Light <input id="angle" type="range" min="0" max="180" step="1" value="0"><output id="deg"></output></label>
+<div class="row"><button id="zero">0°</button><button id="hide">45°</button><button id="wide">135°</button></div>
+<p class="legend">Both rooms have one red step. The flashlight shows their blue and gold steps from above.</p></div>
+</article></section>
+<div class="measures"><div>Edge walk<strong>2</strong></div><div>Straight flight<strong>√2</strong></div><div id="meter">Shadow gap<strong id="gap"></strong></div></div>
+<aside id="guide"><small id="step"></small><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></aside>
+<details><summary>What does the journey cost?</summary>
+<p>A room’s address counts factors of 2, 3, and 5. Room 18 has address (1, 2, 0). Room 30 has (1, 1, 1). Walk one blue step back (÷3), then one gold step forward (×5). The middle room is 6. You can also go through 90 by reversing the order.</p>
+<p>The direct flight crosses a unit square diagonally. Its length is √(1² + 1²) = √2. In the exponent box, a wire carrying one of <i>q</i> labels over distance <i>d</i> costs <i>d</i> × log₂ <i>q</i> in the wire model. Try changing the number of labels.</p>
+<label>Labels <select id="labels" style="font:inherit;padding:8px"><option>2</option><option>4</option><option>8</option></select></label><p id="price"></p>
+<p>This prices a direct wire or two successive unit wires. Measuring a shadow alone can miss a cost. The game does not calculate the optimal price of a general tensor network.</p></details>
+<details><summary>Why can a shadow vanish in two different ways?</summary>
+<p>The lamp uses the original cube slice throughout. With the ruler turned by θ, the separation along it is |sin θ − cos θ|. At 45° the two dots line up with the beam. At 135° the ruler captures the whole diagonal. Turning the cube camera changes neither reading.</p>
+<p>The helix does something different. Each prime starts a third of a turn after the previous one. Each exponent advances its own hand by a third of a turn per step. For 18, the final hand positions in thirds are (1, 0, 2). For 30 they are (1, 2, 0). In both cases the three hands balance, and both addresses climb three floors. The positions coincide in three dimensions, before the camera draws them.</p>
+<p>Rooms 20 and 75 land there too. Among these four rooms, only 30 lets you move both ways in every color. <a href="./#spiral">Explore all four rooms</a>.</p></details>
+<footer>Serena · Scripted guidance · <a href="square.html">Puzzle 02 · Two wires, one square</a></footer>
+<script>
+const $=id=>document.getElementById(id),tau=2*Math.PI,rad=a=>a*tau/360,rooms=[],route=[18,6,30];
+for(let r=0;r<=2;r++)for(let b=0;b<=2;b++)for(let g=0;g<=2;g++)rooms.push({e:[r,b,g],n:2**r*3**b*5**g});
+const get=n=>rooms.find(p=>p.n===n).e;
+let spiral=false,walker=0,direct=false,stage=0;
+const line=(p,q,c,w=1,d='')=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" stroke-linecap="round"/>',
+dot=(p,r,c)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>',
+txt=(x,y,s,c='#123f37')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+c+'">'+s+'</text>';
+const teal='#008479',orange='#c85817';
+function hel(e){
+ let x=0,y=0,z=0;e.forEach((v,i)=>{let a=i*tau/3,t=a+v*tau/3;x+=(Math.cos(t)-Math.cos(a))/3;y+=(Math.sin(t)-Math.sin(a))/3;z+=v});return [x,y,z-3]
+}
+function draw(){
+ let a=rad(+$('turn').value),C=Math.cos(a),S=Math.sin(a);
+ $('yaw').textContent=$('turn').value+'°';
+ function view(e){
+ let [x,y,z]=spiral?hel(e):[e[1]-1,e[0]-1,e[2]-1];
+ return [180+(x*C-y*S)*(spiral?127:78),153-z*(spiral?43:72)+(x*S+y*C)*(spiral?25:35)]}
+ const A=view(get(18)),B=view(get(30)),M=view(get(6));let bg='',fg='';
+ for(let {e,n} of rooms){
+ const p=view(e);for(let i=0;i<3;i++)if(e[i]<2){
+ let u=e.slice();u[i]++;let q=view(u),c=['#d69595','#7aa4c7','#dfb454'][i];
+ if(spiral){let pts=Array.from({length:17},(_,j)=>view(e.map((v,k)=>v+(i===k?j/16:0))));bg+='<polyline points="'+pts.join(' ')+'" stroke="'+c+'" opacity=".55" fill="none"/>'}
+ else bg+=line(p,q,e[0]===1&&i!==0?c:'#d5e1dc',e[0]===1&&i!==0?2:1)
+ }fg+=dot(p,3.6,'#78958b')}
+ if(spiral){bg+=line([180,12],[180,294],'#57746b',1,'3 6');fg+=dot(A,15,orange)+dot(A,10,teal)+txt(180,123,'18 and 30 · floor 3')}
+ else{
+ fg+=line(A,B,'#855791',3,'4 5')+line(A,M,'#17634d',4)+line(M,B,'#17634d',4)+dot(A,10,teal)+dot(B,10,orange)+dot(M,5,'#17634d')+txt(A[0],A[1]+24,'18',teal)+txt(B[0],B[1]-18,'30',orange)+txt(M[0]-17,M[1]+5,'6');
+ }
+ const focus=view(get(route[walker]));fg+=dot(focus,6,'#fff')+dot(focus,4,'#153f37');
+ $('cube').innerHTML=bg+fg;
+ $('cube').setAttribute('aria-label',spiral?'18 and 30 coincide on floor three of the helix.':'The green walk goes through 6. The dashed diagonal goes straight to 30.');
+ $('route').textContent=spiral?'One helix dot · two different addresses':'Green edges · dashed purple flight';
+ $('box').setAttribute('aria-pressed',!spiral);$('helix').setAttribute('aria-pressed',spiral);
+ $('walk').textContent=walker===2?'Return to 18':'Walk one step';
+ $('outcome').textContent=(direct?'18 → 30 · √2 units in the cube':walker===0?'Room 18 · (1, 2, 0)':walker===1?'18 ÷ 3 = 6 · (1, 1, 0)':'6 × 5 = 30 · (1, 1, 1)')+(spiral?' · Lamp still reads the cube.':'')
+}
+function lamp(){
+ const deg=+$('angle').value,a=rad(deg),c=Math.cos(a),s=Math.sin(a);
+ // Rotate the optics by holding the beam fixed and turning the slice.
+ const pt=(x,y)=>[180+84*(x*c+y*s),137+84*(x*s-y*c)],A=pt(1,0),B=pt(0,1);
+ let g='<path d="M55 24H305V255H55Z" fill="#ffdb77" opacity=".055"/>'+line([55,23],[305,23],'#ffda73',5);
+ for(let i=0;i<3;i++){let p=pt(i-1,-1),q=pt(i-1,1);g+=line(p,q,'#627e78')+line(pt(-1,i-1),pt(1,i-1),'#627e78')}
+ for(let i=0;i<2;i++){let p=[A,B][i];g+=line([p[0],28],[p[0],253],'#ffd47e',1.5,'4 6')}
+ g+=line(A,B,'#e5c6f0',2,'5 4')+line([30,258],[330,258],'#b1c4bc',2);
+ for(let i=-6;i<=6;i++)g+=line([180+i*21,258],[180+i*21,i%4?265:270],'#b1c4bc');
+ g+=line([A[0],258],[B[0],258],'#ffc65b',6);
+ for(let [p,v,col] of [[A,18,'#55d7c4'],[B,30,'#ff9254']]){
+ g+=dot(p,8,col)+txt(p[0]+(p[0]<180?-21:21),p[1]+5,v)+dot([p[0],258],v===18?9:6,col)}
+ const len=Math.abs(s-c),read=deg===45?'0':deg===135?'√2':len.toFixed(2);
+ $('lamp').innerHTML=g+txt(180,291,'Shadow gap · '+read);
+ $('deg').textContent=deg+'°';$('gap').textContent=read;
+ $('lamp').setAttribute('aria-label','Light at '+deg+' degrees. Shadow gap '+read+' units.')
+}
+function mode(x){spiral=x;draw()}
+$('box').onclick=()=>mode(false);$('helix').onclick=()=>mode(true);$('turn').oninput=draw;$('angle').oninput=lamp;
+$('walk').onclick=()=>{direct=false;walker=(walker+1)%3;draw()};
+$('fly').onclick=()=>{direct=true;walker=2;draw()};
+function setLight(v){$('angle').value=v;lamp()}
+for(let [id,v] of [['zero',0],['hide',45],['wide',135]])$(id).onclick=()=>setLight(v);
+function drag(id,input,drawFn){
+ let x=null,v;let svg=$(id);
+ svg.onpointerdown=e=>{x=e.clientX;v=+$(input).value;svg.setPointerCapture(e.pointerId)};
+ svg.onpointermove=e=>{if(x===null)return;let z=Math.round(v+(e.clientX-x)*+$(input).max/svg.clientWidth);$(input).value=input==='turn'?(z+360)%360:z;drawFn()};
+ svg.onpointercancel=svg.onpointerup=()=>x=null
+}
+drag('cube','turn',draw);drag('lamp','angle',lamp);
+const rounds=[
+ ['You can only walk along edges. How many steps take you from 18 to 30?',['One','Two','Three'],1,'One blue step back and one gold step forward. A straight flight cuts across the corner.','Try 18 → 6 → 30. Count the arrows.'],
+ ['Can you hide the gap between the two shadows? Pick a light angle.',['0°','45°','135°'],1,'You lined up the rooms with the light. Turn it to 135° and the full diagonal comes back.','The gap is still visible. Try making the beam run along the diagonal.'],
+ ['Now I’ve put 18 and 30 on the helix. Will turning the camera ever separate them?',['Yes','No'],1,'They share a position in space. Every camera sees the same dot.','Try turning the helix. Both addresses land on the pole, three floors up.'],
+ ['I’m standing on that dot in either 18 or 30. I can take one more blue step, multiplying by 3. Where am I?',['18','30'],1,'30 × 3 = 90 fits in the cube. 18 × 3 = 54 needs a third blue step. I keep the address because it tells me which moves are legal.','18 has already used both of its blue steps. Which room still has one left?']
+];
+function guide(){
+ const [q,opts,correct,yes,no]=rounds[stage];$('step').textContent='SERENA · '+(stage+1)+' OF 4';$('question').textContent=q;$('feedback').textContent='';$('answers').replaceChildren();
+ function choice(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('answers').append(b);return b}
+ opts.forEach((o,i)=>choice(o,()=>{
+ if(stage===1)setLight(parseInt(o));
+ if(i!==correct){$('feedback').textContent=no;return}
+ $('feedback').textContent=yes;$('answers').replaceChildren();
+ choice(stage===3?'Play again':'Next question →',()=>{
+  if(stage===3){reset();$('room').scrollIntoView();return}
+  stage++;
+  if(stage===2){mode(true);setLight(135);document.querySelector('section').classList.add('focusRoom')}
+  guide();
+  if(stage<3)$('guide').scrollIntoView({block:'end'})
+ }).className='next'
+ }))
+}
+function price(){let q=+$('labels').value,b=Math.log2(q);$('price').textContent=b+' bit'+(b>1?'s':'')+' per wire · Walk '+2*b+' · Direct flight '+(b*Math.SQRT2).toFixed(3)+' (rounded)'}
+$('labels').onchange=price;
+function reset(){document.querySelector('section').classList.remove('focusRoom');stage=0;walker=0;direct=false;$('turn').value=32;mode(false);setLight(0);guide();$('labels').value=2;price()}
+$('reset').onclick=reset;reset()
+</script></body></html>
