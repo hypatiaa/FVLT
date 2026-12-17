@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are we home? · Garden of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163f38;background:#faf6eb;font:16px/1.45 system-ui}main{max-width:1100px;padding:22px clamp(14px,4vw,42px) 46px;margin:auto}a{color:#155949}nav,.row,.controls,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,.tag,th{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}h1,h2,p{margin:0}h1{font:normal clamp(36px,6vw,60px)/1.04 Georgia;letter-spacing:-.035em;margin:24px 0 10px}h2{font:normal 26px Georgia;margin-bottom:10px}button,select{font:600 15px system-ui;min-height:44px;border:1px solid #b5c9be;border-radius:11px;background:#fffdf6;color:inherit;padding:8px 13px;cursor:pointer}button[aria-pressed=true],button:hover:enabled,.primary{background:#164d41;color:white}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #db8813;outline-offset:3px}#restart{border:0;text-decoration:underline;background:transparent;color:inherit;padding:0 4px}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:21px 0 14px}article,details,aside{border-radius:20px;background:#fff;min-width:0;padding:18px}article{box-shadow:0 2px 0 #1045360a}.stage{background:#0d302f;border-radius:16px;overflow:hidden;position:relative;color:#fff6e1}#view{display:block;width:100%;aspect-ratio:1.25;touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}.stage .row{padding:13px 15px 0;color:#9cd9c8}.stage .row span{font:14px monospace;color:#ffe4a0}.stage p{font-size:13px;text-align:center;color:#bcdbd2;padding:0 6px 12px}.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.meters div{border-radius:12px;background:#e1f4ea;padding:10px 12px;color:#00635d}.meters div+div{background:#ffecda;color:#97400e}.meters strong{display:block;font:normal 27px Georgia;font-variant-numeric:tabular-nums}.meters span{font-size:13px}label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600}input{flex:1;min-width:0;width:60px;accent-color:#126859;min-height:30px}output{font-family:monospace;min-width:32px;text-align:right}#twirl{width:100px}.controls label{flex:1}.tabs{margin:13px 0 8px}.tabs button{flex:auto;padding:8px 10px}.rhs{display:flex;flex-direction:column;gap:14px;min-width:0}aside{background:#164d41;color:#fff7df}aside small{color:#aee5d3}aside p{font:21px/1.35 Georgia;margin:9px 0 13px}#choices{display:flex;flex-wrap:wrap;gap:7px}#choices button{color:#164d41;background:#fff9e7;flex:auto}#choices button.next{background:#ffcc77}#feedback{font-size:15px;color:#ffe1a1}#feedback:not(:empty){margin-top:10px}#readout{font-size:14px;min-height:42px}table{border-collapse:collapse;width:100%;margin:10px 0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:8px 3px;border-bottom:1px solid #e2e9e2}th{letter-spacing:.015em;font-size:11px}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(1){color:#007066}tbody tr:nth-child(2){color:#a74209}tbody tr:last-child{font-weight:bold}#sum{background:#fbf4df;border-radius:10px;padding:10px;margin:12px 0 8px;font-size:15px}#guide a{color:#fff4d3}#guide{scroll-margin-top:12px}.help{font-size:14px;color:#46655e}.grow{margin-bottom:14px}#chain{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px auto;flex-wrap:wrap;font:24px Georgia}#chain b{background:#ffe6aa;border-radius:12px;padding:6px 11px}#chain i{display:block;border-top:3px solid #00877e;flex:1;max-width:100px}#chain i:last-of-type{border-color:#dc641d}.grow .row button{flex:auto}details{margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{margin-top:24px;font-size:14px}#phoneGuide{display:none}#slice[hidden]{display:none}
+@media(max-width:740px){.layout{grid-template-columns:1fr;gap:12px;margin-top:13px}article,aside,details{padding:13px}main{padding-top:12px}h1{margin-top:10px}.meters div{padding:7px 9px}.meters strong{font-size:23px}.stage .row{padding:10px 10px 0}#phoneGuide{display:inline}#view{max-height:350px}nav{font-size:14px}.tabs{margin:8px 0}.tabs button{font-size:14px}#intro{font-size:15px}.stage p{font-size:12px}#chain{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+<style>
+.layout{grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}#maps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#maps canvas{width:100%;display:block;aspect-ratio:1}#maps .row{padding:10px 10px 0}#maps small{font-size:11px}#maps p{font-size:14px}#maps .row span{font-size:12px}#tower{touch-action:pan-y;cursor:grab}#state{border-radius:14px;background:#164d41;color:#fff6e0;padding:12px 16px;display:flex;gap:14px;align-items:center}#state b{font:23px Georgia;color:#ffdb86;white-space:nowrap}#state span{font-size:15px}#moves{display:flex;gap:6px}#moves button{flex:1;padding:4px}#play{min-width:98px}#scrub{display:flex;gap:8px;align-items:center}#scrub output{min-width:46px}#scrub input{min-height:44px}#track{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}#track button{flex:none;font-size:14px;min-width:46px;padding:4px}#track .visit{border:2px solid #d49638}#routes button{flex:1}#readout{margin:8px 0;min-height:0}#reason{overflow-wrap:anywhere;line-height:1.65}#word{color:#963d13;font:16px/1.6 monospace;overflow-wrap:anywhere}#choices button:hover{color:#164d41}#tog{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}#tog button{flex:1;padding:6px}#goal{font:21px Georgia;margin-top:8px}#answer{font-size:15px}#instrument{scroll-margin-top:10px}#rotate{margin-top:4px}#numbers{font-variant-numeric:tabular-nums}#free[hidden]{display:none}
+@media(max-width:740px){.layout{grid-template-columns:1fr}#routes button{font-size:13px;padding:5px}#maps{gap:5px}#maps .row{display:block;text-align:center;padding:7px 0 0}#maps .row span{display:block}#maps p{font-size:11px;min-height:34px;padding:0 4px 4px}#maps .stage{border-radius:12px}#state{padding:9px 10px;gap:9px}#state b{font-size:18px}#state span{font-size:13px}#scrub{gap:5px}#scrub button{padding:5px 10px}#play{min-width:78px}#tog button{font-size:13px}#routes{gap:4px}#maps.zoom{grid-template-columns:1fr}#maps.zoom canvas{max-width:400px;margin:auto}#maps.zoom .row{display:flex;padding:8px 14px}#maps.zoom p{min-height:0;font-size:13px}}@media(min-width:741px){#expand{display:none}#maps canvas{max-width:390px;margin:auto}}
+</style></head><body><main>
+<nav><a href="./">← Garden of Mathematics</a><small>Puzzle 06</small><button id="restart">Start over</button></nav>
+<h1>Are we home?</h1>
+<p id="intro">Follow one walker on two maps of 2310. When the room number comes back, does the walker land on the same tile?</p>
+<div id="routes" class="tabs"><button>Trail A</button><button>Trail B</button><button>Rule 30</button><button>My trail</button></div>
+<section id="instrument">
+<div id="state" aria-live="polite"><b id="status"></b><span id="context"></span></div>
+<div id="maps">
+<div class="stage"><div class="row"><small id="name">Helix</small><span id="room"></span></div><canvas id="tower" role="img" aria-label="Walker climbing six divisor levels"></canvas><p id="towerNote"></p></div>
+<div class="stage"><div class="row"><small>CAT(−1) disk</small><span id="tile"></span></div><canvas id="disk" role="img" aria-label="Walker on a hyperbolic pentagon tiling"></canvas><p>Mint ring · home &nbsp; Gold · now</p></div>
+</div>
+<div id="scrub"><button id="prev" aria-label="Step back">◀</button><button id="play" class="primary">▶ Play</button><button id="next" aria-label="Step forward">▶</button><input id="time" type="range" min="0" value="0" aria-label="Move number"><output id="at"></output></div>
+<div id="free" hidden><p id="readout"></p><div id="moves"></div></div>
+<div id="track" aria-label="Visited rooms"></div>
+<div id="tog"><button id="stack">Stack the disks</button><button id="follow">Follow walker</button><button id="expand">Enlarge</button></div>
+<label id="rotate">Rotate levels<input id="angle" type="range" min="-180" max="180" value="-25"><output id="deg"></output></label>
+</section>
+<div class="layout">
+<aside id="guide"><small>Serena · Trail guide</small><p id="prompt"></p><div id="choices"></div><div id="feedback" aria-live="polite"></div></aside>
+<article><h2>What did the map keep?</h2><p id="reason"></p><p id="word"></p><p class="help" id="numbers"></p></article></div>
+<details><summary>Why can the same room appear twice?</summary>
+<p>2310 = 2 × 3 × 5 × 7 × 11. Each prime is a switch. Turn it on to multiply and off to divide. The number of switches on is the floor Ω. The 32 rooms occupy six floors. The helix adds a half-turn of a little wheel for each switch, with the five starting directions evenly spaced.</p>
+<p>On the disk each switch reflects the walker across a side of a right-angled pentagon. The sides are ordered 2, 3, 5, 7, 11, then back to 2. Neighboring switches can trade places in the move list. Two identical switches next to each other cancel. The room number ignores all ordering. The disk keeps the order that survives these rules.</p>
+<p>A closed return reaches a tile visited before. A folded return reaches an old room on a new tile. A tile can itself be revisited away from home. The home ring always marks the original tile of room 1. Near the edge many tiles can look like one dot. Follow the walker to see its neighborhood.</p></details>
+<details><summary>How the maps fit together</summary>
+<p>The helical coordinates are the sum of (exp(π i eⱼ) − 1) exp(2π i j/5)/2 for the five bits eⱼ, at height Ω = Σ eⱼ. The alternate stack places each visited tile at its Poincaré disk coordinates on the matching floor. Each floor uses the same camera. The connecting lines in this stack show changes of level.</p>
+<p>The disk is the original walker’s {5,4} hyperbolic tiling. Four pentagons meet at each vertex. Each corner is a right angle. We draw a finite patch and the recorded route. We compare reduced reflection words exactly, independently of the plotted coordinates. The count of uncancelled steps is the number of sides crossed along a shortest edge-crossing route, not a continuous surface distance. The stack is a display of that lift. It makes no curvature claim about the space between floors.</p>
+<p>Trails A and B are constructed examples. Rule 30 replays the first 46 moves from the single-seed record in walk_div30030_v0_8_2. My trail follows the same neighboring-turn constraint, with 2 as the initial back edge. Its turns are yours. Choose an earlier room to branch from it.</p></details>
+<footer>Serena · Scripted guidance · No progress saved · <a href="sheet.html">Puzzle 05 · The twisting sheet</a></footer>
+</main><script>
+// Exact word and disk routines from walk_div30030_v0_8_2.
+const commW = (w, i, j) => { const d = ((i - j) % w + w) % w; return d === 1 || d === w - 1; };
+function wmul(w, word, x) {
+  for (let j = word.length - 1; j >= 0; j--) { if (word[j] === x) { const v = word.slice(); v.splice(j, 1); return v; } if (!commW(w, word[j], x)) break; }
+  return word.concat([x]);
+}
+function lexnf(w, word) {          // lexicographically least reduced word (commutations only, right-angled)
+  const a = word.slice(), out = [];
+  while (a.length) { let best = -1;
+    for (let j = 0; j < a.length; j++) { let free = true; for (let k = 0; k < j; k++) if (a[k] === a[j] || !commW(w, a[k], a[j])) { free = false; break; } if (free && (best < 0 || a[j] < a[best])) best = j; }
+    out.push(a.splice(best, 1)[0]); }
+  return out.join(".");
+}
+// ---------------- geometry of the {w,4} tiles: (anti-)Mobius maps z -> M (conj z) ----------------
+const C = { add: (a, b) => [a[0] + b[0], a[1] + b[1]], mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cj: a => [a[0], -a[1]],
+  div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, ex: t => [Math.cos(t), Math.sin(t)] };
+const ID = { M: [[1, 0], [0, 0], [0, 0], [1, 0]], anti: false };
+function cmp(F, G) {           // F o G
+  const g = F.anti ? G.M.map(C.cj) : G.M, f = F.M;
+  return { M: [C.add(C.mul(f[0], g[0]), C.mul(f[1], g[2])), C.add(C.mul(f[0], g[1]), C.mul(f[1], g[3])), C.add(C.mul(f[2], g[0]), C.mul(f[3], g[2])), C.add(C.mul(f[2], g[1]), C.mul(f[3], g[3]))], anti: F.anti !== G.anti };
+}
+function ap(F, z) { const u = F.anti ? C.cj(z) : z, m = F.M; return C.div(C.add(C.mul(m[0], u), m[1]), C.add(C.mul(m[2], u), m[3])); }
+function geom(w) {
+  const th = k => 2 * Math.PI * k / w, R = [], G = { w, flat: w === 4 };
+  if (w === 3) {                // CAT(1): all-right spherical triangle (octant); stereographic from the antipode of its centre; side k = great circle
+    const t = Math.tan(Math.acos(Math.sqrt(2 / 3)) / 2), c = (1 - t * t) / (2 * t);       // inradius: cos = sqrt(2/3); circle centre -c u, r^2 = c^2 + 1
+    for (let k = 0; k < w; k++) { const u = C.ex(th(k)), a = [-c * u[0], -c * u[1]]; R.push({ M: [a, [1, 0], [1, 0], [-a[0], a[1]]], anti: true }); }
+    G.corner = Math.tan(Math.acos(1 / Math.sqrt(3)) / 2); G.nbr = Math.SQRT1_2; G.sphere = true;
+  } else if (G.flat) {                 // squares of side 1 centred at 0; side k at distance 1/2 in direction th_k: z -> -u^2 conj z + u
+    for (let k = 0; k < w; k++) { const u = C.ex(th(k)); R.push({ M: [C.mul([-1, 0], C.mul(u, u)), u, [0, 0], [1, 0]], anti: true }); }
+    G.corner = Math.SQRT1_2; G.nbr = 1;
+  } else {                      // right-angled regular w-gon: cosh h = cos(pi/4)/sin(pi/w); side circle centre c u, c = (1+t^2)/(2t), t = tanh(h/2)
+    const h = Math.acosh(Math.cos(Math.PI / 4) / Math.sin(Math.PI / w)), t = Math.tanh(h / 2), c = (1 + t * t) / (2 * t);
+    for (let k = 0; k < w; k++) { const u = C.ex(th(k)), cu = [c * u[0], c * u[1]]; R.push({ M: [cu, [-1, 0], [1, 0], [-cu[0], cu[1]]], anti: true }); }
+    G.corner = Math.tanh(Math.acosh(1 / Math.tan(Math.PI / w)) / 2); G.nbr = Math.tanh(h); G.h = h;
+  }
+  G.R = R; G.corners = []; for (let k = 0; k < w; k++) G.corners.push(C.ex(th(k) + Math.PI / w).map(x => x * G.corner));
+  // ball of words around the identity (for drawing the tiles near the pen)
+  const L = w === 6 ? 3 : w === 5 ? 4 : 5, seen = new Map([["", { word: [], F: ID }]]); let front = [{ word: [], F: ID }];
+  for (let r = 0; r < L; r++) { const nf = [];
+    for (const e of front) for (let k = 0; k < w; k++) { const wd = wmul(w, e.word, k); if (wd.length <= e.word.length) continue; const key = lexnf(w, wd);
+      if (!seen.has(key)) { const o = { word: wd, F: cmp(e.F, R[k]) }; seen.set(key, o); nf.push(o); } }
+    front = nf; }
+  G.ball = [...seen.values()];
+  return G;
+}
+const recorded=[1,3,15,5,1,7,77,11,1,7,35,5,1,7,77,11,55,385,35,70,210,105,1155,165,33,11,55,385,77,231,462,154,770,110,10,5,15,30,330,165,55,110,10,5,15,3,1];
+const primes=[2,3,5,7,11],$=id=>document.getElementById(id),G=geom(5),tau=2*Math.PI;
+const trips=[[1,2,1,2],[1,2,3,2,1,2,3,2],recorded.slice(1).map((d,i)=>primes.indexOf(Math.max(d,recorded[i])/Math.min(d,recorded[i]))),[]];
+function trace(moves){
+ const a=[],seen=new Map(),tiles=new Map();let m=0,d=1,word=[];
+ for(let i=0;i<=moves.length;i++){
+  const key=lexnf(5,word),prev=seen.get(d),same=tiles.get(key);
+  a.push({m,d,word,key,prev,same,kind:i===0?'Home':same!==undefined?'Closed':prev!==undefined?'Folded':'New room',level:m.toString(2).split('1').length-1});
+  seen.set(d,i);tiles.set(key,i);
+  if(i===moves.length)break;
+  const j=moves[i];m^=1<<j;d=m&(1<<j)?d*primes[j]:d/primes[j];word=wmul(5,word,j)
+ }
+ return a
+}
+function relative(a,b){return b.reduce((v,j)=>wmul(5,v,j),a.slice().reverse())}
+const F=word=>word.reduce((f,j)=>cmp(f,G.R[j]),ID);
+const zero=[0,0],gold='#ffcf70',mint='#69e7c6',ink='#0d302f';
+let idx=0,t=0,route=[],stack=false,follow=false,timer=0;
+function surface(id){
+ const cv=$(id),w=cv.clientWidth,r=Math.min(3,devicePixelRatio||1);cv.width=cv.height=Math.round(w*r);
+ const g=cv.getContext('2d');g.scale(r*w/360,r*w/360);
+ function path(p,color,l=1,fill=null){
+  g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.lineWidth=l;g.strokeStyle=color;g.lineJoin='round';if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.stroke()
+ }
+ function dot([x,y],r,c){g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()}
+ function label(x,y,s,c){g.fillStyle=c;g.font='bold '+(w<230?20:14)+'px system-ui';g.textAlign='center';g.fillText(s,x,y)}
+ function mark(home,now){dot(home,13,ink);dot(home,11,mint);dot(home,8,ink);dot(now,8,ink);dot(now,6.5,gold)}
+ return {g,path,dot,label,mark}
+}
+const sides=G.corners.map((z,j)=>{
+ const center=C.ex(tau*(j+1)/5).map(x=>x/G.nbr);
+ const start=Math.atan2(z[1]-center[1],z[0]-center[0]),rad=Math.hypot(z[1]-center[1],z[0]-center[0]);
+ const end=G.corners[(j+1)%5],diff=Math.atan2(end[1]-center[1],end[0]-center[0])-start;
+ return Array.from({length:12},(_,i)=>C.add(center,C.ex(start+i*Math.atan2(Math.sin(diff),Math.cos(diff))/12).map(v=>v*rad)))
+}).flat();
+const patch=G.ball.map(e=>sides.map(p=>ap(e.F,p)));
+function render(){
+ const a=route[t],anchor=follow?a.word:idx===1?[1,3]:[],visited=route.slice(0,t+1),frames=visited.map(v=>F(relative(anchor,v.word))),centers=frames.map(f=>ap(f,zero));
+ const D=surface('disk'),P=([x,y])=>[180+166*x,180-166*y];
+ D.dot([180,180],167,'#6ba99b');D.dot([180,180],166,'#0b2929');
+ for(const shape of patch)D.path(shape.concat([shape[0]]).map(P),'#407770',1.1);
+ frames.forEach((f,i)=>{
+  const p=sides.map(x=>P(ap(f,x)));D.path(p.concat([p[0]]),i===t?gold:'#86b8ae',1.4,i===t?'#ffcb632e':'#6fcab81b')
+ });
+ for(let i=0;i<t;i++){
+  const u=C.ex(tau*trips[idx][i]/5);
+  D.path(Array.from({length:25},(_,j)=>P(ap(frames[i],u.map(x=>x*G.nbr*j/24)))),gold,3.4)
+ }
+ centers.forEach(c=>D.dot(P(c),3.5,'#fff7cf'));D.mark(P(centers[0]),P(centers[t]));
+ const T=surface('tower'),yaw=+$('angle').value*tau/360,Cs=Math.cos(yaw),Sn=Math.sin(yaw);
+ function Q([x,y],l){return [190+144*(Cs*x-Sn*y),318-55*l-30*(Sn*x+Cs*y)]}
+ function helix(m,j=-1,f=0){
+  let x=0,y=0,l=0;
+  for(let i=0;i<5;i++){let e=(m>>i)&1;if(i===j)e+=(1-2*e)*f;let p=tau*i/5;x+=(Math.cos(p+Math.PI*e)-Math.cos(p))/4.2;y+=(Math.sin(p+Math.PI*e)-Math.sin(p))/4.2;l+=e}
+  return Q([x,y],l)
+ }
+ for(let l=0;l<=5;l++){
+  const ring=Array.from({length:81},(_,j)=>Q(C.ex(tau*j/80),l));
+  T.path(ring,l===a.level?mint:'#457269',1.6,l===a.level?'#64debc21':'#10383650');T.label(21,323-55*l,l,l===a.level?gold:'#a6c7bc');
+  if(stack)for(const shape of patch.slice(0,21))T.path(shape.concat([shape[0]]).map(z=>Q(z,l)),'#74c2af55',.8)
+ }
+ if(!stack)for(let m=0;m<32;m++)T.dot(helix(m),3.8,'#71b3a4');
+ const points=visited.map((v,i)=>stack?Q(centers[i],v.level):helix(v.m));
+ for(let i=0;i<t;i++)T.path(stack?[points[i],points[i+1]]:Array.from({length:21},(_,j)=>helix(visited[i].m,trips[idx][i],j/20)),gold,3.5);
+ points.forEach(p=>T.dot(p,4,'#fff6d3'));T.mark(points[0],points[t]);$('deg').textContent=$('angle').value+'°'
+}
+function button(el,s,fn){const b=document.createElement('button');b.textContent=s;b.onclick=fn;$(el).append(b);return b}
+function pause(){clearInterval(timer);timer=0;$('play').textContent='▶ Play'}
+function jump(i){pause();t=i;update()}
+function start(i){
+ pause();idx=i;t=0;if(i===3)trips[3]=[];
+ route=trace(trips[i]);follow=i>=2;update()
+}
+function play(){
+ if(timer)return pause();
+ if(t===route.length-1)t=0;
+ $('play').textContent='Ⅱ Pause';update();
+ timer=setInterval(()=>{t++;if(t===route.length-1)pause();update()},idx===2?590:1050)
+}
+function update(){
+ const a=route[t],end=route.length-1,prior=a.same??a.prev;
+ $('status').textContent=a.kind;
+ $('context').textContent=t===0?'Start in room 1 on floor 0. '+(idx===3?'Choose a prime.':'Press Play to walk.'):a.kind==='Closed'?'Room '+a.d+' and tile both match step '+prior+'.':a.kind==='Folded'?'Room '+a.d+' matches step '+prior+', but this tile is new.':'First visit to room '+a.d+' on floor '+a.level+'.';
+ $('name').textContent=stack?'Disk stack':'Helix';$('room').textContent='Room '+a.d+' · Ω '+a.level;
+ $('towerNote').textContent=stack?'One disk on each floor':'32 rooms · 6 floors';
+ $('tile').textContent=a.word.length+' crossings home';
+ $('time').max=end;$('time').value=t;$('time').disabled=!end;$('at').textContent=t+'/'+end;
+ $('prev').disabled=t===0;$('next').disabled=t===end;$('play').disabled=!end;
+ $('track').replaceChildren();
+ const stops=route.map((v,i)=>{
+  const b=button('track',v.d,()=>jump(i));b.setAttribute('aria-pressed',i===t);b.setAttribute('aria-label','Step '+i+', room '+v.d);
+  if(v.d===1)b.className='visit';return b
+ });
+ const track=$('track');track.scrollLeft+=stops[t].getBoundingClientRect().left-track.getBoundingClientRect().left-track.clientWidth/2+stops[t].offsetWidth/2;
+ $('stack').textContent=stack?'Show helix':'Stack the disks';$('follow').textContent=follow?(idx===1?'Fit trail':'Center home'):'Follow walker';
+ $('free').hidden=idx!==3;
+ if(idx===3){
+  $('moves').replaceChildren();const last=trips[3][t-1]??0;
+  $('readout').textContent=t===48?'48 moves reached. Step back to try a different turn.':'Turn left or right from '+primes[last]+'. A new move replaces any later moves.';
+  primes.forEach((p,j)=>{const b=button('moves',((a.m>>j)&1?'÷':'×')+p,()=>{trips[3]=trips[3].slice(0,t).concat(j);route=trace(trips[3]);jump(t+1)});b.disabled=!commW(5,j,last)||t>=48})
+ }
+ Array.from($('routes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
+ $('reason').textContent=t?'Moves through step '+t+' · '+trips[idx].slice(0,t).map((v,i)=>((route[i].m>>v)&1?'÷':'×')+primes[v]).join(' '):'Each move flips a prime switch and crosses one side of a pentagon.';
+ $('word').textContent='Remaining switches · '+(a.word.length?a.key.split('.').map(x=>primes[x]).join(' '):'empty');
+ $('numbers').textContent=a.prev===undefined?'First visit to this room.':('Compared with step '+a.prev+' in room '+a.d+', the tiles are '+relative(route[a.prev].word,a.word).length+' edge crossings apart.');
+ $('choices').replaceChildren();$('feedback').textContent='';
+ if(idx<2){
+  $('prompt').textContent=t===end?(idx===0?'Both maps brought us home. Can a trail fool just one of them?':'Room 1 again! Which switches kept the disk from closing?'):'Both trails finish in room 1. Will this one also finish on the starting tile?';
+  if(t<end){
+   for(const [j,label] of ['Same tile','Different tile'].entries())button('choices',label,()=>{pause();$('feedback').textContent='Press Play to check your guess.';prediction=j})
+  }else{
+   $('feedback').textContent=(prediction===null?'':prediction===idx?'You called it! ':'Check the shortened list. ')+(idx===0?'3 and 5 are neighbors. Swap the middle pair and both pairs cancel.':'The 5s cancel. That leaves 3, 7, 3, 7. The 3 and 7 sides are separated by 5, so they cannot swap.');
+   button('choices',idx?'Try Rule 30':'Try Trail B',()=>{select(idx+1);$('instrument').scrollIntoView()}).className='next'
+  }
+ }else if(idx===2){
+  $('prompt').textContent='Compare four visits to room 1 in the original Rule 30 walk. Which one lands on a new tile?';
+  for(const i of [4,8,12,46])button('choices','Step '+i,()=>{jump(i);$('instrument').scrollIntoView()})
+ }else{
+  $('prompt').textContent='Make two returns to room 1. Can you find a closed return and a folded one?';
+  const seen=visitedKind=>route.slice(1,t+1).some(v=>v.d===1&&v.kind===visitedKind);
+  $('feedback').textContent=(seen('Closed')?'✓':'○')+' Closed     '+(seen('Folded')?'✓':'○')+' Folded'
+ }
+ render()
+}
+let prediction=null;
+function select(i){prediction=null;start(i)}
+Array.from($('routes').children).forEach((b,i)=>b.onclick=()=>select(i));
+$('play').onclick=play;$('next').onclick=()=>jump(t+1);$('prev').onclick=()=>jump(t-1);$('time').oninput=()=>jump(+$('time').value);
+$('restart').onclick=()=>{stack=false;$('angle').value=-25;select(0)};
+$('stack').onclick=()=>{stack=!stack;update()};
+$('follow').onclick=()=>{follow=!follow;update()};
+$('expand').onclick=()=>{$('expand').textContent=$('maps').classList.toggle('zoom')?'Side by side':'Enlarge';render()};
+$('angle').oninput=render;
+let drag;
+$('tower').onpointerdown=e=>{drag=[e.clientX,+$('angle').value];$('tower').setPointerCapture(e.pointerId)};
+$('tower').onpointermove=e=>{if(drag){$('angle').value=(drag[1]+Math.round(360*(e.clientX-drag[0])/$('tower').clientWidth)+3780)%360-180;render()}};
+$('tower').onpointerup=$('tower').onpointercancel=()=>drag=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+select(0);new ResizeObserver(render).observe($('tower'))
+</script></body></html>
