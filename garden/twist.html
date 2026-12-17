@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twisting wires · Garden of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163f38;background:#faf6eb;font:16px/1.45 system-ui}main{max-width:1100px;padding:22px clamp(14px,4vw,42px) 46px;margin:auto}a{color:#155949}nav,.row,.controls,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,.tag,th{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}h1,h2,p{margin:0}h1{font:normal clamp(36px,6vw,60px)/1.04 Georgia;letter-spacing:-.035em;margin:24px 0 10px}h2{font:normal 26px Georgia;margin-bottom:10px}button,select{font:600 15px system-ui;min-height:44px;border:1px solid #b5c9be;border-radius:11px;background:#fffdf6;color:inherit;padding:8px 13px;cursor:pointer}button[aria-pressed=true],button:hover:enabled,.primary{background:#164d41;color:white}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #db8813;outline-offset:3px}#restart{border:0;text-decoration:underline;background:transparent;color:inherit;padding:0 4px}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:21px 0 14px}article,details,aside{border-radius:20px;background:#fff;min-width:0;padding:18px}article{box-shadow:0 2px 0 #1045360a}.stage{background:#0d302f;border-radius:16px;overflow:hidden;position:relative;color:#fff6e1}#view{display:block;width:100%;aspect-ratio:1.25;touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}.stage .row{padding:13px 15px 0;color:#9cd9c8}.stage .row span{font:14px monospace;color:#ffe4a0}.stage p{font-size:13px;text-align:center;color:#bcdbd2;padding:0 6px 12px}.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.meters div{border-radius:12px;background:#e1f4ea;padding:10px 12px;color:#00635d}.meters div+div{background:#ffecda;color:#97400e}.meters strong{display:block;font:normal 27px Georgia;font-variant-numeric:tabular-nums}.meters span{font-size:13px}label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600}input{flex:1;min-width:0;width:60px;accent-color:#126859;min-height:30px}output{font-family:monospace;min-width:32px;text-align:right}#twirl{width:100px}.controls label{flex:1}.tabs{margin:13px 0 8px}.tabs button{flex:auto;padding:8px 10px}.rhs{display:flex;flex-direction:column;gap:14px;min-width:0}aside{background:#164d41;color:#fff7df}aside small{color:#aee5d3}aside p{font:21px/1.35 Georgia;margin:9px 0 13px}#choices{display:flex;flex-wrap:wrap;gap:7px}#choices button{color:#164d41;background:#fff9e7;flex:auto}#choices button.next{background:#ffcc77}#feedback{font-size:15px;color:#ffe1a1}#feedback:not(:empty){margin-top:10px}#readout{font-size:14px;min-height:42px}table{border-collapse:collapse;width:100%;margin:10px 0;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:8px 3px;border-bottom:1px solid #e2e9e2}th{letter-spacing:.015em;font-size:11px}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(1){color:#007066}tbody tr:nth-child(2){color:#a74209}tbody tr:last-child{font-weight:bold}#sum{background:#fbf4df;border-radius:10px;padding:10px;margin:12px 0 8px;font-size:15px}#guide a{color:#fff4d3}#guide{scroll-margin-top:12px}.help{font-size:14px;color:#46655e}.grow{margin-bottom:14px}#chain{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px auto;flex-wrap:wrap;font:24px Georgia}#chain b{background:#ffe6aa;border-radius:12px;padding:6px 11px}#chain i{display:block;border-top:3px solid #00877e;flex:1;max-width:100px}#chain i:last-of-type{border-color:#dc641d}.grow .row button{flex:auto}details{margin:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{margin-top:24px;font-size:14px}#phoneGuide{display:none}#slice[hidden]{display:none}
+@media(max-width:740px){.layout{grid-template-columns:1fr;gap:12px;margin-top:13px}article,aside,details{padding:13px}main{padding-top:12px}h1{margin-top:10px}.meters div{padding:7px 9px}.meters strong{font-size:23px}.stage .row{padding:10px 10px 0}#phoneGuide{display:inline}#view{max-height:350px}nav{font-size:14px}.tabs{margin:8px 0}.tabs button{font-size:14px}#intro{font-size:15px}.stage p{font-size:12px}#chain{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<nav><a href="./">← Garden of Mathematics</a><small>Puzzle 04</small><button id="restart">Start over</button></nav>
+<h1>The twisting wires</h1>
+<p id="intro">Three fractions ride three spirals. Can you stretch a wire without changing its neighbors? <a id="phoneGuide" href="#guide">Play with Serena ↓</a></p>
+<div class="layout"><article id="instrument">
+<div class="stage"><div class="row"><small id="modeTitle">Farey helices</small><span id="badge"></span></div>
+<canvas id="view" width="600" height="480" role="img" aria-label="Three Farey beads connected by teal and orange wires"></canvas>
+<p>Drag sideways to turn the camera · Twist moves the beads</p></div>
+<div class="meters"><div><small>U · Teal</small><strong id="u"></strong><span id="us"></span></div><div><small>V · Orange</small><strong id="v"></strong><span id="vs"></span></div></div>
+<div class="controls"><label>Twist <input id="k" type="range" min="1" max="12" value="1"><output id="ko"></output></label><button class="primary" id="twirl">▶ Play</button></div>
+<label>Camera <input id="camera" type="range" min="0" max="360" value="28"><output id="cam"></output></label>
+<div class="tabs"><button id="height">Height</button><button id="radius">Radius</button><button id="plane">Slide plane</button></div>
+<label hidden id="slice">Plane x <input id="offset" type="range" min="-100" max="100" value="-80"><output id="xo"></output></label>
+<p id="readout"></p>
+</article>
+<div class="rhs">
+<aside id="guide"><small id="step"></small><p id="prompt"></p><div id="choices"></div><div id="feedback" aria-live="polite"></div></aside>
+<article><h2>Which wire spans the cut?</h2>
+<p class="help">Beads on opposite sides score 2. Same side scores 1. Compare the height cut with <span id="second">the radius cut</span>.</p>
+<table><thead><tr><th>Wire</th><th>Height</th><th id="col">Radius</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="sum"></div><p class="help">Multiply the two readings and take the square root. For the last row, add down each column first.</p>
+</article></div></div>
+<article class="grow" id="grow"><div class="row"><h2>Grow the next bead</h2><small id="depth"></small></div>
+<p>Choose a wire. Add the two top numbers, then the two bottom numbers. The new fraction fits between its parents.</p>
+<div id="chain"></div><div class="row"><button id="left">Grow teal</button><button id="right">Grow orange</button><button id="back">Undo</button></div>
+<p id="proof" class="help" style="margin-top:12px"></p><p id="limit" class="help"></p>
+</article>
+<details><summary>How do the fractions make a helix?</summary>
+<p>A bead a/c sits at height a/c on a cylinder of radius 1/c. Its horizontal position is exp(2π i k a/c)/c. Twist k counts turns per unit of height. A wire runs straight between beads, so its length is the three-dimensional distance between them. This drawing follows the Garden’s positive winding convention.</p>
+<p>For neighbors a/c and b/d with |ad − bc| = 1, squared length is 1/c² + 1/d² − 2 cos(2π k/(cd))/(cd) + 1/(cd)². The length repeats after cd twists. A binary wire carries one bit, so its length also gives its cost in the distance × log₂(label count) model.</p>
+<p>Turning the camera changes only the view. The plane is fixed in the world. The height and radius cuts adapt when you grow a new triple. The diagram enlarges the region near its beads. The numbers always use the original scale.</p></details>
+<details><summary>Why does one measurement stay still?</summary>
+<p>The outer bead with the smaller denominator has the largest radius. A cylinder separates it from the other two beads. A horizontal plane separates the other outer bead. Twisting changes neither height nor radius. We score the sides occupied by endpoints, even if a wire passes through a cylinder twice.</p>
+<p>The sliding plane instead uses the x coordinate. A bead on the boundary belongs to the lower side. The cut can put all three beads on one side. In that case the displayed ones describe a trivial split. The table uses two equally weighted tests, as in <a href="square.html">Puzzle 2</a>. It illustrates the finite scoring rule, separate from a Gaussian average over cuts.</p>
+<p>The two adjacent determinant tests persist under mediant insertion. These are Farey neighbors in the sequence of order equal to the middle denominator. The selected path follows one branch of the Stern–Brocot tree.</p></details>
+<footer>Serena · Scripted guidance · No progress saved · <a href="shadow.html">Puzzle 03 · The price of a shadow</a></footer>
+</main><script>
+const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),turn=2*Math.PI;
+const frac=([a,c])=>a+'/'+c, val=([a,c])=>a/c, med=([a,c],[b,d])=>[a+b,c+d],det=([a,c],[b,d])=>b*c-a*d;
+let historyPath=[],mode='height',timer=null,lesson=0;
+const teal='#52dfc5',orange='#ff9856',gold='#ffda80',white='#fffcec';
+function triple(){let [a,b]=historyPath.at(-1);return [a,med(a,b),b]}
+function data(){
+ const f=triple(),k=+$('k').value,r=f.map(x=>1/x[1]),z=f.map(val),high=r[0]>r[2]?0:2;
+ const R=(r[high]+r[2-high])/2,H=high===2?(z[0]+z[1])/2:(z[1]+z[2])/2,X=Math.max(...r)*$('offset').value/100;
+ const pts=z.map((h,i)=>[r[i]*Math.cos(turn*k*h),r[i]*Math.sin(turn*k*h),h]);
+ const sides={height:z.map(v=>v>H),radius:r.map(v=>v>R),plane:pts.map(p=>p[0]>X+1e-12)};
+ const ranks=s=>[1+Number(s[0]!==s[1]),1+Number(s[1]!==s[2])];
+ const dist=i=>Math.hypot(...pts[i].map((v,j)=>v-pts[i+1][j]));
+ return {f,k,r,z,pts,H,R,X,sides,ranks,dist}
+}
+function paint(d){
+ const {f,k,r,z,pts,H,R,X}=d,cv=$('view'),w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!h)return;
+ const res=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(w*res);cv.height=Math.round(h*res);ctx.scale(res,res);
+ const yaw=+$('camera').value*turn/360,C=Math.cos(yaw),S=Math.sin(yaw),rad=Math.max(...r),mid=(z[0]+z[2])/2,scale=Math.min(w*.39,h*.39)/rad;
+ const lo=Math.max(0,mid-rad*.99),hi=Math.min(1,mid+rad*.99);
+ function project([x,y,t]){return [w/2+scale*(C*x-S*y),h/2-scale*((t-mid)*.937-.35*(x*S+y*C))]}
+ function path(ps,col,size=1,fill=null,dash=[]){
+  ctx.beginPath();ps.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.setLineDash(dash);ctx.lineWidth=size;ctx.strokeStyle=col;
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.stroke();ctx.setLineDash([])
+ }
+ function circle(p,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(...p,r,0,turn);ctx.fill()}
+ function ring(a,t){return Array.from({length:97},(_,i)=>project([a*Math.cos(turn*i/96),a*Math.sin(turn*i/96),t]))}
+ for(let x=8;x<w;x+=18)for(let y=7;y<h;y+=18)circle([x,y],.75,'#ffffff14');
+ path([project([0,0,lo]),project([0,0,hi])],'#97bdb1',1,null,[3,5]);
+ for(const t of [lo,hi])path(ring(rad,t),'#9bd4bf30');
+ if(mode==='height')path(ring(rad*1.1,H),'#f6d183aa',1,'#ffda801c');
+ if(mode==='radius'){
+  for(let j=0;j<=8;j++)path(ring(R,lo+(hi-lo)*j/8),j%8?'#ffdb8030':'#ffdb80aa');
+  for(let sign of [-1,1])path([project([sign*R*C,-sign*R*S,lo]),project([sign*R*C,-sign*R*S,hi])],gold,1,null,[4,3])
+ }
+ if(mode==='plane')path([[X,-rad,lo],[X,rad,lo],[X,rad,hi],[X,-rad,hi]].map(project),'#ffdb80bf',1.3,'#ffda802e');
+ for(let j=0;j<3;j++){
+  let n=Math.max(128,Math.ceil((hi-lo)*k*80)),ps=[];
+  for(let i=0;i<=n;i++){let t=lo+i*(hi-lo)/n;ps.push(project([r[j]*Math.cos(turn*k*t),r[j]*Math.sin(turn*k*t),t]))}
+  path(ps,['#52dfc580','#ffefc270','#ff985680'][j],1.45)
+ }
+ const p=pts.map(project);for(let i=0;i<2;i++){path(p.slice(i,i+2),'#0d302f',8);path(p.slice(i,i+2),i?orange:teal,4)}
+ const taken=[];ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let i of [0,2,1]){
+  const [x,y]=p[i],color=[teal,white,orange][i],label=frac(f[i]),b=ctx.measureText(label).width/2+6;
+  let best,score=Infinity;
+  for(let radius of [27,48,70,92])for(let a=0;a<12;a++){
+   let u=Math.min(w-b-2,Math.max(b+2,x+radius*Math.sin(a*turn/12))),v=Math.min(h-14,Math.max(14,y-radius*Math.cos(a*turn/12)));
+   let cost=radius+1000*taken.filter(([l,t,q])=>Math.abs(l-u)<q+b+3&&Math.abs(t-v)<26).length+600*p.filter(([l,t])=>Math.abs(l-u)<b+10&&Math.abs(t-v)<20).length;
+   if(cost<score){best=[u,v,b];score=cost}
+  }
+  taken.push(best);const [u,v]=best;path([[x,y],[u,v]],color,.9);ctx.fillStyle='#0d302f';ctx.fillRect(u-b,v-11,2*b,22);ctx.fillStyle=color;ctx.fillText(label,u,v)
+ }
+ p.forEach((q,i)=>{circle(q,8,'#0d302f');circle(q,5.7,[teal,white,orange][i])})
+}
+function draw(){
+ let d=data(),{f,k,dist,sides,ranks,H,R,X}=d;paint(d);
+ $('ko').textContent=k;$('cam').textContent=$('camera').value+'°';$('xo').textContent=X.toFixed(4);
+ $('badge').textContent='F'+f[1][1]+' · k = '+k;
+ $('modeTitle').textContent={height:'Height cut',radius:'Radial cut',plane:'Sliding plane'}[mode];
+ for(let m of ['height','radius','plane'])$(m).setAttribute('aria-pressed',mode===m);
+ $('slice').hidden=mode!=='plane';
+ for(let i=0;i<2;i++){let id=i?'v':'u';$(id).textContent=dist(i).toFixed(5);$(id+'s').textContent=frac(f[i])+' ↔ '+frac(f[i+1])+' · period '+f[i][1]*f[i+1][1]}
+ const side=sides[mode],group=b=>f.filter((_,i)=>side[i]===b).map(frac).join(', ')||'none';
+ $('readout').textContent=({height:'Below',radius:'Inside',plane:'At or left of'}[mode])+' '+({height:H,radius:R,plane:X}[mode]).toFixed(4)+' → '+group(false)+' · '+({height:'Above',radius:'Outside',plane:'Right'}[mode])+' → '+group(true);
+ const second=mode==='plane'?'plane':'radius',A=ranks(sides.height),B=ranks(sides[second]);
+ $('second').textContent=second==='plane'?'the sliding plane':'the radius cut';$('col').textContent=second==='plane'?'Plane':'Radius';
+ let score=n=>Number.isInteger(Math.sqrt(n))?String(Math.sqrt(n)):'√'+n;
+ let together=(A[0]+A[1])*(B[0]+B[1]),sep=Math.sqrt(A[0]*B[0])+Math.sqrt(A[1]*B[1]);
+ $('rows').innerHTML=['U · Teal','V · Orange','U ⊕ V'].map((name,i)=>{
+ let x=i===2?A[0]+A[1]:A[i],y=i===2?B[0]+B[1]:B[i];return '<tr><td>'+name+'</td><td>'+x+'</td><td>'+y+'</td><td>'+score(x*y)+'</td></tr>'}).join('');
+ $('sum').textContent='Together '+Math.sqrt(together).toFixed(3)+(A[0]*B[1]===A[1]*B[0]?' = ':' > ')+'separate '+sep.toFixed(3);
+ $('chain').innerHTML=frac(f[0])+'<i></i><b>'+frac(f[1])+'</b><i></i>'+frac(f[2]);
+ $('proof').textContent='('+f[0][0]+' + '+f[2][0]+') / ('+f[0][1]+' + '+f[2][1]+') = '+frac(f[1])+'. Neighbor determinants '+det(f[0],f[1])+' and '+det(f[1],f[2])+'.';
+ $('depth').textContent='Generation '+historyPath.length;$('back').disabled=historyPath.length===1;
+ $('left').disabled=$('right').disabled=historyPath.length>=6;
+ $('limit').textContent=historyPath.length>=6?'Six generations shown. Undo to follow another branch.':''
+}
+function stop(){clearInterval(timer);timer=null;$('twirl').textContent='▶ Play'}
+function set(m){mode=m;draw()}
+function root(){stop();historyPath=[[[1,3],[1,2]]];$('k').value=1;$('camera').value=28;$('offset').value=-80;set('height')}
+function grow(which){stop();const f=triple();if(which<0){if(historyPath.length>1)historyPath.pop()}else if(historyPath.length<6)historyPath.push(f.slice(which,which+2));draw()}
+$('left').onclick=()=>grow(0);$('right').onclick=()=>grow(1);$('back').onclick=()=>grow(-1);
+for(let m of ['height','radius','plane'])$(m).onclick=()=>set(m);
+$('camera').oninput=()=>paintAndRead();function paintAndRead(){$('cam').textContent=$('camera').value+'°';paint(data())}
+for(let id of ['k','offset'])$(id).oninput=()=>{stop();draw()};
+$('twirl').onclick=()=>{if(timer){stop();return}$('twirl').textContent='Ⅱ Pause';timer=setInterval(()=>{$('k').value=+$('k').value%12+1;draw()},1250)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+let drag=null;$('view').onpointerdown=e=>{drag=[e.clientX,+$('camera').value];$('view').setPointerCapture(e.pointerId)};
+$('view').onpointermove=e=>{if(drag){$('camera').value=(drag[1]+Math.round((e.clientX-drag[0])*360/$('view').clientWidth)+3600)%360;paintAndRead()}};
+$('view').onpointerup=$('view').onpointercancel=()=>drag=null;
+const rounds=[
+ ['Turn the camera. Then try Twist. Which control changes the length of a wire?',['Camera','Twist'],1,'A camera only moves your eye. Twist changes the beads’ positions in space.','Check the decimals under the picture while turning the camera.'],
+ ['Try Height and Radius. Do the two cuts still pick different wires after a twist?',['Yes','No'],0,'One test uses height and the other uses distance from the pole. Neither changes with twist. Together scores 3 again!','Watch the two columns. A 2 means the wire spans the cut.'],
+ ['Try the sliding plane. Can you make its column match Height?',['Show a match','Impossible'],0,'At twist 2, the plane at x = −0.1 separates 1/3 from both other beads. Both columns agree. The scores tie.','Use twist 2 and slide the plane between the leftmost bead and the other two.'],
+ ['Back at 1/3, 2/5 and 1/2, grow the teal wire. What goes between 1/3 and 2/5?',['3/8','3/5','2/8'],0,'1 + 2 makes 3. 3 + 5 makes 8. Both new contacts have determinant one. Now try growing your own path.','Add the numerators together, then add the denominators together.']
+];
+function teach(){
+ let [q,labels,correct,yes,no]=rounds[lesson];$('step').textContent='Serena · '+(lesson+1)+' / 4';$('prompt').textContent=q;$('feedback').textContent='';$('choices').replaceChildren();
+ function btn(s,fn){let b=document.createElement('button');b.textContent=s;b.onclick=fn;$('choices').append(b);return b}
+ labels.forEach((label,i)=>btn(label,()=>{
+  if(i!==correct){$('feedback').textContent=no;return}
+  stop();
+  if(lesson===1)set('radius')
+  if(lesson===2){root();$('k').value=2;$('offset').value=-20;set('plane')}
+  if(lesson===3){root();grow(0)}
+  $('choices').replaceChildren();$('feedback').textContent=yes;
+  btn(lesson===3?'Play again':'Next →',()=>{if(lesson===3){reset();return}lesson++;if(lesson===1){root();set('radius')}if(lesson===2){root();set('plane')}if(lesson===3)root();teach()}).className='next';
+  btn('See wires ↑',()=>$('instrument').scrollIntoView())
+ }))
+}
+function reset(){root();lesson=0;teach()}
+$('restart').onclick=reset;new ResizeObserver(paintAndRead).observe($('view'));reset()
+</script></body></html>
