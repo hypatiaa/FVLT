@@ -10,11 +10,13 @@
 <style>
 .layout{grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}#maps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#maps canvas{width:100%;display:block;aspect-ratio:1}#maps .row{padding:10px 10px 0}#maps small{font-size:11px}#maps p{font-size:14px}#maps .row span{font-size:12px}#tower{touch-action:pan-y;cursor:grab}#state{border-radius:14px;background:#164d41;color:#fff6e0;padding:12px 16px;display:flex;gap:14px;align-items:center}#state b{font:23px Georgia;color:#ffdb86;white-space:nowrap}#state span{font-size:15px}#moves{display:flex;gap:6px}#moves button{flex:1;padding:4px}#play{min-width:98px}#scrub{display:flex;gap:8px;align-items:center}#scrub output{min-width:46px}#scrub input{min-height:44px}#track{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}#track button{flex:none;font-size:14px;min-width:46px;padding:4px}#track .visit{border:2px solid #d49638}#routes button{flex:1}#readout{margin:8px 0;min-height:0}#reason{overflow-wrap:anywhere;line-height:1.65}#word{color:#963d13;font:16px/1.6 monospace;overflow-wrap:anywhere}#choices button:hover{color:#164d41}#tog{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}#tog button{flex:1;padding:6px}#goal{font:21px Georgia;margin-top:8px}#answer{font-size:15px}#instrument{scroll-margin-top:10px}#rotate{margin-top:4px}#numbers{font-variant-numeric:tabular-nums}#free[hidden]{display:none}
 @media(max-width:740px){.layout{grid-template-columns:1fr}#routes button{font-size:13px;padding:5px}#maps{gap:5px}#maps .row{display:block;text-align:center;padding:7px 0 0}#maps .row span{display:block}#maps p{font-size:11px;min-height:34px;padding:0 4px 4px}#maps .stage{border-radius:12px}#state{padding:9px 10px;gap:9px}#state b{font-size:18px}#state span{font-size:13px}#scrub{gap:5px}#scrub button{padding:5px 10px}#play{min-width:78px}#tog button{font-size:13px}#routes{gap:4px}#maps.zoom{grid-template-columns:1fr}#maps.zoom canvas{max-width:400px;margin:auto}#maps.zoom .row{display:flex;padding:8px 14px}#maps.zoom p{min-height:0;font-size:13px}}@media(min-width:741px){#expand{display:none}#maps canvas{max-width:390px;margin:auto}}
+</style><style>
+#surfaces,#returns{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}#returns[hidden]{display:none}#surfaces button,#returns button{flex:auto;padding:5px 7px;font-size:14px}#why{background:#faebc8;border-radius:10px;padding:8px 12px;font-size:15px}#comparison{background:white;padding:4px 12px 10px;border-radius:14px;margin:8px 0}#comparison td{color:#18423b;font-variant-numeric:tabular-nums}#comparison table{margin:5px 0}#routes{display:grid;grid-template-columns:repeat(6,1fr)}#routes button{white-space:nowrap}#moves button:disabled{opacity:.5}@media(max-width:740px){#routes{grid-template-columns:repeat(3,1fr)}#routes button{min-height:39px}#returns button{font-size:13px;padding:4px}#comparison td{padding:4px}#comparison .help{font-size:12px}#why{font-size:13px}}
 </style></head><body><main>
 <nav><a href="./">← Garden of Mathematics</a><small>Puzzle 06</small><button id="restart">Start over</button></nav>
 <h1>Are we home?</h1>
 <p id="intro">Follow one walker on two maps of 2310. When the room number comes back, does the walker land on the same tile?</p>
-<div id="routes" class="tabs"><button>Trail A</button><button>Trail B</button><button>Rule 30</button><button>My trail</button></div>
+<div id="routes" class="tabs"><button>Trail A</button><button>Trail B</button><button>Rule 30</button><button>My trail</button><button>Twins A</button><button>Twins B</button></div>
 <section id="instrument">
 <div id="state" aria-live="polite"><b id="status"></b><span id="context"></span></div>
 <div id="maps">
@@ -22,14 +24,27 @@
 <div class="stage"><div class="row"><small>CAT(−1) disk</small><span id="tile"></span></div><canvas id="disk" role="img" aria-label="Walker on a hyperbolic pentagon tiling"></canvas><p>Mint ring · home &nbsp; Gold · now</p></div>
 </div>
 <div id="scrub"><button id="prev" aria-label="Step back">◀</button><button id="play" class="primary">▶ Play</button><button id="next" aria-label="Step forward">▶</button><input id="time" type="range" min="0" value="0" aria-label="Move number"><output id="at"></output></div>
+<div id="surfaces"><button id="sheet">Farey sheet</button><button id="base">Helix</button><button id="stack">Disk stack</button></div>
+<div id="comparison">
+<div id="returns"></div>
+<table><thead><tr><th>Distance</th><th>Sheet ≈</th><th>Disk ≈</th></tr></thead><tbody id="measure"></tbody></table>
+<div id="why"></div><button id="other" hidden style="margin-top:8px;width:100%">Compare twin</button>
+<label>Twist <input id="twist" type="range" min="0" max="1" step=".25" value="1"><output id="pitch"></output></label>
+<p class="help"><span id="address"></span> · Each map has its own units. Compare trails within each column.</p>
+</div>
 <div id="free" hidden><p id="readout"></p><div id="moves"></div></div>
 <div id="track" aria-label="Visited rooms"></div>
-<div id="tog"><button id="stack">Stack the disks</button><button id="follow">Follow walker</button><button id="expand">Enlarge</button></div>
+<div id="tog"><button id="follow">Follow walker</button><button id="expand">Enlarge</button></div>
 <label id="rotate">Rotate levels<input id="angle" type="range" min="-180" max="180" value="-25"><output id="deg"></output></label>
 </section>
 <div class="layout">
 <aside id="guide"><small>Serena · Trail guide</small><p id="prompt"></p><div id="choices"></div><div id="feedback" aria-live="polite"></div></aside>
 <article><h2>What did the map keep?</h2><p id="reason"></p><p id="word"></p><p class="help" id="numbers"></p></article></div>
+<details><summary>What do the two distances mean?</summary>
+<p>We give each room d a single bead at the reduced fraction 1/d on <a href="sheet.html">Puzzle 5’s helicoid</a>. Its height and radius are both 1/d. This reciprocal map is an experiment alongside the five prime wheels. The same room always has the same bead. Many large divisors cluster near the pole.</p>
+<p>From home measures the shortest distance between the starting and current points. Walked adds the lengths of all the individual moves. On the sheet each move uses a numerical shortest path with 768 height intervals. Gold follows those legs. On the curvature −1 disk the walker goes between centers of adjacent pentagons. Each move costs 2 acosh(cos(π/4)/sin(π/5)). The straightest route back on the disk can cut across tiles. Its length is a different measurement from the count of crossings.</p>
+<p>Twins A and B use the same 18 room-to-room moves counting repeats and ignoring direction, in different orders. This forces equal total cost for any fixed symmetric length assigned to each edge. The lift also remembers which sides were crossed in which order. Only the reflection word decides whether the tile is home. The examples use legal turns chosen for this test.</p>
+</details>
 <details><summary>Why can the same room appear twice?</summary>
 <p>2310 = 2 × 3 × 5 × 7 × 11. Each prime is a switch. Turn it on to multiply and off to divide. The number of switches on is the floor Ω. The 32 rooms occupy six floors. The helix adds a half-turn of a little wheel for each switch, with the five starting directions evenly spaced.</p>
 <p>On the disk each switch reflects the walker across a side of a right-angled pentagon. The sides are ordered 2, 3, 5, 7, 11, then back to 2. Neighboring switches can trade places in the move list. Two identical switches next to each other cancel. The room number ignores all ordering. The disk keeps the order that survives these rules.</p>
@@ -89,6 +104,7 @@ function geom(w) {
 const recorded=[1,3,15,5,1,7,77,11,1,7,35,5,1,7,77,11,55,385,35,70,210,105,1155,165,33,11,55,385,77,231,462,154,770,110,10,5,15,30,330,165,55,110,10,5,15,3,1];
 const primes=[2,3,5,7,11],$=id=>document.getElementById(id),G=geom(5),tau=2*Math.PI;
 const trips=[[1,2,1,2],[1,2,3,2,1,2,3,2],recorded.slice(1).map((d,i)=>primes.indexOf(Math.max(d,recorded[i])/Math.min(d,recorded[i]))),[]];
+trips.push(...['432323401012343432','432343210104323432'].map(s=>Array.from(s,Number)));
 function trace(moves){
  const a=[],seen=new Map(),tiles=new Map();let m=0,d=1,word=[];
  for(let i=0;i<=moves.length;i++){
@@ -122,6 +138,109 @@ const sides=G.corners.map((z,j)=>{
  return Array.from({length:12},(_,i)=>C.add(center,C.ex(start+i*Math.atan2(Math.sin(diff),Math.cos(diff))/12).map(v=>v*rad)))
 }).flat();
 const patch=G.ball.map(e=>sides.map(p=>ap(e.F,p)));
+function xyz(r,t,w){return [r*Math.cos(w*t),r*Math.sin(w*t),t]}
+function solve(d,e,k,n=768){
+ const a=1/d,t=a,b=1/e,u=b,h=(u-t)/n,w=tau*k,q=w*h/2;
+ const r=Float64Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+ const diag=new Float64Array(n+1),off=diag.slice(),v=diag.slice();
+ // Each interval contributes the norm of (delta r, q times the radius sum, h).
+ function length(s=0){
+  let total=0;
+  for(let i=0;i<n;i++){
+   const x=r[i]+s*v[i],y=r[i+1]+s*v[i+1];
+   total+=Math.hypot(y-x,q*(x+y),h)
+  }
+  return total
+ }
+ for(let iter=0;k&&iter<60;iter++){
+  diag.fill(0);v.fill(0);
+  for(let i=0;i<n;i++){
+   const d=r[i+1]-r[i],m=q*(r[i]+r[i+1]),L=Math.hypot(d,m,h),A=(q*m-d)/L,B=(q*m+d)/L;
+   v[i]-=A;v[i+1]-=B;diag[i]+=(1+q*q-A*A)/L;diag[i+1]+=(1+q*q-B*B)/L;off[i]=(q*q-1-A*B)/L
+  }
+  v[0]=v[n]=0;
+  for(let i=2;i<n;i++){const z=off[i-1]/diag[i-1];diag[i]-=z*off[i-1];v[i]-=z*v[i-1]}
+  let norm=0;
+  for(let i=n-1;i>0;i--){v[i]=(v[i]-off[i]*v[i+1])/diag[i];norm=Math.max(norm,Math.abs(v[i]))}
+  if(norm<1e-10)break;
+  let s=1,old=length();
+  while(s>1e-10&&length(s)>old)s/=2;
+  for(let i=1;i<n;i++)r[i]+=s*v[i];
+  if(norm*s<1e-10)break
+ }
+ const pts=Array.from(r,(x,i)=>xyz(x,t+i*h,w));
+ return {pts,wire:Math.hypot(...pts[0].map((x,i)=>x-pts[n][i])),flat:Math.hypot(b-a,u-t),surface:length(),min:Math.min(...r)}
+}
+
+// Reciprocal Farey addresses are a separate map of the same rooms.
+let sheet=true,turns=1;
+const cache=new Map();
+function arc(d,e,k=turns){
+ const lo=Math.min(d,e),hi=Math.max(d,e),key=[lo,hi,k].join('/');
+ if(!cache.has(key)){
+  const result=solve(lo,hi,k);
+  cache.set(key,{surface:result.surface,pts:result.pts.filter((_,i)=>i%8===0)})
+ }
+ return cache.get(key)
+}
+// Each original reflection has determinant of modulus 1/sinh(h)^2.
+// Scale to unit determinant modulus so distance is stable even near the rim.
+function liftDistance(w){
+ if(!w.length)return 0;
+ const M=F(w).M[1];
+ return 2*Math.asinh(Math.hypot(...M)*Math.sinh(G.h)**w.length)
+}
+function readDistances(i){
+ const d=route[i].d;
+ let length=0;
+ for(let j=1;j<=i;j++)length+=arc(route[j-1].d,route[j].d).surface;
+ return [d===1?0:arc(1,d).surface,liftDistance(route[i].word),length,i*2*G.h]
+}
+$('other').onclick=()=>{select(idx===4?5:4);jump(18)};
+function measure(){
+ $('other').hidden=idx<4;
+ $('other').textContent='See Twin '+(idx===4?'B':'A')+' at step 18';
+ const [s,h,l,p]=readDistances(t),a=route[t],fmt=x=>x.toFixed(4);
+ $('measure').innerHTML='<tr><td>From home</td><td>'+fmt(s)+'</td><td>'+fmt(h)+'</td></tr><tr><td>Walked</td><td>'+fmt(l)+'</td><td>'+fmt(p)+'</td></tr>';
+ $('address').textContent='1/'+a.d+' · k = '+turns;
+ $('why').textContent=!t?'Both start at zero. Play or choose a return.':a.d===1?(a.word.length?'Same bead, different tile. The lift is '+a.word.length+' crossings from home.':'Same bead, same tile. Both distances from home are zero.'):'Room '+a.d+' has its own bead. The gold trail visits every stop.';
+ $('returns').replaceChildren();
+ route.forEach((r,i)=>{if(i&&r.d===1)button('returns','Step '+i,()=>jump(i)).setAttribute('aria-pressed',t===i)});
+ $('returns').hidden=!$('returns').children.length;
+ $('comparison').hidden=!sheet;$('rotate').firstChild.textContent=sheet?'Rotate sheet':'Rotate levels';
+ $('sheet').setAttribute('aria-pressed',sheet);$('stack').textContent=sheet?'Disk stack':stack?'Show helix':'Stack the disks';
+ $('stack').setAttribute('aria-pressed',!sheet&&stack);
+ $('base').setAttribute('aria-pressed',!sheet&&!stack);
+ $('base').textContent='Helix';
+ $('twist').value=turns;
+ $('pitch').textContent=turns;
+ if(sheet){
+  $('name').textContent='Farey sheet';$('room').textContent='Room '+a.d;
+  $('towerNote').textContent='Bead 1/'+a.d+' · twist '+turns
+ }
+ $('tower').setAttribute('aria-label',sheet?'Walker on a Farey helicoid':'Walker climbing six divisor levels');
+}
+function sheetView(visited){
+ const T=surface('tower'),yaw=+$('angle').value*tau/360,Cs=Math.cos(yaw),Sn=Math.sin(yaw);
+ function Q([x,y,z]){return [180+153*(x*Cs-y*Sn),180-151*((z-.5)*1.42+.34*(x*Sn+y*Cs))]}
+ const w=tau*turns,point=d=>Q(xyz(1/d,1/d,w));
+ let before;
+ for(let i=0;i<=128;i++){
+  const z=i/128,a=Q([0,0,z]),b=Q(xyz(1.04,z,w));
+  if(i)T.path([before[0],before[1],b,a],'transparent',1,'#53dac629');
+  if(i%4===0)T.path([a,b],'#83e2d260',1);
+  before=[a,b]
+ }
+ for(let j=1;j<=10;j++)T.path(Array.from({length:129},(_,i)=>Q(xyz(j/10,i/128,w))),j===10?mint:'#88dcc591',1.2);
+ T.path([Q([0,0,0]),Q([0,0,1])],'#92b2a8',1.5);
+ for(let i=1;i<=t;i++){
+  const pts=arc(visited[i-1].d,visited[i].d).pts.map(Q);
+  T.path(pts,i===t?gold:'#ebbb73',i===t?5:3)
+ }
+ visited.forEach(v=>T.dot(point(v.d),4,'#ffedbf'));
+ T.mark(point(1),point(visited[t].d));$('deg').textContent=$('angle').value+'°'
+}
+
 function render(){
  const a=route[t],anchor=follow?a.word:idx===1?[1,3]:[],visited=route.slice(0,t+1),frames=visited.map(v=>F(relative(anchor,v.word))),centers=frames.map(f=>ap(f,zero));
  const D=surface('disk'),P=([x,y])=>[180+166*x,180-166*y];
@@ -134,7 +253,7 @@ function render(){
   const u=C.ex(tau*trips[idx][i]/5);
   D.path(Array.from({length:25},(_,j)=>P(ap(frames[i],u.map(x=>x*G.nbr*j/24)))),gold,3.4)
  }
- centers.forEach(c=>D.dot(P(c),3.5,'#fff7cf'));D.mark(P(centers[0]),P(centers[t]));
+ centers.forEach(c=>D.dot(P(c),3.5,'#fff7cf'));D.mark(P(centers[0]),P(centers[t]));if(sheet)return sheetView(visited);
  const T=surface('tower'),yaw=+$('angle').value*tau/360,Cs=Math.cos(yaw),Sn=Math.sin(yaw);
  function Q([x,y],l){return [190+144*(Cs*x-Sn*y),318-55*l-30*(Sn*x+Cs*y)]}
  function helix(m,j=-1,f=0){
@@ -200,6 +319,10 @@ function update(){
    $('feedback').textContent=(prediction===null?'':prediction===idx?'You called it! ':'Check the shortened list. ')+(idx===0?'3 and 5 are neighbors. Swap the middle pair and both pairs cancel.':'The 5s cancel. That leaves 3, 7, 3, 7. The 3 and 7 sides are separated by 5, so they cannot swap.');
    button('choices',idx?'Try Rule 30':'Try Trail B',()=>{select(idx+1);$('instrument').scrollIntoView()}).className='next'
   }
+ }else if(idx>=4){
+  $('prompt').textContent='These twins use exactly the same edges. Can both walks cost the same and finish on different tiles?';
+  $('feedback').textContent=t===end?'Compare the Walked row, then check From home. Twin A cancels completely. In Twin B, the 5 and 11 switches cannot swap.':'Jump to step 18 on each twin or press Play.';
+  button('choices','Compare twin',()=>{select(idx===4?5:4);jump(18);$('instrument').scrollIntoView()});
  }else if(idx===2){
   $('prompt').textContent='Compare four visits to room 1 in the original Rule 30 walk. Which one lands on a new tile?';
   for(const i of [4,8,12,46])button('choices','Step '+i,()=>{jump(i);$('instrument').scrollIntoView()})
@@ -208,14 +331,17 @@ function update(){
   const seen=visitedKind=>route.slice(1,t+1).some(v=>v.d===1&&v.kind===visitedKind);
   $('feedback').textContent=(seen('Closed')?'✓':'○')+' Closed     '+(seen('Folded')?'✓':'○')+' Folded'
  }
- render()
+ measure();render()
 }
 let prediction=null;
-function select(i){prediction=null;start(i)}
+$('sheet').onclick=()=>{sheet=true;update()};
+$('base').onclick=()=>{sheet=false;stack=false;update()};
+$('twist').oninput=()=>{turns=+$('twist').value;measure();render()};
+function select(i){prediction=null;if(i>=4)sheet=true;start(i)}
 Array.from($('routes').children).forEach((b,i)=>b.onclick=()=>select(i));
 $('play').onclick=play;$('next').onclick=()=>jump(t+1);$('prev').onclick=()=>jump(t-1);$('time').oninput=()=>jump(+$('time').value);
-$('restart').onclick=()=>{stack=false;$('angle').value=-25;select(0)};
-$('stack').onclick=()=>{stack=!stack;update()};
+$('restart').onclick=()=>{sheet=true;turns=1;stack=false;$('angle').value=-25;select(0)};
+$('stack').onclick=()=>{stack=sheet||!stack;sheet=false;update()};
 $('follow').onclick=()=>{follow=!follow;update()};
 $('expand').onclick=()=>{$('expand').textContent=$('maps').classList.toggle('zoom')?'Side by side':'Enlarge';render()};
 $('angle').oninput=render;
@@ -224,5 +350,10 @@ $('tower').onpointerdown=e=>{drag=[e.clientX,+$('angle').value];$('tower').setPo
 $('tower').onpointermove=e=>{if(drag){$('angle').value=(drag[1]+Math.round(360*(e.clientX-drag[0])/$('tower').clientWidth)+3780)%360-180;render()}};
 $('tower').onpointerup=$('tower').onpointercancel=()=>drag=null;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-select(0);new ResizeObserver(render).observe($('tower'))
+function openExample(){
+ if(location.hash==='#twins'){select(5);jump(18)}
+ else if(location.hash==='#rule30'){sheet=true;select(2);jump(46)}
+ else select(0)
+}
+window.addEventListener('hashchange',openExample);openExample();new ResizeObserver(render).observe($('tower'))
 </script></body></html>
