@@ -4,9 +4,14 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbf6e9;color:#153f37;font:17px/1.45 system-ui}main{max-width:940px;margin:auto;padding:22px clamp(14px,4vw,40px)}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}a{color:#125548}small{font:bold 12px monospace;letter-spacing:.11em}h1{font:normal clamp(33px,6vw,62px)/1.05 Georgia;margin:26px 0 10px}h2{font:normal 26px Georgia;margin:0 0 10px}p{margin:8px 0 14px}article,aside,details{background:white;padding:clamp(14px,3vw,24px);border-radius:20px}section{display:grid;grid-template-columns:1fr 1.05fr;gap:14px;margin:17px 0}article{text-align:center}svg{display:block;width:100%;max-height:315px;margin:auto}button{border:1px solid #aec6bb;border-radius:12px;background:#fffdf6;color:inherit;min-height:46px;padding:9px 13px;font:600 16px system-ui;cursor:pointer}button:hover{border-color:#153f37}button[aria-pressed=true],.go{background:#164d41;color:white}.row button{flex:1}button:focus-visible,a:focus-visible{outline:3px solid #eea122;outline-offset:2px}aside{background:#14483f;color:#fff9eb}aside small{color:#aee6d5}aside p{font:22px/1.35 Georgia}aside button{color:#164d41}#note{font:16px/1.45 system-ui;color:#ffe2a1}#choices{display:flex;flex-wrap:wrap;gap:8px}#choices button{flex:1}table{width:100%;margin-top:20px;font-variant-numeric:tabular-nums;text-align:center;border-collapse:collapse}th,td{padding:8px 3px;border-bottom:1px solid #ffffff42}th:first-child{text-align:left}th{font-size:14px}#caption{font-size:15px;margin:6px 0 0}summary{cursor:pointer;font-weight:bold}details{margin:12px 0}footer{font-size:14px;margin-top:20px}.u{color:#006f68}.v{color:#aa460c}#compare{margin:12px 0}#compare div{height:10px;background:#ffffff29;border-radius:5px;margin:5px 0 12px}#compare i{display:block;height:100%;background:#ffca65;border-radius:5px}#compare div:first-of-type i{background:#96e7dc}#note:empty{display:none}
 @media(max-width:660px){section{grid-template-columns:1fr;gap:10px}svg{height:205px}aside p{font-size:19px}h1{margin-top:18px}button{padding:8px}#intro{font-size:15px}table{margin-top:12px}}
+#film{margin:18px 0;text-align:center;scroll-margin-top:8px}
+#film video{display:block;width:min(100%,380px,39vh);width:min(100%,380px,39svh);height:auto;aspect-ratio:9/16;margin:12px auto;border-radius:12px;background:#102f29}
+#film a,nav a{display:inline-flex;align-items:center;min-height:44px}
+#film .row{justify-content:space-evenly;font-size:15px}
+nav a[href="#film"]{background:#164d41;color:white;padding:6px 14px;border-radius:12px;text-decoration:none}
 </style></head>
-<body><main><nav><a href="./">← Garden of Mathematics</a><small>PUZZLE 02</small></nav>
-<h1>Two wires, one square</h1>
+<body><main><nav><a href="./">← Garden of Mathematics</a><a href="#film" onclick="document.querySelector('video').play().catch(()=>{})">▶ Watch · 3:03</a></nav>
+<small id="puzzle">PUZZLE 02</small><h1>Two wires, one square</h1>
 <p id="intro">The <b class="u">teal wire U</b> and <b class="v">orange wire V</b> each carry a choice of two colors. Slide a pretend wall through the square. A wire crossing it scores <b>2</b>. A wire staying on one side scores <b>1</b>.</p>
 <section><article>
 <div class="row"><button id="vertical">↕ Vertical wall</button><button id="horizontal">↔ Horizontal wall</button></div>
@@ -23,6 +28,15 @@
 <aside><small id="step"></small><div aria-live="polite"><p id="question"></p><div id="choices"></div><p id="note"></p></div>
 <table><thead><tr><th>Wire</th><th>Vertical</th><th>Horizontal</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table><div id="compare"></div></aside></section>
 <div class="row"><button id="reset">Start over</button><button id="turn">Turn orange parallel</button></div>
+<article id="film" aria-labelledby="film-title">
+<small>GARDEN FILM · 3:03 · ENGLISH CAPTIONS</small>
+<h2 id="film-title">Why Three Beats Two Root Two</h2>
+<video controls playsinline preload="none" poster="wires-preview.jpg" width="1080" height="1920" aria-labelledby="film-title">
+<source src="two-wires.mp4" type="video/mp4">
+<track kind="captions" src="two-wires.vtt" srclang="en" label="English">
+</video>
+<div class="row"><a href="#puzzle" onclick="document.querySelector('video').pause()">↑ Back to the puzzle</a><a href="two-wires.mp4">Open video directly ↗</a></div>
+</article>
 <details><summary>Why does a wire on one side get 1?</summary>
 <p>Think of two friends on opposite sides of the wall. If the wire crosses, they must agree on one of two labels. When the wire stays on one side, there’s only one thing to tell the other side, whatever color was chosen. No color needs to cross.</p>
 <p>Mathematicians arrange the two sides as rows and columns of a matrix. A crossing binary wire gives a two-by-two identity matrix of rank 2. A wire entirely on one side gives a nonzero matrix of rank 1.</p></details>
