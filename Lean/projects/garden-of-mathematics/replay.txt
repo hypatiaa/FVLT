@@ -1,0 +1,62 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+52ef93c7af3a875425545f71ec052e31d1c15528a8ee7f15dfa0c1bc268f2011  Certificate.lean
+644776d70e018353652c0ecb6402e639a72b004c91046a6a0521ef0e18ff5f41  Comparison.lean
+a4f9dbd2f9858c63262e39d6612ca14c5393ce9fd5f590af803454e872336f25  Garden.lean
+25d947a2d4ff4aaa6dd06d457c7baedac34d6a5806ad96e94212f83ccd368a64  Geometry.lean
+a494200aceb7356366bbf1449fe1f2d03120be60c1fc7823be31f37860f1bb36  Play.lean
+a79f27ecb6eb6b25e826209674d5d7511f1185c5f728621724ef251bfae20a39  Returns.lean
+e4d7a8a7879eb42005c9d89c2ba1d621afa2d85a1d38af73d9442e6c53d1d84d  Walker.lean
+538482fc62567ea3ed4896a3e58a542b5d2c82110fecab7200d791bfebdf84ac  Wires.lean
+replaying Garden
+PASS Garden
+replaying Play
+PASS Play
+replaying Walker
+PASS Walker
+replaying Certificate
+PASS Certificate
+replaying Returns
+PASS Returns
+replaying Geometry
+PASS Geometry
+replaying Comparison
+PASS Comparison
+replaying Wires
+PASS Wires
+'GardenLift.twenty_lower' depends on axioms: [propext, Quot.sound]
+'GardenComparison.equal_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenComparison.no_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenComparison.surface_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenComparison.sliding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenGeometry.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.D1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.safe_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.no_key_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.moves_inj' does not depend on any axioms
+'Garden.middle' depends on axioms: [propext]
+'Garden.extensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.deck' depends on axioms: [propext]
+'Garden.decode' depends on axioms: [propext]
+'Garden.roundTrip' depends on axioms: [propext]
+'Garden.spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.centroid' depends on axioms: [propext, Quot.sound]
+'Garden.same_score' depends on axioms: [propext]
+'Garden.triangle' depends on axioms: [propext]
+'Garden.D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.moveCutsSeparate' depends on axioms: [propext, Quot.sound]
+'Garden.twoBits' does not depend on any axioms
+'Garden.oneBitFails' depends on axioms: [propext]
+'Garden.same_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Garden.recover' depends on axioms: [propext]
+'Garden.lost_answer' depends on axioms: [propext]
+'GardenPlay.boxes' does not depend on any axioms
+'GardenPlay.bridge' depends on axioms: [propext]
+'GardenPlay.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenPlay.all63' does not depend on any axioms
+'GardenLift.from_seed' depends on axioms: [propext]
+'GardenLift.recorded_distance' depends on axioms: [propext, Quot.sound]
+'GardenLift.twin_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenLift.same_edges' does not depend on any axioms
+'GardenLift.eight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenLift.recording' depends on axioms: [propext, Quot.sound]
