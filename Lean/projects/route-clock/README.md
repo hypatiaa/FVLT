@@ -35,6 +35,37 @@ The endpoint and final time are given. Save cumulative times after steps 2, 4, 6
 - [Four.lean](Four.lean) proves the ratio table, the inverse step, and induction for any even length over this alphabet with known positive product.
 - [Upper.lean](Upper.lean) checks length ten by sharing a subproof per divisor. The theorem four_sufficient proves injectivity for all valid routes. This determines the fixed checkpoint minimum. Adaptive schemes and minimum bit cost are separate questions.
 
+## When two four-step routes have the same time
+
+Start with the two orders (a,b,c,d) and (c,b,d,a). Both reach abcd. Their times are 1+a+ab+abc and 1+c+bc+bcd. Collecting terms gives the equivalence
+
+$$
+T(a,b,c,d)=T(c,b,d,a)
+\quad\Longleftrightarrow\quad
+(a-c)(b+1)=bc(d-a).
+$$
+
+[FourPrime.lean](FourPrime.lean) proves both directions for all natural entries. The differences are signed integers. Natural subtraction would silently turn both negative differences into zero for (3,7,5,2), although the two clocks read 130 and 111. The theorem truncated_counterexample checks this pitfall. To infer a collision of prime routes, four_prime_collision additionally requires prime entries and distinct orders.
+
+Choose a = c+mb, b+1 = nc and d = a+mn with m positive. The left side becomes mbnc and the right side becomes bcmn. The theorem parameter_family certifies the collision whenever the four factors are prime.
+
+| m | n | First order | Second order | Product | Time |
+|---:|---:|---|---|---:|---:|
+| 1 | 2 | 5,3,2,7 | 2,3,7,5 | 210 | 51 |
+| 3 | 2 | 11,3,2,17 | 2,3,17,11 | 1122 | 111 |
+| 2 | 2 | 13,5,3,17 | 3,5,17,13 | 3315 | 274 |
+
+This family concerns one permutation pattern. It leaves open the full classification, minimality of a general family member, and infinitude of simultaneous prime choices.
+
+## How collisions propagate
+
+[Inheritance.lean](Inheritance.lean) allows all primes. Appending identical steps to a colliding pair preserves its time equality and the difference in order. Every positive multiple therefore inherits a collision. Uniqueness descends to all divisors.
+
+At any room x on a route, elapsed time so far is strictly less than x. The remaining steps add x times their clock from 1. Dividing the final time by x recovers both pieces as remainder and quotient. Two colliding routes at a divisibility-minimal obstruction can therefore share no intermediate room. Otherwise one of the two pieces would already collide at a proper divisor.
+
+[Forward enumeration](census.py) and [output](census.txt) record 17 divisibility-minimal obstructions through 2000. Extending to 3003 finds 2380, 2808, and 3003. The first odd case is 3003. Lean checks its collision at 316, the 17 initial witnesses, and the odd family example 3315. The counts, completeness of the search, and minimality checks come from the finite enumeration.
+
+
 ## Verification
 
-Run [verify-clock.ps1](verify-clock.ps1) in this directory with Lean 4.36.0 installed through elan on Windows. Alternatively set LEAN_PATH to this directory and run lean -DwarningAsError=true -o NAME.olean NAME.lean then leanchecker NAME for RouteWitness, Four, Upper, and Cube, in that order. [Source hashes, axioms and kernel replay](clock-replay.txt).
+Run [verify-clock.ps1](verify-clock.ps1) in this directory with Lean 4.36.0 installed through elan on Windows. Alternatively set LEAN_PATH to this directory and run lean -DwarningAsError=true -o NAME.olean NAME.lean then leanchecker NAME for RouteWitness, Four, Upper, Cube, Inheritance, and FourPrime, in that order. Run python -B census.py separately to reproduce the finite search. [Source hashes, axioms and kernel replay](clock-replay.txt).

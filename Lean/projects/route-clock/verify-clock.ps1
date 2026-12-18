@@ -1,4 +1,4 @@
-$version="4.36.0"; $modules="RouteWitness","Four","Upper","Cube"
+$version="4.36.0"; $modules="RouteWitness","Four","Upper","Cube","Inheritance","FourPrime"
 $ErrorActionPreference='Stop'
 $env:LEAN_PATH=(Get-Location).Path
 $bin="$HOME/.elan/toolchains/leanprover--lean4---v$version/bin"

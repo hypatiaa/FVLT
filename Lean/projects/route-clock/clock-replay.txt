@@ -14,3 +14,18 @@ Cube 6BC0B83B39FD55803BD5FD401D741DCF3A4F4540F123D0AFC96CBCE9DF9F2762
 'RouteWitness.unique900' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RouteWitness.split720' depends on axioms: [propext]
 kernel replay PASS Cube
+Inheritance 375959320CC730C89177577006247DC48B4FA9093D44B753C76E19762DBF078B
+'RouteWitness.Unrestricted.paired_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.collision3003' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.inheritance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.unique_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.cut' depends on axioms: [propext, Quot.sound]
+'RouteWitness.Unrestricted.no_shared_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay PASS Inheritance
+FourPrime 4E955758D14AC2732126F8AC4966924E08E59F57B42923162172E8A5ED24DE20
+'RouteWitness.Unrestricted.truncated_counterexample' does not depend on any axioms
+'RouteWitness.Unrestricted.four_prime_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.four_prime_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.parameter_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.Unrestricted.odd3315' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay PASS FourPrime
