@@ -1,0 +1,28 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Walker E4D7A8A7879EB42005C9D89C2BA1D621AFA2D85A1D38AF73D9442E6C53D1D84D
+'GardenLift.same_edges' does not depend on any axioms
+'GardenLift.eight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GardenLift.recording' depends on axioms: [propext, Quot.sound]
+kernel replay PASS Walker
+Certificate 52EF93C7AF3A875425545F71EC052E31D1C15528A8EE7F15DFA0C1BC268F2011
+'GardenLift.twenty_lower' depends on axioms: [propext, Quot.sound]
+kernel replay PASS Certificate
+Returns A79F27ECB6EB6B25E826209674D5D7511F1185C5F728621724EF251BFAE20A39
+'GardenLift.from_seed' depends on axioms: [propext]
+'GardenLift.recorded_distance' depends on axioms: [propext, Quot.sound]
+'GardenLift.twin_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay PASS Returns
+Rule30Encoding B17840361FD52EE8CF1A8A9DF370025C08B46DEF08ECF4B16F2AC75199A8B8A4
+'GardenLift.Rule30.zbit_step' depends on axioms: [propext, Quot.sound]
+'GardenLift.Rule30.encode_all' depends on axioms: [propext, Quot.sound]
+'GardenLift.Rule30.cell_outside' depends on axioms: [propext, Quot.sound]
+'GardenLift.Rule30.row_width' depends on axioms: [propext, Quot.sound]
+'GardenLift.Rule30.diff_row' depends on axioms: [propext, Quot.sound]
+kernel replay PASS Rule30Encoding
+Rule30Generate A28362D83F66CB068732168567687BFA76DCB4E9C9C429E5DC7379F7302901A6
+'GardenLift.Rule30.generate_eq_ca' depends on axioms: [propext, Quot.sound]
+'GardenLift.Rule30.from_seed_ca' depends on axioms: [propext, Quot.sound]
+'GardenLift.Rule30.recorded_distance_ca' depends on axioms: [propext, Quot.sound]
+kernel replay PASS Rule30Generate
+Rule30Regression 9F9246F17D9F4CF73D5957B83006CEE3F870D0189B0CFA38D540DA3297BF0496
+kernel replay PASS Rule30Regression

@@ -44,3 +44,7 @@ done
 ```
 
 The recorded-distance proof uses propext and Quot.sound. The integer eight-crossing proof and the real-valued cost comparison also report Classical.choice. No numerical browser calculation serves as a Lean proof.
+
+## Rule 30 and route clocks · 18 December 2026
+
+[Encoding](Rule30Encoding.lean) relates row bits to the cell rule. [Generation](Rule30Generate.lean) transfers the finite walk certificate to the single-seed specification. [Regression](Rule30Regression.lean) checks small examples. [Replay script](verify-clock.ps1) and [kernel receipt](clock-replay.txt) cover this extension and its three local imports. The [route clock](../route-clock/README.md) is a separate prime-step experiment.

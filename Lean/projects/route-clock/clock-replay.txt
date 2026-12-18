@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+RouteWitness 4A80AE0FBEF3B89B6CEE4D189394CA7B32200762CE7F277E48DBD1FDC6234F21
+'RouteWitness.example210' does not depend on any axioms
+'RouteWitness.endpoint_only' does not depend on any axioms
+'RouteWitness.example720' depends on axioms: [propext]
+'RouteWitness.three_insufficient' depends on axioms: [propext, Quot.sound]
+kernel replay PASS RouteWitness
+Four 733942FC43EC8A5D54AC04A369CD8BB58F6E265BAF1A8477BA2C197C7765A713
+kernel replay PASS Four
+Upper F01966A109BFCBD2E7F5DBA8BE0C7B2A4C578F388C3E68C3040BE37DA6A0BA87
+'RouteWitness.four_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay PASS Upper
+Cube 6BC0B83B39FD55803BD5FD401D741DCF3A4F4540F123D0AFC96CBCE9DF9F2762
+'RouteWitness.unique900' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteWitness.split720' depends on axioms: [propext]
+kernel replay PASS Cube
