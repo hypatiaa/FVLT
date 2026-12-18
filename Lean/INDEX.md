@@ -4,6 +4,26 @@ This source index includes theorem modules, statement checks, assembly fragments
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)
 
+## Arithmetic Fourier transfers and finite bounds
+
+[15 Lean modules with replay evidence](projects/checked-transfers-20261217/README.md)
+
+- [Clipping error on the Möbius band](projects/checked-transfers-20261217/WalshFaceTransfer.lean)
+- [Hall charge along a finite path](projects/checked-transfers-20261217/Potential.lean)
+- [Small-quotient Farey energy](projects/checked-transfers-20261217/SmallQuotient.lean)
+- [Odd character energy at a prime](projects/checked-transfers-20261217/HardPrime.lean)
+- [Mellin transform of a log-Gaussian](projects/checked-transfers-20261217/LogGaussianMellin.lean)
+- [Lifting an odd target at 2](projects/checked-transfers-20261217/DyadicLift.lean)
+- [Regularity of the split form](projects/checked-transfers-20261217/DyadicForms.lean)
+- [Rank-three unramified density](projects/checked-transfers-20261217/DyadicUnitFibre.lean)
+- [Liu · recurrence bound with exponent 2403](projects/checked-transfers-20261217/LiuPartIIEquations26to29.lean)
+- [Liu · positivity of the local norm test](projects/checked-transfers-20261217/LiuPartIVCores.lean)
+- [Liu · matching products of local factors](projects/checked-transfers-20261217/LiuProp36PeriodExchange.lean)
+- [Liu · injectivity from a peak and tail estimate](projects/checked-transfers-20261217/LiuProp39AndSec41Injectivity.lean)
+- [Squared walker returns every 30 steps](projects/checked-transfers-20261217/Momentum.lean)
+- [Phase returns of the two-mode state](projects/checked-transfers-20261217/Phase.lean)
+- [Brocard · mixed Fourier mask budget](projects/checked-transfers-20261217/Budget.lean)
+
 ## Oracle Access and Arithmetic Diagonals
 
 Every oracle jump strictly enlarges the family of realizable diagonals. At finite levels the separating witnesses can have the same degree as arithmetic truth. [Paper III](https://hypatiaa.github.io/FVLT/papers/oracle-diagonals/) · [Proof scope](projects/oracle-diagonals/README.md) · [Replay](projects/oracle-diagonals/CHECKS.txt)

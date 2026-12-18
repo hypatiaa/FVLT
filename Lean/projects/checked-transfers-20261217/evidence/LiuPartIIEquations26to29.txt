@@ -1,0 +1,60 @@
+=== Lean version ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== Mathlib commit ===
+56a005855ea17e0b0958f73ec801ae140b0a1679
+=== SHA256 inputs ===
+fb9ad3edd36e398b213a8c7dc8131433fc924c62adc579d7f97085a8edc3d3ce  LiuProp39AndSec41Injectivity.lean
+dd7b76aeb674c2525a440cfbb65daaec16dd2c3c48bc055c424604c96b8ee4ea  LiuProp36PeriodExchange.lean
+659d09095a7b8a172b1f4f0deda5972c10d9d3aeac1a5566b58605d595710ade  LiuPartIVCores.lean
+94f4a585d1aa167ab72f55d7f5641eeb0bbe3b9574ff059d8438739a31a3f23a  LiuPartIIEquations26to29.lean
+2db56bfdda19231af0701904587bbdcdf9454c0f2899940d85f6dcc40d65acc3  AxiomAudit.lean
+=== Compile LiuProp39AndSec41Injectivity.lean ===
+=== Compile LiuProp36PeriodExchange.lean ===
+=== Compile LiuPartIVCores.lean ===
+=== Compile LiuPartIIEquations26to29.lean ===
+=== leanchecker replay ===
+leanchecker PASS LiuProp39AndSec41Injectivity
+leanchecker PASS LiuProp36PeriodExchange
+leanchecker PASS LiuPartIVCores
+leanchecker PASS LiuPartIIEquations26to29
+=== Axiom audit (AxiomAudit.lean) ===
+'RHAssembly.LiuProp39Sec41.peak_multiplier_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp39Sec41.peak_multiplier_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp39Sec41.peak_reference_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp39Sec41.period_injective_of_peak_tail_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.LiuProp39Sec41.prop39_1_nonvanishing_and_injectivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.LiuProp39Sec41.three_measured_exchanges_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp39Sec41.sec41_5_3_gaussian_to_cp5_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp39Sec41.sec39_1_consistent_k_action_cancels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.LiuProp36.kernelTwist_mul_first_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp36.prop36_1_flipped_pair_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp36.prop36_1_W_exponent_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp36.matched_adelic_array_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuProp36.flag_b01_idele_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.isUnit_sub_one_of_isUnit_sq_sub_one' depends on axioms: [propext, Quot.sound]
+'RHAssembly.LiuPartIV.isUnit_add_one_of_isUnit_sq_sub_one' depends on axioms: [propext, Quot.sound]
+'RHAssembly.LiuPartIV.cocycle_vanishes_of_inertia_unit' depends on axioms: [propext, Quot.sound]
+'RHAssembly.LiuPartIV.tate_annihilator_dim_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.greenberg_wiles_length_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.padicValNat_factorial_ge_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.sec29_1_2_opening_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.sec29_1_2_short_interval_no_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.sec29_1_2_uniform_F_ell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.unramified_local_density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.sec30_untwisted_norm_test_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartIV.sec38_nonzero_from_sec30_norm_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq26_discriminant_quarter_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.realNormFibreFactor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq26_all_schwartz_unfolding_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq27_gauss_squaring_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq27_gauss_kernel_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq27_tensor_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq29_exponent_sum' does not depend on any axioms
+'RHAssembly.LiuPartII.eq29_recurrence_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuPartII.eq29_final_bound_2403' depends on axioms: [propext, Classical.choice, Quot.sound]

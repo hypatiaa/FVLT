@@ -1,0 +1,30 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'FVLT.SquarefreeBandClip.mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.band_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.mem_clippedMultipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.clipped_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.clipped_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SquarefreeBandClip.band_core_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS SquarefreeBandClip
+'FVLT.WalshFaceTransfer.fullFace_eq_wheelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.WalshFaceTransfer.abs_fullBudget_sub_clippedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.WalshFaceTransfer.signed_band_clipping_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.WalshFaceTransfer.signed_band_of_clipped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.WalshFaceTransfer.signed_band_eq_fullFace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.WalshFaceTransfer.abs_signed_band_le_fullBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.WalshFaceTransfer.signed_band_le_clippedBudget_add_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+leanchecker PASS WalshFaceTransfer
+'FVLT.OverlappingHallCuts.cutDeficit_eq_exclusive_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.cutDeficit_eq_overlap_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.pairwiseDisjoint_clusterSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.cutDeficit_le_cluster_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.same_cluster_of_shared_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.graphCutDeficit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.all_cut_caps_iff_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.OverlappingHallCuts.abs_signed_shell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS OverlappingHallCuts
+a3007208c8a03b5632c8d94c0364c5a0455d58c024ca9303dc398290ae82744e  ./OverlappingHallCuts.lean
+36a6f384e14df3b59a5002b96e936162b6a05ca87b149cc7578993321ab74df2  ./SquarefreeBandClip.lean
+135507cc2f27f7f74826ddf3d1331fbd32a9429222f9447cf51e054170f58d2a  ./WalshFaceTransfer.lean

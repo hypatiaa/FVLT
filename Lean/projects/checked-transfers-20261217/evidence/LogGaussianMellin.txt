@@ -1,0 +1,10 @@
+Kernel checked 9 target declarations with exported imports
+Target-module kernel replay PASS: LogGaussianMellin
+seconds=1.59 peak_kib=2279160
+5b74d7d4ef36f0ba61ecc9c149a769e1eda9b4cacdc423dcd6df587d85ca80b6  LogGaussianMellin.lean
+44e8a7a0bbf65230fbe056e1ba5aa3fc4b01863eb70db055dfba301ba36fc8f1  LogGaussianMellin.olean
+44f92074240f3ed217400c96a2ca9252273eb6e26d535577c7203852db06e1eb  LogGaussianMellin.olean.private
+'FVLT.LogGaussianMobius.integral_log_gaussian_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LogGaussianMobius.integrableOn_log_gaussian_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LogGaussianMobius.mellin_logGaussianKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+seconds=1.66 peak_kib=1723840
