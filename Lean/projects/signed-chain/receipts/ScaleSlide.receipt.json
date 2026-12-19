@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 12,
+  "auditedConstants": 12,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "ScaleSlide",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "TailBox": "f7a27507668a288ecc93a05d9ab0e30886623c97863fa25d553c3982dab5de75"
+  },
+  "source_sha256": "c8a5d9b23a783a184c6b8b09507098d5b54d64884a5c36f58104d98c864c55bd",
+  "olean_sha256": "781186c866dcb6889111dce45dafbbee9530ba5c2fd03a645237523025981e85",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

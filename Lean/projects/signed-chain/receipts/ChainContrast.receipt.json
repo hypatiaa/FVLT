@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 10,
+  "auditedConstants": 10,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "ChainContrast",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ChainGram": "66ebef308eefdc299ac2cbcdb64cf4828a4510ba67ab16497d509be7dc9a32bd"
+  },
+  "source_sha256": "d3adcdc3035f8420d704b9088935f08ae29bf2163e5260f0993e0c2642eaf946",
+  "olean_sha256": "333d2e3554492b5e282e600b0f1b82d22acacf12bc3c716049690fef903e9039",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

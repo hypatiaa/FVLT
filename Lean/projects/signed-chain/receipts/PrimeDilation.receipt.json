@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 19,
+  "auditedConstants": 19,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "PrimeDilation",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "Neighbor": "b7fbacfa4a87a8dd5b54ba76dc6d1e82491228b111d08967854bfb1332f8b401"
+  },
+  "source_sha256": "abe04b2531c6af6a7e41b60761693b1101c9388fc4925ab69add61a75129cc32",
+  "olean_sha256": "c189efbf137e174a0de995844b9fcc156d72e5605740c2c64c33049c790d4110",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

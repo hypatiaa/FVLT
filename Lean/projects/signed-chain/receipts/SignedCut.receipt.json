@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 13,
+  "auditedConstants": 13,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "SignedCut",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "CoherentEnergyRHBridge": "97fb1101689c79dabfab1c6db9ffc7ef1da848759e7dde772464fa9ebdad7036"
+  },
+  "source_sha256": "7e4f6157e4eb140ecdf0e4a56187cfa7d1f4f9f7fbc597c576a5d5daa3eaa859",
+  "olean_sha256": "826fdcc7ab85a81315814241c9af71c77394eed2f3e8a3ca47d37d3e7caaecc1",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

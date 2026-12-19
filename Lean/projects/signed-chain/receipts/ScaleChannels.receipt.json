@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 29,
+  "auditedConstants": 29,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "ScaleChannels",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ScaleLevel": "7e529bf41b1ac779d58607c642e8ec0c077971047b18ec856e9efb334648b115"
+  },
+  "source_sha256": "a5cd02b1ca414c576e07cf1eaf678aea8140d388bddfa99c47aa0efa7e8a9ee2",
+  "olean_sha256": "2708e7d02f415f47d1d48440e44f4f17f2c1dcc533b4386ed688c944ab45507b",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

@@ -1,0 +1,32 @@
+# Signed bounds on doubling chains
+
+For interval sums A, smaller-cutoff sums L on the doubled intervals and survivor counts K, estimate S = A·(L−K) against E/8 with E = A·A. This is a finite comparison. The original adjacent-scale inequality still charges both endpoints and a reciprocal error. Uniform cancellation remains open.
+
+## Two ways to measure the same quantity
+
+For Q = K·K > 0 set P = (A·K)(L·K−Q)/Q and D(v) = Q‖v‖²−(v·K)². The signed part S−P is a sum of products of two-scale minors divided by Q. Its magnitude is at most √(D(A)D(L))/Q. When K vanishes, use A·L directly.
+
+- [Scalar estimates](ErgoIntegrated.lean), [rational example](IntegratedWitness.lean), and [Gram dominance](GramDominance.lean) give the comparison used by [the arithmetic bridge](ErgoLink.lean).
+- [Chain contrast](ChainContrast.lean) measures ‖A−s(L−K)‖² by expansion and by comparison with a test vector. The remaining slack is a squared distance. [Scale bridge](ScaleBridge.lean) accounts for a fitted direction and the endpoint costs.
+- [Projection test](ProjectionBudget.lean) uses the span of K and the vector with entries iKᵢ. For fitted vectors p and q the two orthogonality checks leave |S−p·q| bounded by ‖A−p‖‖L−K−q‖.
+- At x=7, h=2 and three doublings the [arithmetic witness](ChainWitness.lean) gives cosine above .997. [Amplitude sign](AmplitudeSign.lean) places P/E between 2.79 and 2.80 and the signed correction between −.04 and −.03. [Contrast witness](ContrastWitness.lean) traps S/E between 2.71 and 2.77. The correction offsets only a small fraction of the amplitude.
+
+## Finite check
+
+Run python scan.py here to regenerate [the results](scan.json). Rational inequalities decide the tests. Decimals are for display. At each length the grid takes starts 16 to 128 by fours and widths 2, 4, 8 and 16. The overlapping chains use fitted coefficients.
+
+| Doublings | Direct Cauchy | K alone | K and iK | S ≤ E/8 |
+|---|---:|---:|---:|---:|
+|3|0|16|42|78|
+|5|0|4|24|80|
+|7|0|0|15|89|
+|9|0|3|17|86|
+| Total |0|23|98|333|
+
+235 chains meet the budget without a certificate from the two directions. Another 131 exceed it. Lean checks the sufficient criterion and selected witnesses. The full grid is Python evidence.
+
+## Verification
+
+The nine modules above have 119 target constants including generated declarations. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+
+For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.

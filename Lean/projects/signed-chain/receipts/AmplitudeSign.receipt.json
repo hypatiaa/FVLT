@@ -1,0 +1,24 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 4,
+  "auditedConstants": 4,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "AmplitudeSign",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ErgoLink": "0a5c0981637d6d803a900aefa9042244fb7541d98da8206012ecca7c0a4d8dbd",
+    "ChainWitness": "d2b850e7c666bd699b3172068e0a7057dfd7d0961b442559593a6d7eb2836445"
+  },
+  "source_sha256": "376cf5857957ae77ad5c0a5951b15dcfc778f064a20bef9db0770bcbf5152412",
+  "olean_sha256": "0a6bad5f912adb5931b9e75a6250fbb848dbf74225b0441949c9e814bb256ceb",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

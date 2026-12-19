@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 5,
+  "auditedConstants": 5,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "ScaleBridge",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ChainContrast": "333d2e3554492b5e282e600b0f1b82d22acacf12bc3c716049690fef903e9039"
+  },
+  "source_sha256": "5959556e4e0ffb5a1631372228c25252fe9e1882393184e5bd950648bf7a002d",
+  "olean_sha256": "f3d6caac3c6ca075cbf0a322fb75d87329f08f46999b650b732debb8ab0cdfb7",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

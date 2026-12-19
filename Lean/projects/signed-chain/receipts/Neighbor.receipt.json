@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 47,
+  "auditedConstants": 47,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "Neighbor",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ScaleTail": "29f4db6c89add170f2d3368d97c78818dfa3407f16428f4d04f6f510303ec90a"
+  },
+  "source_sha256": "c861e52b0ceb8c6418ccb7984100fd8bd4a896d6a1e35d456aceefdcf8cd9d25",
+  "olean_sha256": "b7fbacfa4a87a8dd5b54ba76dc6d1e82491228b111d08967854bfb1332f8b401",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

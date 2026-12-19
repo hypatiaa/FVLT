@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 14,
+  "auditedConstants": 14,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "JordanCut",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "SignedCut": "826fdcc7ab85a81315814241c9af71c77394eed2f3e8a3ca47d37d3e7caaecc1"
+  },
+  "source_sha256": "46c26b70ab17c161391eba5c18315341d398179ad5a51a135ba39c3f8d739fce",
+  "olean_sha256": "57b0d36d144677bc1ade755e3b3ced3108a82133bd1246d9785ac2bf3a7b74ea",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

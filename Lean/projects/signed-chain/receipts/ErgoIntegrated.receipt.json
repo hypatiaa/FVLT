@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 29,
+  "auditedConstants": 29,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "ErgoIntegrated",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ChainGram": "66ebef308eefdc299ac2cbcdb64cf4828a4510ba67ab16497d509be7dc9a32bd"
+  },
+  "source_sha256": "1e8408fc3c978b574fdccfbb5b59c3613484aa42f281b4583f5c013091b72e50",
+  "olean_sha256": "26d36e898a0a32fc648f2045b230cc450e959b38a095ef5dc2ab5a6abcbc8003",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

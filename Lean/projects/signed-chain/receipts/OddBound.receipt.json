@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 16,
+  "auditedConstants": 16,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "OddBound",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "OddSieve": "8ef2d5a7010b09c39dad39fc7d668fef181645dc9350f21bbbeb7cd80bd4d487"
+  },
+  "source_sha256": "6b942ea8c75fbbd8b6e742280603845d34894ca7179748791d705a1275dd6859",
+  "olean_sha256": "ba120b369c6670b4c134ead1774686456d9b7ff2759d9bd82e14114bf63bf416",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

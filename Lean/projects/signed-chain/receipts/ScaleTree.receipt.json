@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 28,
+  "auditedConstants": 28,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "ScaleTree",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ScaleSlide": "781186c866dcb6889111dce45dafbbee9530ba5c2fd03a645237523025981e85"
+  },
+  "source_sha256": "705dc735b689e1756efcd15f304669107b53a89e357ce80daf742fb1fad732b3",
+  "olean_sha256": "872979455859005e5fd1e282560fda5dbfc687f78dbbdccbc48c46268f9766e6",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}
