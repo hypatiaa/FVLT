@@ -1,0 +1,29 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'AtlasPairs.SupercharUnconditional.FixedHeight.first64463' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ first64463._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eval64462' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eval64462._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eval64463' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ eval64463._native.native_decide.ax_1_1]
+compile ExactValues PASS SHA-256 2c9486a199fe4f3cbeee498c76b87f2559d9893c6617a1f75dafa30419bf78b2
+leanchecker ExactValues: PASS
+'AtlasPairs.SupercharUnconditional.FixedHeight.first64463' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.first64463._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eval64462' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.eval64462._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eval64463' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.eval64463._native.native_decide.ax_1_1]
+PASS ExactValues 3

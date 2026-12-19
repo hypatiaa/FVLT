@@ -33,3 +33,9 @@ The remaining question is whether arithmetic controls the signed sum across the 
 ## Signed survivor accounting
 
 Run [survivor.py](survivor.py) alongside results.csv to reproduce the [eight signed decompositions](survivor.csv). The free prime-prime, prime-composite, and composite-composite terms plus within-block and threshold losses recover H for both caps at each tested size. These are finite Python checks. The uniform bound remains open.
+
+## What changes with height?
+
+* [The four changing layers](divisor-layers/) explain the adjacent sign change at 64,463. The complete evaluations use native_decide and depend on the compiler.
+* [The first signed increment](b0/) separates shared primes from coprime products. The same incidence pattern permits both signs.
+* [Moving height](moving/) bounds changes of the corrected quantity below the cube-root scale. The absolute anchor remains open.

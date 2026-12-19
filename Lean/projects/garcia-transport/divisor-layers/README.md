@@ -1,0 +1,38 @@
+# García’s four changing layers
+
+[General expansion](proof/DivisorStep.lean) · [First layer and full evaluations](proof/ExactValues.lean) · [Crossing and eventual gap](proof/CrossingProof.lean) · [Independent calculation](proof/independent.txt)
+
+## Which result changes
+
+The atlas node gSuperFirstLayerOpen describes an unfinished Lean computation. The submitted 128,925-term layer at height 64,463 and BOTH full evaluations have now run in Lean using native_decide. This resolves the calculation with compiler trust. Direct reduction of the full integers by the kernel alone remains unverified. The general divisor-step proof does not use native evaluation. The atlas preserves the original node identifier for existing links.
+
+## An exact expansion by arithmetic height
+
+Let T(n) = 1/2 + pairCoefficient(n)/density(6), and let L_e(n) be layerReal n e from GarciaFixedHeight. For e coprime to 6 this is μ(e)/e times a sum of squared dyadic weight sums divided by k(k+1), for k from 1 through 2 floor(n/e) − 1. Otherwise it vanishes. The dependence on n enters through floor(n/e).
+
+For every n ≥ 2 the difference T(n) − T(n−1) equals the new layer L_n(n) plus the changes L_e(n) − L_e(n−1) at proper positive divisors of n. This follows because each other quotient is unchanged. Summing these differences reconstructs any finite height from the starting value. No convergence at infinity is assumed. The normalized quantity here has rational finite layers. An infinite digit expansion of a real is a motivation, not a premise.
+
+## The crossing
+
+64,463 = 7 × 9,209, with both factors prime. Only four layer indices are candidates. The table gives outward differences of the integer intervals in units of 10^−12.
+
+| Layer | Lower change | Upper change |
+| --- | ---: | ---: |
+| 1 | −253835536 | −253577369 |
+| 7 | −415036220 | −415030932 |
+| 9209 | −12722561 | −12722559 |
+| 64463 | 5937194 | 5937195 |
+
+The old total lies in [595084601,595245518] and the new total in [−80440793,−80279876], in the same units. The new layer is positive. The changes of layers 1 and 7 together already reverse the sign. Neither single change suffices. The hypothetical partial changes are comparisons to the old total, not a claim about an order of physical updates.
+
+The existing eventual_64463 implication now yields eventual_gap without an input certificate. For some c > 0 and all sufficiently large N, highMass(N,64463) ≥ bandSum(N)² + c N. This lower bound at a fixed height does not supply the independent upper bound at moving height.
+
+## Replay evidence
+
+[Divisor step](proof/DivisorStep.log) · [Exact evaluations](proof/exact.log) · [Crossing](proof/CrossingProof.log) · [Refinement](proof/GarciaFixedHeight.log) · [Supercharacter](proof/GarciaSupercharUnconditional.log)
+
+Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 on Nucleus. The earlier sources are in FVLT commit 52ba67ed96d285d2733e378f71d5f7effdb2c25e. This version updates conditional lemma names. Four compiler-backed facts enter the results via native_decide. They are first64463, eval64462, eval64463, and layers. Crossed signs and the eventual gap inherit this trust. The leanchecker pass does not remove it.
+
+Run [the replay helper](proof/replay.py) from proof with Python 3, Lean 4.35.0 on PATH, and MATHLIB_PACKAGES pointing to the .lake/packages directory containing mathlib. Use a large stack (ulimit -s 262144 on Linux). It uses the six modules from the parent transport project and the files here. The helper has been adapted to relative paths for publication. The logs are the original checks.
+
+Run python3 independent.py to reproduce [the integer cross-check](proof/independent.txt) at scale 10¹². This script extracts the original FVLT interval recurrence, sets the scale, and prints the four affected layers.

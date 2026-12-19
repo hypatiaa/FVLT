@@ -1,0 +1,24 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+compile CrossingProof PASS SHA-256 9c85bfd9b8d1a846a1de2d0b4243d1ba758932dad02d15aa75be4d964a6aa602
+leanchecker CrossingProof: PASS
+'AtlasPairs.SupercharUnconditional.FixedHeight.crossed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.eval64462._native.native_decide.ax_1_1,
+ AtlasPairs.SupercharUnconditional.FixedHeight.eval64463._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eventual_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.eval64463._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.layers._native.native_decide.ax_1_1]
+'AtlasPairs.SupercharUnconditional.FixedHeight.two_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ AtlasPairs.SupercharUnconditional.FixedHeight.eval64462._native.native_decide.ax_1_1,
+ AtlasPairs.SupercharUnconditional.FixedHeight.first64463._native.native_decide.ax_1_1,
+ AtlasPairs.SupercharUnconditional.FixedHeight.layers._native.native_decide.ax_1_1]
+PASS CrossingProof 4

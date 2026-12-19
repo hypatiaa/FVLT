@@ -1,0 +1,38 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+compile GarciaFixedHeight PASS SHA-256 229c4fa5b5fda79ceb0fb5524c8446b1f45b60c70dfd26333b3145526d774aed
+leanchecker GarciaFixedHeight: PASS
+'AtlasPairs.SupercharUnconditional.FixedHeight.zero_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.add_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.sub_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.round_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.rat_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.mulRat_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.square_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.weight_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.sumI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.layer_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.positive_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.negative_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.eventual_64463' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS GarciaFixedHeight 15
+'AtlasPairs.SupercharUnconditional.FixedHeight.replaySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compile GarciaFixedHeightRefinement PASS SHA-256 07eb1380a554cd209e6680383d852efd8d9d6cdfac8f85a7922df4375d914c90
+leanchecker GarciaFixedHeightRefinement: PASS
+'AtlasPairs.SupercharUnconditional.FixedHeight.prefix_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.prefix_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.prefix_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.window_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.window_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.replaySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GarciaFixedHeightRefinement 6
