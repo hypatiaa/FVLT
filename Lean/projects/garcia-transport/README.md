@@ -29,3 +29,7 @@ The program excludes zero weights. Scan in increasing order and match the neares
 At N=16200 the unrestricted run has 820 free, 1210 within-block, and 880 threshold losses. Of 3023240 matched high pairs, 396220 change height. H = −2540 excludes the density correction. For the separate test w=h the absolute budget falls from 76902517740 to 74126536 + 4125956324 = 4200082860. The exact signed weighted sum is 1640508. This gap measures the cost of taking absolute differences. The cap-100 control leaves 865 locked primes. The unrestricted run reads signs and never uses the final sum. Neither experiment supplies an asymptotic estimate.
 
 The remaining question is whether arithmetic controls the signed sum across the unmatched blocks and threshold crossings before taking absolute values.
+
+## Signed survivor accounting
+
+Run [survivor.py](survivor.py) alongside results.csv to reproduce the [eight signed decompositions](survivor.csv). The free prime-prime, prime-composite, and composite-composite terms plus within-block and threshold losses recover H for both caps at each tested size. These are finite Python checks. The uniform bound remains open.
