@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 src = Path(__file__).resolve().parent
-modules = sys.argv[1:] or ['GarciaPairs', 'SquarefreeBase', 'CoprimeSquarefree', 'PairHeight', 'DenominatorPairs', 'GarciaBalance', 'Transport', 'Coupling']
+modules = sys.argv[1:] or ['GarciaPairs', 'SquarefreeBase', 'CoprimeSquarefree', 'PairHeight', 'DenominatorPairs', 'GarciaBalance', 'Transport', 'Coupling', 'Crossing']
 bin_dir = Path.home() / ".elan/toolchains/leanprover--lean4---v4.35.0/bin"
 packages = Path(os.environ["LAKE_PACKAGES"]).resolve()
 pin = subprocess.check_output(["git", "-C", packages/"mathlib", "rev-parse", "HEAD"], text=True).strip()

@@ -1,8 +1,8 @@
 # Signed transport across García heights
 
-[Signed coupling and prime offset](COUPLING.md) · [Lean](Transport.lean) · [Target replay](transport.log) · [Prerequisite replay](base.log) · [Experiment](check.py) · [Results](results.csv)
+[Sign boundary at 35](CROSSING.md) · [Signed coupling and prime offset](COUPLING.md) · [Lean](Transport.lean) · [Target replay](transport.log) · [Prerequisite replay](base.log) · [Experiment](check.py) · [Results](results.csv)
 
-Install Lean 4.35.0, build Mathlib at commit 56a005855ea17e0b0958f73ec801ae140b0a1679, and set LAKE_PACKAGES to the absolute path of the .lake/packages directory containing that Mathlib checkout. Run python3 replay.py from a clean copy of this directory on Linux. Run python check.py with standard Python. Six local prerequisite modules are included. No principal window is imported. The three replay logs record the prerequisites, transport, and coupling separately.
+Install Lean 4.35.0, build Mathlib at commit 56a005855ea17e0b0958f73ec801ae140b0a1679, and set LAKE_PACKAGES to the absolute path of the .lake/packages directory containing that Mathlib checkout. Run python3 replay.py from a clean copy of this directory on Linux. Run python check.py with standard Python. Six local prerequisite modules are included. No principal window is imported. The four replay logs record the prerequisites, transport, coupling, and crossing separately.
 
 ## Two arithmetic moves
 
