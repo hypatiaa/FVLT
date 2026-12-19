@@ -52,3 +52,11 @@ For a mixture of exact steps and relaxed steps with p ≤ q, the latter cost at 
 For distinct primes p and q, W(pq,p) + W(pq,q) = W(pq,1) + W(pq,pq). No positive a below pq is divisible by both. Dropping both filters therefore costs at most 1/p + 1/q. The arithmetic weights, kernel, and coprimality to 6 stay fixed.
 
 For K ≥ 1, drop both filters only at selected heights n = pq where p < q ≤ Kp. Keep all other steps exact. The sum of the absolute errors over A < n ≤ B is at most 2(K+1)(√B − √A). Bounding the retained signed sum remains a separate problem.
+
+## The omitted terms reproduce a smaller change exactly
+
+[WireLift.lean](proof/WireLift.lean) · [Five checks with standard axioms](proof/lift.log) · [Rational controls](proof/test_wire.py) · [Results](proof/test_wire.log)
+
+For prime q > 3 and integer 1 ≤ p < q, the omitted q-filter contributes W(pq,p) − W(pq,pq) = q/(q+1)² · W(p,p). The extra indices are a multiplied by q, with a allowed at the smaller height p. The two weights each acquire the same prime factor, and the kernel scales by 1/q.
+
+For a fixed q, sum over every integer p in A < p ≤ B < q. The signed correction telescopes to q/(q+1)² · [T(B) − T(A)]. This is an identity for the omitted terms. It gives no independent bound on the complete signed sum.
