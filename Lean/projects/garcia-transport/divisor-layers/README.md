@@ -36,3 +36,11 @@ Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 on Nucleus. The
 Run [the replay helper](proof/replay.py) from proof with Python 3, Lean 4.35.0 on PATH, and MATHLIB_PACKAGES pointing to the .lake/packages directory containing mathlib. Use a large stack (ulimit -s 262144 on Linux). It uses the six modules from the parent transport project and the files here. The helper has been adapted to relative paths for publication. The logs are the original checks.
 
 Run python3 independent.py to reproduce [the integer cross-check](proof/independent.txt) at scale 10¹². This script extracts the original FVLT interval recurrence, sets the scale, and prints the four affected layers.
+
+## Two wires and the cost of a relaxed coprimality test
+
+[TwoWire.lean](proof/TwoWire.lean) · [Eight checks with standard axioms](proof/wire.log)
+
+The exact change in T at step n sums edges with n/2 < a < n, gcd(an,6) = 1, and gcd(a,n) = 1. Write n = pq with p positive and q prime. Change only the last test to gcd(a,p) = 1. Keep n in the weights and kernel. The extra terms have q dividing a, at most p choices, each costing at most 1/n. The absolute difference is at most 1/q.
+
+For a mixture of exact steps and relaxed steps with p ≤ q, the latter cost at most 1/√n per step. The sum of relaxed and exact steps over A < n ≤ B differs from T(B) − T(A) by at most 2(√B − √A). The cofactor p may be composite. This bounds the replacement error alone. A bound on the sum that remains is still needed for independent cancellation.
