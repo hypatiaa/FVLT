@@ -33,8 +33,14 @@ Run python scan.py here to regenerate [the results](scan.json). Rational inequal
 
 235 chains meet the budget without a certificate from the two directions. Another 131 exceed it. Lean checks the sufficient criterion and selected witnesses. The full grid is Python evidence.
 
+## Rounded certificates for the remaining cases
+
+[AtlasReceipts](AtlasReceipts.lean) checks 235 [original rows](certs16.csv) and 212 [fresh rows](certs131.csv). It verifies the counts, dimension restrictions, and integer inequality Xceil × Yceil ≤ gapFloor². The transfer theorem requires a positive scale, two orthogonality identities, a lower bound on the scaled gap, and upper bounds on the scaled residual energies. The three-step cases allow a full basis.
+
+Python selected the chains and directions, computed the projections, and rounded outwards at scale 10⁹ relative to base energy. These steps and the assignment of rows to intervals remain outside Lean. The code in check.py compares the seven integer columns against the embedded tables. The labels and decimal ratios are supplied for inspection. The finite certificates do not establish a universal rule for selecting a successful direction.
+
 ## Verification
 
-The eleven modules above have 143 target constants including generated declarations. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+The twelve modules above have 173 target constants including generated declarations. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
 
 For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.
