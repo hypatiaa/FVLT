@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 38,
+  "auditedConstants": 38,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "Shift900",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "RealValuedLattice": "b4e8790e3a7cc94d4e3f5c3386215a812f2e06aaa65dc41442f8a707cd8d8720"
+  },
+  "source_sha256": "1a6a4c2953236043518a4fda85198d9afc914f500a293f62dc36465916519983",
+  "olean_sha256": "5d93e1698c2fbe1c03b6932ce2e707639b401b90bc1d26c2830d0fa42443818c",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

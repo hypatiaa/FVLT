@@ -87,3 +87,17 @@ These are finite clock results. Uniform cancellation for the arithmetic chains r
 Build these in that order after RouteWeights. A common prime prefix multiplies the old half-turn separation and the atom size by the same factor. Two disjoint pairs on 60 therefore lift to each prime-word prefix. Starting the prefix with 5,2,2 makes both clock values divisible by four and bounds the absolute difference of their signed arithmetic weights by 1/2. This is an absolute amplitude bound, with no guarantee of opposite signs or a uniform relative saving.
 
 For divisibility, logarithmic size satisfies the meet/join valuation law. Any monotone valuation with a top element admits only zero rank in the all-real additive shift law. This distinguishes the bounded divisor model from a nonzero-rank shifted lattice.
+
+## The real shift and the six coordinates
+
+[Shift900](Shift900.lean) constructs the two separate interfaces from [RealValuedLattice](RealValuedLattice.lean). The bounded model uses three exponents from 0 to 2. Lean checks labels against divisibility through 900, the logarithmic valuation law, strict increase, bottom value zero, and both sequence-limit obligations. This supplies a CompleteRankLattice.
+
+For any ShiftLattice of nonzero rank the orbit of every point under real shifts is injective. Equality of the images forces equality of the shifts by comparing valuations. Consequently even a countable union of finite atoms cannot itself supply such a carrier. The extension uses the product order on rooms and a real coordinate. The valuation at (d,t) is log d + t and shifting by s adds s to t. The rank is one and at t = 0 the original valuation is recovered. This is an added real degree of freedom.
+
+[Mask900](Mask900.lean) checks the same six prime-power tests as the diagonal [Frobenius mask](frobenius/Frobenius900.lean). They distinguish every room, take meet to intersection and join to union, and give the logarithmic gain along comparable rooms by summing log p for each changed bit. These results concern the lattice interfaces and mask coordinates only. Construction of a full arithmetic Gaussian geometry with compatible reduction remains open.
+
+### Reproduction and attribution
+
+Compile RealValuedLattice, Shift900 and Mask900 in order in the same Lean search path using Lean 4.36.0 and the Mathlib commit in the [shift](Shift900.receipt.json) and [mask](Mask900.receipt.json) replay records. Respectively 38 and 17 target constants passed kernel replay. Dependencies were compiled or imported, without a full dependency replay.
+
+RealValuedLattice.lean is unchanged from the Alpöge–Anonymous–Claude readable edition at revision 91ea0fd9, project 13-abc-number-fields, src/P/Framework/SubmoduleSystems/MeasuredSystems/RealValuedLattice.lean, identifier P.M01175. Its SHA-256 is 761b4263f84be72a9949ebaecdd027874d7ed6a924045ae9d09276914a208115. It was compiled as a standalone dependency here. The original project targets 4.34.1. See its [Apache 2.0 license](RealValuedLattice.LICENSE) and [notice](RealValuedLattice.NOTICE).
