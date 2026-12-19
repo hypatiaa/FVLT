@@ -1,0 +1,32 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+compile ExplicitCutoff PASS SHA-256 aa3b1712bfb1e3b0a990b7a931d191d4daad76503ffcadcc4c4a592d69d5f898
+leanchecker ExplicitCutoff: PASS
+'AtlasPairs.explicit_expand_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.lowMass_eq_lowPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.explicit_uniform_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.published_six_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.six_sieve_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.weighted_ratio_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.cellWeight_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.weightedRows_of_integer_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.cutoff_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.explicit_cutoff_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.checkpoint_margin149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.checkpoint_margin150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.reversal92149_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.reversal92149_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ExplicitCutoff 14
+compile CutoffFactors PASS SHA-256 fe71ad49280d4546f9c5fde61ad66aa464b8e26561a750316e04cf0c8486f9a1
+leanchecker CutoffFactors: PASS
+'AtlasPairs.cutoff_pi_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.ten_factors_below_primorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.cutoff_factor_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CutoffFactors 3
+compile Cutoff149 PASS SHA-256 230b41a47ecad251fe64d6e97e14edc91f278e9b24dbd6812ec5d3a92b89cc95
+leanchecker Cutoff149: PASS
+'AtlasPairs.conservative149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.weighted149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.published_weighted149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.stronger_weighted149' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Cutoff149 4
