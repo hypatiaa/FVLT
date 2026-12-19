@@ -60,3 +60,7 @@ For K ≥ 1, drop both filters only at selected heights n = pq where p < q ≤ K
 For prime q > 3 and integer 1 ≤ p < q, the omitted q-filter contributes W(pq,p) − W(pq,pq) = q/(q+1)² · W(p,p). The extra indices are a multiplied by q, with a allowed at the smaller height p. The two weights each acquire the same prime factor, and the kernel scales by 1/q.
 
 For a fixed q, sum over every integer p in A < p ≤ B < q. The signed correction telescopes to q/(q+1)² · [T(B) − T(A)]. This is an identity for the omitted terms. It gives no independent bound on the complete signed sum.
+
+### Independent prefix checks
+
+[Python check](proof/check_prefixes.py) and [recorded output](proof/prefixes.log) cover all 342 nonempty prefixes below eight primes. The check uses exact fractions to compare the omitted terms with the scaled change at the smaller heights. The printed decimals summarize the results. Run `python -B proof/check_prefixes.py` from this directory with assertions enabled. The general proof above is independent of this finite check.
