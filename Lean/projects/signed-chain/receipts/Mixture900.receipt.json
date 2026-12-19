@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 14,
+  "auditedConstants": 14,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "Mixture900",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "MeetJoin900": "435643283c340432102d194e01a50ec4dc34cc5f6d25c75e0500077d0c4468ef"
+  },
+  "source_sha256": "033cb6c1b90ad206b362217ba607142b4ee087b034c57946dc7f5dfb003858f1",
+  "olean_sha256": "c786faa043ab046add9d8aa399c27e35c90a35fe079a4053e8935317306107c2",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

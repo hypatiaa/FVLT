@@ -39,8 +39,16 @@ Run python scan.py here to regenerate [the results](scan.json). Rational inequal
 
 Python selected the chains and directions, computed the projections, and rounded outwards at scale 10⁹ relative to base energy. These steps and the assignment of rows to intervals remain outside Lean. The code in check.py compares the seven integer columns against the embedded tables. The labels and decimal ratios are supplied for inspection. The finite certificates do not establish a universal rule for selecting a successful direction.
 
+## Can divisor readings choose a direction in advance?
+
+1. [Blind900](Blind900.lean) proves that shifting a starting point by 900 leaves every divisor count unchanged. At starts 273 and 1173 no single entry of a 52-column menu certifies both cases. The sum of columns 75 and 90 works for both.
+2. [MeetJoin900](MeetJoin900.lean) tests seven intervals of initial width eight, doubling from starts 365 and 1265. Among incomparable divisor pairs with gcd 5 and lcm 900, only (20,225) passes at 365 and only (45,100) passes at 1265. No deterministic choice from their shared count record succeeds on both.
+3. [Mixture900](Mixture900.lean) excludes simultaneous nonnegative values for the two explicit quadratic forms at any nonzero common real weight vector. Weights multiply the pair sums (45,100), (25,180), (20,225), in that order. A positive combination of the forms has strictly negative diagonal entries dominating its off-diagonal entries.
+
+For the projection interpretation let Q be the squared length of the extra residual direction, r and t its residual products with the two signals, X and Y their residual energies, and g the budget gap multiplied by eight. Use the same positive scaling for all six quantities. For Q positive, expanding the squared test and dividing by Q requires (g²−64XY)Q−16grt+64(Xt²+Yr²) ≥ 0. Lean checks this necessity. Identifying the expansion in the three weights with the two concrete polynomials, computing the original sieve inputs, and scoring the wider grid are external steps. This leaves open choices using survivor counts, other lattice intervals, or extra dimensions.
+
 ## Verification
 
-The twelve modules above have 173 target constants including generated declarations. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+The twelve earlier modules have 173 target constants including generated declarations. The three 900 modules add 95 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
 
 For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.
