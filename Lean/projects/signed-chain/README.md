@@ -11,6 +11,10 @@ For Q = K·K > 0 set P = (A·K)(L·K−Q)/Q and D(v) = Q‖v‖²−(v·K)². Th
 - [Projection test](ProjectionBudget.lean) uses the span of K and the vector with entries iKᵢ. For fitted vectors p and q the two orthogonality checks leave |S−p·q| bounded by ‖A−p‖‖L−K−q‖.
 - At x=7, h=2 and three doublings the [arithmetic witness](ChainWitness.lean) gives cosine above .997. [Amplitude sign](AmplitudeSign.lean) places P/E between 2.79 and 2.80 and the signed correction between −.04 and −.03. [Contrast witness](ContrastWitness.lean) traps S/E between 2.71 and 2.77. The correction offsets only a small fraction of the amplitude.
 
+## Adding a direction
+
+[AtlasDirection](AtlasDirection.lean) proves that refining the residuals along any nonzero direction preserves or lowers the previous upper bound. The quartic terms cancel in the squared slack. The sufficient test also checks the sign before squaring. Which direction improves a given chain is a separate question.
+
 ## Finite check
 
 Run python scan.py here to regenerate [the results](scan.json). Rational inequalities decide the tests. Decimals are for display. At each length the grid takes starts 16 to 128 by fours and widths 2, 4, 8 and 16. The overlapping chains use fitted coefficients.
@@ -27,6 +31,7 @@ Run python scan.py here to regenerate [the results](scan.json). Rational inequal
 
 ## Verification
 
-The nine modules above have 119 target constants including generated declarations. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+The ten modules above have 122 target constants including generated declarations. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
 
 For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.
+

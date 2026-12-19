@@ -1,0 +1,24 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 3,
+  "auditedConstants": 3,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "AtlasDirection",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "ProjectionBudget": "ee1b3bc8a43358e4ac791b08c3dd617dcf0f5518a42e31f21f5b8593b965b756",
+    "GramDominance": "9dae1322951e8f9b130d84c4fe876d370f5b105f2422bb0208da2451d27a91ed"
+  },
+  "source_sha256": "488d0b90f8a8e850d53a957ba17d61f482acda20f086313232dcbd91226c5789",
+  "olean_sha256": "aba91ff9556b1f24851b1ba5187dde3251d642e660d7ca153223ef1e17be4a61",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}
