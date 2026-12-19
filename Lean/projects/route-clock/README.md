@@ -69,3 +69,13 @@ At any room x on a route, elapsed time so far is strictly less than x. The remai
 ## Verification
 
 Run [verify-clock.ps1](verify-clock.ps1) in this directory with Lean 4.36.0 installed through elan on Windows. Alternatively set LEAN_PATH to this directory and run lean -DwarningAsError=true -o NAME.olean NAME.lean then leanchecker NAME for RouteWitness, Four, Upper, Cube, Inheritance, and FourPrime, in that order. Run python -B census.py separately to reproduce the finite search. [Source hashes, axioms and kernel replay](clock-replay.txt).
+
+## Arithmetic modifications on 900
+
+[RoutePhase](RoutePhase.lean) · [Target replay](RoutePhase.receipt.json) · [RouteWeights](RouteWeights.lean) · [Target replay](RouteWeights.receipt.json)
+
+The room d represents multiples of d. After multiplication by p the new multiples form a subset, and the old coefficients agree in that quotient exactly when they agree modulo p. Changing the order of two prime steps preserves the room. A phase defined by differences of endpoint potentials telescopes. Our departure clock instead gives a gap of d(q−p) on a square.
+
+All 36 elementary squares on 900 have gaps below half a turn. Among the 90 complete routes, six disjoint pairs differ by 450 ticks. For a unit complex number z with z^450 = −1, these twelve terms cancel in the equal-weight sum, giving a magnitude bound of 78. For general weights each pair leaves the signed difference times its earlier phase. Weights depending only on time modulo a divisor of 450 give exact pair cancellation.
+
+These are finite clock results. Uniform cancellation for the arithmetic chains remains open. Compile in a Lean 4.36.0 Mathlib environment at the commit in the receipts, with RouteWitness, Four and Cube built first, then RoutePhase and RouteWeights. The existing plain Lean clock check remains separate. The receipts cover the two new targets only. The strict replay driver declined an imported clock compiler helper marked partial during a separate dependency check. Old sources compiled, and their prior checks are recorded above.
