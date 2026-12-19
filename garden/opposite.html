@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half a turn apart · Garden of Mathematics</title>
+<style>
+*{box-sizing:border-box}body{background:#fbf6e9;color:#143e36;margin:0;font:17px/1.5 system-ui}main{max-width:1020px;margin:auto;padding:20px clamp(12px,4vw,40px)}a{color:#115e54;text-underline-offset:3px}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}small,b.tag{font:bold 13px monospace;letter-spacing:.09em}h1{font:700 clamp(32px,6vw,56px)/1.1 Georgia;margin:22px 0 8px}p{margin:8px 0 16px}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article,aside,details{background:white;border-radius:20px;padding:16px;min-width:0}aside{background:#ffedc1;margin:14px 0}aside p{font-size:19px}svg{display:block;width:100%;max-height:330px;background:#0e3332;border-radius:14px;margin:10px auto}button,select{border:1px solid #9bb9ac;border-radius:12px;background:white;color:#134339;padding:10px 14px;font:600 16px system-ui;cursor:pointer;min-height:44px}button:disabled{opacity:.48;cursor:default}.primary,button[aria-pressed=true]{background:#164d41;color:white}button:focus-visible,select:focus-visible{outline:3px solid #a64b17}input{width:100%;accent-color:#106c61;margin:0;height:36px}output{font-weight:700;font-variant-numeric:tabular-nums}.a{color:#00695f}.b{color:#a73d0a}.strip{display:flex;gap:7px;flex-wrap:wrap}.strip button{flex:auto}#sum{background:#e3f3e9;border-radius:12px;padding:10px;text-align:center;margin-top:9px}summary{font-weight:700;cursor:pointer}footer{font-size:14px;margin:18px 0}#routes{font-size:15px;line-height:1.85}#hint{margin-bottom:6px}.clock{font:700 24px Georgia}select{max-width:100%}
+@media(max-width:690px){section{grid-template-columns:1fr}article,aside,details{padding:12px}main{padding-top:12px}svg{max-height:245px}button{padding:8px 10px}h1{margin-top:14px}aside p{font-size:17px}#routes{font-size:clamp(11px,3.35vw,14px)}#counter{font-size:14px}article .row{gap:4px}}
+</style></head><body>
+<main><nav><a href="./">← Garden of Mathematics</a><small>PUZZLE 07</small></nav>
+<h1>Half a turn apart</h1>
+<p>Two walkers leave room 1 and arrive together in room 900. Each clock adds the number of the room its walker <strong>leaves</strong>. Where will their hands point?</p>
+<section>
+<article><div class="row"><b class="tag">THE 900 CUBE</b><select id="pair" aria-label="Choose one of six opposite pairs"></select></div>
+<svg id="cube" viewBox="0 0 360 300" role="img" aria-label="Routes through the 27 divisors of 900"></svg>
+<div id="routes"></div>
+<div class="row"><button id="play" class="primary">Walk both</button><button id="step">Step</button><button id="finish">Finish</button><output id="counter"></output></div>
+<input id="time" type="range" min="0" max="6" value="0" aria-label="Walk step">
+<div id="tick"></div>
+</article>
+<article id="dial"><div class="row"><b class="tag">900 TICKS PER TURN</b><button id="reset">Start over</button></div>
+<svg id="face" viewBox="0 0 360 300" role="img" aria-label="The clock hands and their weighted arrows"></svg>
+<div class="row clock"><span class="a" id="at"></span><span class="b" id="bt"></span></div>
+<p id="gap"></p>
+<div id="weights" hidden>
+<label class="row a" for="wa">A · solid arrow <output id="av"></output></label><input id="wa" type="range" min="-3" max="3" value="1" aria-label="Weight A">
+<label class="row b" for="wb">B · dashed arrow <output id="bv"></output></label><input id="wb" type="range" min="-3" max="3" value="1" aria-label="Weight B">
+</div>
+<div id="sum" aria-live="polite">Finish the walk to try the weights.</div>
+</article></section>
+<aside id="guide">
+<div class="row"><b class="tag">SERENA</b><span id="round"></span></div>
+<p id="hint" aria-live="polite"></p>
+<div class="strip" id="options"></div>
+</aside>
+<details><summary>Why the arrows work · Lean proofs</summary>
+<p>Each step multiplies a room by 2, 3, or 5. The cube has three places on each axis because 900 = 2² × 3² × 5². Among the 90 complete routes, six pairs have clocks exactly 450 ticks apart.</p>
+<p>One tick turns a hand by 1/900 of a turn. At the finish, B points exactly opposite A. Measure along A’s original direction. The two arrows then contribute <b>a</b> and <b>−b</b>, so their sum is <b>a − b</b>. Changing the sign of a weight flips its arrow while the clock stays put.</p>
+<p>For an odd frequency, a half-turn still reverses the phase. At an even frequency, both hands would point the same way. This puzzle uses frequency one.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/9259c1d5adf3ac55d1f80e21cb65c2de4d6677ff/Lean/projects/route-clock/RoutePhase.lean">RoutePhase.lean</a> checks the six pairs, the 244 and 694 example, and the weighted pair identity. <a href="https://github.com/hypatiaa/FVLT/blob/9259c1d5adf3ac55d1f80e21cb65c2de4d6677ff/Lean/projects/route-clock/RouteWeights.lean">RouteWeights.lean</a> proves the signed remainder for the six pairs together.</p>
+</details>
+<footer>Serena · Scripted guidance · No progress saved · <a href="home.html">Puzzle 06 · Are we home?</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), colors=['#51e2ca','#ff9856'], routes=new Map(),points={},edges=[];
+function visit(r,t){
+ const d=r.at(-1);if(d===900){routes.set(t,r);return}
+ for(const p of [2,3,5])if(900%(d*p)===0)visit([...r,d*p],t+d)
+}
+visit([1],0);
+const pairs=[...routes.keys()].filter(t=>routes.has(t+450)).sort((a,b)=>a-b);
+pairs.forEach((t,i)=>$('pair').add(new Option('Pair '+(i+1)+' of 6',t)));
+for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++){
+ const d=2**x*3**y*5**z;
+ points[d]=[176+74*(x-1)-45*(y-1),150-17*(x-1)-25*(y-1)-86*(z-1)]
+ for(const p of [2,3,5])if(900%(d*p)===0)edges.push([d,d*p])
+}
+const line=([x,y],[u,v],c,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>',
+ dot=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+ label=([x,y],s,c='#fff',size=13)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-family="monospace" font-size="'+size+'">'+s+'</text>';
+let n=0,timer,stage=0,reveal=false;
+function draw(){
+ const t=+$('pair').value,R=[routes.get(t),routes.get(t+450)],T=R.map(r=>r.slice(0,n).reduce((a,b)=>a+b,0));
+ let cube=edges.map(([a,b])=>line(points[a],points[b],'#446563')).join('');
+ for(let j=0;j<2;j++)for(let i=0;i<n;i++)cube+=line(points[R[j][i]],points[R[j][i+1]],colors[j],j?4:7,j?'5 6':'');
+ for(const [d,pt] of Object.entries(points)){
+ const j=R.findIndex(r=>r[n]==d),shared=R.every(r=>r[n]==d);
+ cube+=dot(pt,14,j<0?'#193f3d':shared?'#ffdf93':colors[j])+label([pt[0],pt[1]+4],d,j<0?'#cde2db':'#102827',12)
+ }
+ $('cube').innerHTML=cube;
+ $('routes').innerHTML=R.map((r,j)=>'<div class="'+(j?'b':'a')+'"><b>'+'AB'[j]+'</b> '+r.map((d,i)=>i===n?'<strong><u>'+d+'</u></strong>':d).join(' → ')+'</div>').join('');
+ $('counter').textContent=n+' / 6';$('time').value=n;
+ $('step').disabled=$('finish').disabled=n===6;
+ $('play').textContent=timer?'Pause':n===6?'Replay':'Walk both';
+ $('tick').textContent=n?'Last move added '+R[0][n-1]+' to A and '+R[1][n-1]+' to B.':'Follow the solid teal and dashed orange paths.';
+ $('at').textContent='A · '+T[0];$('bt').textContent='B · '+T[1];
+ $('gap').textContent=n===6?'450 ticks apart. Exactly half a turn.':'Gap · '+Math.abs(T[0]-T[1])+' ticks';
+ const free=stage===3&&n===6,active=(free||reveal)&&n===6;
+ const W=free?[+$('wa').value,+$('wb').value]:[[1,1],[2,1],[1,-1]][stage]||[1,1];
+ $('weights').hidden=!free;
+ $('av').textContent=W[0];$('bv').textContent=W[1];
+ const O=[180,149],pol=(t,r,o=O)=>[o[0]+r*Math.cos(t*Math.PI/450),o[1]-r*Math.sin(t*Math.PI/450)];
+ let face=dot(O,111,'#325d58')+dot(O,109,'#0e3332');
+ for(let i=0;i<900;i+=15)face+=line(pol(i,i%75?105:99),pol(i,109),'#82a9a2');
+ for(const i of [0,225,450,675]){const v=pol(i,132);face+=label([v[0],v[1]+4],i,'#cde2db')}
+ function arrow(t,r,o,c,w,dash){
+ if(!r)return '';
+ if(r<0){r=-r;t+=450}
+ const v=pol(t,r,o);
+ return line(o,v,c,w,dash)+line(v,pol(t+365,10,v),c,w)+line(v,pol(t-365,10,v),c,w)
+ }
+ T.forEach((t,j)=>{
+ face+=line(O,pol(t,110),colors[j],1.5,'3 5')+dot(pol(t,110),j?5:8,colors[j]);
+ face+=arrow(t,active?29*W[j]:83,active?pol(T[0]+225,j?8:-8):O,colors[j],4,j?'6 5':'')
+ });
+ face+=dot(O,4,'#fff');
+ if(active)face+=arrow(T[0],14*(W[0]-W[1]),O,'#ffe8a0',3);
+ $('face').innerHTML=face;
+ const s=W[0]-W[1];
+ $('sum').textContent=n<6?'Finish the walk to try the weights.':!active?'Predict below before I change the arrows.':'Gold sum · '+W[0]+' − ('+W[1]+') = '+s+(s?' · '+Math.abs(s)+' toward '+(s>0?'A':'B'):' · cancelled');
+}
+function button(title,fn){let b=document.createElement('button');b.textContent=title;b.onclick=fn;$('options').append(b)}
+function guide(){
+ $('options').replaceChildren();
+ $('round').textContent=n<6?'Walk':stage===3?'Free play':'Prediction '+(stage+1)+' of 3';
+ if(n<6){$('hint').textContent='Press Walk both. When you leave room 3, add three ticks to your clock. Do you think the same finish room means the same time?';return}
+ if(stage===3){$('hint').textContent='Now try your own weights. A negative weight flips an arrow. The dots show the original clock positions. Can you make a sum of 5? Can two negative weights cancel?';button('Try the predictions again',()=>{stage=0;guide();draw()});return}
+ const questions=['Give each arrow weight 1. What is left when we add them?','Double A to 2. Keep B at 1. What survives?','Set A to 1 and B to −1. Which way will B point after the sign flip?'];
+ $('hint').textContent=questions[stage];
+ const answers=[['Nothing','1 toward A','2 toward A'],['Nothing','1 toward A','3 toward A'],['Toward A','Toward B','It disappears']];
+ answers[stage].forEach((a,i)=>button(a,()=>{
+ reveal=true;draw();$('options').replaceChildren();
+ $('hint').textContent=(i===[0,1,0][stage]?'You got it! ':'Let’s check. ')+['Equal arrows pull in opposite directions. The sum is zero.','One unit of A cancels B. One unit of A remains.','B flips and points with A. Now the arrows reinforce and give two units toward A.'][stage];
+ button(stage===2?'Play with weights':'Next prediction',()=>{stage++;reveal=false;draw();guide()});
+ }))
+}
+function stop(){clearInterval(timer);timer=null}
+function seek(i){n=i;reveal=false;stage=0;draw();guide();if(n===6&&innerWidth<=690)$('dial').scrollIntoView({block:'start'})}
+$('play').onclick=()=>{if(timer){stop();draw();return}if(n===6)seek(0);timer=setInterval(()=>{if(n===5)stop();seek(n+1)},800);draw()};
+$('step').onclick=()=>{stop();seek(n+1)};
+$('finish').onclick=()=>{stop();seek(6)};
+$('time').oninput=e=>{stop();seek(+e.target.value)};
+$('pair').onchange=()=>{stop();seek(0)};
+$('reset').onclick=()=>{stop();$('pair').selectedIndex=0;$('wa').value=$('wb').value=1;seek(0)};
+$('wa').oninput=$('wb').oninput=draw;seek(0);
+</script></body></html>
+
+
