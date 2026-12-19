@@ -44,3 +44,11 @@ Run python3 independent.py to reproduce [the integer cross-check](proof/independ
 The exact change in T at step n sums edges with n/2 < a < n, gcd(an,6) = 1, and gcd(a,n) = 1. Write n = pq with p positive and q prime. Change only the last test to gcd(a,p) = 1. Keep n in the weights and kernel. The extra terms have q dividing a, at most p choices, each costing at most 1/n. The absolute difference is at most 1/q.
 
 For a mixture of exact steps and relaxed steps with p ≤ q, the latter cost at most 1/√n per step. The sum of relaxed and exact steps over A < n ≤ B differs from T(B) − T(A) by at most 2(√B − √A). The cofactor p may be composite. This bounds the replacement error alone. A bound on the sum that remains is still needed for independent cancellation.
+
+## Both filters at balanced products
+
+[WireSquare.lean](proof/WireSquare.lean) · [Four checks with standard axioms](proof/square.log)
+
+For distinct primes p and q, W(pq,p) + W(pq,q) = W(pq,1) + W(pq,pq). No positive a below pq is divisible by both. Dropping both filters therefore costs at most 1/p + 1/q. The arithmetic weights, kernel, and coprimality to 6 stay fixed.
+
+For K ≥ 1, drop both filters only at selected heights n = pq where p < q ≤ Kp. Keep all other steps exact. The sum of the absolute errors over A < n ≤ B is at most 2(K+1)(√B − √A). Bounding the retained signed sum remains a separate problem.
