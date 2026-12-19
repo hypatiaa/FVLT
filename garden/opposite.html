@@ -101,7 +101,7 @@ function button(title,fn){let b=document.createElement('button');b.textContent=t
 function guide(){
  $('options').replaceChildren();
  $('round').textContent=n<6?'Walk':stage===3?'Free play':'Prediction '+(stage+1)+' of 3';
- if(n<6){$('hint').textContent='Press Walk both. When you leave room 3, add three ticks to your clock. Do you think the same finish room means the same time?';return}
+ if(n<6){$('hint').textContent='Press Walk both. For example, leaving room 3 would add three ticks. Do you think the same finish room means the same time?';return}
  if(stage===3){$('hint').textContent='Now try your own weights. A negative weight flips an arrow. The dots show the original clock positions. Can you make a sum of 5? Can two negative weights cancel?';button('Try the predictions again',()=>{stage=0;guide();draw()});return}
  const questions=['Give each arrow weight 1. What is left when we add them?','Double A to 2. Keep B at 1. What survives?','Set A to 1 and B to −1. Which way will B point after the sign flip?'];
  $('hint').textContent=questions[stage];
@@ -122,5 +122,6 @@ $('pair').onchange=()=>{stop();seek(0)};
 $('reset').onclick=()=>{stop();$('pair').selectedIndex=0;$('wa').value=$('wb').value=1;seek(0)};
 $('wa').oninput=$('wb').oninput=draw;seek(0);
 </script></body></html>
+
 
 
