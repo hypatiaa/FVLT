@@ -53,8 +53,10 @@ For the projection interpretation let Q be the squared length of the extra resid
 
 At 5133 and 21333 even the survivor vectors agree at [1,1,1,4,5]. Every count for a divisor of 900 agrees at every doubling. Only (9,300) succeeds at 5133, while (12,225) and (36,75) succeed at 21333. Thus a deterministic selector with just those two inputs cannot always choose a single successful pair when one exists. This conclusion concerns this menu and certificate. The supplied integers, including survivor counts, come from an external sieve.
 
+[SurvivorMix900](SurvivorMix900.lean) checks a follow-up example. Add the closest pair column (36,75) to the widest (9,300). This single direction [5,1,−4,31,3] works on both 5133 and 21333. The choice was made after scoring. It establishes possibility on this example only.
+
 ## Verification
 
-The twelve earlier modules have 173 target constants including generated declarations. The four 900 modules add 118 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+The twelve earlier modules have 173 target constants including generated declarations. The five 900 modules add 121 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
 
 For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.
