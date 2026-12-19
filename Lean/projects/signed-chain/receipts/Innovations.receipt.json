@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 6,
+  "auditedConstants": 6,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "Innovations",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "DoublingCost": "d9d1966848dd32cc216f5cd9b737f7de4602c38b2f7cbf1e24a6c0bd0f0b8364"
+  },
+  "source_sha256": "61bb4dc69e6b2cc38b78d77d1a7d24eb80a0ad9cdf5521d6db7ce1396c2291d3",
+  "olean_sha256": "bcbf0b5941c234c9ead7f907e6ef4ddf6efc865b2d2bc1f6b2993a21c7c2de06",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}

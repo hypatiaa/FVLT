@@ -61,6 +61,10 @@ At 5133 and 21333 even the survivor vectors agree at [1,1,1,4,5]. Every count fo
 
 [DoublingCost](DoublingCost.lean) expresses the exact excess cost as residual norm product minus signed residual inner product. A positive residual floor can obstruct later certification. At start 519 and width 4 the certificate succeeds at length 14 and fails at 15 while both target inequalities hold. The Lean implication uses externally checked interval bounds. In the separate frozen computation on 256 starts and widths at lengths 10 through 15, doubling recovered 505 of 721 true cases missed by the baseline. Multiple lengths share data. These counts and sieve inputs are outside Lean.
 
+## Carrying the signed residual
+
+[Innovations](Innovations.lean) retains the previous signed residual inner product. When old residuals are orthogonal to changes in the fits, the change in that product comes from the refit on earlier rows and the new row. Cauchy–Schwarz then applies just to this change. The final inequality requires the stated decomposition, sign and budget. This gives six replayed target constants and no advance prediction of the sign or uniform bound.
+
 ## Verification
 
 The twelve earlier modules have 173 target constants including generated declarations. The five 900 modules add 121 target constants. The two doubling modules add 39 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
