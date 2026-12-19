@@ -79,3 +79,11 @@ The room d represents multiples of d. After multiplication by p the new multiple
 All 36 elementary squares on 900 have gaps below half a turn. Among the 90 complete routes, six disjoint pairs differ by 450 ticks. For a unit complex number z with z^450 = −1, these twelve terms cancel in the equal-weight sum, giving a magnitude bound of 78. For general weights each pair leaves the signed difference times its earlier phase. Weights depending only on time modulo a divisor of 450 give exact pair cancellation.
 
 These are finite clock results. Uniform cancellation for the arithmetic chains remains open. Compile in a Lean 4.36.0 Mathlib environment at the commit in the receipts, with RouteWitness, Four and Cube built first, then RoutePhase and RouteWeights. The existing plain Lean clock check remains separate. The receipts cover the two new targets only. The strict replay driver declined an imported clock compiler helper marked partial during a separate dependency check. Old sources compiled, and their prior checks are recorded above.
+
+## Which phase pairs survive growth?
+
+[Regeneration](Regeneration.lean) · [Target replay](Regeneration.receipt.json) · [RouteValuation](RouteValuation.lean) · [Target replay](RouteValuation.receipt.json)
+
+Build these in that order after RouteWeights. A common prime prefix multiplies the old half-turn separation and the atom size by the same factor. Two disjoint pairs on 60 therefore lift to each prime-word prefix. Starting the prefix with 5,2,2 makes both clock values divisible by four and bounds the absolute difference of their signed arithmetic weights by 1/2. This is an absolute amplitude bound, with no guarantee of opposite signs or a uniform relative saving.
+
+For divisibility, logarithmic size satisfies the meet/join valuation law. Any monotone valuation with a top element admits only zero rank in the all-real additive shift law. This distinguishes the bounded divisor model from a nonzero-rank shifted lattice.

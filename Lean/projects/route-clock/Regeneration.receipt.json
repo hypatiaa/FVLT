@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 25,
+  "auditedConstants": 25,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "Regeneration",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "RouteWeights": "67ae7ccfffa78444fc198ed9780b459aaa2d86ab7347d656b61223c03e99d808"
+  },
+  "source_sha256": "d5d2008cb40c06374eabd0c8ce192d7fca15052f1c55d0641d33851a67006614",
+  "olean_sha256": "32b5b201c37a950ec6ab08b2e0de8cdffdb45943c1d7eb63c670506d43c5e034",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}
