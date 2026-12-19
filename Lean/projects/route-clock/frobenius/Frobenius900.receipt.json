@@ -1,0 +1,25 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 13,
+  "auditedConstants": 13,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "Frobenius900",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "Mathlib.LinearAlgebra.Matrix.Rank": "6acc9dfb2150167481b730345b9dcb9fa6d4069ee86ee8e201a651ca1e44f9e6",
+    "Mathlib.Tactic": "e2497a6dad88a49acc4aa73df7a1c0843ea79cbacf2c7bd0d3ae3b500c8aa537",
+    "Mathlib.FieldTheory.Perfect": "ae2e933d584100a4331d54e64a3f50c39847ad32299ee3e590c0b9bb2b89ccb6"
+  },
+  "source_sha256": "e02fc78d4d1653cf3fe70b956f7561116494e69535501832d1776edfbd4c7134",
+  "olean_sha256": "e5fabe8c1b307436dd03414293bbeb320f3734f6b829b26f2a44b72c4dce30cb",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}
