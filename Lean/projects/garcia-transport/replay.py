@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 src = Path(__file__).resolve().parent
-modules = sys.argv[1:] or ['GarciaPairs', 'SquarefreeBase', 'CoprimeSquarefree', 'PairHeight', 'DenominatorPairs', 'GarciaBalance', 'Transport', 'Coupling', 'Crossing']
+modules = sys.argv[1:] or ['GarciaPairs', 'SquarefreeBase', 'CoprimeSquarefree', 'PairHeight', 'DenominatorPairs', 'GarciaBalance', 'Transport', 'Coupling', 'Crossing', 'Latent', 'Height']
 bin_dir = Path.home() / ".elan/toolchains/leanprover--lean4---v4.35.0/bin"
 packages = Path(os.environ["LAKE_PACKAGES"]).resolve()
 pin = subprocess.check_output(["git", "-C", packages/"mathlib", "rev-parse", "HEAD"], text=True).strip()
@@ -29,7 +29,8 @@ if True:
     for mod in modules:
         filename = mod+".lean"
         f = work/filename
-        shutil.copyfile(src/filename, f)
+        source = src/mod.lower()/filename if mod in ('Latent','Height') else src/filename
+        shutil.copyfile(source, f)
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
         run("lean", "-j2", "-DwarningAsError=true", "-o", mod+".olean", filename)
         print(f"compile {mod} PASS SHA-256 {digest}", flush=True)
