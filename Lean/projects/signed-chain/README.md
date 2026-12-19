@@ -55,8 +55,14 @@ At 5133 and 21333 even the survivor vectors agree at [1,1,1,4,5]. Every count fo
 
 [SurvivorMix900](SurvivorMix900.lean) checks a follow-up example. Add the closest pair column (36,75) to the widest (9,300). This single direction [5,1,−4,31,3] works on both 5133 and 21333. The choice was made after scoring. It establishes possibility on this example only.
 
+## Doubling on longer chains
+
+[Doubling](Doubling.lean) studies least squares on the three columns K, iK and 2^i. Extending the chain cannot reduce either absolute best-fit error, even after refitting. For projected inner product P and original energy E, the margin E/8 − P must stay nonnegative. If its square covers the product of residual energies initially and grows at least as much at each step, the certificate persists. Establishing those assumptions for the arithmetic chains remains open. An abstract constant-K counterexample shows why geometry alone is insufficient.
+
+[DoublingCost](DoublingCost.lean) expresses the exact excess cost as residual norm product minus signed residual inner product. A positive residual floor can obstruct later certification. At start 519 and width 4 the certificate succeeds at length 14 and fails at 15 while both target inequalities hold. The Lean implication uses externally checked interval bounds. In the separate frozen computation on 256 starts and widths at lengths 10 through 15, doubling recovered 505 of 721 true cases missed by the baseline. Multiple lengths share data. These counts and sieve inputs are outside Lean.
+
 ## Verification
 
-The twelve earlier modules have 173 target constants including generated declarations. The five 900 modules add 121 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+The twelve earlier modules have 173 target constants including generated declarations. The five 900 modules add 121 target constants. The two doubling modules add 39 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
 
 For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.
