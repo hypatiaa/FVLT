@@ -11,3 +11,13 @@ In room d, keep coordinates for the powers 2, 4, 3, 9, 5, 25 dividing d. The dia
 The theorem unstable assumes a root a of a²+a+1=0 in characteristic two. The row (−a,1) kills the column (1,a). Squaring just the row changes image rank from zero to one. The Python check constructs this example in the field with four elements. It also checks all 110,592 room and row combinations plus all 256 two-by-two matrices against all five lines. Run python finite.py to regenerate the CSV and print the JSON.
 
 This is ordinary matrix rank. The arithmetic archive requires a real-valued rank for reduced objects in a full arithmetic Gaussian geometry. This module neither constructs that geometry nor verifies its PrimesMatrixCondition. No result on route phases or cancellation is inferred. The replay covers target constants only. The Python enumeration is separate.
+
+## A criterion using only rows
+
+[RowCriterion.lean](RowCriterion.lean) · [Replay](RowCriterion.receipt.json)
+
+The theorem frobenius_criterion proves both directions for ordinary finite matrices over a perfect field. For every one-row probe t, the ranks of F(t)B and tB agree if and only if the column spaces of B and F(B) coincide. The theorem all_probes upgrades the one-row test to arbitrary matrices. The proof works for every field automorphism.
+
+A row tests whether a linear functional vanishes on the columns. If the two column spaces differed, linear separation would give a row vanishing on one space and nonzero on the other. Conversely, the image of a subspace depends only on the subspace. This lets generators move within their common span. The proof does not require constructing a fixed basis.
+
+This recovers the classical stability criterion in Proposition 5.4 in the matrix presentation. It leaves the real-valued dimension problem open.

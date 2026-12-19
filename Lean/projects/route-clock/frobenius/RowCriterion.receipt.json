@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "kernelReplayCompleted": true,
+  "targetConstants": 5,
+  "auditedConstants": 5,
+  "partialConstants": 0,
+  "unsafeConstants": 0,
+  "module": "RowCriterion",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "imports": {
+    "Frobenius900": "e5fabe8c1b307436dd03414293bbeb320f3734f6b829b26f2a44b72c4dce30cb"
+  },
+  "source_sha256": "20a715b74665ac2cbdc95bb819f12bf1bd48cb2c982f0a4527b72e0c3c8f610e",
+  "olean_sha256": "4464473a8f842445a607edcd2e0b90cdffeb525de28f7fcba54ed6f6ef86dc3c",
+  "checker_sha256": "c5d0b3ca719c36ea6939e0108469fe3597e9906c6fa7892f4f45481e055f548f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_dependency_replay": false
+}
