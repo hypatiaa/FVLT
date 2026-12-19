@@ -33,7 +33,9 @@ The endpoint and final time are given. Save cumulative times after steps 2, 4, 6
 
 - [RouteWitness.lean](RouteWitness.lean) proves three_insufficient. Four pairs of routes require observations in four disjoint sets of positions, {2,3}, {4,5}, {6,7}, and {8,9}.
 - [Four.lean](Four.lean) proves the ratio table, the inverse step, and induction for any even length over this alphabet with known positive product.
-- [Upper.lean](Upper.lean) checks length ten by sharing a subproof per divisor. The theorem four_sufficient proves injectivity for all valid routes. This determines the fixed checkpoint minimum. Adaptive schemes and minimum bit cost are separate questions.
+- [Upper.lean](Upper.lean) checks length ten by sharing a subproof per divisor. The theorem four_sufficient proves injectivity for all valid routes. This determines the fixed checkpoint minimum. Minimum bit cost is a separate question.
+
+If earlier readings remain available and we choose positions after seeing the final time, [three queries are optimal](adaptive/README.md). The five-route lower bound has a kernel proof. The exhaustive upper check additionally trusts the Lean compiler.
 
 ## When two four-step routes have the same time
 

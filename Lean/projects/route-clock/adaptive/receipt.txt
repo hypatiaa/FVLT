@@ -1,0 +1,129 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.3
+c858b83d5f2a39580e23f87fabe916243c392ec0a6f73b467832c3c9935b0c2e  AdaptiveCore.lean
+b59a29acb26fbcbec93c98b21132b49c3da0b966d2a6dd776fc309c2f6af0362  Audit.lean
+e4070e6eba92ed2173b5ac1e2eafb9e194759c25f1d35ab653ac055b95ce6783  Census720720.lean
+6701ac7165a2ea59b2d0cbd26b684e8a9672e319a22ed7d85e44ddfa67ce5128  Depth720720.lean
+733942fc43ec8a5d54ac04a369cd8bb58f6e265baf1a8477ba2c197c7765a713  Four.lean
+7d5a440e5e7eaf9c441d7c1d70246aa56f86573926aff3c15eef2b84399cf5dd  NativeChecks.lean
+4a80ae0fbef3b89b6cee4d189394ca7b32200762ce7f277e48dbd1fdc6234f21  RouteWitness.lean
+f01966a109bfcbd2e7f5dba8be0c7b2a4c578f388c3e68c3040be37da6a0ba87  Upper.lean
+84dc75b9d5d88300389a9d85a7967d82b8eaa70d92e161455a57ad8f94812e04  cost.py
+dfd1332c0f5dafda7e3b3b05d23d37aaad9c033654987a8d42df556cc92670a7  replay.py
+4b8ad0f5c3f479c0624b4aeb369e3622325f14fbb35d6651b0f3ec930f8b3a1f  test_replay.py
+ada6bf8d0c1612e1b2b79b2da8cc1deeca9009a81db9ada0a667d31bacb58d6b  verify_certificate.py
+53a8a375fcfc19be721e12ccc88d847f83babd46666aff9697fce7c1496103fd  certificate.json
+5674cd8450112831ff4c94f09f2b8c36ab567673a8c524815c28d21b3aca8e7c  summary.json
+Compiling RouteWitness
+'RouteWitness.example210' does not depend on any axioms
+'RouteWitness.endpoint_only' does not depend on any axioms
+'RouteWitness.example720' depends on axioms: [propext]
+'RouteWitness.three_insufficient' depends on axioms: [propext, Quot.sound]
+leanchecker RouteWitness PASS
+Compiling Four
+leanchecker Four PASS
+Compiling Upper
+'RouteWitness.four_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Upper PASS
+Compiling AdaptiveCore
+AdaptiveCore.lean:84:4: warning: This simp argument is unused:
+  Bool.not_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [separatesB, Separates, List.all_eq_true, Bool.or_eq_true, beq_iff_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+leanchecker AdaptiveCore PASS
+Compiling Depth720720
+leanchecker Depth720720 PASS
+Compiling Census720720
+'RouteClockAdaptive.can_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.mem_words_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.valid_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.optimal_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Census720720 PASS
+Compiling NativeChecks
+'RouteClockAdaptive.upper_checked' depends on axioms: [propext, upper_checked._native.native_decide.ax_1_1]
+'RouteClockAdaptive.optimal720720' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ upper_checked._native.native_decide.ax_1_1]
+'RouteClockAdaptive.same_depth_checked' depends on axioms: [propext, same_depth_checked._native.native_decide.ax_1_1]
+leanchecker NativeChecks PASS
+Compiling Audit
+'RouteClockAdaptive.identified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.can_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.can_mono' depends on axioms: [propext]
+'RouteClockAdaptive.cell_eq_of_reading_eq' depends on axioms: [propext, Quot.sound]
+'RouteClockAdaptive.separates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.schedule_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.can_succ' depends on axioms: [propext]
+'RouteClockAdaptive.can_of_le' depends on axioms: [propext]
+'RouteClockAdaptive.schedules_legal' depends on axioms: [propext, Quot.sound]
+'RouteClockAdaptive.fixedCan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.adaptive_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.depth720720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.mem_words_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.valid_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.covered' depends on axioms: [propext, Quot.sound]
+'RouteClockAdaptive.upper_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.hard_valid' does not depend on any axioms
+'RouteClockAdaptive.hard_no_two_bool' depends on axioms: [propext]
+'RouteClockAdaptive.hard_no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.hard_yes_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.hard_fixed_three' depends on axioms: [propext]
+'RouteClockAdaptive.hard_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.lower720720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.optimal_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteClockAdaptive.route_count' depends on axioms: [RouteClockAdaptive.route_count._native.native_decide.ax_1_1]
+'RouteClockAdaptive.fibre_count' depends on axioms: [RouteClockAdaptive.fibre_count._native.native_decide.ax_1_1]
+'RouteClockAdaptive.upper_checked' depends on axioms: [propext,
+ RouteClockAdaptive.upper_checked._native.native_decide.ax_1_1]
+'RouteClockAdaptive.adaptive_histogram' depends on axioms: [propext,
+ RouteClockAdaptive.adaptive_histogram._native.native_decide.ax_1_1]
+'RouteClockAdaptive.fixed_histogram' depends on axioms: [propext,
+ RouteClockAdaptive.fixed_histogram._native.native_decide.ax_1_1]
+'RouteClockAdaptive.same_depth_checked' depends on axioms: [propext,
+ RouteClockAdaptive.same_depth_checked._native.native_decide.ax_1_1]
+'RouteClockAdaptive.hard_exact' depends on axioms: [RouteClockAdaptive.hard_exact._native.native_decide.ax_1_1]
+'RouteClockAdaptive.optimal720720' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ RouteClockAdaptive.upper_checked._native.native_decide.ax_1_1]
+leanchecker Audit PASS
+routes 75600 fibres 64480 size histogram {1: 54812, 2: 8392, 3: 1114, 4: 148, 5: 14}
+adaptive {0: 54812, 1: 9333, 2: 334, 3: 1} final-dependent fixed {0: 54812, 1: 9333, 2: 334, 3: 1}
+joint {(0, 0): 54812, (1, 1): 9333, (2, 2): 334, (3, 3): 1} strict gaps 0 []
+F= 102321 routes:
+0 (2, 3, 2, 5, 3, 7, 2, 13, 2, 11) (0, 1, 3, 9, 21, 81, 261, 1521, 4041, 36801, 102321)
+1 (2, 3, 7, 5, 2, 2, 3, 13, 2, 11) (0, 1, 3, 9, 51, 261, 681, 1521, 4041, 36801, 102321)
+2 (2, 3, 7, 5, 2, 11, 3, 2, 2, 13) (0, 1, 3, 9, 51, 261, 681, 5301, 19161, 46881, 102321)
+3 (5, 3, 2, 7, 2, 2, 3, 13, 2, 11) (0, 1, 6, 21, 51, 261, 681, 1521, 4041, 36801, 102321)
+4 (5, 3, 2, 7, 2, 11, 3, 2, 2, 13) (0, 1, 6, 21, 51, 261, 681, 5301, 19161, 46881, 102321)
+strategy {"depth": 3, "tree": {"q": 2, "children": {"3": {"q": 4, "children": {"21": {"leaf": 0}, "51": {"q": 7, "children": {"1521": {"leaf": 1}, "5301": {"leaf": 2}}}}}, "6": {"q": 7, "children": {"1521": {"leaf": 3}, "5301": {"leaf": 4}}}}}, "fixed": [2, 4, 7]}
+q 2 partition {3: (0, 1, 2), 6: (3, 4)}
+q 3 partition {9: (0, 1, 2), 21: (3, 4)}
+q 4 partition {21: (0,), 51: (1, 2, 3, 4)}
+q 5 partition {81: (0,), 261: (1, 2, 3, 4)}
+q 6 partition {261: (0,), 681: (1, 2, 3, 4)}
+q 7 partition {1521: (0, 1, 3), 5301: (2, 4)}
+q 8 partition {4041: (0, 1, 3), 19161: (2, 4)}
+q 9 partition {36801: (0, 1, 3), 46881: (2, 4)}
+pair masks [(0, 1, [4, 5, 6]), (0, 2, [4, 5, 6, 7, 8, 9]), (0, 3, [2, 3, 4, 5, 6]), (0, 4, [2, 3, 4, 5, 6, 7, 8, 9]), (1, 2, [7, 8, 9]), (1, 3, [2, 3]), (1, 4, [2, 3, 7, 8, 9]), (2, 3, [2, 3, 7, 8, 9]), (2, 4, [2, 3]), (3, 4, [7, 8, 9])]
+PASS: complete enumeration, all strategy replays and independent depth decisions
+certificate.json: OK
+summary.json: OK
+test_abstract_adaptive_gap (test_replay.RouteClockTests.test_abstract_adaptive_gap) ... ok
+test_hard_binary (test_replay.RouteClockTests.test_hard_binary) ... ok
+test_hard_supports (test_replay.RouteClockTests.test_hard_supports) ... ok
+test_previous_fixed_lower (test_replay.RouteClockTests.test_previous_fixed_lower) ... ok
+test_tampered_tree (test_replay.RouteClockTests.test_tampered_tree) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.243s
+
+OK
+PASS: saved certificate covers every ambiguous fibre; all tree paths, fixed signatures and lower budgets checked.
+Independent certificate histogram: {0: 54812, 1: 9333, 2: 334, 3: 1}
+uniform routes, per-fibre minimum worst-case depth budget Counter({'all': 21901, 'ordered_stop': 21501, 'adaptive_stop': 21501}) adaptive advantage fibres 0 []
+PASS
