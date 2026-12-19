@@ -47,8 +47,14 @@ Python selected the chains and directions, computed the projections, and rounded
 
 For the projection interpretation let Q be the squared length of the extra residual direction, r and t its residual products with the two signals, X and Y their residual energies, and g the budget gap multiplied by eight. Use the same positive scaling for all six quantities. For Q positive, expanding the squared test and dividing by Q requires (g²−64XY)Q−16grt+64(Xt²+Yr²) ≥ 0. Lean checks this necessity. Identifying the expansion in the three weights with the two concrete polynomials, computing the original sieve inputs, and scoring the wider grid are external steps. This leaves open choices using survivor counts, other lattice intervals, or extra dimensions.
 
+## What survivor counts add
+
+[Survivor900](Survivor900.lean) compares five-step chains of initial width two. After removing the survivor count K and its linear trend iK, rank each remaining pair column by its squared alignment with a fixed target divided by its squared length. This selection uses only the count record and K. The doubling target selects a successful pair for both 431 and 1331. Targeting the last step does so for both 494 and 1394.
+
+At 5133 and 21333 even the survivor vectors agree at [1,1,1,4,5]. Every count for a divisor of 900 agrees at every doubling. Only (9,300) succeeds at 5133, while (12,225) and (36,75) succeed at 21333. Thus a deterministic selector with just those two inputs cannot always choose a single successful pair when one exists. This conclusion concerns this menu and certificate. The supplied integers, including survivor counts, come from an external sieve.
+
 ## Verification
 
-The twelve earlier modules have 173 target constants including generated declarations. The three 900 modules add 95 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
+The twelve earlier modules have 173 target constants including generated declarations. The four 900 modules add 118 target constants. The 17 prerequisite modules have earlier [receipts](receipts/). These target replays use compiled imports. Host identifiers and working directories are omitted. Run python check.py for hash, dependency and receipt checks and the build order.
 
 For a source build use Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Begin with Verified, CoherentEnergyMeasure and CoherentEnergyRHBridge from the [pinned arithmetic Fourier port](https://github.com/hypatiaa/arithmetic-fourier-rh/tree/0948461bfc6d559275b2eb2db7aef129d5458512). Compile each with lean -o NAME.olean NAME.lean in a scratch directory on LEAN_PATH alongside the Mathlib libraries. Then compile the local modules in the printed order.
