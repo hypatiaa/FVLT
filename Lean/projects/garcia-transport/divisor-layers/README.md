@@ -64,3 +64,9 @@ For a fixed q, sum over every integer p in A < p ≤ B < q. The signed correctio
 ### Independent prefix checks
 
 [Python check](proof/check_prefixes.py) and [recorded output](proof/prefixes.log) cover all 342 nonempty prefixes below eight primes. The check uses exact fractions to compare the omitted terms with the scaled change at the smaller heights. The printed decimals summarize the results. Run `python -B proof/check_prefixes.py` from this directory with assertions enabled. The general proof above is independent of this finite check.
+
+### Composing the two-wire correction
+
+[Report and scope](ORDERS.md) | [16 theorems](proof/Orders.lean) | [Kernel receipt](proof/orders.log) | [Masked test](proof/masked.py) | [Numerical results](proof/results.json)
+
+The inherited corrections have a uniform square-root bound after grouping by any order label. At cutoff 35 the same correction occurs with opposite order masses. Independent cancellation of the fresh mass remains open.
