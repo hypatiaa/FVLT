@@ -82,3 +82,9 @@ For supplied nearby balanced pairs, the sum of absolute fresh residuals is at mo
 [Scope](SWEEPS.md) | [16 theorems](proof/Sweeps.lean) | [Replay](proof/sweeps.log) | [Experiments and census](proof/sweeps)
 
 A shared base allows swaps between more singleton orders. The bound on total residual assumes a price budget. The locked endpoints and the eligible parity imbalance force a lower bound on leftovers. The census covers only a restricted population and independent cancellation remains open.
+
+### Reconstructing a wire across several prime directions
+
+[Scope](MULTI.md) | [19 theorems](proof/Multi.lean) | [Replay](proof/multi.log) | [Masked experiment](proof/multi/masked.py) | [Results](proof/multi/results.json)
+
+For selected heights in (a,b] whose valid direction product covers the remaining base, the sum of absolute reconstruction errors is at most 2(√b − √a). This leaves the forecast sum itself and independent cancellation open.
