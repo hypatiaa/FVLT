@@ -27,3 +27,7 @@ At X=16,777,216 the unfiltered 2,400 blocks had all negative weights, 1,287 nega
 ## Verification
 
 Cores.lean imports Mass. Nucleus compiled the module with Lean 4.35.0 and ran leanchecker. See cores.log for the source hash, Mathlib revision and 17 axiom checks. The numerical sampling, implementation and measured counts are outside Lean.
+
+## Integer enclosures
+
+[Python](proof/cores/enclose.py) and [integer intervals](proof/cores/interval.json) place the retained fraction strictly between 0.23435 and 0.23436 for the 2,400 unfiltered frozen blocks at X = 2^24. All 2,400 weights are negative. This finite check is outside Lean.
