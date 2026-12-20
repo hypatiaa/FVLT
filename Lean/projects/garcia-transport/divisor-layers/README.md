@@ -94,3 +94,9 @@ For selected heights in (a,b] whose valid direction product covers the remaining
 [Scope](MASS.md) | [18 theorems](proof/Mass.lean) | [Replay](proof/mass.log) | [Masked experiment](proof/mass/masked.py) | [Results](proof/mass/results.json)
 
 The prime signs cancel the alternating expansion signs. The cores can still vary in sign. Freezing valid slots costs at most 24 times the square root of X. The signed total of the frozen blocks remains open.
+
+### Signed prediction cores
+
+[Scope](CORES.md) | [17 theorems](proof/Cores.lean) | [Replay](proof/cores.log) | [Masked experiment](proof/cores/masked_cores.py) | [Results](proof/cores/results.json)
+
+Positive scale recovery transports the unfiltered core to every eligible filter. The attenuation reduces a uniform input error E to at most E divided by the direction product. Independent signed compensation remains open.
