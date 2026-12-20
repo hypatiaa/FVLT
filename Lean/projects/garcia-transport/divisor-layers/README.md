@@ -100,3 +100,9 @@ The prime signs cancel the alternating expansion signs. The cores can still vary
 [Scope](CORES.md) | [17 theorems](proof/Cores.lean) | [Replay](proof/cores.log) | [Masked experiment](proof/cores/masked_cores.py) | [Results](proof/cores/results.json)
 
 Positive scale recovery transports the unfiltered core to every eligible filter. The attenuation reduces a uniform input error E to at most E divided by the direction product. Independent signed compensation remains open.
+
+### Pairing frozen cores
+
+[Scope](MATCH.md) | [4 theorems](proof/CorePairs.lean) | [Replay](proof/pairs.log) | [Masked experiment](proof/pairs/match.py) | [Results](proof/pairs/match.json)
+
+The signed excess over the mean of two assignments factors exactly. The sign of the accumulated excess is open.
