@@ -106,3 +106,9 @@ Positive scale recovery transports the unfiltered core to every eligible filter.
 [Scope](MATCH.md) | [4 theorems](proof/CorePairs.lean) | [Replay](proof/pairs.log) | [Masked experiment](proof/pairs/match.py) | [Results](proof/pairs/match.json)
 
 The signed excess over the mean of two assignments factors exactly. The sign of the accumulated excess is open.
+
+### Sign changes of the unfiltered core
+
+[Scope](CROSSINGS.md) | [9 theorems](proof/Crossings.lean) | [Replay](proof/crossings.log) | [Masked experiment](proof/crossings/masked.py) | [Results](proof/crossings/results.json) | [Integer witness](proof/crossings/witness.py) | [Bounds](proof/crossings/witness.json)
+
+A nearby opposite sign bounds a covered slot. The selected energy identity isolates the selector-change term. Uniform control of the remaining population is open.
