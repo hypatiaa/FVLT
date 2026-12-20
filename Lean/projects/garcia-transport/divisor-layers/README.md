@@ -70,3 +70,9 @@ For a fixed q, sum over every integer p in A < p ≤ B < q. The signed correctio
 [Report and scope](ORDERS.md) | [16 theorems](proof/Orders.lean) | [Kernel receipt](proof/orders.log) | [Masked test](proof/masked.py) | [Numerical results](proof/results.json)
 
 The inherited corrections have a uniform square-root bound after grouping by any order label. At cutoff 35 the same correction occurs with opposite order masses. Independent cancellation of the fresh mass remains open.
+
+### Fresh wires across distinct orders
+
+[Scope](FRESH.md) | [11 theorems](proof/Fresh.lean) | [Replay](proof/fresh.log) | [Masked predictor](proof/fresh.py) | [Results](proof/fresh-results.json) | [Independent sign check](proof/check.py) | [Intervals](proof/check.log)
+
+For supplied nearby balanced pairs, the sum of absolute fresh residuals is at most 19√X. The experiment includes a pair with two negative wires. Coverage and independent cancellation of unmatched mass remain open.

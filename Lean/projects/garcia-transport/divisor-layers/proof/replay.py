@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 src = Path(__file__).resolve().parent
-modules = sys.argv[1:] or ["GarciaPairs", "SquarefreeBase", "CoprimeSquarefree", "PairHeight", "DenominatorPairs","GarciaBalance","GarciaSupercharUnconditional","GarciaFixedHeight","GarciaFixedHeightRefinement","DivisorStep","TwoWire","WireSquare","WireLift","Orders","ExactValues","CrossingProof"]
+modules = sys.argv[1:] or ["GarciaPairs", "SquarefreeBase", "CoprimeSquarefree", "PairHeight", "DenominatorPairs","GarciaBalance","GarciaSupercharUnconditional","GarciaFixedHeight","GarciaFixedHeightRefinement","DivisorStep","TwoWire","WireSquare","WireLift","Orders","Fresh","ExactValues","CrossingProof"]
 bin_dir = Path(shutil.which("lean")).parent
 packages = Path(os.environ["MATHLIB_PACKAGES"]).resolve()
 pin = subprocess.check_output(["git", "-C", packages/"mathlib", "rev-parse", "HEAD"], text=True).strip()
