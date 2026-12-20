@@ -391,7 +391,7 @@ header{background:#0c0e14;border-bottom:1px solid #242939;padding:13px 20px}.sub
 <input type="search" id="outline-query" aria-label="Find a kernel heading" placeholder="Find a kernel heading…">
 <nav id="outline-parts" aria-label="Kernel headings"></nav>
 <p id="outline-empty" hidden>No matching headings.</p></section>
-<div class="section-label">Selected item</div><div class="info-block"><h2 id="current" tabindex="-1"></h2><div class="meta" id="meta"></div><div class="section-label">Source excerpt</div><p id="excerpt"></p><div class="lean-sources" id="lean-sources"></div><a id="source-link" target="_blank" rel="noopener"></a></div>
+<div class="section-label">Selected item</div><div class="info-block"><h2 id="current" tabindex="-1"></h2><a id="atlasConnections" style="display:block;padding:9px 12px;margin:10px 0;background:#19342e;border:1px solid #507e6d;border-radius:7px;color:#c5f2bb;font:14px/1.45 system-ui;overflow-wrap:anywhere">Follow evidence · Full and minimal atlases ↗</a><div class="meta" id="meta"></div><div class="section-label">Source excerpt</div><p id="excerpt"></p><div class="lean-sources" id="lean-sources"></div><a id="source-link" target="_blank" rel="noopener"></a></div>
 <button class="mode-btn" id="back">← Previous selection</button><div id="adj"></div></aside></div>
 
 
@@ -594,6 +594,7 @@ function evidenceLinks(n){
   return links.filter(link=>link.url && !seen.has(link.url) && seen.add(link.url));
 }
 function inspector(edges){
+  document.getElementById("atlasConnections").href=(location.protocol==="file:"?"../connections/index.html":"https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/connections/index.html")+"#k%3A"+encodeURIComponent(selected);
   const n=nodes.get(selected);$("current").textContent=n.title;
   const later = fockEvidence[n.id] || [];
   $("excerpt").textContent=excerpt(n);
