@@ -88,3 +88,9 @@ A shared base allows swaps between more singleton orders. The bound on total res
 [Scope](MULTI.md) | [19 theorems](proof/Multi.lean) | [Replay](proof/multi.log) | [Masked experiment](proof/multi/masked.py) | [Results](proof/multi/results.json)
 
 For selected heights in (a,b] whose valid direction product covers the remaining base, the sum of absolute reconstruction errors is at most 2(√b − √a). This leaves the forecast sum itself and independent cancellation open.
+
+### Signed prediction mass
+
+[Scope](MASS.md) | [18 theorems](proof/Mass.lean) | [Replay](proof/mass.log) | [Masked experiment](proof/mass/masked.py) | [Results](proof/mass/results.json)
+
+The prime signs cancel the alternating expansion signs. The cores can still vary in sign. Freezing valid slots costs at most 24 times the square root of X. The signed total of the frozen blocks remains open.
