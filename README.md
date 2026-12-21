@@ -2,6 +2,21 @@
 
 Robin Miller’s FVLT atlas studies divisor lattices, Vernier phases, and exact-conductor harmonics.
 
+## [The Eight Principles of Ratioque](https://hypatiaa.github.io/FVLT/principles/)
+
+1. Perception over prediction.
+2. Description over prescription.
+3. Questions over answers.
+4. Transparency over authority.
+5. Accessibility over sophistication.
+6. Civic purpose over private advantage.
+7. Memory over forgetting.
+8. Humility over certainty — clinamen is the foundation.
+
+[Read the principles and guiding questions](https://hypatiaa.github.io/FVLT/principles/) · [Original wording in the kernel](https://github.com/hypatiaa/FVLT/blob/8013c1cee56aab7250320f605f46f1f464d4eeaa/skills/fvlt/kernel_v3_5_0.md?plain=1#L4798-L4800)
+
+## Explore FVLT
+
 - [Read the FVLT guide](https://hypatiaa.github.io/FVLT/)
 - **Orbit addressing and moving carriers.** [Lean proofs](Lean/projects/orbit-addressing/) · [Combined oracle](https://hypatiaa.github.io/FVLT/viewers_latest/combined-oracle.html) · [Replay record](Lean/projects/orbit-addressing/CHECKS.txt)
 - **Oracle Access and Arithmetic Diagonals.** Every oracle jump strictly enlarges the family of realizable diagonals. At finite levels the separating witnesses can have the same degree as arithmetic truth. [Paper III](https://hypatiaa.github.io/FVLT/papers/oracle-diagonals/) · [Lean package](Lean/projects/oracle-diagonals/)
