@@ -11,3 +11,7 @@ A separate exact cyclotomic calculation gives G(720) = 6(1+i)√10. For U = (F/�
 ## Checked 720-tooth specialization
 
 Nucleus replay verifies the exact Gauss sum and the normalized 720-tooth operator’s twelfth power. The scalar agrees with the arithmetic sign in FVLT Proposition 8.39. The physical double-cover identification remains open. [Lean package and Nucleus replay](at-720/README.md)
+
+## Word phases and shift averaging
+
+For every square radix M = L² with L ≥ 2 and every positive word count, Lean counts the omitted whole turns and proves the two-shift average in Lemma IV.2 of *Optimal Approximate Quantum Fourier Transform*. The result is a finite matrix identity. Gate implementation and complexity remain separate questions. [Word decomposition and replay](shift-average/README.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#gearbox-turns)

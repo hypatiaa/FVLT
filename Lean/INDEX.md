@@ -74,6 +74,10 @@ The collection groups the dyadic Möbius band, prime switches, the square-shell 
 
 Three Fourier and phase steps give the wheel’s Gauss sum times the identity, with the factor n from Fourier normalization. [Lean source and replay](projects/gearbox-gauss/README.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#gearbox)
 
+## Gearbox word phases and shift averaging
+
+The integer-turn count supplies the phase split for Lemma IV.2. [Finite matrix identity and replay](projects/gearbox-gauss/shift-average/README.md) · [Proof walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#gearbox-turns)
+
 ## OpenAI zero-free regions and FVLT
 
 The real-zero estimate specializes to χ₄. The complex half-plane meets the all-character criterion at 7/8 and gives a prime-phase and conductor energy exponent of 7/4+ε. [Source, scope, and Nucleus replays](projects/zero-free-atlas-bridge/README.md) · [Atlas walk](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#siegel-zeros)

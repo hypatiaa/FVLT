@@ -1,0 +1,54 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+GearboxGauss.lean: OK
+GearboxMetaplecticGeneral.lean: OK
+GearboxShiftAverage.lean: OK
+GearboxWordTurns.lean: OK
+checks.py: OK
+Building GearboxGauss
+replaying GearboxGauss
+Building GearboxMetaplecticGeneral
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Ratioque.GearboxGauss.F_conjTranspose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_unitary_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_unitary_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_sq_eq_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_cube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.gauss_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_wrap_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_wrap_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.S_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.P_weyl_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.U_cube_intertwines_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.Weyl_commutant_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.XZ_pow_n_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.XZ_pow_n_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_eq_Weyl_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_not_scalar_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_two_n_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.D_pow_n_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxMetaplecticGeneral
+Building GearboxShiftAverage
+'Ratioque.GearboxGauss.ShiftAverage.lemma_IV_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.exact_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.split_iff_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.matrix_IV_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxShiftAverage
+Building GearboxWordTurns
+'Ratioque.GearboxGauss.ShiftAverage.Words.product_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Words.integer_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Words.eq14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Words.word_IV_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Words.binary_IV_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxWordTurns
+PASS
