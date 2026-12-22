@@ -4,6 +4,8 @@ GearboxMetaplecticGeneral.lean: OK
 GearboxShiftAverage.lean: OK
 GearboxWordTurns.lean: OK
 checks.py: OK
+GearboxCoherent.lean: OK
+circuit_checks.py: OK
 Building GearboxGauss
 replaying GearboxGauss
 Building GearboxMetaplecticGeneral
@@ -51,4 +53,21 @@ Building GearboxWordTurns
 'Ratioque.GearboxGauss.ShiftAverage.Words.word_IV_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ratioque.GearboxGauss.ShiftAverage.Words.binary_IV_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying GearboxWordTurns
+Building GearboxCoherent
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.uniform_preparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.corrected_shifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.path_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.shifts_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.shifts_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.joint_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.direct_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.overlap_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.exact_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.GearboxGauss.ShiftAverage.Coherent.square_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GearboxCoherent
 PASS
