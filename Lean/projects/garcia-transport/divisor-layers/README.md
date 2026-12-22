@@ -1,5 +1,9 @@
 # García’s four changing layers
 
+[García core stopping rule](STOPPING.md) · [Lean source](proof/CoreStopping.lean) · [Verification receipt](proof/stopping.log)
+
+The new bound controls the weighted error from stopping early. The signed mass of the predictions remains open.
+
 [General expansion](proof/DivisorStep.lean) · [First layer and full evaluations](proof/ExactValues.lean) · [Crossing and eventual gap](proof/CrossingProof.lean) · [Independent calculation](proof/independent.txt)
 
 ## Which result changes
