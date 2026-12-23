@@ -41,6 +41,20 @@ The settings are fixed at h = 4 and m = 64. Let n count survivors, g count occup
 | 353,041,357 | 18,789 | 3,611 | 1,524 | 14,894 | 9,707 | 6,659 | 24,601 | 21,553 |
 
 The payload covers only the signed table records. Each packed group occupies 16 bytes. This comparison excludes row generation, indexing, temporary space, validation and runtime. The additive comparison is a separate accounting convention. The field bounds for packing are assumptions in Lean. The finite Python replay checked the packed records against their input values. Lean verifies the supplied charges and cap comparisons. The six cases do not establish growth rates.
+### Three larger cutoffs at the same settings
+
+The test keeps h = 4 and m = 64. Both visits plus four words per group and visits plus two words per group fit the cap at all three cutoffs. The width fails at the largest.
+
+| Cutoff | Cap | Rows | Groups | Σ absolute residual | Predicted width | Measured width | Four-word bill | Two-word bill |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 490,071,113 | 22,137 | 4,126 | 1,620 | 228,566 | 20,117 | 18,796 | 10,606 | 7,366 |
+| 719,320,417 | 26,820 | 5,744 | 1,917 | 317,435 | 28,528 | 26,546 | 13,412 | 9,578 |
+| 1,049,021,083 | 32,388 | 7,095 | 2,152 | 403,176 | 40,218 | 34,200 | 15,703 | 11,399 |
+
+The middle prediction missed a pass by forecasting a width above the cap. At the largest cutoff the observed width exceeds the cap by 1,812. The [failure theorem](Stress.lean) uses this supplied width directly. For any word charge the joint test still requires the width to fit.
+
+For g occupied groups the supplied values satisfy 64w ≤ 6R ≤ 64w + 256g, allowing for inward rounding. A separate sufficient obstruction would require 64 times the cap plus 256g to be less than 6R. That stronger premise fails here. The test leaves open how other summaries behave and whether any uniform estimate holds. The reported predictions and generation of the rows are outside Lean.
+
 
 ### Keep the sign inside each bin
 
@@ -77,4 +91,10 @@ Count one visit per survivor and two 64-bit words per occupied group. To fit bot
 All six supplied cases fit the separate caps for width and visits plus signed table payload, using either four or two words per group. Add width to the same bill and only three pass with four words, four with two. Row generation, runtime, indexing and temporary space are excluded. This finite comparison leaves uniform growth open.
 
 [Lean · six](TableTrial.lean) · [Compiler log](TableTrial.log)
+
+### The width breaks first
+
+At 490,071,113 and 719,320,417 both caps hold. The second width leaves 274 units. At 1,049,021,083 the width is 34,200 against 32,388, although visits plus four words per group cost only 15,703. No packing change can repair this measured width with the same decoder. These are supplied cases for h = 4 and m = 64. Other settings and uniform bounds remain open.
+
+[Lean · extension](Stress.lean) · [Compiler log](Stress.log)
 
