@@ -2,9 +2,9 @@
 
 [43-tool guide with JEPA, KnotPhase and PairedFourier](phase-jepa/) | [Lean and experiment records](../../Lean/projects/phase-jepa/)
 
-## Stable release · v0.24.0
+## Stable release · v0.24.1
 
-[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.24.0) · [Install the 43-tool server](portable/README.md) · [All 43 names](portable/catalog.json)
+[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.24.1) · [Install the 43-tool server](portable/README.md) · [All 43 names](portable/catalog.json)
 
 Run the server from [portable/mcp_server.py](portable/mcp_server.py). Both editions include PairedFourier, KnotPhase, JEPA, LICENSE.txt, NOTICE.txt, VernierCrossSpectrum, CrystalClip, MinimumRouting, StageReplay, FormulaAudit, and DagExport. The Hermes ZIP also includes the profile skill and YAML example.
 

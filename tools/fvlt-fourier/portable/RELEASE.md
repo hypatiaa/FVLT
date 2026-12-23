@@ -1,4 +1,6 @@
-# FVLT Fourier v0.24.0
+# FVLT Fourier v0.24.1
+
+Fixes JEPA absolute-error scoring in Lean output, configurable trial storage and optional predictor isolation, PairedFourier errors and phase documentation, client configuration and tool metadata. Use FVLT_JEPA_ISOLATED=1 for the predictor and a separate curator process for masking and reveal. Use FVLT_JEPA_DB to select a private writable ledger. Targets remain readable to users with file access. Finish open trials on their original version before switching.
 
 Both editions include PairedFourier, KnotPhase and JEPA. See [JEPA.md](JEPA.md) for a worked trial. Use a private writable parent folder. JEPA saves targets in clear text in jepa-v1.sqlite3 beside the installation folder. Keep it private. See [LICENSE.txt](LICENSE.txt) and [NOTICE.txt](NOTICE.txt).
 

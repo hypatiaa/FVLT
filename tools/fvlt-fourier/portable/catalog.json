@@ -3399,6 +3399,12 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
     }
   },
   {
@@ -3440,6 +3446,12 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "idempotentHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
     }
   },
   {
@@ -3473,11 +3485,17 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
     }
   },
   {
     "name": "PairedFourier",
-    "description": "Local copy of Nucleus Fourier instrument. pair lifts primes p,q (default 3,7) to a symmetric triple at 3s. triple reads p,q,r and recovers a pair only on the symmetric slice. Spin s=numerator/denominator. curve37 reads both traces and the Euler correction at good prime p. Complex values are approximate [real,imaginary].",
+    "description": "Local paired binary/ternary Fourier instrument. pair lifts primes p,q (default 3,7) to a symmetric triple at 3s. triple reads p,q,r and recovers a pair only on the symmetric slice. Spin s=numerator/denominator. curve37 reads both traces and the Euler correction at good prime p. Phasors use exp(+2*pi*i*t) (positive-angle turns, opposite sign to negative-sign forward DFT). Complex values are approximate [real,imaginary].",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3518,6 +3536,12 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
     }
   },
   {
@@ -3553,11 +3577,17 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
     }
   },
   {
     "name": "JEPA",
-    "description": "JEPA local trials. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Protocol does not prevent out-of-band lookup.",
+    "description": "JEPA local trials. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3624,6 +3654,12 @@
         "operation"
       ],
       "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "idempotentHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
     }
   }
 ]

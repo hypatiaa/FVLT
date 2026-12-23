@@ -43,7 +43,7 @@ from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_t
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.24.0"
+SERVER_VERSION = "0.24.1"
 
 
 def _tool_spec(
@@ -618,6 +618,7 @@ class FVLTFourierServer:
                     "OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout",
                     "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport",
                     "LeanVectorTranslator", "LongCoreCharge", "SignedCofactorReadout", "VernierCrossSpectrum", "CrystalClip", "MinimumRouting",
+                    "StageReplay", "FormulaAudit", "DagExport", "PairedFourier", "KnotPhase", "JEPA",
                 ) and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:

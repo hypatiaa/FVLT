@@ -51,7 +51,7 @@ bool allowed(int p,int n,bool policy3) {
 int coprime_six_count(int x) { return 2*(x/6)+(x%6>=1)+(x%6>=5); }
 
 int main(int argc,char** argv) {
-    if(argc!=2 && argc!=3) { std::cerr<<"usage: hall-recheck SCOUT_PROFILE.tsv [policy3]\n";return 2; }
+    if(argc!=2 && argc!=3) { std::cerr<<"usage: hall-recheck PROFILE.tsv [policy3]\n";return 2; }
     const bool policy3=argc==3 && std::string(argv[2])=="policy3";
     std::ifstream input(argv[1]);
     assert(input);

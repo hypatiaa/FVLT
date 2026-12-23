@@ -13,7 +13,7 @@ def display(z):
 
 
 def reading(operation="pair", p=3, q=7, r=None, numerator=1, denominator=1):
-    """Pair to symmetric triple, arbitrary prime triple with its centered residual, or 37a1 at good p. Spin s=numerator/denominator. Complex arrays are approximate [real,imaginary]."""
+    """Pair to symmetric triple, arbitrary prime triple with its centered residual, or 37a1 at good p. Spin s=numerator/denominator. Phasors use exp(+2*pi*i*t) (positive-angle turns, opposite sign to negative-sign forward DFT). Complex arrays are approximate [real,imaginary]."""
     for name, n, lo, hi in [('p',p,2,100000),('q',q,2,100000),('numerator',numerator,-10**9,10**9),
                              ('denominator',denominator,1,10**9),('r',2 if r is None else r,2,100000)]:
         if type(n) is not int or not lo <= n <= hi:
@@ -58,7 +58,8 @@ def reading(operation="pair", p=3, q=7, r=None, numerator=1, denominator=1):
     a,m,b = tri
     sym = a+b == 2*m
     result = dict(ternary=channel(tri,spin),prime_triple=prime(m),symmetric=sym,
-                  binary=None,scope='Exact turns. Floating phases and gains. Multiplicity retained.')
+                  binary=None,phase_convention='exp(+2*pi*i*t) positive-angle turn phasor (opposite sign to negative-sign forward DFT)',
+                  scope='Exact turns. Floating phases and gains. Multiplicity retained.')
     if sym:
         result['binary'] = channel([a,b],spin/3)
         x,y = map(F,result['binary']['turns'])

@@ -1,4 +1,4 @@
-# FVLT 0.24.0 adds PairedFourier, KnotPhase and JEPA.
+# FVLT 0.24.1 adds PairedFourier, KnotPhase and JEPA.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
@@ -114,29 +114,34 @@ def serve():
             if reply and "result" in reply and request.get("method")=="initialize":
                 result=reply["result"]
                 result["serverInfo"]["title"]="FVLT Fourier and Stage"
-                result["instructions"]=result["instructions"].replace("Read-only computational workbench","Computational workbench",1)+" Stage checks default to offline. Explicit replay/export requires an enabled external runner. FormulaAudit emit_lean writes a regression file."
+                iso=" Isolated prediction mode (FVLT_JEPA_ISOLATED=1) is active: JEPA mask/reveal and KnotPhase reveal are disabled on this server." if os.environ.get("FVLT_JEPA_ISOLATED")=="1" else ""
+                result["instructions"]=result["instructions"].replace("Read-only computational workbench","Computational workbench",1)+" Stage checks default to offline. Explicit replay/export requires an enabled external runner. FormulaAudit emit_lean writes a regression file. PairedFourier uses positive-angle exp(+2*pi*i*t) turns. KnotPhase predicts finite row excess bounds. JEPA writes a local SQLite ledger (FVLT_JEPA_DB or ../jepa-v1.sqlite3); set FVLT_JEPA_ISOLATED=1 in predictor sessions to disable target reveal on the same server."+iso
             return reply
     wire.FVLTFourierServer=UnifiedServer
     assert len(wire.TOOLS)==37
-    def register(tool_id,func,modes,**fields):
+    ro_ann=dict(readOnlyHint=True,idempotentHint=True,destructiveHint=False,openWorldHint=False)
+    rw_ann=dict(readOnlyHint=False,idempotentHint=False,destructiveHint=False,openWorldHint=False)
+    def register(tool_id,func,modes,annotations=None,**fields):
         def invoke(**kw):
             try:
                 return func(**kw)
+            except wire.engine.ToolError:
+                raise
             except (ValueError, subprocess.SubprocessError, OSError) as e:
                 raise wire.engine.ToolError('STAGE_ERROR',str(e)[:1200])
         fields['operation']=dict(type='string',enum=modes,default=modes[0])
         wire.TOOLS.append(dict(name=tool_id,description=func.__doc__,inputSchema=dict(type='object',
-            properties=fields,required=[],additionalProperties=False)))
+            properties=fields,required=[],additionalProperties=False),annotations=annotations or ro_ann))
         wire.TOOL_HANDLERS[tool_id]=invoke
-    register('StageReplay',replay,['verify','replay'])
-    register('FormulaAudit',formula,['controls','audit','compare','fuzz'],
+    register('StageReplay',replay,['verify','replay'],annotations=ro_ann)
+    register('FormulaAudit',formula,['controls','audit','compare','fuzz'],annotations=rw_ann,
         document=dict(type='object',additionalProperties=True),cases=dict(type='integer',minimum=1,maximum=10000),
         seed=dict(type='integer'),depth=dict(type='integer',minimum=0,maximum=6),emit_lean=dict(type='boolean'))
-    register('DagExport',dag,['summary','lookup','verify','export'],name=dict(type='string'),
+    register('DagExport',dag,['summary','lookup','verify','export'],annotations=ro_ann,name=dict(type='string'),
              offset=dict(type='integer',minimum=0),limit=dict(type='integer',minimum=1,maximum=50))
     assert len(wire.TOOLS)==len({t["name"] for t in wire.TOOLS})==40
     def paired(**kw):
-        """Local copy of Nucleus Fourier instrument. pair lifts primes p,q (default 3,7) to a symmetric triple at 3s. triple reads p,q,r and recovers a pair only on the symmetric slice. Spin s=numerator/denominator. curve37 reads both traces and the Euler correction at good prime p. Complex values are approximate [real,imaginary]."""
+        """Local paired binary/ternary Fourier instrument. pair lifts primes p,q (default 3,7) to a symmetric triple at 3s. triple reads p,q,r and recovers a pair only on the symmetric slice. Spin s=numerator/denominator. curve37 reads both traces and the Euler correction at good prime p. Phasors use exp(+2*pi*i*t) (positive-angle turns, opposite sign to negative-sign forward DFT). Complex values are approximate [real,imaginary]."""
         try:
             proc = subprocess.run([sys.executable,'-I',str(Path(__file__).resolve().with_name('paired_readout.py'))],
                 input=json.dumps(kw), capture_output=True, encoding='utf-8', timeout=18, check=True)
@@ -147,7 +152,7 @@ def serve():
             raise wire.engine.ToolError('INVALID_ARGUMENT',result['error'])
         return result
     prime_input = dict(type='integer', minimum=2, maximum=100000)
-    register('PairedFourier',paired,['pair','triple','curve37'],p=prime_input,q=prime_input,r=prime_input,
+    register('PairedFourier',paired,['pair','triple','curve37'],annotations=ro_ann,p=prime_input,q=prime_input,r=prime_input,
              numerator=dict(type='integer',minimum=-10**9,maximum=10**9),
              denominator=dict(type='integer',minimum=1,maximum=10**9))
     assert len(wire.TOOLS)==len({t["name"] for t in wire.TOOLS})==41

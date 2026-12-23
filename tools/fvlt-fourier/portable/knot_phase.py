@@ -1,5 +1,5 @@
 """Exact knotB0 median phase predictor. No target evaluations before reveal."""
-import hashlib, json, math, random
+import hashlib, json, math, os, random
 VERSION="knotB0/1"
 def F(t):return (t+5)//6+(t+1)//6
 def D(t):return F(t)-F(t//2)
@@ -45,6 +45,8 @@ def knot_phase(operation="predict",x=1418,seed=731,commitment=""):
     if operation=="predict":
         if commitment:raise ValueError("Only reveal accepts a commitment")
         return data
+    if operation=="reveal" and os.environ.get("FVLT_JEPA_ISOLATED")=="1":
+        raise PermissionError("KnotPhase reveal is disabled when FVLT_JEPA_ISOLATED=1.")
     if commitment!=digest:raise ValueError("Missing or mismatched prediction commitment")
     B=R=0
     for _,v in rows(x):
@@ -55,11 +57,13 @@ def knot_phase(operation="predict",x=1418,seed=731,commitment=""):
 def install(wire):
     def invoke(**kw):
         try:return knot_phase(**kw)
+        except PermissionError as exc:raise wire.engine.ToolError('ISOLATED_MODE',str(exc)) from exc
         except ValueError as exc:raise wire.engine.ToolError('INVALID_ARGUMENT',str(exc)) from exc
     fields=dict(operation=dict(type="string",enum=["predict","reveal"],default="predict"),
         x=dict(type="integer",minimum=1,maximum=5000000,default=1418),
         seed=dict(type="integer",minimum=0,maximum=2147483647,default=731),
         commitment=dict(type="string",description="SHA-256 from predict, required for reveal"))
-    wire.TOOLS.append(dict(name="KnotPhase",description=knot_phase.__doc__,inputSchema=dict(type="object",properties=fields,required=[],additionalProperties=False)))
+    wire.TOOLS.append(dict(name="KnotPhase",description=knot_phase.__doc__,inputSchema=dict(type="object",properties=fields,required=[],additionalProperties=False),
+        annotations=dict(readOnlyHint=True,idempotentHint=True,destructiveHint=False,openWorldHint=False)))
     wire.TOOL_HANDLERS["KnotPhase"]=invoke
 
