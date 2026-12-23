@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "op": "mask",
+      "utc": "2026-12-23T05:30:19.017872+00:00",
+      "receipt": "ba93d74619e3b4352fea8f3202a9fa34a62e58b15576c8d7e856d64914ef7566"
+    },
+    {
+      "op": "predict",
+      "utc": "2026-12-23T05:31:18.320174+00:00",
+      "receipt": "bd45e9863d84eb4c3d0446c85d81db2ece7a95d0d635029ee8bfda8bd155c611"
+    },
+    {
+      "op": "freeze",
+      "utc": "2026-12-23T05:31:22.485438+00:00",
+      "receipt": "668e2e69a0620ea7775cddb69a2dc2fc7885a57fe176ef0fc7912f54a2169906"
+    },
+    {
+      "op": "reveal",
+      "utc": "2026-12-23T05:31:26.896339+00:00",
+      "receipt": "5540e689b3bde05de50292e9c7cf36b2cbe0ca7cff8422c3ce38b2c447f5d711"
+    }
+  ],
+  "observation": {
+    "controls": {
+      "baseline": [
+        15994,
+        8026,
+        32459,
+        79363,
+        162240,
+        185563,
+        429462,
+        1278646
+      ]
+    },
+    "metric": "upper_bound",
+    "python": "3.14.0",
+    "source": {
+      "jepa.py": "ac46535cca3aa79e7bf7dd8730dbeb0ead83ec49f51092688466a2c556c5a660",
+      "knot_phase.py": "c50b9dd67fbf95fd40e5a86a49ac1ee7fad466635e0a0d0e10bf9f62e750cf28"
+    },
+    "visible": "knotB0, increasing e, nonzeros only, k=floor(m/2). Select strictly same-sign halves LR>0. Target per cutoff is SIGNED sum B=(L+R)^2-Q among selected rows, Q=sum of squared entries. Baseline sum max(0,A), A=2L^2+2R^2-Q. Features [x,count,sum A signed, counts by abs(abs(L)-abs(R)) in 0,1,2..3,4..7,8..15,16+]. [[34919, 36, 12470, 3, 5, 5, 8, 6, 9], [62813, 65, -896, 4, 9, 18, 15, 14, 5], [137111, 75, 17650, 5, 7, 15, 17, 11, 20], [261337, 138, 38460, 9, 13, 32, 29, 21, 34], [544211, 149, 72195, 7, 16, 18, 20, 24, 64], [1024817, 209, 17030, 8, 16, 27, 39, 51, 68], [2150113, 318, -327279, 9, 22, 43, 59, 55, 130], [4321127, 432, -95302, 11, 28, 48, 73, 75, 197]] curator_sha256=b468a9b1f23741aa7a5219fea00e23ae46ebfadd90c011d4944931d876b49739"
+  },
+  "prediction": [
+    9629,
+    -3393,
+    11487,
+    27807,
+    53867,
+    -4390,
+    -365217,
+    -151922
+  ],
+  "revealed": {
+    "target": [
+      6468,
+      -5910,
+      -1780,
+      -936,
+      1346,
+      -75938,
+      -593566,
+      -634678
+    ]
+  },
+  "score": {
+    "trial": "bc62903f1b614dbb1aa86d885598e960",
+    "metric": "upper_bound",
+    "count": 8,
+    "results": {
+      "baseline": {
+        "absolute_error_sum": 3496747,
+        "squared_error_sum": 4809569865291,
+        "violations": 0,
+        "signed_gap": 3496747
+      },
+      "prediction": {
+        "absolute_error_sum": 882862,
+        "squared_error_sum": 294092693630,
+        "violations": 0,
+        "signed_gap": 882862
+      }
+    },
+    "reveal": "5540e689b3bde05de50292e9c7cf36b2cbe0ca7cff8422c3ce38b2c447f5d711"
+  }
+}

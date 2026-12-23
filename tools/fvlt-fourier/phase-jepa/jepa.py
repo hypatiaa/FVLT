@@ -1,0 +1,95 @@
+"""Local, append-only experiment protocol. Blinding is procedural, not access isolation."""
+import hashlib,json,sqlite3,secrets,datetime,contextlib,sys
+from pathlib import Path
+import knot_phase as kp
+DB=Path(__file__).resolve().parent.parent/'jepa-v1.sqlite3'
+def pack(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False)
+def sha(x):return hashlib.sha256(pack(x).encode()).hexdigest()
+def require(b,msg):
+    if not b:raise ValueError(msg)
+def vector(x,n=None):
+    require(isinstance(x,list) and 1<=len(x)<=128 and all(type(i)==int and abs(i)<2**53 for i in x) and (n is None or len(x)==n),'Expected matching nonempty integer vectors up to 128 entries')
+    return x
+def score(a,y):
+    d=[p-t for p,t in zip(a,y)]
+    return dict(absolute_error_sum=sum(map(abs,d)),squared_error_sum=sum(v*v for v in d),violations=sum(v<0 for v in d),signed_gap=sum(d))
+def version():
+    return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in map(Path,[__file__,kp.__file__])}
+def run(operation,trial='',**kw):
+    """JEPA local trials. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Protocol does not prevent out-of-band lookup."""
+    require(len(pack(kw))<=24000,'Payload too large')
+    if operation=='mask':
+        require(not trial,'New trials receive random IDs')
+        trial=secrets.token_hex(16)
+    with contextlib.closing(sqlite3.connect(DB,timeout=15)) as db,db:
+        db.execute('CREATE TABLE IF NOT EXISTS events(id TEXT,seq INTEGER,data TEXT,digest TEXT,PRIMARY KEY(id,seq))')
+        db.execute('BEGIN IMMEDIATE')
+        history=[];prev='0'*64
+        for raw,h in db.execute('SELECT data,digest FROM events WHERE id=? ORDER BY seq',(trial,)):
+            e=json.loads(raw)
+            require(e['prev']==prev and e['trial']==trial and sha(e)==h,'Broken event chain')
+            history.append(e);prev=h
+        def add(data):
+            e=dict(trial=trial,prev=prev,op=operation,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),data=data)
+            h=sha(e)
+            db.execute('INSERT INTO events VALUES(?,?,?,?)',(trial,len(history),pack(e),h))
+            return dict(trial=trial,operation=operation,receipt=h,utc=e['utc'])
+        if operation=='mask':
+            require(not history,'ID collision')
+            if 'cutoffs' in kw:
+                xs=vector(kw.pop('cutoffs')); seed=kw.pop('seed',731)
+                require(len(set(xs))==len(xs)<=16 and min(xs)>0 and max(xs)<=5000000 and sum(xs)<=16000000,'Use 1-16 distinct cutoffs from 1 to 5000000 totaling at most 16000000')
+                rows=[kp.knot_phase(x=x,seed=seed) for x in xs]
+                public=dict(cutoffs=xs,seed=seed,metric='upper bound on positive_excess',phase=[r['phase'] for r in rows],controls={k:[r[k] for r in rows] for k in ['magnitude','shuffled','all_positive']})
+                private=[r['commitment'] for r in rows]
+            else:
+                private=vector(kw.pop('target',None))
+                public=dict(visible=kw.pop('visible',''),metric=kw.pop('metric','absolute_error_sum'),controls={'baseline':vector(kw.pop('baseline',None),len(private))})
+                require(public['visible'] and public['metric'] in ('absolute_error_sum','upper_bound'),'Supply visible context and valid metric')
+            require(not kw,'Unexpected mask parameters')
+            public.update(source=version(),python=sys.version.split()[0])
+            return dict(add(dict(public=public,private=private,salt=secrets.token_hex(32))),visible=public)
+        require(history,'Unknown trial on this host')
+        mask=history[0]['data'];v=mask['public'];phase='cutoffs' in v
+        n=len(next(iter(v['controls'].values())))
+        if operation=='audit':
+            return dict(trial=trial,chain_valid=True,events=[dict(op=e['op'],utc=e['utc'],receipt=sha(e)) for e in history],visible=v,prediction=history[1]['data'] if len(history)>1 else None,revealed=history[3]['data'] if len(history)>3 else None)
+        if operation=='observe':return dict(trial=trial,visible=v)
+        if operation=='predict':
+            require(len(history)==1,'Only one prediction per trial')
+            values=vector(kw.pop('values',v.get('phase')),n)
+            method=kw.pop('method',''); assumptions=kw.pop('assumptions','')
+            require(method.strip() and assumptions.strip() and not kw,'Supply method and assumptions')
+            return dict(add(dict(values=values,method=method,assumptions=assumptions)),values=values)
+        if operation=='freeze':
+            require(len(history)==2 and not kw,'Predict once before freezing')
+            return dict(add(dict(prediction_hash=prev)),prediction=history[1]['data'])
+        if operation=='reveal':
+            require(len(history)==3 and kw=={'commitment':prev},'Supply exact freeze receipt once')
+            require(version()==v['source'],'Source changed since mask')
+            if phase:
+                rows=[kp.knot_phase('reveal',x,v['seed'],c) for x,c in zip(v['cutoffs'],mask['private'])]
+                result=dict(target=[r['positive_excess'] for r in rows],B0=[r['B0'] for r in rows])
+            else:result=dict(target=mask['private'])
+            return dict(add(result),**result)
+        require(len(history)>=4 and not kw,'Reveal first')
+        y=history[3]['data']['target'];a=history[1]['data']['values']
+        if operation=='score':
+            s={k:score(b,y) for k,b in dict(v['controls'],prediction=a).items()}
+            return dict(trial=trial,metric=v['metric'],count=n,results=s,reveal=prev)
+        require(operation=='formalize','Unknown operation')
+        relation='=' if v['metric']=='absolute_error_sum' else '≤'
+        claims=[f'({t} : Int) {relation} ({p})' for p,t in zip(a,y)]
+        passed=all(p==t if relation=='=' else t<=p for p,t in zip(a,y))
+        prop=' ∧ '.join(claims)
+        return dict(trial=trial,scope='Sample numerals only. Check separately in Lean. No claim on generation or asymptotics.',holds=passed,lean='import Init\nexample : '+('' if passed else '¬ ')+f'({prop}) := by decide')
+def install(wire):
+    def invoke(**kw):
+        try:return run(**kw)
+        except (ValueError,TypeError,AttributeError,sqlite3.Error) as e:raise wire.engine.ToolError('INVALID_ARGUMENT',str(e)) from e
+    fields={k:dict(type='string') for k in 'operation trial method assumptions commitment visible metric'.split()}
+    fields['operation']['enum']='mask observe predict freeze reveal score formalize audit'.split()
+    fields['seed']=dict(type='integer')
+    for k in ['cutoffs','values','target','baseline']:fields[k]=dict(type='array',items=dict(type='integer'))
+    wire.TOOLS.append(dict(name='JEPA',description=run.__doc__,inputSchema=dict(type='object',properties=fields,required=['operation'],additionalProperties=False)))
+    wire.TOOL_HANDLERS['JEPA']=invoke

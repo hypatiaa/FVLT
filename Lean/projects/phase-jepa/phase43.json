@@ -1,0 +1,117 @@
+{
+  "events": [
+    {
+      "op": "mask",
+      "utc": "2026-12-23T05:23:51.623254+00:00",
+      "receipt": "8c3831d9522151090f630ae7f41add1e51ccd406f9e6b6ab68e411e00d117b75"
+    },
+    {
+      "op": "predict",
+      "utc": "2026-12-23T05:23:55.023415+00:00",
+      "receipt": "ba4d6006dd70b892478e54dcb13ff5b17201ea913c6de2e163ed47a448bcf4a3"
+    },
+    {
+      "op": "freeze",
+      "utc": "2026-12-23T05:23:58.654751+00:00",
+      "receipt": "a0868952cc8269e7242d5752d27d53f6f34f64bfccb0f01ae69db9e18d6b8a39"
+    },
+    {
+      "op": "reveal",
+      "utc": "2026-12-23T05:24:03.749758+00:00",
+      "receipt": "df6583aa969ed7bda1cef8a7ba806bbc9b613db56a07782f9ee435b007dc3d60"
+    }
+  ],
+  "observation": {
+    "controls": {
+      "all_positive": [
+        1566878,
+        12410664,
+        101411303,
+        818084861
+      ],
+      "magnitude": [
+        1490628,
+        11783796,
+        96477806,
+        778038324
+      ],
+      "shuffled": [
+        39250,
+        120037,
+        401143,
+        1820774
+      ]
+    },
+    "cutoffs": [
+      23459,
+      93839,
+      375359,
+      1501439
+    ],
+    "metric": "upper bound on positive_excess",
+    "phase": [
+      17983,
+      102376,
+      251029,
+      596217
+    ],
+    "python": "3.14.0",
+    "seed": 731,
+    "source": {
+      "jepa.py": "ac46535cca3aa79e7bf7dd8730dbeb0ead83ec49f51092688466a2c556c5a660",
+      "knot_phase.py": "c50b9dd67fbf95fd40e5a86a49ac1ee7fad466635e0a0d0e10bf9f62e750cf28"
+    }
+  },
+  "prediction": [
+    17983,
+    102376,
+    251029,
+    596217
+  ],
+  "revealed": {
+    "B0": [
+      -9432,
+      -28028,
+      -282202,
+      -1255144
+    ],
+    "target": [
+      6774,
+      33716,
+      58190,
+      127764
+    ]
+  },
+  "score": {
+    "trial": "a802f4542ce8ffc968c46f74ff3413ea",
+    "metric": "upper bound on positive_excess",
+    "count": 4,
+    "results": {
+      "all_positive": {
+        "absolute_error_sum": 933247262,
+        "squared_error_sum": 679481888813743698,
+        "violations": 0,
+        "signed_gap": 933247262
+      },
+      "magnitude": {
+        "absolute_error_sum": 887564110,
+        "squared_error_sum": 614581847911800772,
+        "violations": 0,
+        "signed_gap": 887564110
+      },
+      "shuffled": {
+        "absolute_error_sum": 2154760,
+        "squared_error_sum": 2992405625926,
+        "violations": 0,
+        "signed_gap": 2154760
+      },
+      "prediction": {
+        "absolute_error_sum": 741161,
+        "squared_error_sum": 261474930411,
+        "violations": 0,
+        "signed_gap": 741161
+      }
+    },
+    "reveal": "df6583aa969ed7bda1cef8a7ba806bbc9b613db56a07782f9ee435b007dc3d60"
+  }
+}
