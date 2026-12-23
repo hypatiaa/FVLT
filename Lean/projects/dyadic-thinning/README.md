@@ -1,5 +1,11 @@
 # Dyadic thinning and the slow clock
 
+[Signed clock sums](Signed.lean) · [Replay](Signed.log) · [Experiment](experiments/signed/README.md)
+
+[Shared divisors and coprime partners](Partners.lean) · [Replay](Partners.log) · [Scope and measurements](PARTNERS.md)
+
+The fixed reduced-gap estimate controls one part of the pair sum. A uniform bound on the remaining positive excess is still open.
+
 **Update, 23 December 2026.** The adjacent inequality fails numerically at height 300293. Direct charging to layer 4 remains open. Neither independent cancellation nor the principal window is used as a premise in the capacity estimates here.
 
 ## Unconditional decay from clock spacing
