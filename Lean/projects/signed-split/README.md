@@ -63,6 +63,7 @@ lean -o TwistRows.olean TwistRows.lean
 lean -o DivRows.olean DivRows.lean
 lean -o ParityLayers.olean ParityLayers.lean
 lean -j1 -M6144 -o ThirdLayer.olean ThirdLayer.lean
+lean -o JepaTransfer.olean JepaTransfer.lean
 lean -o Fiber900.olean Fiber900.lean
 lean -o Positive900.olean Positive900.lean
 lean -o BalanceAccepted.olean BalanceAccepted.lean
@@ -150,3 +151,11 @@ The third layer can overshoot too. The wider height scan is numerical.
 
 - [385 is the only eligible third-layer endpoint](ThirdLayer.lean) · [receipt](ThirdLayer.log) — At cutoff 65,417 the height is 443. Among the surviving endpoints only 385 has at least three distinct prime factors, and it has exactly three.
 - [Third-layer overshoot at height 443](ThirdLayer.lean) · [receipt](ThirdLayer.log) — The specialized row calculation gives 1,886 shared and −3,839 coprime. Their sum is −1,953. Opposite signs increase the magnitude here.
+
+### JEPA · Guarding a frozen prediction
+
+Lean checks a mathematical specification. Python, database behavior and actual blinding are outside its scope.
+
+- [Keep the first proposal](JepaTransfer.lean) · [receipt](JepaTransfer.log) — In the model a second prediction fails once a proposal is submitted or frozen.
+- [Require the frozen source and receipt](JepaTransfer.lean) · [receipt](JepaTransfer.log) — A reveal succeeds exactly when the state is frozen with the supplied source and receipt and the same prediction.
+- [Restore the visible subtotal](JepaTransfer.lean) · [receipt](JepaTransfer.log) — Adding the visible term to both sides preserves every score that sums a loss of the signed error.
