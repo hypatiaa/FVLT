@@ -2,6 +2,20 @@
 
 **Update, 23 December 2026.** The adjacent inequality fails numerically at height 300293. Direct charging to layer 4 remains open. Neither independent cancellation nor the principal window is used as a premise in the capacity estimates here.
 
+## Unconditional decay from clock spacing
+
+[Spacing.lean](Spacing.lean) and its [compiler receipt](Spacing.log) establish, simultaneously for every layer j and cutoff x,
+
+    2^j Qj ≤ 6x (1 + log h),    h = floor(sqrt(3x)).
+
+Within one full clock n, the smallest and largest positions a and b obey n(b−a) < a. A packet with norm above 2^j contains at least 2^j+1 distinct positions. Hence n·2^j ≤ b. Since ndb ≤ 6x, we obtain 2^j d n² ≤ 6x. The occupied clock count is bounded by the largest positive clock. Squaring and summing over rows gives the displayed bound. This uses no principal window. It pays one factor of 2^j. Direct capacity requires two such factors and comparison with the actual base.
+
+## Further finite checks
+
+An FVLT JEPA calibration used the already published height 300293. Its score is not blind evidence. The comparator accepted the transportCost scalar identity only. The attempted directCharge target was unavailable. The separate [fresh scan](experiments/residue/ergo.cpp) prints layers 4 through 11 with nonzero counts and always prints the base. Reproduce with g++ -O3 ergo.cpp -o check and pass heights as arguments. The initial 115-second attempt at 100000007 timed out. A [separate rerun](experiments/residue/checked.csv) on Nucleus finished with positive margins for all reported heavier layers. Layer 5 needed 5520835974388 of 6222487665851 base slots.
+
+A separate [JEPA residue experiment](experiments/residue/trial.json) used 19 active transitions at five fresh heights. Given Q₄ on both row classes, copying the fraction used in rows 1 modulo 6 to rows 5 modulo 6 gave total absolute margin error 19045736. Copying raw demand did better at 10775124. All observed margins for rows 5 modulo 6 were positive. The script computes targets before masking and follows a fixed prediction rule. This is procedural separation, not an independent blind test. Build part.cpp as part and run protocol.py with the FVLT JEPA module on PYTHONPATH.
+
 ## Direct transport and reuse
 
 [Charge.lean](Charge.lean) proves a clock interval spans less than d/2, which restricts where large packets can appear. It also proves the ordered-pair injection under a prefix inequality. At x = 30058628617 the counts Q₆ = 249423 and Q₇ = 62672 leave a shortfall of 1265. The counts were obtained by two programs. Lean checks the obstruction given those counts. See [methods](experiments/README.md) and [second calculation](experiments/witness.log).
