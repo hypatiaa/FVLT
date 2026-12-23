@@ -74,6 +74,12 @@ Summing initial rows and split populations gives 43,263 visits with predicted sa
 
 [Lean · costComparison](Gains.lean) · [Compiler log](Gains.log)
 
+### No split order fits both caps
+
+At 46,201,709, 46,201,141 and 57,234,748 no plan on the supplied midpoint trees keeps both visits and final width at or below floor(√x). At each bin the lower cost is the smaller of stopping at 100 times the width or paying p per row and continuing into both children. Including initial visits, that cost exceeds (100+p) times the cap. Lean checks the three trees of four bins each and the obstruction. Python supplied the trees with zero-width leaves pruned. Other splits, other costs and larger constants remain open.
+
+[Lean · impossible](Dual.lean) · [Compiler log](Dual.log)
+
 ## Additional finite checks
 
 - [Adaptive24Score](Adaptive24Score.lean) · [Compiler log](Adaptive24Score.log)
