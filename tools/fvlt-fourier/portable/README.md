@@ -1,6 +1,8 @@
-# FVLT Fourier 0.23.0
+# FVLT Fourier 0.24.0
 
-Choose one archive per client. Both serve the 40 names in catalog.json over newline-delimited MCP stdio. The Hermes edition adds a worker skill and YAML configuration.
+Choose one archive per client. Both serve the 43 names in catalog.json over newline-delimited MCP stdio. The Hermes edition adds a worker skill and YAML configuration.
+
+Both editions include PairedFourier, KnotPhase and JEPA. See [JEPA.md](JEPA.md) for a worked trial. Use a private writable parent folder. JEPA saves targets in clear text in jepa-v1.sqlite3 beside the installation folder. Keep it private. See [LICENSE.txt](LICENSE.txt) and [NOTICE.txt](NOTICE.txt).
 
 Extract the entire directory. Use Python 3.11 or newer in a virtual environment. Run python -m pip install -r requirements.txt and point the client to that interpreter and the absolute path of the top-level mcp_server.py. Merge the example entry into your client configuration, replacing both placeholders. Restart the connection and check tools/list. Run python -B mcp_server.py for a direct stdio connection.
 

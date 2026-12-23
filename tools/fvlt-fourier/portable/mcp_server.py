@@ -1,3 +1,4 @@
+# FVLT 0.24.0 adds PairedFourier, KnotPhase and JEPA.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
@@ -134,6 +135,28 @@ def serve():
     register('DagExport',dag,['summary','lookup','verify','export'],name=dict(type='string'),
              offset=dict(type='integer',minimum=0),limit=dict(type='integer',minimum=1,maximum=50))
     assert len(wire.TOOLS)==len({t["name"] for t in wire.TOOLS})==40
+    def paired(**kw):
+        """Local copy of Nucleus Fourier instrument. pair lifts primes p,q (default 3,7) to a symmetric triple at 3s. triple reads p,q,r and recovers a pair only on the symmetric slice. Spin s=numerator/denominator. curve37 reads both traces and the Euler correction at good prime p. Complex values are approximate [real,imaginary]."""
+        try:
+            proc = subprocess.run([sys.executable,'-I',str(Path(__file__).resolve().with_name('paired_readout.py'))],
+                input=json.dumps(kw), capture_output=True, encoding='utf-8', timeout=18, check=True)
+            result = json.loads(proc.stdout)
+        except (OSError,subprocess.SubprocessError,ValueError) as e:
+            raise wire.engine.ToolError('READER_UNAVAILABLE','Check the paired local reader.') from e
+        if 'error' in result:
+            raise wire.engine.ToolError('INVALID_ARGUMENT',result['error'])
+        return result
+    prime_input = dict(type='integer', minimum=2, maximum=100000)
+    register('PairedFourier',paired,['pair','triple','curve37'],p=prime_input,q=prime_input,r=prime_input,
+             numerator=dict(type='integer',minimum=-10**9,maximum=10**9),
+             denominator=dict(type='integer',minimum=1,maximum=10**9))
+    assert len(wire.TOOLS)==len({t["name"] for t in wire.TOOLS})==41
+    from knot_phase import install
+    install(wire)
+    assert len(wire.TOOLS)==len({t['name'] for t in wire.TOOLS})==42
+    import jepa
+    jepa.install(wire)
+    assert len(wire.TOOLS)==43
     return wire.main()
 
 if __name__=="__main__":

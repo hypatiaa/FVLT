@@ -1,42 +1,3629 @@
 [
-  "AlpogeCharacterProjection",
-  "ArithmeticFourierEnergy",
-  "AtomCoxeterWalk",
-  "CayleyHorocycleDisk",
-  "ConductorTransfer",
-  "CrystalClip",
-  "CurvatureSpherePen",
-  "DagExport",
-  "DirichletLFunction",
-  "DivisorCAT0",
-  "DualFockCRT",
-  "EvenShellImbalance",
-  "FactorOracleWalk",
-  "FareyFordOrbit",
-  "FockDegreewiseProjection",
-  "FormulaAudit",
-  "FourierComb",
-  "FractionLink",
-  "GarciaPhaseTorus",
-  "GaussPen",
-  "GramPairing",
-  "IndexCalculus",
-  "KashiwaraCrystal",
-  "LeanVectorTranslator",
-  "LocalNormFibre",
-  "LongCoreCharge",
-  "MertensPen",
-  "MinimumRouting",
-  "OperatorSymmetry",
-  "PadicCartanCosetProbe",
-  "Prop5_2TupleInspector",
-  "RamanujanSpectrum",
-  "RandomPick",
-  "RankShellTransport",
-  "RosettePickerAutomaton",
-  "ScaleBudgetProbe",
-  "SignedCofactorReadout",
-  "StageReplay",
-  "VernierCrossSpectrum",
-  "VirasoroReadout"
+  {
+    "name": "CrystalClip",
+    "description": "Measure dyadic divisor faces, parity loss, and exact fixed-block scores.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "primes": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 1000000
+          }
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "m": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "cells": {
+          "type": "boolean"
+        },
+        "band": {
+          "type": "boolean",
+          "description": "Enumerate the coprime-six band for x up to 500000."
+        }
+      },
+      "required": [
+        "primes"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "MinimumRouting",
+    "description": "Minimize reserve reopenings on a prime cube. Omit vectors for the exchange fixture.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "type": "string",
+          "enum": [
+            "free",
+            "fixed"
+          ]
+        },
+        "primes": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "balances": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "reserves": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "survivors": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "VernierCrossSpectrum",
+    "description": "Resolve the full 72-cell Vernier kernel by exact conductor. Measure signed off-diagonal Möbius populations, block cross-terms, and boundary jumps at a finite cutoff.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 1000000000
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "coefficient_policy": {
+          "type": "string",
+          "enum": [
+            "mobius",
+            "all_positive",
+            "shuffled",
+            "chi4_twist"
+          ],
+          "default": "mobius"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "SHA-256 sign permutation seed for the shuffled policy."
+        },
+        "detail": {
+          "type": "string",
+          "enum": [
+            "summary",
+            "blocks",
+            "rows"
+          ],
+          "default": "summary"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Zero-based start of the block or row page."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 16
+        }
+      },
+      "required": [
+        "x",
+        "w"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "LeanVectorTranslator",
+    "description": "Translate exported Lean theorem vectors to precise English for Science and Technology (EST), or a shorter STE-inspired view. Use the bundled Init and FVLT Dice libraries or supply declaration packets from a compiled library. Also exposes proof IR, canonical walkthroughs, and prose checks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "catalog",
+            "translate",
+            "audit",
+            "export_packet"
+          ],
+          "default": "catalog"
+        },
+        "corpus": {
+          "type": "string",
+          "enum": [
+            "init",
+            "dice"
+          ],
+          "description": "A bundled library with a Lean kernel replay receipt."
+        },
+        "theorem": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Exact fully qualified name. Omit for a batch translation."
+        },
+        "packets": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "description": "v1/v2 declaration packets exported from a compiled Lean library."
+        },
+        "register": {
+          "type": "string",
+          "enum": [
+            "est",
+            "ste"
+          ],
+          "default": "est",
+          "description": "EST theorem prose or short STE-inspired sentences."
+        },
+        "output": {
+          "type": "string",
+          "enum": [
+            "theorem",
+            "proof_ir",
+            "canonical"
+          ],
+          "default": "theorem"
+        },
+        "exposition": {
+          "type": "string",
+          "maxLength": 240000,
+          "description": "Text for the audit operation."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "RankShellTransport",
+    "description": "Exact finite shell matching and Hall certificates in the coprime-six Möbius band. Supports policy 3 and large-cutoff replay at a rational multiple of √X.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cutoff": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500000000,
+          "default": 73791943,
+          "description": "Above 80 million, use policy 3 with scaled_sqrt_cutoff."
+        },
+        "policy": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "default": 1,
+          "description": "Same-rank edges always apply. 0 adds 4→2/6, 1 adds 8→6, 2 adds 8→10, and 3 adds 10→8."
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80000000,
+          "default": 9000,
+          "description": "Integer distance for a radius probe, or starting guess for critical search."
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "radius",
+            "sqrt_cutoff",
+            "scaled_sqrt_cutoff",
+            "critical",
+            "unrestricted"
+          ],
+          "default": "radius"
+        },
+        "radius_numerator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "default": 1151,
+          "description": "Numerator of the exact multiplier on sqrt(X) for scaled_sqrt_cutoff."
+        },
+        "radius_denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "default": 1000,
+          "description": "Denominator of the multiplier, which must be at most 2."
+        },
+        "recompute": {
+          "type": "boolean",
+          "default": false,
+          "description": "Recompute even when a packaged exact replay is available."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "LongCoreCharge",
+    "description": "Inspect the finite signed Hall charge of selected cores, combining the all-rank interior, halo, higher-rank matching, and both collar terms. Overlapping cores are supported: shared Hall neighbors are counted once and the joint charge is tested against the individual sum plus the neighbor-overlap correction. Includes saved replays and certificate checks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "saved",
+            "check",
+            "search"
+          ],
+          "default": "saved"
+        },
+        "cutoff": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "description": "Saved cutoff, or fresh cutoff at most 1,000,000."
+        },
+        "cores": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "startProduct": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,21}$"
+              },
+              "endProduct": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,21}$"
+              }
+            },
+            "required": [
+              "startProduct",
+              "endProduct"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Distinct positive rank-4 shell endpoint intervals for fresh check mode. Cores may overlap or share Hall neighbors; the joint audit counts shared negative shells once."
+        },
+        "minimumWidthOverRadius": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 8,
+          "description": "Strict width threshold for search mode."
+        },
+        "certificate": {
+          "type": "object",
+          "description": "Previously emitted check-mode witness to verify."
+        },
+        "includeCertificate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Return identity-level witnesses for a small fresh check."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "SignedCofactorReadout",
+    "description": "Enclose the signed short and long coprime-six Möbius cofactor sums with integer-outward bounds, and compare both centerings with the logarithm-weighted band at a finite cutoff.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 100000000,
+          "default": 73791943,
+          "description": "Integer cutoff X for the band X/2 < n <= X."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "fixture",
+            "fresh"
+          ],
+          "default": "auto",
+          "description": "Auto computes through 100000 and uses pinned fixtures at larger landmarks."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "EvenShellImbalance",
+    "description": "Match actual coprime-six Möbius shells at a finite cutoff. Compare fixed and window-optimal matching, signed imbalance, absolute unpaid weight, and exact paired or unpaid centers. Filters affect inspection only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cutoff": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80000000,
+          "default": 73791943
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80000000,
+          "default": 12288
+        },
+        "radius_mode": {
+          "type": "string",
+          "enum": [
+            "integer",
+            "sqrt_cutoff"
+          ],
+          "default": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "optimal"
+          ],
+          "default": "fixed"
+        },
+        "stratum": {
+          "type": "string",
+          "enum": [
+            "none",
+            "gcd",
+            "gap",
+            "kernel",
+            "rank",
+            "total_rank"
+          ]
+        },
+        "include_scan": {
+          "type": "boolean",
+          "default": false
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80000000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "gcd_value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80000000
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80000000
+        },
+        "kernel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6400000000000000
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "DirichletLFunction",
+    "description": "Evaluate chi4 or the principal character modulo 3 in Sage. Compare twisted prefixes, dyadic differences and weighted Möbius sums. Reciprocal truncation bounds apply for Re(s)>1. Optional principal3 exponential smoothing encloses the full sum.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "character": {
+          "type": "string",
+          "enum": [
+            "chi4",
+            "principal3"
+          ],
+          "default": "chi4"
+        },
+        "smooth_scales": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "description": "For principal3, enclose the exponential sum at each integer scale X (prefix N=48X)."
+        },
+        "s_re": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 2
+        },
+        "s_im": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100,
+          "default": 0
+        },
+        "cutoffs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "precision_bits": {
+          "type": "integer",
+          "minimum": 53,
+          "maximum": 256,
+          "default": 96
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "LocalNormFibre",
+    "description": "Push a compact-open test through a local quadratic norm at each residue depth. Returns exact regular and singular masses, vector and frequency Haar scales, and finite densities, including at 2.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "p": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 251
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "algebra": {
+          "type": "string",
+          "enum": [
+            "split",
+            "unramified",
+            "gaussian",
+            "quadratic_order"
+          ]
+        },
+        "trace": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "norm": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "diagonal": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "upper_entries": {
+          "type": "array",
+          "maxItems": 66,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "vector_box_mass": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "frequency_box_mass": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "test_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "boxes": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "centre": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "maxItems": 24
+              },
+              "weight": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "centre"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "beta": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "p",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "RandomPick",
+    "description": "Draw uniform OS-backed integers, dice, coins, choices, samples, or shuffles. Integer draws can include FVLT rosette contact rings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "int",
+            "coin",
+            "dice",
+            "choice",
+            "sample",
+            "shuffle"
+          ]
+        },
+        "low": {
+          "type": "integer"
+        },
+        "high": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Independent repetitions."
+        },
+        "dice": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "sides": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": {
+            "type": "string"
+          }
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rosette": {
+          "type": "boolean",
+          "description": "Include divisor contact rings for integer draws in 1..10^12."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "VirasoroReadout",
+    "description": "Compute both orders of the full ambient Virasoro commutator on rational polynomial states, evaluate the geometric Hilbert-state example with exact tails, compare the polynomial Lean formula, inspect vacuum and first-mode paths, or test parity, raised, and directed two-step ladders against Reach and Split.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "vacuum",
+            "first_modes",
+            "polynomial",
+            "parity_ladder",
+            "raised_ladder",
+            "directed_ladder",
+            "hilbert_example"
+          ],
+          "default": "vacuum"
+        },
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "default": 720
+        },
+        "cutoff": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "description": "Exclusive oscillator bound in vacuum/first_modes; inclusive top energy 1..128 in parity_ladder or 3..128 in raised_ladder, 6..128 in directed_ladder, 0..128 in hilbert_example."
+        },
+        "m": {
+          "type": "integer",
+          "minimum": -32,
+          "maximum": 512,
+          "description": "Vacuum index 0..512 (default 8), or signed polynomial index -32..32 (default 1)."
+        },
+        "n": {
+          "type": "integer",
+          "minimum": -32,
+          "maximum": 32,
+          "description": "Second polynomial mode index, default -1."
+        },
+        "state": {
+          "type": "array",
+          "maxItems": 16,
+          "description": "Sparse polynomial terms. Repeated labels are powers; empty labels denote 1.",
+          "items": {
+            "type": "object",
+            "required": [
+              "coefficient",
+              "labels"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "coefficient": {
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "description": "Exact integer or rational p/q."
+              },
+              "labels": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                }
+              }
+            }
+          }
+        },
+        "shortcut": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Directed two-step coefficient, default 1."
+        },
+        "raising": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "raised_ladder adjoint coefficient in (0,1], default 1."
+        },
+        "even": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Ladder coupling on even input energies; default 1/4."
+        },
+        "odd": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Ladder coupling on odd input energies; default 1/8."
+        },
+        "label": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Input X_k for first_modes (default 7) or parity_ladder (default cutoff)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "IndexCalculus",
+    "description": "Collect and solve finite factor-base relations for a divisor atom, compare exact Clifford, Hopf and squeezed-sphere phase fibres, or push signed Mobius weights through a projection. See mode and source labels.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "atom",
+            "dual",
+            "lift",
+            "mertens",
+            "fibres"
+          ],
+          "default": "atom"
+        },
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000000,
+          "description": "Divisor atom. Defaults to 720."
+        },
+        "factors": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "description": "Already factored atom; ordered [prime,integer cap] seats. Use instead of N."
+        },
+        "prime_certificates": {
+          "type": "object",
+          "maxProperties": 512,
+          "description": "For primes above 2^32-1 supply a Lucas certificate keyed by decimal prime, with witness and complete factorization of prime minus one."
+        },
+        "p": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4093,
+          "description": "Prime modulus; default 29."
+        },
+        "generator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4092,
+          "description": "Primitive root; default least generator."
+        },
+        "relation_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4092,
+          "description": "Collect from g^0 onward. Default full wheel."
+        },
+        "start": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Zero-based mixed-radix start, first prime varies fastest."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Divisors per page; default 128."
+        },
+        "phase_steps": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "description": "Two turns per prime step, in seat order."
+        },
+        "phase_origin": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "Constant pair of initial turns for the atom lift."
+        },
+        "height": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Hopf height |z1|^2-|z2|^2 for the atom lift; default 0."
+        },
+        "compare": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "Two addresses in the full atom, including addresses outside this page."
+        },
+        "X": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000,
+          "description": "Inclusive Mertens cutoff (up to 10^6) or divisor cutoff in dual mode."
+        },
+        "n1": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "First dual shell; default 720."
+        },
+        "n2": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Second coprime dual shell; default 1001."
+        },
+        "modes1": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "description": "Sparse normalized Fourier rows [bin,real,imaginary] for DualFockCRT."
+        },
+        "modes2": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "description": "Sparse normalized Fourier rows [bin,real,imaginary] for DualFockCRT."
+        },
+        "harmonic": {
+          "type": "boolean",
+          "description": "Also sum mu(n) H_floor(X/n) in exact rationals for X <= 2048."
+        },
+        "spinors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512,
+          "items": {
+            "type": "object"
+          },
+          "description": "Exact rational Cartesian input {label,z1:[re,im],z2:[re,im],weight?}. Normalized to S3."
+        },
+        "samples": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512,
+          "items": {
+            "type": "object"
+          },
+          "description": "Lift: {label,u,v,height?,weight?}, rational phases in turns. Fibres: {label,key,weight}."
+        },
+        "lift_export": {
+          "type": "object",
+          "description": "Viewer lift JSON with rho and exact carrier/offset in pi units."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "Prop5_2TupleInspector",
+    "description": "Inspect marked coordinates, or select liu_first_arrow to test exact Petersson pairing observations on Liu's route without ambient coordinates. Omit observations to see missing data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "marked": {
+          "type": "object",
+          "description": "Y: source basis rows and ordered marked-vector columns, both labelled.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "completion_candidates": {
+          "type": "object",
+          "description": "Extra vectors in source coordinates. Greedily extend Y in input order.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "arrow": {
+          "type": "object",
+          "description": "A: source to target. Rows name the target basis, columns name the source.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "source_form": {
+          "type": "object",
+          "description": "H: Hermitian Gram matrix in the source basis.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "target_form": {
+          "type": "object",
+          "description": "G: Hermitian Gram matrix in the target basis.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "comparison": {
+          "type": "object",
+          "description": "V: source endomorphism in Liu's weighted first-arrow identity.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "return_map": {
+          "type": "object",
+          "description": "B: return endomorphism in identified source coordinates.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "chain_current": {
+          "type": "object",
+          "description": "X: current chain on source coordinates, including the base identification.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "chain_next": {
+          "type": "object",
+          "description": "X': next chain on returned coordinates, including its base identification.",
+          "required": [
+            "rows",
+            "cols",
+            "values"
+          ],
+          "properties": {
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "cols": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "uniqueItems": true
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "normalization": {
+          "type": "object",
+          "required": [
+            "w0",
+            "B_xi",
+            "C"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "w0": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "B_xi": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "C": {
+              "oneOf": [
+                {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "description": "Positive integer w0 and B_xi; nonzero Gaussian rational C."
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "tuple": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "arrow": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "twist": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "embedding": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "tuple",
+            "arrow",
+            "twist",
+            "embedding",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "minpoly": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 33,
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "Monic irreducible polynomial over Q, constant term first. Default X²+1."
+        },
+        "scale": {
+          "type": "object",
+          "properties": {
+            "w0": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "B_xi": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "C": {
+              "oneOf": [
+                {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 32,
+                  "items": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "y": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "target_pair": {
+                "oneOf": [
+                  {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "comparison_pair": {
+                "oneOf": [
+                  {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "return_pair": {
+                "oneOf": [
+                  {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "coordinates",
+            "liu_first_arrow"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "GarciaPhaseTorus",
+    "description": "Lift one generalized Kloosterman address to its labelled roots of unity on a cyclic unit subgroup. Returns the exact phase teeth, input fibre size, distinct phase tuple count and approximate complex sum.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 61,
+          "default": 7
+        },
+        "generator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 2
+        },
+        "a": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "default": 1
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "default": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "ScaleBudgetProbe",
+    "description": "Check named arithmetic scale inequalities using certified rational intervals. Supply exact parameters, select optional source constraints, and request named definitions with derive. The result records the bounds and status for each constraint.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "maxProperties": 256,
+          "description": "Named integer or rational/decimal-string values or [lower,upper] intervals. Use strings for nonintegers.",
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "string",
+              "array"
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string"
+          },
+          "description": "List of constraint identifiers. Defaults to the catalogue."
+        },
+        "derive": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string"
+          },
+          "description": "Named source definitions to evaluate as bindings."
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 120,
+          "description": "Decimal working precision for outward enclosures, default 40."
+        }
+      },
+      "required": [
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "OperatorSymmetry",
+    "description": "Compare full-conductor and coherent Ramanujan-line mean-square energies. Signal mode requires signal and operation. Supply the matching shift, unit, scale or integer tilt parameter; mirror takes none. Walk mode requires N and accepts optional steps, tilt (-1 to 1), conductor, s, t1, t2, n6, alpha_amp, phi1 and phi3 to compare the Walk Explorer's raw increments at zero and selected tilt.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "signal",
+            "walk"
+          ]
+        },
+        "signal": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "description": "One-based samples: integers, rational strings, or [real,imaginary]. Maximum 32 digits per input integer and 1024 bits of common denominator.",
+          "items": {
+            "type": [
+              "integer",
+              "string",
+              "array"
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          }
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "shift",
+            "mirror",
+            "scale",
+            "tilt",
+            "unit"
+          ]
+        },
+        "shift": {
+          "type": "integer",
+          "description": "Cyclic right shift in samples."
+        },
+        "unit": {
+          "type": "integer",
+          "description": "Coprime address multiplier u, acting by y[u*t]=x[t] modulo the period."
+        },
+        "scale": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Real rational amplitude factor."
+        },
+        "tilt": {
+          "type": "number",
+          "description": "Signal mode uses integer sample weight t^tilt, -8 to 8. Negative tilt allows up to 128 samples. Walk mode uses the selected spectral tilt."
+        },
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "t1": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "t2": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "n6": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "phi1": {
+          "type": "integer",
+          "minimum": -24,
+          "maximum": 24
+        },
+        "phi3": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "conductor": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Divisor of the absolute effective shell."
+        },
+        "s": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "description": "Walk spin."
+        },
+        "alpha_amp": {
+          "type": "number",
+          "minimum": -2,
+          "maximum": 2,
+          "description": "Display amplitude exponent."
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "PadicCartanCosetProbe",
+    "description": "Enumerate the rank-two Hermitian isometry group over O_D/(p^k), local residue flag and pro-unipotent stabilizers, exact conjugation averages, and Cartan root valuations. Finite mode requires p^k <= 11. At a split prime the flag and congruence use the selected projection. The split_gl mode computes general-rank split GL counting formulas over Q_p.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "unitary",
+            "split_gl"
+          ]
+        },
+        "p": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1000003
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "discriminant": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": -3,
+          "description": "Negative fundamental discriminant, default -4. Use basis (1+sqrt(D))/2 if D is odd, sqrt(D/4) otherwise."
+        },
+        "gram": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "description": "Hermitian matrix of unit determinant, default hyperbolic."
+        },
+        "operator": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "description": "Matrix to conjugate, default diag(1,0). Entries are integers or [a,b] for a+b*w."
+        },
+        "target": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": [
+                "integer",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "description": "Congruence target, default operator."
+        },
+        "flag": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": [
+              "integer",
+              "array"
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer"
+            }
+          },
+          "description": "Primitive residue-isotropic generator, default [1,0]."
+        },
+        "flag_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "test_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "test_kind": {
+          "type": "string",
+          "enum": [
+            "matrix_target",
+            "iwahori",
+            "pro_unipotent"
+          ]
+        },
+        "split_component": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Index in the ascending list of roots of the defining polynomial modulo p."
+        },
+        "exponents": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "root": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "coefficient": {
+          "type": [
+            "integer",
+            "string",
+            "array"
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          }
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "description": "Principal congruence depth in split_gl mode."
+        }
+      },
+      "required": [
+        "p"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "GramPairing",
+    "description": "Compute D=Y-F and the probe pairing P*HD over the Gaussian rationals. Supply exactly one of Y (image) or g (transporter, Y=gF); g also yields g*Hg-H. Compute the rank and a kernel basis of P*HS on the supplied independent directions. A star denotes conjugate transpose. Matrix and basis coordinates are row-major, indices zero-based.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "gram": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Hermitian n by n form H. Entries in all matrices are integers, rational strings, or [real, imaginary]. Use at most 32 digits per input integer and 1024 common-denominator bits.",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": [
+                "integer",
+                "string",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "marked": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "n by m matrix F of marked columns.",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": [
+                "integer",
+                "string",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "transporter": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "n by n matrix g acting from the left.",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": [
+                "integer",
+                "string",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "image": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "n by m endpoint Y with the same shape as marked.",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": [
+                "integer",
+                "string",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "probes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Optional n by p matrix P. Defaults to F.",
+          "items": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": [
+                "integer",
+                "string",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "directions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Optional n by s matrix S with independent columns. Defaults to the identity.",
+          "items": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": [
+                "integer",
+                "string",
+                "array"
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "gram",
+        "marked"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "transporter"
+          ]
+        },
+        {
+          "required": [
+            "image"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "FockDegreewiseProjection",
+    "description": "Project sparse simultaneous Fock coefficients by independent slot permutations in each factor. Returns exact orbit coefficients, per-degree squared norms, and an optional contractive tail bound.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "n1": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "n2": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "terms": {
+          "type": "array",
+          "maxItems": 1024,
+          "description": "Ordered primitive dual CRT labels. Duplicate rows add. Supply every simultaneous slot permutation with the same coefficient.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "labels",
+              "re"
+            ],
+            "properties": {
+              "labels": {
+                "type": "array",
+                "maxItems": 16,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "re": {
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "description": "Exact integer or rational p/q."
+              },
+              "im": {
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "description": "Exact integer or rational p/q."
+              }
+            }
+          }
+        },
+        "omitted_norm": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Optional upper bound on the omitted input norm, in norm units."
+        }
+      },
+      "required": [
+        "n1",
+        "n2",
+        "terms"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "DualFockCRT",
+    "description": "Compute exact tensor-product and additive Fourier amplitudes for signals lifted from coprime periods. Returns primitive-bin counts, negation-orbit counts, and sum-scale energies for both signals and controls.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "n1": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "n2": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "modes1": {
+          "type": "array",
+          "maxItems": 1024,
+          "description": "Sparse normalized DFT rows [bin, real, imaginary]. Duplicate bins add. Use integers or rational strings (up to 32 digits per integer and 1024 bits of common denominator).",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          }
+        },
+        "modes2": {
+          "type": "array",
+          "maxItems": 1024,
+          "description": "Sparse normalized DFT rows [bin, real, imaginary]. Duplicate bins add. Use integers or rational strings (up to 32 digits per integer and 1024 bits of common denominator).",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          }
+        },
+        "mode_limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64,
+          "description": "Maximum number of nonzero sample bins per control. All energies and counts use the complete input. Defaults to 16."
+        }
+      },
+      "required": [
+        "n1",
+        "n2",
+        "modes1",
+        "modes2"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "AlpogeCharacterProjection",
+    "description": "Evaluate the exact cyclic specialization of Alpöge's finite character sum (sum_A). Inspect surviving bins and phases with source links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "description": "Order of the cyclic group H."
+        },
+        "subgroup_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "description": "Order of A0, a divisor of N."
+        },
+        "s": {
+          "type": "integer",
+          "description": "Group coordinate in A0."
+        },
+        "t": {
+          "type": "integer",
+          "description": "Group coordinate."
+        }
+      },
+      "required": [
+        "N",
+        "subgroup_order"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "ConductorTransfer",
+    "description": "Inspect P_e T P_d on normalized Fourier amplitudes. Exact sum-scale energies, complex contributions, and zero-block status for the complete supplied operator. Unlisted cells are zero blocks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "modes": {
+          "type": "array",
+          "maxItems": 1024,
+          "description": "Rows [bin, real, imaginary] of DFT(x)/N. Use integers or rational strings; duplicate rows add.",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          }
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "sparse",
+            "witt",
+            "isp_link",
+            "subgroup_average"
+          ],
+          "description": "Default identity. Sparse uses a complete bin matrix, omitted entries zero. Witt compresses ad(L_j) without wrapping. isp_link uses the four-slot invariant-subspace example. subgroup_average projects to bins trivial on a cyclic subgroup."
+        },
+        "subgroup_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "description": "Required for subgroup_average. Must divide N."
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 1024,
+          "description": "For sparse only: [source bin, target bin, real, imaginary].",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          }
+        },
+        "generator": {
+          "type": "integer",
+          "description": "For witt only: signed Witt label j in the centered window."
+        }
+      },
+      "required": [
+        "N",
+        "modes"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "FourierComb",
+    "description": "Evaluate the exact centered m-comb / Vernier gearbox (FourierHelix.lean, kernel II.5 / II.23.9 / FF-3): exact tooth offsets, gearbox labels k_c = N*t1 + c*t2, Clifford torus flows (p,q)_c, exact alignment and closure predicates, FF-3 Ford circle at x = t2*s/N, and ordered walk vertices (with v3.3.1 n6<0 y-reflection).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Positive integer shell N."
+        },
+        "s": {
+          "type": [
+            "integer",
+            "number",
+            "string"
+          ],
+          "description": "Spin parameter (int or exact rational string like '7/3', default 1)."
+        },
+        "t1": {
+          "type": "integer",
+          "description": "Carrier gear integer t1 (default 1)."
+        },
+        "t2": {
+          "type": "integer",
+          "description": "Spread gear integer t2 (default 1)."
+        },
+        "m": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Comb tooth count m (default 2)."
+        },
+        "alpha": {
+          "type": "number",
+          "description": "Amplitude exponent alpha in rho = |n6| * N^alpha (default 0)."
+        },
+        "n6": {
+          "type": "number",
+          "description": "Signed radius multiplier n6 (negative applies v3.3.1 y-reflection; default 1)."
+        }
+      },
+      "required": [
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "FareyFordOrbit",
+    "description": "Exact rational Stern-Brocot descent, Farey sequence F_B with determinant-1 Ford circle kiss points (FF-3), finite address-path classification (tangent/stall/break), and exact integer SL(2,Z) pen matrix orbits.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fraction": {
+          "type": [
+            "integer",
+            "number",
+            "string"
+          ],
+          "description": "Rational fraction (e.g. '5/12') for Stern-Brocot descent and Ford circle."
+        },
+        "farey_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Order B for Farey sequence F_B in [0,1]."
+        },
+        "address_path": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "number",
+              "string"
+            ]
+          },
+          "description": "List of rational addresses to classify step-by-step into tangent (with exact kiss point), stall, or break."
+        },
+        "pen_word": {
+          "type": "string",
+          "description": "SL(2,Z) word in generators S, R, r (=R^-1), L, l (=L^-1)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "RamanujanSpectrum",
+    "description": "Compute the exact Rmk II.3a signature tensor X_sigma, prime-factored Ramanujan transform S_q = C_N X_sigma (Rmk II.3b), exact rational E_q^line and exact residue-folded E_q^full Parseval decomposition (Thm II.3c), exact Q-flattening ranks across prime cuts (checking X vs S invariance), and Thm II.3c unitary bridge Schmidt entanglement entropy S_u.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Positive integer shell N."
+        },
+        "signal": {
+          "type": "string",
+          "description": "Builtin signal name (const_1, mobius, mobius_shift1/2/6/30, squarefree_ind, liouville, liouville_shift1, totient, sigma_1, ramanujan_cN, prime_ind, twin_prime_ind, goldbach_pairs, linear_ramp_n, quadratic_n2, collatz_odd_mu, collatz_odd_v2)."
+        },
+        "signal_values": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Optional custom integer signal [x(1), ..., x(L)]; overrides builtin signal."
+        },
+        "L": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Signal length L (defaults to N for complete period)."
+        },
+        "compute_cuts": {
+          "type": "boolean",
+          "description": "Compute exact Q-flattening ranks and unitary Schmidt entropies across prime bipartitions (default true when 2 <= omega(N) <= 6)."
+        }
+      },
+      "required": [
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "DivisorCAT0",
+    "description": "Inspect the finite CAT(0) cube complex X(N) = prod [0, a_j]: exact f-vector, Euler characteristic, Sageev hyperplane count Omega(N), box Gaussian mean width W(X(N)) = Omega(N), Def 9.7 2D Minkowski-sum perimeter 2*sum(sin(pi/n_j)), optional CAT(1) vertex link Lk(d), and optional Gromov flag-link check on any down-closed divisor sub-poset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Positive integer atom N."
+        },
+        "vertex": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional divisor d | N to inspect CAT(1) vertex link Lk(d)."
+        },
+        "subposet": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Optional list of divisors of N (containing 1) to test downward closure and Gromov's flag-link CAT(0) condition."
+        }
+      },
+      "required": [
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "KashiwaraCrystal",
+    "description": "Compute exact Kashiwara crystal readouts on Div(N): Reading 1 (commuting sl2^{oplus m}, Rmk 9.7j: eps_p, phi_p, centered weights, Lusztig-Schutzenberger involution xi(d)=N/d) and Reading 2 (diagonal sl2 symmetric chain decomposition, Rmk 9.7j.1: K_inc or K_dec geodesic strings, Clebsch-Gordan multiplicities, Sperner width, and exact match to FactorPath.upPath).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Positive integer atom N."
+        },
+        "vertex": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional divisor d | N for Reading 1 operator readout."
+        },
+        "convention": {
+          "type": "string",
+          "enum": [
+            "K_inc",
+            "K_dec"
+          ],
+          "description": "Prime ordering for Reading 2 tensor rule ('K_inc' ascending = Rmk 9.7j.1; 'K_dec' descending = FactorPath.upPath)."
+        },
+        "include_all_strings": {
+          "type": "boolean",
+          "description": "Return all Reading 2 chains when string count <= 128 (default true)."
+        }
+      },
+      "required": [
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "FactorOracleWalk",
+    "description": "Run the Lean-verified FactorSearch / FactorPath phase-order walk (probe(N, k) = N/gcd(N, k!), firstDrop, labels, distinct_directions, downPath, upPath) together with CAT(0) box dimensions (omega, Omega), ALG-5 dyadic valuation ladder v_2(N), and optional ALG-2 / ALG-3 readouts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Positive integer shell N (<= 10^12)."
+        },
+        "alg2_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional positive integer spin s for ALG-1 contact & ALG-2 cyclotomic orders (m0, m_plot, m1)."
+        },
+        "alg3_pair": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Optional [N1, N2] with N1 | N2 | N for ALG-3 continuous winding ratio and atomic Hasse cover test."
+        }
+      },
+      "required": [
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "ArithmeticFourierEnergy",
+    "description": "Compute the exact rational arithmetic Fourier energy ||D_{X,B}||_nu^2 = sum_{r<=X, (r,B)=1} j(r) S_B(floor(X/r))^2, coprime Mertens S_B(X), M(X), and top contributing terms (exact identity from ARITHMETIC_FOURIER_LEAN; no unconditional RH bound claimed).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "X": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25000,
+          "description": "Upper cutoff X (1 <= X <= 25000)."
+        },
+        "B": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Fixed integer modulus B >= 1 (default 1)."
+        },
+        "top_terms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Number of largest j(r)*S_B^2 terms to include (default 10)."
+        }
+      },
+      "required": [
+        "X"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "MertensPen",
+    "description": "Exact Mertens pen tower (mertens_pen_viewer_v0_2.html): primitive-root rings landing at M(c), Gauss-Wilson unit-product sign, exact lcm(1..N) & Chebyshev wobble log(lcm)-N, plus optional Franel-order Farey walk and exact sum delta_k^2.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000,
+          "description": "Tower height N (1 <= N <= 2000)."
+        },
+        "include_rings": {
+          "type": "boolean",
+          "description": "Include per-rung details (default true; truncated to head/tail if N > 120)."
+        },
+        "include_franel_walk": {
+          "type": "boolean",
+          "description": "Also evaluate the Franel-order Farey walk on (0,1] (requires N <= 400; default false)."
+        }
+      },
+      "required": [
+        "N"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "GaussPen",
+    "description": "Weighted Gauss / Sketchbook pen W(X; a/q, w) = sum_{n=1}^X w(n) exp(2*pi*i*a*n/q) (fvlt_pen_sketchbook_v0_4.html & FVLT_PEN_GAUSS_BRIDGE_SPEC): supports Legendre ('leg'), Mobius ('mu'), '|mu|' ('absmu'), constant ('one'), principal ('principal'), and Dirichlet character ('dirichlet') weights, with exact Q(zeta_M) cyclotomic verification of laws E2-E7 (|tau|^2=p, g^2=chi(-1)p, P_N=mu(N)).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000,
+          "description": "Modulus q."
+        },
+        "a": {
+          "type": "integer",
+          "description": "Frequency numerator a (default 1)."
+        },
+        "X": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Step count X (defaults to q)."
+        },
+        "weight": {
+          "type": "string",
+          "enum": [
+            "leg",
+            "mu",
+            "absmu",
+            "one",
+            "principal",
+            "dirichlet"
+          ],
+          "description": "Weight sequence (default 'leg')."
+        },
+        "char_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Character index k in 0..q-2 when weight='dirichlet' (0 = principal, default 1 except 0 at q=2)."
+        },
+        "exact_cyclotomic_check": {
+          "type": "boolean",
+          "description": "Verify exact Gauss-sum identities in Q(zeta_M) when X == q (default true)."
+        }
+      },
+      "required": [
+        "q"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "CayleyHorocycleDisk",
+    "description": "Exact rational Cayley disk map (cayley_horocycle_disk_v0_1.html): horocycle Im z = 1/H center/radius, crossed Ford circle count, exact rational Cayley coordinates of Farey-Ford kiss points, exact Franel-Landau discrepancy D(n) = sum |r_i - i/m| with certified D(n)/sqrt(n) bounds, and certified Zagier horocycle integral bounds hBounds(H, Y).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Farey order n for disk Ford/kiss inspection (default 8)."
+        },
+        "H": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Horocycle height denominator H in Im z = 1/H (defaults to n^2)."
+        },
+        "franel_n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400,
+          "description": "Optional order nF for exact Franel-Landau discrepancy D(nF)."
+        },
+        "zagier_Y": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Optional Y for certified Zagier horocycle bounds hBounds(H, Y)."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "FractionLink",
+    "description": "Exact Fraction Link (fraction_link_v0_1.html): atom phase-content fractions F(N) = {reduced e/(a+1)}, exact rational Cayley boundary point ((a^2-q^2)/(a^2+q^2), -2aq/(a^2+q^2)), all determinant-1 Farey neighbors up to order max(Q, selected denominator), and exact midpoint kiss identity check.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Positive integer atom N (default 720)."
+        },
+        "Q": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 30,
+          "description": "Farey order Q for neighbor search (default 7)."
+        },
+        "selected": {
+          "type": [
+            "integer",
+            "number",
+            "string"
+          ],
+          "description": "Selected fraction in [0,1] (default '1/2')."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "RosettePickerAutomaton",
+    "description": "Exact Rosette Automaton (fvlt_rosette_automaton_v0_1_3 AutoEnt: exact period L=lcm(1..W), truncated valuation law H_W, tick contact sets and plug-in entropy) and Rosette Picker (fvlt_rosette_picker_v0_2_16 exact BigInt spiral weights, naive vs fair marginal laws, and exact per-prime halving check E_naive[v_p] = (1/2) E_uniform[v_p]).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "W": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 200,
+          "description": "Ring count W for Rosette Automaton AutoEnt law."
+        },
+        "S": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Optional tick S for Rosette Automaton contact readout and plug-in entropy over 1..S."
+        },
+        "M": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Max integer M for exact Rosette Picker naive vs fair spiral analysis."
+        },
+        "spiral_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional shell s <= M for exact BigInt spiral weights L_s, w(d), W_s."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "AtomCoxeterWalk",
+    "description": "Exact skin rotation-system pen walk and right-angled Coxeter group W_w lift (walk_div30030_v0_8_2.html): exact lexnf reduced words, distinct skin vs lift vertices, true-loop vs folded revisits, return counts, and CAT(+1)/CAT(0)/CAT(-1) regime for any atom with 3 <= omega(N) <= 8.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "N": {
+          "type": "integer",
+          "minimum": 6,
+          "description": "Atom N with 3 <= omega(N) <= 8 (e.g. 30, 210, 720, 2310, 30030, 720720; default 30030)."
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "description": "Number of walk steps (default 512)."
+        },
+        "stream": {
+          "type": "string",
+          "enum": [
+            "rule30",
+            "rule150"
+          ],
+          "description": "CA centre-pair sign stream (default 'rule30')."
+        },
+        "custom_signs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [
+              -1,
+              1
+            ]
+          },
+          "description": "Optional custom +1/-1 sign stream of length >= steps; overrides stream."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "CurvatureSpherePen",
+    "description": "Exact {p,q} curvature turtle across all three regimes (rule30_curvature_pen_v0_3_5.html & rule30_squeeze_sphere_pen_v0_1_15.html): CAT(+1) spherical finite flag machine & Platonic cover/Hamiltonian checks, CAT(0) exact Z[i]/Z[zeta_3] lattice walk, and CAT(-1) SU(1,1) Poincare disk turtle with hyperbolic distance and drift rate.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "p": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 24,
+          "description": "Face polygon sides p (default 5)."
+        },
+        "q": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 24,
+          "description": "Vertex degree q (default 3)."
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "description": "Number of steps (default 200)."
+        },
+        "stream": {
+          "type": "string",
+          "enum": [
+            "rule30",
+            "rule150",
+            "icosian"
+          ],
+          "description": "Sign stream: 'rule30', 'rule150', or Hamilton's 'icosian' word (default 'rule30')."
+        },
+        "custom_signs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [
+              -1,
+              1
+            ]
+          },
+          "description": "Optional custom +1/-1 sign stream of length >= steps; overrides stream."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "StageReplay",
+    "description": "Verify public Stage evidence offline. Explicit replay requires an enabled external runner.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "verify",
+            "replay"
+          ],
+          "default": "verify"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "FormulaAudit",
+    "description": "Audit SetFormula, S2Formula or L1Formula JSON constructor trees, compare finite valuations, run negative controls or fuzz. Optional Lean output in new scratch. Sampling is not a proof.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "cases": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "emit_lean": {
+          "type": "boolean"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "controls",
+            "audit",
+            "compare",
+            "fuzz"
+          ],
+          "default": "controls"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DagExport",
+    "description": "Read the V2 compiled Lean graph. Look up a theorem, module or declaration by full or short name. Verify the graph offline, or export it again from the configured external runner.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "summary",
+            "lookup",
+            "verify",
+            "export"
+          ],
+          "default": "summary"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "PairedFourier",
+    "description": "Local copy of Nucleus Fourier instrument. pair lifts primes p,q (default 3,7) to a symmetric triple at 3s. triple reads p,q,r and recovers a pair only on the symmetric slice. Spin s=numerator/denominator. curve37 reads both traces and the Euler correction at good prime p. Complex values are approximate [real,imaginary].",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "p": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "q": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "numerator": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "pair",
+            "triple",
+            "curve37"
+          ],
+          "default": "pair"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "KnotPhase",
+    "description": "Proof Atlas knotB0. Predict an upper bound for positive row excess using the signed median split, with magnitude, shuffled-sign and all-positive controls. Save the returned commitment before reveal with identical x and seed. A finite bound cannot establish an improved growth exponent.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "predict",
+            "reveal"
+          ],
+          "default": "predict"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000000,
+          "default": 1418
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647,
+          "default": 731
+        },
+        "commitment": {
+          "type": "string",
+          "description": "SHA-256 from predict, required for reveal"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "JEPA",
+    "description": "JEPA local trials. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Protocol does not prevent out-of-band lookup.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "mask",
+            "observe",
+            "predict",
+            "freeze",
+            "reveal",
+            "score",
+            "formalize",
+            "audit"
+          ]
+        },
+        "trial": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "string"
+        },
+        "commitment": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "cutoffs": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "baseline": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "additionalProperties": false
+    }
+  }
 ]

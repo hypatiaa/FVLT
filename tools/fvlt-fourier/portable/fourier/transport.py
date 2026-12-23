@@ -43,7 +43,7 @@ from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_t
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.23.0"
+SERVER_VERSION = "0.24.0"
 
 
 def _tool_spec(

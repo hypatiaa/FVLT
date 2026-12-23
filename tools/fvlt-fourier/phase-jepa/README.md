@@ -1,6 +1,6 @@
 # FVLT Fourier · 43 tools
 
-Use this extension with the sibling [portable](../portable) directory in the same checkout. The v0.23.0 ZIP alone provides 40 tools. Install its requirements and point your MCP client at Python 3.11+ with arguments `-B /absolute/path/to/phase-jepa/server.py`. Run `python -B -X utf8 test_jepa.py` here for temporary trials. [Lean sources and measurements](../../../Lean/projects/phase-jepa)
+[Download either stable v0.24.0 ZIP](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.24.0) and launch the top-level mcp_server.py. All 43 tools are included. For a source checkout see [portable](../portable). Run `python -B -X utf8 test_jepa.py` here for temporary trials. [Lean sources and measurements](../../../Lean/projects/phase-jepa)
 
 * **41 · PairedFourier** compares pairs and symmetric triples using exact rational turns. Rendering is approximate.
 * **42 · KnotPhase** predicts positive row excess from a median split, with magnitude, shuffled-sign and positive controls.

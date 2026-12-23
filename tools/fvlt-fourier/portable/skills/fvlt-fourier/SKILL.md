@@ -11,3 +11,5 @@ Use tool_search with a name from catalog.json, then tool_describe and tool_call 
 - StageReplay with {"operation":"verify"} checks saved evidence offline. DagExport with {"operation":"lookup","name":"stageIdentification"} follows dependent-to-prerequisite edges.
 - FormulaAudit with {"operation":"controls"} checks constructor handling. Generated Lean needs compilation. Ask before writing a regression or invoking an external runner.
 - For the complete set, use the server's tools/list. Keep finite results distinct from uniform bounds and disclose any missing optional backend.
+
+Use PairedFourier for paired lifts and KnotPhase for signed row predictions. For JEPA, mask a target, observe, predict, freeze and save the receipt before revealing. Score and audit on the same host. Check formalize output in Lean before claiming a proof. Keep the trial ledger private.
