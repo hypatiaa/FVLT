@@ -45,3 +45,5 @@ LEAN_PATH=. lean -o UniformSplit.olean UniformSplit.lean
 LEAN_PATH=. lean -o Delayed.olean Delayed.lean
 python3 -B net.py
 ```
+
+On a separate [post-discovery grid](holdout.py) using FVLT JEPA 0.25.0 in one shared process, the [audited delayed bound](holdout.json) covered T and was strictly smaller than P at all 11 powers of two from 4096 to 4194304, with T positive only at the first three.
