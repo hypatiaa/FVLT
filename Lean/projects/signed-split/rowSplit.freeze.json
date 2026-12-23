@@ -1,0 +1,11 @@
+{
+  "challenge": "rowSplit",
+  "digest": "0197e9a354a288a1a8f1f0ddb310d432b0005b53b915103aa70682ad41647bda",
+  "target": "import Init\ntheorem rowSplit (l r ql qr : Int) :\n    (l+r)*(l+r)-(ql+qr) = (l*l-ql)+(r*r-qr)+2*l*r := by\n",
+  "toolchain": "leanprover--lean4---v4.35.0",
+  "method": "FVLT locked prefix v1",
+  "operation": "freeze",
+  "status": "frozen template only",
+  "time_ns": 1798038074676800032,
+  "receipt": "53d0af1843ecb5bce12b8af59745de229d27f5b064fb9b6bffef8c5176fcbeed"
+}

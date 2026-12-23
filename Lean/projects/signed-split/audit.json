@@ -1,0 +1,84 @@
+{
+  "trial": "1e5455189383e13595845b2d6fef3e61",
+  "chain_valid": true,
+  "events": [
+    {
+      "op": "mask",
+      "utc": "2026-12-23T15:04:23.445184+00:00",
+      "receipt": "f90700a3abd433761643521f50a3f771f044cecfff234eac0e3c4ddd2a05bb59"
+    },
+    {
+      "op": "predict",
+      "utc": "2026-12-23T15:04:46.273792+00:00",
+      "receipt": "153190efb253f16c9adced05c0e00f64c97024857f0525bc574bef49de5c8d9a"
+    },
+    {
+      "op": "freeze",
+      "utc": "2026-12-23T15:04:50.185832+00:00",
+      "receipt": "8404c138935ad4e38b9286e418b0b3f17703890d30ad5f76ce40e11ebbdce3dd"
+    },
+    {
+      "op": "reveal",
+      "utc": "2026-12-23T15:04:56.324996+00:00",
+      "receipt": "e70ad80cc85ab7d482a215deeb904b9b28f32df77e64f22ee3a89bfe8a10d871"
+    }
+  ],
+  "visible": {
+    "controls": {
+      "all_positive": [
+        20906,
+        40025,
+        99390
+      ],
+      "magnitude": [
+        19010,
+        37946,
+        93806
+      ],
+      "shuffled": [
+        1456,
+        2371,
+        3590
+      ]
+    },
+    "cutoffs": [
+      1523,
+      2347,
+      3911
+    ],
+    "metric": "upper_bound",
+    "phase": [
+      2670,
+      7438,
+      6410
+    ],
+    "python": "3.12.16",
+    "seed": 731,
+    "source": {
+      "jepa.py": "d28d08f828db46028b53998400f1301bc6f94452d22f741aceb0de0b72795766",
+      "knot_phase.py": "43da5a21524d490ea60f13fb8f79945024d9c03b8bd55bafcd78f4cbab8fc17f"
+    },
+    "target_quantity": "positive_excess"
+  },
+  "prediction": {
+    "assumptions": "Finite triangle-inequality majorant: positive_excess is bounded by the supplied magnitude control at each cutoff. This is a proof-style finite bound only, not a tight prediction and not evidence for a uniform B0 exponent. If positive_excess includes terms outside the magnitude control, the bound may fail.",
+    "method": "magnitude-control upper bound",
+    "values": [
+      19010,
+      37946,
+      93806
+    ]
+  },
+  "revealed": {
+    "B0": [
+      -330,
+      1918,
+      118
+    ],
+    "target": [
+      398,
+      2924,
+      1922
+    ]
+  }
+}

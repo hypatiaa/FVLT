@@ -1,0 +1,11 @@
+{
+  "challenge": "knotB0",
+  "digest": "4fbb3bc09000992365c51bd4fe9d6009dc4ae728e51a0f6e5a942a257cfbc991",
+  "target": "import Init\ndef F (t : Nat) : Int := \u2191((t+5)/6 + (t+1)/6)\ndef D (t : Nat) := F t - F (t/2)\ndef K (t : Nat) := D (t/3) + D (t/2) - 5*D (t/6)\ndef mu (n : Nat) : Int :=\n  let divs := (List.range (n+1)).filter fun d => d > 1 && n % d == 0\n  if n%2 == 0 || n%3 == 0 || divs.any (fun d => n%(d*d) == 0) then 0\n  else (-1 : Int) ^ (divs.filter fun d => !(divs.any fun e => e < d && d%e == 0)).length\ndef B (x : Nat) : Int :=\n  let h := ((List.range (3*x+1)).filter fun a => a*a \u2264 3*x).length - 1\n  let ds := (List.range (h+1)).filter fun d => mu d != 0\n  (ds.map fun d =>\n    let row := (ds.filter fun e => d < e && h < d*e).map fun e =>\n      mu d * mu e * K ((6*x/(d*e))%72)\n    row.sum * row.sum - (row.map fun a => a*a).sum).sum\ntheorem knotB0 : \u2200 k : Nat, 0 < k \u2192 \u2203 C : Nat, \u2200 x : Nat, 0 < x \u2192\n    (B x).toNat ^ k \u2264 C * x^(k+1) := by\n",
+  "toolchain": "leanprover--lean4---v4.35.0",
+  "method": "FVLT locked prefix v1",
+  "operation": "freeze",
+  "status": "frozen template only",
+  "time_ns": 1798038073986752100,
+  "receipt": "69238b9aee577ebc828ebb2f2778be6a5b650b631850b8357e530dc43df20063"
+}
