@@ -55,6 +55,16 @@ The middle prediction missed a pass by forecasting a width above the cap. At the
 
 For g occupied groups the supplied values satisfy 64w ≤ 6R ≤ 64w + 256g, allowing for inward rounding. A separate sufficient obstruction would require 64 times the cap plus 256g to be less than 6R. That stronger premise fails here. The test leaves open how other summaries behave and whether any uniform estimate holds. The reported predictions and generation of the rows are outside Lean.
 
+### Post-reveal retry at 1,049,021,083
+
+After seeing the failure, keep h = 4 and try one finer table. Discard the first table before the second scan. Count all 7,095 visits in each scan and charge four words per record at peak occupancy. The two options below are alternatives. Neither includes the cost of trying the other.
+
+| Resolution | Second groups | Width | Two scans + peak payload |
+|---|---:|---:|---:|
+| 64 → 128 | 2,915 | 14,464 | 25,850 |
+| 64 → 256 | 3,581 | 5,078 | 28,514 |
+
+Each width and each bill separately fits 32,388. The [two examples in Lean](Retry.lean) verify the supplied inequalities. These choices were explored after the reveal. Nothing here proves that one retry will always suffice.
 
 ### Keep the sign inside each bin
 
@@ -97,4 +107,10 @@ All six supplied cases fit the separate caps for width and visits plus signed ta
 At 490,071,113 and 719,320,417 both caps hold. The second width leaves 274 units. At 1,049,021,083 the width is 34,200 against 32,388, although visits plus four words per group cost only 15,703. No packing change can repair this measured width with the same decoder. These are supplied cases for h = 4 and m = 64. Other settings and uniform bounds remain open.
 
 [Lean · extension](Stress.lean) · [Compiler log](Stress.log)
+
+### After reveal, retry at finer resolution
+
+After the width failure at 1,049,021,083, discard the first table and charge both scans. Changing m from 64 to 128 gives width 14,464 and a bill of 25,850. Trying 256 instead gives 5,078 and 28,514. Both alternatives fit the separate caps of 32,388. These are post-reveal choices on one supplied case. No general retry guarantee follows.
+
+[Lean · example128](Retry.lean) · [Compiler log](Retry.log)
 
