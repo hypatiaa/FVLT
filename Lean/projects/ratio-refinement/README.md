@@ -88,3 +88,7 @@ At 46,201,709, 46,201,141 and 57,234,748 no plan on the supplied midpoint trees 
 - [Samples](Samples.lean) · [Compiler log](Samples.log)
 - [Signs](Signs.lean) · [Compiler log](Signs.log)
 - [VisitCount](VisitCount.lean) · [Compiler log](VisitCount.log)
+
+## Follow-up
+
+[Signed neighboring bins](SIGNED.md) changes the first-pass readings after the midpoint obstruction.
