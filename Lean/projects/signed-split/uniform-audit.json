@@ -1,0 +1,100 @@
+{
+  "trial": "dce84a32f469196045a16c5275398eb2",
+  "chain_valid": true,
+  "events": [
+    {
+      "op": "mask",
+      "utc": "2026-12-23T15:23:20.054996+00:00",
+      "receipt": "09280c383ab8dd93784f0196aebbfe809fa3aceb727d2713a7a8218e3c95390f"
+    },
+    {
+      "op": "predict",
+      "utc": "2026-12-23T15:23:29.959158+00:00",
+      "receipt": "dc92ff55f43f4a61ce0aec83baee6e907f989a28cf2a219c01a786a9c9f41c7d"
+    },
+    {
+      "op": "freeze",
+      "utc": "2026-12-23T15:23:33.812572+00:00",
+      "receipt": "5c5df5e0b52eb9574ee02df17eb4d951e214d863439a997c95c20ba542153c3b"
+    },
+    {
+      "op": "reveal",
+      "utc": "2026-12-23T15:23:40.418948+00:00",
+      "receipt": "fdab2894e037a37852353b324b56832db04920b77f015fd772a3c1ef50de72bf"
+    }
+  ],
+  "visible": {
+    "controls": {
+      "all_positive": [
+        403349,
+        3241972,
+        28148571,
+        228473014,
+        1832933787
+      ],
+      "magnitude": [
+        380686,
+        3081366,
+        26775864,
+        217169944,
+        1742878286
+      ],
+      "shuffled": [
+        4572,
+        55891,
+        214207,
+        708184,
+        2547954
+      ]
+    },
+    "cutoffs": [
+      10007,
+      40009,
+      160001,
+      640007,
+      2560009
+    ],
+    "metric": "upper_bound",
+    "phase": [
+      10963,
+      46265,
+      171261,
+      262398,
+      1143094
+    ],
+    "python": "3.12.16",
+    "seed": 731,
+    "source": {
+      "jepa.py": "d28d08f828db46028b53998400f1301bc6f94452d22f741aceb0de0b72795766",
+      "knot_phase.py": "43da5a21524d490ea60f13fb8f79945024d9c03b8bd55bafcd78f4cbab8fc17f"
+    },
+    "target_quantity": "positive_excess"
+  },
+  "prediction": {
+    "assumptions": "Discovery test only: signed phase is used directly as the predicted positive_excess, not as a certified upper bound. The phase controls the cross-term prediction through the signed median split, independently of the principal window, but no uniform domination of positive_excess or B0 is assumed. Violations are expected if phase underestimates the target.",
+    "method": "visible signed-phase point prediction",
+    "values": [
+      10963,
+      46265,
+      171261,
+      262398,
+      1143094
+    ]
+  },
+  "revealed": {
+    "B0": [
+      -4098,
+      -11518,
+      -83744,
+      -496880,
+      -1977958
+    ],
+    "target": [
+      1334,
+      14194,
+      29890,
+      76148,
+      347968
+    ]
+  }
+}

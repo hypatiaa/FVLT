@@ -20,7 +20,7 @@ The FVLT comparator uses a trusted source prefix ending in := by, Lean 4.35.0 an
 
 
 ## Verification
-Run each .lean file separately with Lean 4.35.0 and Init. The examples deliberately repeat their definitions. The accepted [row proof](RowSplit.lean) has its [compiler diagnostic](RowSplit.log) from the comparator with the axiom query appended. The unused simp argument is harmless. The [comparator source](../../../tools/fvlt-fourier/signed-comparator/) includes the frozen templates. Failed attempts in checks.json are diagnostics only.
+Except for Delayed.lean below, run each .lean file separately with Lean 4.35.0 and Init. The examples deliberately repeat their definitions. The accepted [row proof](RowSplit.lean) has its [compiler diagnostic](RowSplit.log) from the comparator with the axiom query appended. The unused simp argument is harmless. The [comparator source](../../../tools/fvlt-fourier/signed-comparator/) includes the frozen templates. Failed attempts in checks.json are diagnostics only.
 
 ## Uniform transfer on the arithmetic rows
 
@@ -29,3 +29,19 @@ Run each .lean file separately with Lean 4.35.0 and Init. The examples deliberat
 T clips the signed total B₀ at zero. R clips each row before summing. P removes zeros, splits the remaining terms by position at the midpoint and sums the clipped split budgets. Rows with fewer than two nonzero entries contribute zero. Lean proves T ≤ R ≤ P. The difference P − R is the cost of estimating the rows. The difference R − T is the cancellation lost between rows.
 
 Uniform f means that for every positive integer k some natural C works for every positive integer x in f(x)^k ≤ C x^(k+1). Uniform P would imply Uniform T. In fact Uniform P holds exactly when Uniform T and Uniform ((P − R) + (R − T)) both hold. Neither the growth estimate nor independent cancellation is established here.
+
+## Delaying the clip
+
+[Lean](Delayed.lean) · [Compiler receipt](Delayed.log) · [Frozen phase trial](uniform-audit.json) · [Post-reveal calculation](net.py) · [Output](net.log)
+
+Instead of clipping each split estimate separately, sum the signed estimates first. G adds (L−R)² for each row with at least two nonzero entries, where L and R here mean the two half-sums. Other rows contribute zero. The delayed result is max(0, B₀ + G), between T and P. A uniform estimate for this smaller quantity would suffice. The proof establishes the comparison and conditional implication only.
+
+The six columns of net.log are x, signed B₀, positive row total R, clipped split budget P, correction G and delayed result. The first five inputs are from the frozen phase trial. The last three are controls. Delaying the clip was proposed after reveal. It gives zero at 640007 and 2560009 because the negative signed total absorbs the entire correction. This is finite evidence, and the delayed result targets T rather than R.
+
+Run from this folder under Lean 4.35.0 on Linux.
+
+```sh
+LEAN_PATH=. lean -o UniformSplit.olean UniformSplit.lean
+LEAN_PATH=. lean -o Delayed.olean Delayed.lean
+python3 -B net.py
+```
