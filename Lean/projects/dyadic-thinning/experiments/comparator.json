@@ -1,0 +1,38 @@
+[
+  {
+    "target": "import Init\ntheorem dyadicPair (a b : Int) :\n    (a+b)*(a+b) + (a-b)*(a-b) = 2*(a*a+b*b) := by\n",
+    "status": "accepted",
+    "receipt": "8fce8483abfc92f0487fa24ea6e363beed085444d8d76bd90bc7ad9167dbfa7c",
+    "digest": "a10d5abb14f0a04f19df6685177abf6c5ffcd57b8b80ec69f9d1c71a670aaa2e",
+    "source_sha256": "7fa40806e01907f9c63ca20dd5e90643afbc009d83ee7334b6e3241bf359babf",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "toolchain": "leanprover--lean4---v4.35.0",
+    "exit": 0
+  },
+  {
+    "target": "import Init\ntheorem dyadicPair (a b : Int) :\n    (a+b)*(a+b) + (a-b)*(a-b) = 2*(a*a+b*b) := by\n",
+    "status": "frozen template only",
+    "receipt": "02d558407b4f1e7c8f21840a5f7fa6869c03a3a65f1ad42ffb5b8c9cd0333920",
+    "digest": "a10d5abb14f0a04f19df6685177abf6c5ffcd57b8b80ec69f9d1c71a670aaa2e",
+    "source_sha256": null,
+    "axioms": null,
+    "toolchain": "leanprover--lean4---v4.35.0",
+    "exit": null
+  },
+  {
+    "target": "import Init\ntheorem dyadicPair (a b : Int) :\n    (a+b)*(a+b) + (a-b)*(a-b) = 2*(a*a+b*b) := by\n",
+    "status": "unresolved",
+    "receipt": "9653508a683abf3fcbd9561620dfff176cf3607cbeec5c05b214f4fabc63bfa7",
+    "digest": "a10d5abb14f0a04f19df6685177abf6c5ffcd57b8b80ec69f9d1c71a670aaa2e",
+    "source_sha256": "b55e47452a33cda6a4b19ded0167de7be254a842a8342e4ead24f9a68bb6537d",
+    "axioms": [
+      "propext",
+      "sorryAx"
+    ],
+    "toolchain": "leanprover--lean4---v4.35.0",
+    "exit": 1
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "audit": {
+    "trial": "5ca4b724fcfdfe39b86f60147a490a42",
+    "events": [
+      {
+        "op": "mask",
+        "utc": "2026-12-23T19:52:44.442545+00:00",
+        "receipt": "7b7a3c0080956f787cffedad0eaae396b7c15528faac494c82da47e154a11706"
+      },
+      {
+        "op": "predict",
+        "utc": "2026-12-23T19:53:55.277131+00:00",
+        "receipt": "8fb72d04788f9c352c2f897039aa92bcee514f8ef0b1e68695f7ef5e22d3ae71"
+      },
+      {
+        "op": "freeze",
+        "utc": "2026-12-23T19:53:59.067958+00:00",
+        "receipt": "697b458f057bcf35a7c1217364e3f28668a56c5acb67cf3112371ae24e7741d2"
+      },
+      {
+        "op": "reveal",
+        "utc": "2026-12-23T19:54:02.954809+00:00",
+        "receipt": "2c22071cab833ab1affc256c05edd5343a79c48ccae0b83a6a4cc2c11c70deb8"
+      }
+    ],
+    "revealed": {
+      "target": [
+        -193,
+        -172,
+        -228,
+        -245,
+        -152,
+        -132,
+        -152,
+        -147,
+        -128,
+        -125,
+        -127,
+        -133
+      ]
+    },
+    "chain_valid": true,
+    "visible": {
+      "visible": "{\"columns\": \"h,x,N4,total eligible endpoints up to h. N4 counts slow (d,n) packets of absolute total 17..32; N5 counts 33..64. Qj=sum over d of (count of packets in layer j in that row)^2. Predict signed 4Q5-Q4 for each h. Nonpositive means thinning on that step.\", \"rows\": [[4131, 5688387, 179, 1256], [4132, 5691142, 162, 1256], [4133, 5693897, 208, 1257], [4134, 5696652, 219, 1257], [5255, 9205009, 130, 1596], [5256, 9208512, 116, 1596], [5257, 9212017, 124, 1597], [5258, 9215522, 127, 1597], [6010, 12040034, 112, 1826], [6011, 12044041, 111, 1827], [6012, 12048048, 111, 1827], [6013, 12052057, 113, 1828]]}",
+      "controls": {
+        "baseline": [
+          -179,
+          -162,
+          -208,
+          -219,
+          -130,
+          -116,
+          -124,
+          -127,
+          -112,
+          -111,
+          -111,
+          -113
+        ]
+      }
+    },
+    "prediction": {
+      "values": [
+        -179,
+        -162,
+        -208,
+        -219,
+        -130,
+        -116,
+        -124,
+        -127,
+        -112,
+        -111,
+        -111,
+        -113
+      ]
+    }
+  }
+}

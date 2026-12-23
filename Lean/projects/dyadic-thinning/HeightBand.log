@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+HeightBand.lean:9:28: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'HeightBand.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightBand.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiler exit 0
+5f59a4377a4d08a228f9437c1e09c0a5a2d46067683ad70ff118c5f85e2eb571  HeightBand.lean

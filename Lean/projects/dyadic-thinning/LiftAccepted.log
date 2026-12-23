@@ -1,0 +1,10 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+LiftAccepted.lean:4:75: warning: This simp argument is unused:
+  Int.two_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiler exit 0
+bc3939f5ec74797d4fd89cb7ec89aeba7da81d71d8180c1e1c6b186deb820b7a  LiftAccepted.lean

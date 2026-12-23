@@ -1,0 +1,33 @@
+# Dyadic thinning and the slow clock
+
+**Open question.** Do the actual arithmetic packets thin uniformly? Lean proves that a particular thinning condition suffices. Neither that condition nor independent cancellation is asserted here.
+
+## Start with a row
+
+For an integer cutoff x > 0 put h = floor(sqrt(3x)). Use squarefree d < e ≤ h individually coprime to 6 with de > h. Write n = floor(6x/(de)) = 72k + q. Reflect q into i = min(q,71−q). Each entry contributes μ(d)μ(e) to coordinate i when q < 36 and the opposite sign otherwise. A is the sum of squared Euclidean row norms.
+
+[WindCap](WindCap.lean) bounds the fast region n ≥ e by 6x(1+log h), even with arbitrary unit vectors. [ClockCore](ClockCore.lean) groups the remaining entries by **row and full clock n** before projection. Every occupied slow clock satisfies dn² ≤ 6x. Packets of magnitude at most B together cost at most 6B²x(1+log h). For each fixed positive integer B the desired growth for A is equivalent to that of the projected energy of packets larger than B. [SlowOverlap](SlowOverlap.lean) gives a necessary restricted Möbius increment estimate on common upper rows.
+
+## What the new proofs say
+
+Let N(d,j) count slow packets with magnitude in (2^j,2^(j+1)] above 16. Let Qj = ∑d N(d,j)². Squaring the row count before summation charges concentration. Write J = 1 + floor(log₂(3x)) and P = ∑_{0≤j<J} 4^j Qj.
+
+* [Dyadic.lean](Dyadic.lean) proves the endpoints, the estimate H₁₆ ≤ 4 J P, and the transfer U(P) → U(A). Here U(f) means for every positive integer k there is a nonnegative constant C with f(x)^k ≤ C x^(k+1) for every positive integer x. The proof uses the 2k estimate to absorb the logarithmic loss.
+* [Thinning.lean](Thinning.lean) proves U(Qj) for every fixed layer by counting its unwrapped clocks. If 4 Q(j+1) ≤ Qj for every j ≥ 4 with j+1 < J, then P ≤ 256 J Q4. If this holds at every cutoff then U(A) follows. This is a sufficient condition. Failure at one step would not disprove U(A).
+* These Mathlib results do not invoke the principal window. [ReflectedBudget](ReflectedBudget.lean) independently proves the integer transfer from reflected energy to the positive part of B₀. The Mathlib and Init definitions are separate. No Lean identification between them or proof of RH is claimed.
+
+## Sealed measurements
+
+[24 verified rows](experiments/verified.csv) · [Additional exploratory cutoffs](experiments/dyad.csv) · [First receipt](experiments/dyad_audit.json) · [Second receipt](experiments/pop_audit.json) · [Comparator records](experiments/comparator.json)
+
+At x = ceil(h²/3) the first trial used four successive heights starting at 4131, 5255 and 6010. The target was 4Q5−Q4. All 12 Q5 values were zero. The prediction −N4 tied the baseline with total absolute error 222. After inspecting separate exploratory heights we chose another three groups of four, starting at 16389, 32773 and 65541. This time Q4 was visible. Both layers were occupied and 4Q5 < Q4 in all 12 cases. The zero forecast had absolute error 1,899,039 versus 1,324,292 for −Q4. These consecutive heights are correlated. The sealed prediction target concerned layers 4 and 5 only. The additional columns and deeper checks are retrospective.
+
+Run python3 check_pop.py from experiments to recompute the table by prefix differences and compare against both sets of visible inputs and reveals. The original masks used direct enumeration. The projected empirical energy, packet counts, protocol execution and forecast scores are outside the Lean proof. The comparator checked the scalar identity in DyadicPair.lean after a failed submission. The general transfer was checked separately. The JSON files contain scoped receipt fields, not a database export.
+
+## Other included developments
+
+The earlier signed-split dependencies are included for standalone replay. DirectTail, PositiveProjection, MeetTransport and AtomLift describe residuals and route costs. LiftVernier and ReflectedBudget give the reflected transport. HeightBand, HeightTransfer, RankPair, FourRanks and Collision61 cover the upper band, height changes and finite witnesses. TripleView uses a common vector chart and makes no identification with the full Garden walker. The integer comparator files are independent scalar checks.
+
+## Replay
+
+Lean 4.35.0, Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Use an absolute LEAN_PATH from a matching Mathlib project. From that project run lake env bash -c 'cd /absolute/path/to/dyadic-thinning && bash replay.sh'. Verify SHA256SUMS before replay. The first modules use the standalone Init/Std development. Mathlib modules use the restored search path. Logs record compiler results and the axiom reports requested by each source. This is a compiler check, without a separate kernel replay. The repository license applies to project contributions.

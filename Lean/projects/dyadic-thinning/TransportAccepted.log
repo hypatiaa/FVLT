@@ -1,0 +1,10 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+TransportAccepted.lean:4:75: warning: This simp argument is unused:
+  Int.two_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiler exit 0
+2ff54c1c3def7c54d8c9fe72a15c21a6ef257ed89b7f2a9f049f254ac3eb7a6f  TransportAccepted.lean
