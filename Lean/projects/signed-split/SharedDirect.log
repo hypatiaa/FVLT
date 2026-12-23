@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SharedDirect.lean:9:8: warning: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_assoc, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'sharedParity' depends on axioms: [propext, Quot.sound]
+Compiler exit 0
+SHA256 b9c6ccc0297b94ff458044cc28301a044c39e86a28441301988764ca255e5fb0
