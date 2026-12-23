@@ -15,4 +15,4 @@ mp="${LEAN_PATH:-}"
 export LEAN_PATH=.
 for m in Walker UniformSplit Delayed Compensation GarciaRows CrtRows TwistRows DivRows DirectTail PositiveProjection MeetTransport AtomLift LiftVernier ReflectedBudget HeightAccepted HeightBand HeightTransfer RankPair FourRanks Collision61 MarginAccepted TransportAccepted LiftAccepted ErgoWinding DyadicPair; do replay "$m"; done
 export LEAN_PATH=".:$mp"
-for m in TripleView WindCap ClockCore SlowOverlap Dyadic Thinning; do replay "$m";done
+for m in TripleView WindCap ClockCore SlowOverlap Dyadic Thinning Charge Reuse; do replay "$m";done

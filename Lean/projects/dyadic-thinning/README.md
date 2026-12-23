@@ -1,6 +1,22 @@
 # Dyadic thinning and the slow clock
 
-**Open question.** Do the actual arithmetic packets thin uniformly? Lean proves that a particular thinning condition suffices. Neither that condition nor independent cancellation is asserted here.
+**Update, 23 December 2026.** The adjacent inequality fails numerically at height 300293. Direct charging to layer 4 remains open. Neither independent cancellation nor the principal window is used as a premise in the capacity estimates here.
+
+## Direct transport and reuse
+
+[Charge.lean](Charge.lean) proves a clock interval spans less than d/2, which restricts where large packets can appear. It also proves the ordered-pair injection under a prefix inequality. At x = 30058628617 the counts Q₆ = 249423 and Q₇ = 62672 leave a shortfall of 1265. The counts were obtained by two programs. Lean checks the obstruction given those counts. See [methods](experiments/README.md) and [second calculation](experiments/witness.log).
+
+A weaker sufficient condition lets each layer j ≥ 4 charge 4^(j−4) slots per pair to layer 4. Lean proves that enough slots in each separate layer implies U(A), allowing at most one use per layer per base pair. The sorted assignment itself just restates the capacity requirement. A proof that the arithmetic supplies it is missing.
+
+[Reuse.lean](Reuse.lean) instead pools all layers j > 4. The exact demand is the sum of 4^(j−4) Qj over them. The minimum reuse for unrestricted matching is the ceiling of demand divided by Q₄ when Q₄ is positive. The embedding criterion also works for an empty base. Any fixed uniform reuse cap suffices for U(A). This separate condition can allow a single layer to exceed Q₄. A uniform cap is open.
+
+| Height | Largest individual load / Q₄ | Pooled load / Q₄ | Uses needed |
+|---:|---:|---:|---:|
+| 32000000 | 0.8660 | 2.4798 | 3 |
+| 64000000 | 0.8874 | 2.9114 | 3 |
+| 128000000 | 0.8895 | 3.2655 | 4 |
+
+These are finite stress tests. The theorem fourUses checks the final integer comparison assuming the measured counts. It does not compute them. From experiments/capacity run g++ -O3 large.cpp -o large then ./large > large.csv and python3 load.py. See [load table](experiments/capacity/load.log) and [inputs](experiments/capacity/large.csv). The plan in that directory is a separate manual forecast. The earlier study observed 536 distinct heights with active transitions, including exploratory searches. No inference of statistical independence is intended.
 
 ## Start with a row
 
