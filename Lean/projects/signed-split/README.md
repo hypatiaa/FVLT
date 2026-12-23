@@ -62,6 +62,7 @@ lean -o CrtRows.olean CrtRows.lean
 lean -o TwistRows.olean TwistRows.lean
 lean -o DivRows.olean DivRows.lean
 lean -o ParityLayers.olean ParityLayers.lean
+lean -j1 -M6144 -o ThirdLayer.olean ThirdLayer.lean
 lean -o Fiber900.olean Fiber900.lean
 lean -o Positive900.olean Positive900.lean
 lean -o BalanceAccepted.olean BalanceAccepted.lean
@@ -142,3 +143,10 @@ Layer two permits reinforcement and overshoot. No uniform compensation estimate 
 - [Score the hidden remainder directly](ParityLayers.lean) · [receipt](ParityLayers.log) — Adding the known subtotal to both prediction and target leaves absolute and squared errors unchanged.
 - [A lower bound for identical observations](ParityLayers.lean) · [receipt](ParityLayers.log) — If two hidden values share one observation, their separation bounds the sum of the two prediction errors from below.
 - [Thirteen supplied comparisons](LayerScore.lean) · [receipt](LayerScore.log) — Lean checks that the sum of absolute errors on thirteen supplied numbers does not exceed the zero baseline. The data generation remains external.
+
+### Third prime layer at height 443
+
+The third layer can overshoot too. The wider height scan is numerical.
+
+- [385 is the only eligible third-layer endpoint](ThirdLayer.lean) · [receipt](ThirdLayer.log) — At cutoff 65,417 the height is 443. Among the surviving endpoints only 385 has at least three distinct prime factors, and it has exactly three.
+- [Third-layer overshoot at height 443](ThirdLayer.lean) · [receipt](ThirdLayer.log) — The specialized row calculation gives 1,886 shared and −3,839 coprime. Their sum is −1,953. Opposite signs increase the magnitude here.
