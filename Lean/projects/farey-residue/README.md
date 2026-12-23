@@ -21,9 +21,13 @@ Widths below are doubled. The first six width columns use h = 4. The last column
 
 The width and the bill must each fit floor(√cutoff). Each setting independently charges one scan over n survivors, 47 endpoint words and four 64-bit words per occupied group. This payload model excludes generation, temporary memory, indexing, runtime and validation.
 
-At 3,267,115,703 the cap is 57,158. Among the tested height-four settings, q = 9 is the least expensive pass at bill 34,078 and width 55,622. Modulus 16 gives width 42,420 at bill 35,402. Height two without residues gives width 28,250 at bill 27,758. Across all six cutoffs that simpler control is strictly narrower and cheaper than every tested q ≥ 4. Modulus 2 is cheaper on all six and fails the width target each time.
+At 3,267,115,703 the cap is 57,158. Among the tested height-four settings, q = 9 is the least expensive pass at bill 34,078 and width 55,622. Modulus 16 gives width 42,420 at bill 35,402. Height two without residues gives width 28,250 at bill 27,758. Across all six cutoffs that simpler control is strictly narrower and cheaper than every tested height-four q ≥ 4. Modulus 2 is cheaper on all six and fails the width target each time.
 
 For the masked forecasts, both no-residue controls were visible. All 30 predictions underestimated width and overestimated occupied groups. In the table file, before refers to the already grouped interval before applying the congruence. Exact counts groups left with one candidate. The last two columns give forecast width and group count for the masked settings.
+
+## Post-reveal comparison
+
+[Height-two measurements](post.csv) use the same six cutoffs. The separate [follow-up proof](Narrow.lean) checks modulus 16 against the height-two baseline with no residues. It leaves the intermediate moduli as numerical evidence. Each setting has its own standalone bill. The masked forecasts above do not include this follow-up.
 
 ## What Lean verifies
 
@@ -67,7 +71,13 @@ All 30 grouped widths at height four with q greater than one initially exceed th
 
 ### Compare the simpler height-two control
 
-At height four the tested moduli 2, 4, 8, 9 and 16 pass on zero, zero, two, three and five of six cutoffs. The height-two control without residues passes all six. It beats the tested moduli from four upward on both width and bill. Modulus two costs less but never passes.
+At height four the tested moduli 2, 4, 8, 9 and 16 pass on zero, zero, two, three and five of six cutoffs. The height-two control without residues passes all six. It beats the tested height-four moduli from four upward on both width and bill. Modulus two costs less but never passes.
 
 [Lean · counts](Trial.lean) · [Compiler log](Trial.log)
+
+### After reveal, combine height two with modulus 16
+
+In a separate follow-up on the same six inputs, modulus 16 at height two narrows every interval compared with height two alone. All six bills still fit. At the largest cutoff width drops from 28,250 to 6,922 and the bill rises from 27,758 to 35,854. Each setting is priced as a standalone run.
+
+[Lean · followup](Narrow.lean) · [Compiler log](Narrow.log)
 
