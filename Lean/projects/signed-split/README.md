@@ -21,3 +21,11 @@ The FVLT comparator uses a trusted source prefix ending in := by, Lean 4.35.0 an
 
 ## Verification
 Run each .lean file separately with Lean 4.35.0 and Init. The examples deliberately repeat their definitions. The accepted [row proof](RowSplit.lean) has its [compiler diagnostic](RowSplit.log) from the comparator with the axiom query appended. The unused simp argument is harmless. The [comparator source](../../../tools/fvlt-fourier/signed-comparator/) includes the frozen templates. Failed attempts in checks.json are diagnostics only.
+
+## Uniform transfer on the arithmetic rows
+
+[Lean](UniformSplit.lean) · [Compiler and axiom receipt](UniformSplit.log) · [Frozen open target](uniform.freeze.json)
+
+T clips the signed total B₀ at zero. R clips each row before summing. P removes zeros, splits the remaining terms by position at the midpoint and sums the clipped split budgets. Rows with fewer than two nonzero entries contribute zero. Lean proves T ≤ R ≤ P. The difference P − R is the cost of estimating the rows. The difference R − T is the cancellation lost between rows.
+
+Uniform f means that for every positive integer k some natural C works for every positive integer x in f(x)^k ≤ C x^(k+1). Uniform P would imply Uniform T. In fact Uniform P holds exactly when Uniform T and Uniform ((P − R) + (R − T)) both hold. Neither the growth estimate nor independent cancellation is established here.
