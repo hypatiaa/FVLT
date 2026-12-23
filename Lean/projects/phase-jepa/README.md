@@ -13,3 +13,7 @@ For x ≥ 1 use h = ⌊√(3x)⌋, d < e ≤ h and de > h. Weight d and e by Mö
 [Median split](phase43.json) · [sign refinement](sign43.json) · [same-sign bounds](same_receipt.json) · [independent recount](same.csv)
 
 Each JSON file contains a curated mathematical summary and event hashes. No private ledger is included, so the original chain cannot be rebuilt from these summaries alone. In the same-sign trial LR > 0. The target is the signed sum before clipping. Subtract the squares of the lower endpoints 0, 1, 2, 4, 8, 16 of the observed absolute imbalance bins from the total A, counting each row once. Four predictions were negative. Six observed totals were negative and two were positive. These finite observations, arithmetic input generation and assignment to bins are outside the formal proofs.
+
+## Original Hermes proof modules
+
+[ErgoClip.lean](ErgoClip.lean) proves that clipping loses exactly the smaller of the prediction and the squared difference of the half sums. [ErgoMass.lean](ErgoMass.lean) proves the aggregate signed bound and a sufficient condition for negative mass. The row credits must be bounded above by the squared differences. Both are standalone Lean 4.35.0 modules exported from Ergo's mathematical artifacts with axiom checks appended. The separate [Gap43](Gap43.lean) and [Same43](Same43.lean) developments connect the arguments to lists and hypotheses. No uniform exponent is claimed.

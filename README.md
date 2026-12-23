@@ -36,4 +36,4 @@ Robin Miller’s FVLT atlas studies divisor lattices, Vernier phases, and exact-
 
 ## License
 
-All FVLT-authored Lean sources and viewers are licensed under [Apache-2.0](LICENSE), including standalone and archived viewers. See [NOTICE](NOTICE) for attribution, third-party components, and the separate paper license.
+[Apache License 2.0](LICENSE) covers original project code, Lean proofs, tools, documentation, data, releases and published copies to the extent the project has the rights to license them. Separate licenses and third-party terms remain in force. See [NOTICE](NOTICE). The [arithmetic-Fourier paper](Lean/projects/arithmetic-fourier-rh/LICENSE-DOCS.md) retains CC BY 4.0.
