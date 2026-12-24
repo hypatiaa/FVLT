@@ -1,4 +1,4 @@
-# FVLT 0.25.1 adds PairedFourier, KnotPhase and JEPA.
+# FVLT 0.25.2 adds PairedFourier, KnotPhase and JEPA.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile

@@ -1,4 +1,4 @@
-# FVLT Fourier v0.25.1
+# FVLT Fourier v0.25.2
 
 Before freezing, run fidelity on JEPA or Comparator. Declare the intended definition at mask and the reading at predict. For WindCap.supp/v1 submit the actual probe_row for x = 62 and d = 7. Preserve failures. A matching declaration alone does not establish mathematical equivalence. Use the returned fidelity_receipt at freeze and retain the resulting commitment or frozen_receipt for reveal or check. Comparator requires Lean 4.35.0 installed through elan. Finish ongoing work in its original process and version. [Guide](JEPA.md)
 

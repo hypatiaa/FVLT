@@ -3587,7 +3587,7 @@
   },
   {
     "name": "JEPA",
-    "description": "JEPA local trials. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
+    "description": "JEPA local trials. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3631,6 +3631,15 @@
         },
         "fidelity_receipt": {
           "type": "string"
+        },
+        "evidence_source": {
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "type": "string"
+        },
+        "discovery": {
+          "type": "boolean"
         },
         "seed": {
           "type": "integer"

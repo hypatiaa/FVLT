@@ -1,4 +1,4 @@
-"""Run with -B on the Nucleus test installation. Never write to production ledgers."""
+"""Run with -B in a test environment. Never write to production ledgers."""
 import hashlib, json, tempfile
 from pathlib import Path
 from unittest.mock import patch

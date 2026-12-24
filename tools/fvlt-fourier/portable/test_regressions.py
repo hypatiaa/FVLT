@@ -1,4 +1,4 @@
-"""Regression tests for FVLT Fourier 0.25.1 fixes (H1-H3, M1-M4). Uses temporary data only."""
+"""Regression tests for FVLT Fourier 0.25.2 fixes (H1-H3, M1-M4). Uses temporary data only."""
 import hashlib
 import json
 import os
@@ -207,9 +207,9 @@ def test_m2_and_m4_metadata_and_clean_strings(tmp_db):
     assert by_name["JEPA"]["annotations"]["readOnlyHint"] is False
     assert by_name["FormulaAudit"]["annotations"]["readOnlyHint"] is False
     assert by_name["PairedFourier"]["annotations"]["readOnlyHint"] is True
-    assert "Nucleus" not in by_name["PairedFourier"]["description"]
+    assert "/home/" not in by_name["PairedFourier"]["description"]
     assert "exp(+2*pi*i*t)" in by_name["PairedFourier"]["description"]
-    assert "SCOUT" not in (HERE / "fourier" / "rank_transport_policy3_independent.cpp").read_text(encoding="utf8")
+    assert "/home/" not in (HERE / "fourier" / "rank_transport_policy3_independent.cpp").read_text(encoding="utf8")
 
     # structuredContent check on all 6 mcp_server.py-registered tools
     env = {"FVLT_JEPA_DB": str(tmp_db)}

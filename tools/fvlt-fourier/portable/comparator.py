@@ -40,6 +40,9 @@ def run(operation='list',challenge='',digest='',proof='',candidate='',reading=''
     if challenge=='cutoff62' and sha(src)!='ba22f901c2ee6008d06b1b4cfc694f73f1d374d32e05db43a3deaab001027f49':raise ValueError('Cutoff probe source drift')
     intent=fd.FULL if challenge=='cutoff62' else 'Lean:'+challenge+':'+key
     r.update(definition=intent,scope='Only the displayed Lean target. No transfer to a broader claim.')
+    r.update(proof_scope=dict(checked_statement=src,challenge_id=challenge,
+        broader_claim_verified=False,scope_transfer="Requires a separate Lean proof",kernel_replayed=False,
+        limitation=("Scalar transport identity only. No donor existence, capacity, or convergence conclusion." if challenge=="transportCost" else "Only the locked theorem with its displayed hypotheses.")))
     if operation=='show':return r
     if operation in ('fidelity','freeze'):
         report=fd.review(intent,reading,dict(challenge=challenge,digest=key),probe_row)

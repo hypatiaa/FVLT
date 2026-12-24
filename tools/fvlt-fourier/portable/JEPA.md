@@ -1,4 +1,4 @@
-# FVLT Fourier 0.25.1 · Definition fidelity
+# FVLT Fourier 0.25.2 · Definition fidelity
 
 Before freezing, run fidelity on JEPA or Comparator. Declare the intended definition at mask and the reading at predict. For WindCap.supp/v1 submit the actual probe_row for x = 62 and d = 7. Preserve failures. A matching declaration alone does not establish mathematical equivalence. Use the returned fidelity_receipt at freeze and retain the resulting commitment or frozen_receipt for reveal or check. Comparator requires Lean 4.35.0 installed through elan. Finish ongoing work in its original process and version.
 
@@ -9,7 +9,7 @@ For a built-in trial mask with cutoffs [1418], observe, then predict with method
 
 [WindCap.supp](https://github.com/hypatiaa/FVLT/blob/9b6b15a81d6cc0e794ab091bf364051c86df9265/Lean/projects/dyadic-thinning/WindCap.lean#L148-L150) recomputes the row at each input x. Even when x is a divisor of a larger atom, e ranges over the full interval. Let h = floor(sqrt(3x)). Both d and e must be squarefree and coprime to 6, with 1 ≤ d < e ≤ h and de > h. At x = 62 and d = 7 the row is [11,13]. Adding e ∣ x removes both.
 
-[Lean witness](WindCapProbe.lean) · [Nucleus replay and tests](WindCapProbe.log) · [Regression script](test_fidelity.py)
+[Lean witness](WindCapProbe.lean) · [Kernel replay and tests](WindCapProbe.log) · [Regression script](test_fidelity.py)
 
 The Lean witness imports the actual definition. It proves membership and exclusion for these two entries. The separate cutoff62 comparator checks the complete finite list using a small Init implementation. Only the first witness was independently replayed with leanchecker.
 
@@ -27,3 +27,6 @@ Run python -B test_fidelity.py on a Linux host with Lean 4.35.0 installed via el
 The seven support comparisons use two implementations. A submitted row can be copied or mislabeled. Agreement does not establish arbitrary code equivalence, model intent, signed weights, or uniform cancellation. Hashes bind inputs and detect changes in a trusted installation. They are not authentication. For genuine unknowns this release does not add external target ingestion. Never score a placeholder.
 
 The idea of testing altered definitions is discussed in [David Jordan's account of the golden library](https://www.anthropic.com/research/tools-for-a-golden-library). The cutoff example and implementation here are FVLT's.
+
+## Discovery in 0.25.2
+Use discovery=true at mask with a declared definition, visible description and a genuine baseline. Omit target. Predict and pass fidelity as usual. At reveal supply the freeze commitment, measured target vector, evidence_source and evidence_sha256 of the underlying file. This records a caller assertion. Independently check the file and derivation. An unknown result is never a vector of zeros. Only upper bounds report violations. Underestimates and overestimates describe direction for both metrics. Comparator proof_scope covers the displayed statement only.

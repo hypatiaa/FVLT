@@ -17,13 +17,13 @@ def require(b,msg):
 def vector(x,n=None):
     require(isinstance(x,list) and 1<=len(x)<=128 and all(type(i)==int and abs(i)<2**53 for i in x) and (n is None or len(x)==n),'Expected matching nonempty integer vectors up to 128 entries')
     return x
-def score(a,y):
+def score(a,y,metric):
     d=[p-t for p,t in zip(a,y)]
-    return dict(absolute_error_sum=sum(map(abs,d)),squared_error_sum=sum(v*v for v in d),violations=sum(v<0 for v in d),signed_gap=sum(d))
+    return dict(absolute_error_sum=sum(map(abs,d)),squared_error_sum=sum(v*v for v in d),underestimates=sum(v<0 for v in d),overestimates=sum(v>0 for v in d),**({"violations":sum(v<0 for v in d)} if metric=="upper_bound" else {}),signed_gap=sum(d))
 def version():
     return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in map(Path,[__file__,kp.__file__,fd.__file__])}
 def run(operation,trial='',**kw):
-    """JEPA local trials. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup."""
+    """JEPA local trials. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup."""
     require(len(pack(kw))<=24000,'Payload too large')
     if isolated_mode() and operation in ('mask','reveal'):
         raise PermissionError('JEPA mask and reveal are disabled when FVLT_JEPA_ISOLATED=1. Use a separate curator session.')
@@ -46,6 +46,8 @@ def run(operation,trial='',**kw):
         if operation=='mask':
             require(not history,'ID collision')
             kw_definition=kw.pop('definition',None)
+            discovery=kw.pop("discovery",False)
+            require(type(discovery)==bool and not (discovery and ("target" in kw or "cutoffs" in kw)),"Discovery prohibits prefilled answers and cutoffs")
             if 'cutoffs' in kw:
                 require(kw_definition in (None,'KnotPhase.positive_excess/v1'),'Cutoffs require the KnotPhase definition')
                 xs=vector(kw.pop('cutoffs')); seed=kw.pop('seed',731)
@@ -54,10 +56,11 @@ def run(operation,trial='',**kw):
                 public=dict(cutoffs=xs,seed=seed,metric='upper_bound',target_quantity='positive_excess',phase=[r['phase'] for r in rows],controls={k:[r[k] for r in rows] for k in ['magnitude','shuffled','all_positive']})
                 private=[r['commitment'] for r in rows]
             else:
-                private=vector(kw.pop('target',None))
-                public=dict(visible=kw.pop('visible',''),metric=kw.pop('metric','absolute_error_sum'),controls={'baseline':vector(kw.pop('baseline',None),len(private))})
+                private=None if discovery else vector(kw.pop('target',None))
+                public=dict(visible=kw.pop('visible',''),metric=kw.pop('metric','absolute_error_sum'),controls={'baseline':vector(kw.pop('baseline',None),None if discovery else len(private))})
                 require(isinstance(public['visible'],str) and public['visible'].strip() and public['metric'] in ('absolute_error_sum','upper_bound'),'Supply nonblank visible context and valid metric')
             require(not kw,'Unexpected mask parameters')
+            if discovery:public['discovery']=True
             definition=kw_definition
             if 'cutoffs' in public:
                 definition='KnotPhase.positive_excess/v1'
@@ -94,6 +97,15 @@ def run(operation,trial='',**kw):
             require(len(history)==2 and not kw,'Predict once before freezing')
             return dict(add(dict(prediction_hash=prev,fidelity=report)),prediction=history[1]['data'])
         if operation=='reveal':
+            if v.get("discovery"):
+                require(len(history)==3 and kw.pop("commitment",None)==prev,"Supply exact freeze receipt once")
+                require(version()==v["source"],"Trial source changed")
+                y=vector(kw.pop("target",None),n)
+                label=kw.pop("evidence_source",None)
+                digest=kw.pop("evidence_sha256",None)
+                require(isinstance(label,str) and 0<len(label.strip())<=500 and isinstance(digest,str) and len(digest)==64 and all(c in '0123456789abcdef' for c in digest) and not kw,"Provide evidence_source and lowercase SHA256")
+                result=dict(target=y,evidence_source=label,evidence_sha256=digest,attestation="Caller supplied, not independently verified",freeze=prev)
+                return dict(add(result),**result)
             require(len(history)==3 and kw=={'commitment':prev},'Supply exact freeze receipt once')
             require(version()==v['source'],'Source changed since mask')
             if phase:
@@ -104,7 +116,7 @@ def run(operation,trial='',**kw):
         require(len(history)>=4 and not kw,'Reveal first')
         y=history[3]['data']['target'];a=history[1]['data']['values']
         if operation=='score':
-            s={k:score(b,y) for k,b in dict(v['controls'],prediction=a).items()}
+            s={k:score(b,y,v["metric"]) for k,b in dict(v['controls'],prediction=a).items()}
             return dict(trial=trial,metric=v['metric'],count=n,results=s,reveal=prev)
         require(operation=='formalize','Unknown operation')
         if v['metric']=='absolute_error_sum':
@@ -123,8 +135,9 @@ def install(wire):
         try:return run(**kw)
         except PermissionError as e:raise wire.engine.ToolError('ISOLATED_MODE',str(e)) from e
         except (ValueError,TypeError,AttributeError,sqlite3.Error,OSError) as e:raise wire.engine.ToolError('INVALID_ARGUMENT',str(e)) from e
-    fields={k:dict(type='string') for k in 'operation trial method assumptions commitment visible metric definition reading fidelity_receipt'.split()}
+    fields={k:dict(type='string') for k in 'operation trial method assumptions commitment visible metric definition reading fidelity_receipt evidence_source evidence_sha256'.split()}
     fields['operation']['enum']='mask observe predict fidelity freeze reveal score formalize audit'.split()
+    fields['discovery']=dict(type='boolean')
     fields['seed']=dict(type='integer')
     for k in ['cutoffs','values','target','baseline','probe_row']:fields[k]=dict(type='array',items=dict(type='integer'))
     wire.TOOLS.append(dict(name='JEPA',description=run.__doc__,inputSchema=dict(type='object',properties=fields,required=['operation'],additionalProperties=False),
