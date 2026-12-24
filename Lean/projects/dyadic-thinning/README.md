@@ -1,5 +1,15 @@
 # Dyadic thinning and the slow clock
 
+## A donor without a single-bill exit
+
+[Lean](BillBarrier.lean) · [Axiom reports and kernel replay for both modules](barrier.log) · [Enumeration](labels.cpp) · [Output](labels.log)
+
+At height 108631 and midpoint 3933600931, lift 0 and residue 1, the computation found that 660 of 664 overloaded donors lack a single-bill exit even before applying protection. Donor 283 has a degree-two alternative. The instance obstructs a universal degree-one strategy. Higher-degree exchanges remain open.
+
+Lean checks that 283 is coprime to the 29 listed bills. With degree one at 283, degree zero at 1 and degree at least three on those bills, the radius-three rule requires a nontrivial gcd. The obstruction assumes coverage of all singleton rows by the list, their degree bounds and eligibility of donor 283's bills. The enumeration and overload counts are external. Reproduce with GNU C++17 using `g++ -std=gnu++17 -O2 labels.cpp -o labels && ./labels`.
+
+After the word-gates replay below, set `export LEAN_PATH="$PWD:../gearbox-gauss/shift-average/word-gates:$LEAN_PATH"` here. Run `lean -o SingleRosette.olean SingleRosette.lean && lean -o BillBarrier.olean BillBarrier.lean && leanchecker SingleRosette && leanchecker BillBarrier`.
+
 ## Single-bill exits and rosette rays
 
 [Lean source](SingleRosette.lean) · [Four axiom reports](single.log)

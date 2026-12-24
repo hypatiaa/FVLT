@@ -1,0 +1,5 @@
+'SingleBill.excluded' does not depend on any axioms
+'SingleBill.necessary' depends on axioms: [propext, Quot.sound]
+'SingleBill.obstruction283' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker BillBarrier PASS
+leanchecker SingleRosette PASS
