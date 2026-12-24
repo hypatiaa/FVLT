@@ -3587,7 +3587,7 @@
   },
   {
     "name": "JEPA",
-    "description": "JEPA local trials. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
+    "description": "JEPA local trials. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3597,6 +3597,7 @@
             "mask",
             "observe",
             "predict",
+            "fidelity",
             "freeze",
             "reveal",
             "score",
@@ -3620,6 +3621,15 @@
           "type": "string"
         },
         "metric": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string"
+        },
+        "fidelity_receipt": {
           "type": "string"
         },
         "seed": {
@@ -3648,11 +3658,72 @@
           "items": {
             "type": "integer"
           }
+        },
+        "probe_row": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
         }
       },
       "required": [
         "operation"
       ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "idempotentHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "Comparator",
+    "description": "JEPA companion. List trusted Lean targets, For cutoff62 include probe_row (your row at x=62,d=7) at fidelity and freeze. Call show then fidelity with reading matching definition, freeze with reading + fidelity_receipt, check with frozen_receipt from freeze, show statement, check with challenge + digest + proof (tactic lines only). Exact locked prefix, Lean 4.35 and axiom audit. No external kernel replay. A failed tactic leaves the claim unresolved.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "challenge": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "proof": {
+          "type": "string"
+        },
+        "candidate": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string"
+        },
+        "fidelity_receipt": {
+          "type": "string"
+        },
+        "frozen_receipt": {
+          "type": "string"
+        },
+        "probe_row": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "list",
+            "fidelity",
+            "freeze",
+            "show",
+            "check"
+          ],
+          "default": "list"
+        }
+      },
+      "required": [],
       "additionalProperties": false
     },
     "annotations": {

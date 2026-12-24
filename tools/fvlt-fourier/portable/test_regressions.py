@@ -1,4 +1,4 @@
-"""Regression tests for FVLT Fourier 0.24.1 fixes (H1-H3, M1-M4). Uses temporary data only."""
+"""Regression tests for FVLT Fourier 0.25.1 fixes (H1-H3, M1-M4). Uses temporary data only."""
 import hashlib
 import json
 import os
@@ -50,7 +50,7 @@ def test_h1_isolated_prediction_mode(tmp_db):
     curator_env = {"FVLT_JEPA_DB": str(tmp_db)}
     isolated_env = {"FVLT_JEPA_DB": str(tmp_db), "FVLT_JEPA_ISOLATED": "1"}
 
-    # Isolated server still lists all 43 tools and announces isolated mode
+    # Isolated server still lists all 44 tools and announces isolated mode
     resps = rpc_session(
         [
             {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}},
@@ -59,7 +59,7 @@ def test_h1_isolated_prediction_mode(tmp_db):
         env_overrides=isolated_env,
     )
     assert "FVLT_JEPA_ISOLATED=1" in resps[0]["result"]["instructions"]
-    assert len(resps[1]["result"]["tools"]) == 43
+    assert len(resps[1]["result"]["tools"]) == 44
 
     # KnotPhase predict works, reveal is blocked in isolated mode
     _, kp_pred = call_tool("KnotPhase", {"operation": "predict", "x": 1418, "seed": 731}, isolated_env)
@@ -82,9 +82,9 @@ def test_h1_isolated_prediction_mode(tmp_db):
 
     _, obs = call_tool("JEPA", {"operation": "observe", "trial": trial}, isolated_env)
     assert not obs["isError"]
-    _, pred = call_tool("JEPA", {"operation": "predict", "trial": trial, "method": "median", "assumptions": "signed"}, isolated_env)
+    _, pred = call_tool("JEPA", {"operation": "predict", "reading": "KnotPhase.positive_excess/v1", "trial": trial, "method": "median", "assumptions": "signed"}, isolated_env)
     assert not pred["isError"]
-    _, frz = call_tool("JEPA", {"operation": "freeze", "trial": trial}, isolated_env)
+    _, frz = call_tool("JEPA", {"operation": "freeze", "trial": trial, "reading":"KnotPhase.positive_excess/v1", "fidelity_receipt":parse_tool_result(call_tool("JEPA", {"operation":"fidelity","reading":"KnotPhase.positive_excess/v1","trial":trial}, isolated_env)[1])["receipt"]}, isolated_env)
     assert not frz["isError"]
     freeze_receipt = parse_tool_result(frz)["receipt"]
 
@@ -133,8 +133,8 @@ def test_h2_db_env_and_legacy_ledger(tmp_db):
             new_h = jepa.sha(ev)
             db.execute("UPDATE events SET data=?, digest=? WHERE id=? AND seq=0", (new_raw, new_h, t))
         db.close()
-        jepa.run("predict", t, method="legacy", assumptions="compat")
-        h = jepa.run("freeze", t)["receipt"]
+        jepa.run("predict", t, reading="KnotPhase.positive_excess/v1", method="legacy", assumptions="compat")
+        h = jepa.run("freeze",t,reading="KnotPhase.positive_excess/v1",fidelity_receipt=jepa.run("fidelity",t,reading="KnotPhase.positive_excess/v1")["receipt"])["receipt"]
         jepa.run("reveal", t, commitment=h)
         f = jepa.run("formalize", t)
         assert f["holds"] is True and "≤" in f["lean"]
@@ -161,24 +161,24 @@ def test_h3_paired_fourier_error_codes_and_m3_sign():
 def test_m1_formalize_l1_and_whitespace(tmp_db):
     env = {"FVLT_JEPA_DB": str(tmp_db)}
     # Whitespace-only visible must be rejected
-    _, ws = call_tool("JEPA", {"operation": "mask", "visible": "   ", "target": [7, -3], "baseline": [0, 0]}, env)
+    _, ws = call_tool("JEPA", {"operation": "mask", "definition": "L1", "visible": "   ", "target": [7, -3], "baseline": [0, 0]}, env)
     assert ws["isError"] and parse_tool_result(ws)["error"] == "INVALID_ARGUMENT"
 
     # Better-than-baseline prediction: L1=1 <= baseline L1=10 -> holds=True
-    _, m1 = call_tool("JEPA", {"operation": "mask", "visible": "l1-pass", "target": [7, -3], "baseline": [0, 0], "metric": "absolute_error_sum"}, env)
+    _, m1 = call_tool("JEPA", {"operation": "mask", "definition": "L1", "visible": "l1-pass", "target": [7, -3], "baseline": [0, 0], "metric": "absolute_error_sum"}, env)
     t1 = parse_tool_result(m1)["trial"]
-    call_tool("JEPA", {"operation": "predict", "trial": t1, "values": [6, -3], "method": "m", "assumptions": "a"}, env)
-    h1 = parse_tool_result(call_tool("JEPA", {"operation": "freeze", "trial": t1}, env)[1])["receipt"]
+    call_tool("JEPA", {"operation": "predict", "reading": "L1", "trial": t1, "values": [6, -3], "method": "m", "assumptions": "a"}, env)
+    h1 = parse_tool_result(call_tool("JEPA", {"operation": "freeze", "trial": t1, "reading":"L1", "fidelity_receipt":parse_tool_result(call_tool("JEPA", {"operation":"fidelity","reading":"L1","trial":t1}, env)[1])["receipt"]}, env)[1])["receipt"]
     call_tool("JEPA", {"operation": "reveal", "trial": t1, "commitment": h1}, env)
     f1 = parse_tool_result(call_tool("JEPA", {"operation": "formalize", "trial": t1}, env)[1])
     assert f1["holds"] is True
     assert "Int.natAbs" in f1["lean"] and "¬" not in f1["lean"]
 
     # Worse-than-baseline prediction: L1=13 > baseline L1=10 -> holds=False
-    _, m2 = call_tool("JEPA", {"operation": "mask", "visible": "l1-fail", "target": [7, -3], "baseline": [0, 0], "metric": "absolute_error_sum"}, env)
+    _, m2 = call_tool("JEPA", {"operation": "mask", "definition": "L1", "visible": "l1-fail", "target": [7, -3], "baseline": [0, 0], "metric": "absolute_error_sum"}, env)
     t2 = parse_tool_result(m2)["trial"]
-    call_tool("JEPA", {"operation": "predict", "trial": t2, "values": [20, -3], "method": "m", "assumptions": "a"}, env)
-    h2 = parse_tool_result(call_tool("JEPA", {"operation": "freeze", "trial": t2}, env)[1])["receipt"]
+    call_tool("JEPA", {"operation": "predict", "reading": "L1", "trial": t2, "values": [20, -3], "method": "m", "assumptions": "a"}, env)
+    h2 = parse_tool_result(call_tool("JEPA", {"operation": "freeze", "trial": t2, "reading":"L1", "fidelity_receipt":parse_tool_result(call_tool("JEPA", {"operation":"fidelity","reading":"L1","trial":t2}, env)[1])["receipt"]}, env)[1])["receipt"]
     call_tool("JEPA", {"operation": "reveal", "trial": t2, "commitment": h2}, env)
     f2 = parse_tool_result(call_tool("JEPA", {"operation": "formalize", "trial": t2}, env)[1])
     assert f2["holds"] is False
@@ -192,13 +192,13 @@ def test_m2_and_m4_metadata_and_clean_strings(tmp_db):
     assert entry["command"] == "/ABSOLUTE/PATH/TO/python"
     assert entry["args"] == ["-B", "/ABSOLUTE/PATH/mcp_server.py"]
 
-    # M4: all 43 tools have annotations; JEPA/FormulaAudit are non-readonly; structuredContent present
+    # M4: all 44 tools have annotations; JEPA/FormulaAudit are non-readonly; structuredContent present
     resps = rpc_session([
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
     ])
     tools = resps[1]["result"]["tools"]
-    assert len(tools) == 43
+    assert len(tools) == 44
     by_name = {t["name"]: t for t in tools}
     for t in tools:
         ann = t.get("annotations")

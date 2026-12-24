@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+1688c5f9a3a733d511edd2fc7544a4e563b62ffa9bbd4ed9dddda5bb82eb558b
+'Fidelity.cutoffWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS WindCapProbe (installed imports)
+Scope: isolated ledger and comparator receipts
+JEPA PASS: wrong domain and mislabeled empty row rejected, reading locked, missing and cross-trial receipts blocked, correct trial frozen and revealed.
+Witness {'x': 62, 'd': 7, 'expected_count': 2, 'observed_count': 0, 'omitted': [11, 13], 'extra': []}
+Comparator PASS: cutoff62 accepted [] 2db5d80d36f153481be4a5b431a55bb582ae696f4fe011a99dfadab8cfeea544
+Comparator PASS: rowSplit accepted ['Classical.choice', 'Quot.sound', 'propext'] 11bb4879371b308770d4c1620bbf15deadefc134e242411c48c410b227d30605

@@ -1,4 +1,4 @@
-# FVLT 0.24.1 adds PairedFourier, KnotPhase and JEPA.
+# FVLT 0.25.1 adds PairedFourier, KnotPhase and JEPA.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
@@ -115,7 +115,7 @@ def serve():
                 result=reply["result"]
                 result["serverInfo"]["title"]="FVLT Fourier and Stage"
                 iso=" Isolated prediction mode (FVLT_JEPA_ISOLATED=1) is active: JEPA mask/reveal and KnotPhase reveal are disabled on this server." if os.environ.get("FVLT_JEPA_ISOLATED")=="1" else ""
-                result["instructions"]=result["instructions"].replace("Read-only computational workbench","Computational workbench",1)+" Stage checks default to offline. Explicit replay/export requires an enabled external runner. FormulaAudit emit_lean writes a regression file. PairedFourier uses positive-angle exp(+2*pi*i*t) turns. KnotPhase predicts finite row excess bounds. JEPA writes a local SQLite ledger (FVLT_JEPA_DB or ../jepa-v1.sqlite3); set FVLT_JEPA_ISOLATED=1 in predictor sessions to disable target reveal on the same server."+iso
+                result["instructions"]=result["instructions"].replace("Read-only computational workbench","Computational workbench",1)+" Stage checks default to offline. Explicit replay/export requires an enabled external runner. FormulaAudit emit_lean writes a regression file. PairedFourier uses positive-angle exp(+2*pi*i*t) turns. KnotPhase predicts finite row excess bounds. Run fidelity before JEPA and Comparator freeze. JEPA writes a local SQLite ledger (FVLT_JEPA_DB or ../jepa-v1.sqlite3); set FVLT_JEPA_ISOLATED=1 in predictor sessions to disable target reveal on the same server."+iso
             return reply
     wire.FVLTFourierServer=UnifiedServer
     assert len(wire.TOOLS)==37
@@ -162,6 +162,11 @@ def serve():
     import jepa
     jepa.install(wire)
     assert len(wire.TOOLS)==43
+    import comparator
+    string=dict(type='string')
+    register('Comparator',comparator.run,['list','fidelity','freeze','show','check'],annotations=rw_ann,
+             challenge=string,digest=string,proof=string,candidate=string,reading=string,fidelity_receipt=string,frozen_receipt=string,probe_row=dict(type="array",items=dict(type="integer")))
+    assert len(wire.TOOLS)==44
     return wire.main()
 
 if __name__=="__main__":

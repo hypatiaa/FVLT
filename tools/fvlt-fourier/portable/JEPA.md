@@ -1,28 +1,29 @@
-# FVLT Fourier 0.24.1 · JEPA
+# FVLT Fourier 0.25.1 · Definition fidelity
 
-* **41 · PairedFourier** compares pairs and symmetric triples using exact rational turns with positive-angle `exp(+2*pi*i*t)` phasors (opposite sign to the negative-sign forward DFT in FourierComb/DualFockCRT). Rendering is approximate.
-* **42 · KnotPhase** predicts positive row excess from a median split, with magnitude, shuffled-sign and positive controls.
-* **43 · JEPA** keeps predictions separate from later observations. This is a JEPA-inspired mathematical experiment protocol without model training.
+Before freezing, run fidelity on JEPA or Comparator. Declare the intended definition at mask and the reading at predict. For WindCap.supp/v1 submit the actual probe_row for x = 62 and d = 7. Preserve failures. A matching declaration alone does not establish mathematical equivalence. Use the returned fidelity_receipt at freeze and retain the resulting commitment or frozen_receipt for reveal or check. Comparator requires Lean 4.35.0 installed through elan. Finish ongoing work in its original process and version.
 
-## A first experiment
+For a built-in trial mask with cutoffs [1418], observe, then predict with method and assumptions plus reading = KnotPhase.positive_excess/v1. Use the same reading for fidelity and freeze. Supply the freeze receipt as commitment to reveal, then call score and audit. For isolated prediction set FVLT_JEPA_ISOLATED=1 only in the predictor process. Keep the database private.
 
-Call JEPA with each argument object in order. Replace T with the returned trial ID and H with the receipt from freeze.
+## The divisor cutoff
 
-```json
-{"operation":"mask","cutoffs":[1418]}
-{"operation":"observe","trial":"T"}
-{"operation":"predict","trial":"T","method":"median split","assumptions":"integer signed weights"}
-{"operation":"freeze","trial":"T"}
-{"operation":"reveal","trial":"T","commitment":"H"}
-{"operation":"score","trial":"T"}
-{"operation":"formalize","trial":"T"}
-{"operation":"audit","trial":"T"}
-```
 
-The bound is 2,848 and the observed positive excess is 1,606. The separate signed sum is 1,112. For general experiments a curator supplies nonblank visible text and equal-length integer arrays target and baseline to mask, with metric `upper_bound` or `absolute_error_sum` (`cutoffs` trials also use `metric: "upper_bound"` with `target_quantity: "positive_excess"`). The researcher receives T and supplies values at predict. Keep the freeze receipt separately; `audit` withholds the freeze receipt until after `reveal`. For `upper_bound`, `formalize` checks coordinatewise `target ≤ prediction`; for `absolute_error_sum`, `formalize` checks prediction L1 error `≤` baseline L1 error (`Int.natAbs`). The generated Lean statement concerns the measured integers only and requires a compiler check.
+[WindCap.supp](https://github.com/hypatiaa/FVLT/blob/9b6b15a81d6cc0e794ab091bf364051c86df9265/Lean/projects/dyadic-thinning/WindCap.lean#L148-L150) recomputes the row at each input x. Even when x is a divisor of a larger atom, e ranges over the full interval. Let h = floor(sqrt(3x)). Both d and e must be squarefree and coprime to 6, with 1 ≤ d < e ≤ h and de > h. At x = 62 and d = 7 the row is [11,13]. Adding e ∣ x removes both.
 
-## Isolated prediction mode and limits
+[Lean witness](WindCapProbe.lean) · [Nucleus replay and tests](WindCapProbe.log) · [Regression script](test_fidelity.py)
 
-Because `KnotPhase` is co-hosted on the same 43-tool MCP server, a single-session default server allows calling `KnotPhase(reveal)` before `JEPA(predict)` on `cutoffs` trials. For two-session evaluation, run the curator session normally (`mask`, `reveal`, `score`) and run the predictor session with `FVLT_JEPA_ISOLATED=1` in the server environment. In isolated mode all 43 tools remain listed, while `JEPA` `mask`/`reveal` and `KnotPhase` `reveal` return `ISOLATED_MODE` errors. **Limits:** `FVLT_JEPA_ISOLATED=1` blocks in-band target reveal calls inside that MCP process only; it does not prevent OS-level filesystem access to the SQLite ledger or out-of-band execution of `knot_phase.py` from source.
+The Lean witness imports the actual definition. It proves membership and exclusion for these two entries. The separate cutoff62 comparator checks the complete finite list using a small Init implementation. Only the first witness was independently replayed with leanchecker.
 
-By default the process writes `jepa-v1.sqlite3` to the parent of this directory. Set `FVLT_JEPA_DB` to an explicit private writable file path per trust boundary (avoiding collisions when unpacking multiple editions in the same parent folder, and supporting read-only install directories). The local ledger contains the targets in clear text. Anyone with file access may inspect or replace them. Keep the database out of version control and avoid sensitive data. Use the same host for each step.
+## MCP calls
+
+1. For JEPA mask supply definition = WindCap.supp/v1 plus the ordinary visible, target and baseline fields. At predict supply reading = WindCap.supp/v1, probe_row computed by the candidate at x = 62 and d = 7, method, assumptions and predicted values. An alternative reading is WindCap.supp/divisor-only. A failed prediction's declaration stays fixed. Start a new trial to correct it.
+2. Call JEPA fidelity with trial and the same reading. Inspect match, probe_matches, scope and differences. On success call freeze with trial, reading and fidelity_receipt set to the returned receipt. Use the new freeze receipt for reveal. The audit retains the definition report.
+3. For Comparator show challenge cutoff62. Call fidelity with challenge, reading and probe_row, then freeze with those inputs and fidelity_receipt. Supply challenge, digest, frozen_receipt from freeze and proof = decide at check. A digest from show alone cannot authorize check.
+4. Other comparator targets use the exact definition identifier from show after reviewing the Lean text. Generic JEPA trials use the curator's exact clause and a separately declared reading. Built-in cutoffs use KnotPhase.positive_excess/v1. These paths check declaration agreement only.
+
+## Scope and reproducibility
+
+Run python -B test_fidelity.py on a Linux host with Lean 4.35.0 installed via elan. The script uses temporary receipts and an isolated SQLite ledger. For Lean put the compiled WindCap module and matching Mathlib dependencies on LEAN_PATH, compile lean -o WindCapProbe.olean WindCapProbe.lean and run leanchecker WindCapProbe with the current directory on LEAN_PATH.
+
+The seven support comparisons use two implementations. A submitted row can be copied or mislabeled. Agreement does not establish arbitrary code equivalence, model intent, signed weights, or uniform cancellation. Hashes bind inputs and detect changes in a trusted installation. They are not authentication. For genuine unknowns this release does not add external target ingestion. Never score a placeholder.
+
+The idea of testing altered definitions is discussed in [David Jordan's account of the golden library](https://www.anthropic.com/research/tools-for-a-golden-library). The cutoff example and implementation here are FVLT's.

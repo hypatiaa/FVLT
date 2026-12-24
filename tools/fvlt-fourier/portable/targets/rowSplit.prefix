@@ -1,0 +1,3 @@
+import Init
+theorem rowSplit (l r ql qr : Int) :
+    (l+r)*(l+r)-(ql+qr) = (l*l-ql)+(r*r-qr)+2*l*r := by
