@@ -24,3 +24,5 @@ Call JEPA with each argument object in order. Replace T with the returned trial 
 The bound is 2,848 and the observed positive excess is 1,606. The separate signed sum is 1,112. For general experiments a curator supplies visible text and equal-length integer arrays target and baseline to mask, with metric upper_bound or absolute_error_sum. The researcher receives T and supplies values at predict. Keep the freeze receipt separately. The generated Lean statement concerns the measured integers only and requires a compiler check.
 
 The process writes jepa-v1.sqlite3 to the parent of this directory. Use a private writable checkout per trust boundary. The local ledger contains the targets in clear text. Anyone with file access may inspect or replace them. Keep the database out of version control and avoid sensitive data. Use the same host for each step.
+
+[Definition fidelity before freezing](../definition-fidelity/) adds a separate checked protocol for JEPA and Comparator.

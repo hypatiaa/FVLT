@@ -1,0 +1,6 @@
+import Init
+def eligible62 (e : Nat) : Bool :=
+  (List.range 14).all (fun t => t < 2 || e % (t*t) != 0) &&
+  Nat.gcd e 6 == 1 && 7 < e && e*e ≤ 3*62 && 3*62 < (7*e)*(7*e)
+def row62 := (List.range 14).filter eligible62
+theorem cutoff62 : row62 = [11,13] ∧ row62.filter (fun e => 62 % e == 0) = [] := by
