@@ -13,3 +13,11 @@ The historical draft comments in WordGates and WordBounds predate verification. 
 ## Exact two-word error
 
 [The second theorem](GearboxChord.lean) sharpens the estimate for exactly two words. It proves an upper bound for every input and exhibits a unit vector attaining that same chord length 2 sin(π B(M,L,2)). See the [axiom report](GearboxChord.log) and [kernel replay](replayChord.log).
+
+## Three or more words
+
+[The sphere bound](GearboxSphere.lean) adds angles between successive equal-length outputs before taking the chord. For every positive word count the error is at most 2 sin(π min(B,1/2)) times the input length.
+
+[The strict inequality](GearboxStrict.lean) holds on every nonzero input for r ≥ 3 and B ≤ 1/2. Equality would exclude zero in a middle digit before its Fourier transform and require concentration at the maximum digit afterwards. Inverting that single frequency requires every digit on a nonzero slice. The theorem threeNine uses L=3 and r=3. The exact longer-word norm remains open here.
+
+See the [compilation, selective replay and axiom report](longer.log). GearboxSHA256SUMS refers to the flat build with all source modules in one directory. The local replay script uses the repository layout. The earlier audit.log refers to the original shorter audit.

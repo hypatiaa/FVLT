@@ -1,4 +1,4 @@
-import GearboxWordBounds
+import GearboxStrict
 open Ratioque.GearboxGauss.ShiftAverage.WordGates
 #print axioms unique_path
 #print axioms circuit_entry
@@ -14,3 +14,18 @@ open Ratioque.GearboxGauss.ShiftAverage.WordGates
 #print axioms B_lt
 #print axioms max_of_count_and_witness
 #print axioms hybrid
+#print axioms countCaps
+#print axioms attains
+#print axioms peak
+#print axioms hybridSpec
+#print axioms opSpec
+#print axioms gearboxTarget
+#print axioms twoWord
+#print axioms layerChord
+#print axioms spherical
+#print axioms strictPhase
+#print axioms strictStep
+#print axioms inverseSupport
+#print axioms lostStep
+#print axioms strictBeforeHalf
+#print axioms threeNine
