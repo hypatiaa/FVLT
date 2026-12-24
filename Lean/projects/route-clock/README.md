@@ -1,5 +1,7 @@
 # What the clock remembers
 
+[Gram matrices and half-turn interference](gram/README.md)
+
 18 December 2026
 
 Start at 1. At each move, add the current divisor to the clock, then multiply the divisor by one prime. Finish at the specified atom. The question is whether elapsed time tells us the order of the moves. Only monotone prime routes and exact readings are considered.

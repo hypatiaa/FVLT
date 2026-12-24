@@ -1,5 +1,11 @@
 # Dyadic thinning and the slow clock
 
+## Ticket congestion
+
+[Read the steps in English](TRANSPORT.md) | [Jump certificates](Jumps.lean) | [Half-turn obstruction](Bridge.lean) | [Labelled routes](Paths.lean) | [Weighted transport](Congestion.lean) | [Overload potential](Potential.lean) | [Gram matrices](../route-clock/gram/README.md)
+
+The layer 5 transfer uses actual squared counts. The existence of suitable weights uniformly over cutoffs remains open. The geometric distance here counts prime edits on squarefree rows. No continuous curvature theorem is assumed. See the compiler logs beside the sources.
+
 [Advance capacity and the two-thirds test](ADVANCE.md) · [Five](Five.lean) · [Cross](Cross.lean) · [Band](Band.lean) · [Advance](Advance.lean)
 
 [Signed clock sums](Signed.lean) · [Replay](Signed.log) · [Experiment](experiments/signed/README.md)
