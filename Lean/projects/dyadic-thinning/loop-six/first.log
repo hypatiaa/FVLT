@@ -1,0 +1,14 @@
+298483 347 4
+298477 353 4
+297289 353 4
+297247 359 4
+297169 383 4
+297151 383 4
+297133 383 4
+297097 383 4
+297079 383 4
+297067 383 4
+300482.loop demand 19962661 flow 19962645 cut 16 0 deficit 16
+300482 all rows verified
+check: check.cpp:31: int main(int, char**): Assertion `count(need.begin(),need.end(),0)==h+1' failed.
+run.sh: line 8: 3015483 Aborted                 (core dumped) ./check 300482 < 300482.dat

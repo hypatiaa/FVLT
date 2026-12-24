@@ -97,3 +97,5 @@ The earlier signed-split dependencies are included for standalone replay. Direct
 Lean 4.35.0, Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Use an absolute LEAN_PATH from a matching Mathlib project. From that project run lake env bash -c 'cd /absolute/path/to/dyadic-thinning && bash replay.sh'. Verify SHA256SUMS before replay. The first modules use the standalone Init/Std development. Mathlib modules use the restored search path. Logs record compiler results and the axiom reports requested by each source. This is a compiler check, without a separate kernel replay. The repository license applies to project contributions.
 
 [Protected exits and signed residuals](PROTECTED.md)
+
+[Hall capacity and loop transport](LOOP.md)
