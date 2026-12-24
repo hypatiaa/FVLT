@@ -1,5 +1,7 @@
 # Dyadic thinning and the slow clock
 
+[Advance capacity and the two-thirds test](ADVANCE.md) · [Five](Five.lean) · [Cross](Cross.lean) · [Band](Band.lean) · [Advance](Advance.lean)
+
 [Signed clock sums](Signed.lean) · [Replay](Signed.log) · [Experiment](experiments/signed/README.md)
 
 [Shared divisors and coprime partners](Partners.lean) · [Replay](Partners.log) · [Scope and measurements](PARTNERS.md)
