@@ -1,5 +1,15 @@
 # Dyadic thinning and the slow clock
 
+## Single-bill exits and rosette rays
+
+[Lean source](SingleRosette.lean) · [Four axiom reports](single.log)
+
+Each row takes one slot from its allowed set. Hall's theorem applied to C copies of each physical slot gives an exact criterion. For every subset of rows, the number of rows must be at most C times the number of distinct slots available to that subset. Thus 551 rows sharing only two possible slots require C ≥ 276. The reported instance at height 97103, lift 0, residue 1, with slots 61771 and 61777 is an external observation. Lean assumes the two counts in this implication. A uniform bound remains open.
+
+For a fixed positive M, the exponent (M−1)j modulo 2M distinguishes digits 0 through M−1. At M = 4 alternating and constant signs have equal digit magnitudes but different zero-frequency outputs. Keeping just the occupied rays and magnitudes loses relative signs. This leaves richer rosette encodings open.
+
+With Lean 4.35.0 and Mathlib on LEAN_PATH, run the [word-gates replay](../gearbox-gauss/shift-average/word-gates/replay.sh) in its directory. Then from this directory run `LEAN_PATH="../gearbox-gauss/shift-average/word-gates:$LEAN_PATH" lean SingleRosette.lean`.
+
 ## Ticket congestion
 
 [Read the steps in English](TRANSPORT.md) | [Jump certificates](Jumps.lean) | [Half-turn obstruction](Bridge.lean) | [Labelled routes](Paths.lean) | [Weighted transport](Congestion.lean) | [Overload potential](Potential.lean) | [Gram matrices](../route-clock/gram/README.md)
