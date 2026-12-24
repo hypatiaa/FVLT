@@ -61,3 +61,5 @@ OPENBLAS_NUM_THREADS=1 python3 /absolute/path/to/shift-average/circuit_checks.py
 The script copies the five Lean sources into an empty temporary directory, checks [hashes](SHA256SUMS), compiles in order and runs leanchecker on each module with imports. The three shift-average modules use warnings as errors. [Replay log](replay.txt) records the module checks and endpoint axiom reports. Imported Mathlib was taken from its pinned cache. The [Python checks](checks.txt) independently test 11,979 exact rational word pairs and 284 complex matrix entries, including reversed-shift negative controls.
 
 [Independent NumPy simulations](circuit_checks.txt) test both circuits with a two-dimensional workspace at N = 4, 9, 16 and 81. Each also tests the reversed output shift as a negative control.
+
+[Word gates and sharp omitted phase](word-gates/README.md)
