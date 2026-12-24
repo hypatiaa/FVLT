@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 export LEAN_PATH="$PWD:$LEAN_PATH"
-for src in ../../GearboxGauss ../../general/GearboxMetaplecticGeneral ../GearboxShiftAverage ../GearboxWordTurns ../GearboxCoherent GearboxWordGates GearboxWordBounds GearboxPeak GearboxOperator; do
+for src in ../../GearboxGauss ../../general/GearboxMetaplecticGeneral ../GearboxShiftAverage ../GearboxWordTurns ../GearboxCoherent GearboxWordGates GearboxWordBounds GearboxPeak GearboxOperator GearboxChord; do
   m=$(basename "$src")
   lean -o "$m.olean" "$src.lean"
   leanchecker "$m"
