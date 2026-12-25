@@ -1,0 +1,11 @@
+# Two tests of independent cancellation
+
+Ergo completed the local JEPA trial first (all three claims false as forecast), then forecast three positives for the energy trial. Only the second energy claim passed. The second trial used the same heights and had access to the local findings. No principal-window estimate was used. The two tests concern different populations.
+
+For h set x=ceil(h²/3). For squarefree d coprime to six, group mu(d)mu(e) over e coprime to six with d<e≤h, de>h and q=floor(6x/(de))<e. Fold q modulo 72 into coordinate min(r,71−r), reversing the sign for r≥36. The two sweeps shared some logic.
+
+Local trial. Pay all residue-1 bills at most once per ordered slot. Layer k has 2^k < absolute weight ≤ 2^(k+1). Demand sums 4^(k−4)n_k² for k≥5. Supply n4². Same residue, 3j≤2d+2, donor support size at most bill support size, symmetric difference at most three. Test availability of 31 untouched positive 17 and 18 packets each in coordinate 2 and strict interior of the local target after payment. Failure of payment fails both downstream claims. Mode 0 packs the chosen load into the square on ceil(sqrt(load)) packets, protecting coordinate 2 and then its seeds as far as possible. Mode 1 protects every coordinate-2 packet before payment. Assign ordered slots in lexicographic order on the used square. Slots must be distinct. Packets used for closure are excluded from both slot factors. Free and closed files list donor, clock and signed value. At 420013 even unreserved supply is 20901731 vs 24004268 required.
+
+Energy trial. All rows and all 36 coordinates. B heavy, L layer 4, T light. Test whether total cross term C is negative everywhere, squared slow norm is at most x everywhere, and negative C is necessary somewhere because D>x and D+C≤x. Energy log columns h, x, diagonal D, C, D+C, twice the three dot products BL BT LT, 36 times the centered cross term, 36 times the means correction, worst energy flipping whole groups, worst energy flipping groups separately per coordinate, and norm divided by sqrt(x). No fast component included.
+
+Only the Lean source and audit in the parent folder are published alongside this summary. Experiment filenames refer to local records. Enumeration is external to Lean. No uniform estimate follows.
