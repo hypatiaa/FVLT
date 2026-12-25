@@ -48,3 +48,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Pairing neighboring prime counts](PATHS28.md)
 
 [Signed surpluses modulo 36](MOD36.md)
+
+[Fold the unit classes modulo 36](FOLD29.md)
