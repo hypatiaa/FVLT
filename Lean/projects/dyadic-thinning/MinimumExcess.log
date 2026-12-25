@@ -1,0 +1,36 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+MinimumExcess.lean:74:0: warning: automatically included section variable(s) unused in theorem `WindCap.HallExcess.live_of_cover`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MinimumExcess.lean:93:0: warning: automatically included section variable(s) unused in theorem `WindCap.HallExcess.paddedHall`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MinimumExcess.lean:153:0: warning: automatically included section variable(s) unused in theorem `WindCap.HallExcess.point_cover`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MinimumExcess.lean:196:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+MinimumExcess.lean:203:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'WindCap.HallExcess.maximumHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.minimumExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.empty_iff_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.min_eq_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.isolated_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.HallExcess.funding_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS

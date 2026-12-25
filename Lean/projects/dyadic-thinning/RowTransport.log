@@ -1,0 +1,24 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+RowTransport.lean:16:0: warning: automatically included section variable(s) unused in theorem `WindCap.RowTransport.partitionCount`:
+  [Fintype D]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RowTransport.lean:63:0: warning: automatically included section variable(s) unused in theorem `WindCap.RowTransport.cutsMatch`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RowTransport.lean:119:0: warning: automatically included section variable(s) unused in theorem `WindCap.RowTransport.rowExcess`:
+  [Fintype I]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'WindCap.RowTransport.compressed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindCap.RowTransport.rowExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS

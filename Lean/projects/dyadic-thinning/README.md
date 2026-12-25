@@ -99,3 +99,7 @@ Lean 4.35.0, Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Use an abs
 [Protected exits and signed residuals](PROTECTED.md)
 
 [Hall capacity and loop transport](LOOP.md)
+
+## Signed cancellation and payment
+
+[Block pairing and the original shortage](ledger/README.md) covers the distinction between signed closure and paying repriced bills. The uniform estimate remains open.
