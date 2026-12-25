@@ -13,3 +13,5 @@ Use Lean 4.35.0 and matching Mathlib with SingleRosette and Dyadic built. Run th
 [Vernier experiment and scope](vernier/README.md) · [Lean](Vernier.lean) · [audit](Vernier.log).
 
 [Duet experiment and scope](duet/README.md) · [Lean](Duet.lean) · [audit](Duet.log).
+
+[Family study](family/README.md) · [Lean](Family.lean) · [audit](Family.log).
