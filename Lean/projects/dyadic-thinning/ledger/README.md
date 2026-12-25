@@ -32,3 +32,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Signed blocks, parity and the composite stopping rule](STOPPING.md)
 
 [Signed transport and matching bounds](BALANCE.md)
+
+[Directional energy bounds across heights](FLUX.md)
