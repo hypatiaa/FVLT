@@ -34,3 +34,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Signed transport and matching bounds](BALANCE.md)
 
 [Directional energy bounds across heights](FLUX.md)
+
+[Square-root displacement](DISPLACEMENT.md)
