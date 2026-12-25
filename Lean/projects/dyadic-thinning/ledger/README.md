@@ -40,3 +40,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Primitive four-site products](PRIMITIVE.md)
 
 [Layerwise displacement bounds](LAYERS.md)
+
+[Primitive inversion and signed responses](INVERSION.md)
