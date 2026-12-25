@@ -38,3 +38,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Square-root displacement](DISPLACEMENT.md)
 
 [Primitive four-site products](PRIMITIVE.md)
+
+[Layerwise displacement bounds](LAYERS.md)
