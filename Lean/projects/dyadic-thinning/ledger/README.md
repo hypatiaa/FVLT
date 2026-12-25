@@ -36,3 +36,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Directional energy bounds across heights](FLUX.md)
 
 [Square-root displacement](DISPLACEMENT.md)
+
+[Primitive four-site products](PRIMITIVE.md)
