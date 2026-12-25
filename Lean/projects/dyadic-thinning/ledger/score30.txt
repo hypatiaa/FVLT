@@ -1,0 +1,8 @@
+200000000 0.5771913027457178 0.1639433112385101 0.5322572217100155 0
+400000000 0.6321351075145558 0.10766565978017949 0.6310059595152437 0
+800000000 0.7615645466547013 0.07923328038877958 0.7543806849964583 0
+1600000000 0.44751945886366606 0.0912654551141104 0.44646919095174953 0
+2000000000 0.3326609707147349 0.07843109601965094 0.27733937334397085 0
+{'trial': 'a5f83dffa0d904df41997923b697a11a', 'operation': 'reveal', 'receipt': 'ec299910cb698de5b5c918af19fdce79697b73831ce71801659f727b728cceaa', 'utc': '2026-12-25T21:47:01.628305+00:00', 'target': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'evidence_source': 'results30.csv', 'evidence_sha256': '7ed12017dca7cf4287daa461955f8d0f21ae8ba7e485c4a0d884658661423be8', 'attestation': 'Caller supplied, not independently verified', 'freeze': '7b9bff73390aaaa15a50dddadfa4b1e698b48d3229eb7622d8e7587b4acd9d73'}
+{'trial': 'a5f83dffa0d904df41997923b697a11a', 'metric': 'absolute_error_sum', 'count': 20, 'results': {'baseline': {'absolute_error_sum': 1, 'squared_error_sum': 1, 'underestimates': 0, 'overestimates': 1, 'signed_gap': 1}, 'prediction': {'absolute_error_sum': 4, 'squared_error_sum': 4, 'underestimates': 4, 'overestimates': 0, 'signed_gap': -4}}, 'reveal': 'ec299910cb698de5b5c918af19fdce79697b73831ce71801659f727b728cceaa'}
+True

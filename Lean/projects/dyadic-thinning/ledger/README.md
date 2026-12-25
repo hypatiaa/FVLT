@@ -50,3 +50,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Signed surpluses modulo 36](MOD36.md)
 
 [Fold the unit classes modulo 36](FOLD29.md)
+
+[Joint constant and cubic modes](Joint30.md) · [Cubic witness and limits of the constant-one bound](Cert31/README.md)
