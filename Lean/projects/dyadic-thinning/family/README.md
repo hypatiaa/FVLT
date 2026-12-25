@@ -17,3 +17,7 @@ The other comparison uses the full slow region at x = ⌈h²/3⌉. Sum signed we
 |524288|34428811|25080896|14728992|44659552|10230741|91625968982|25492819329|76079466993|61733203131|8395898255|
 |1048576|174365995|126268248|96825264|244678728|70312733|366503875926|83614084995|268075569555|210252809303|30083527243|
 |2097152|800710493|589465812|400480224|1272693236|471982743|1466015503702|231539049468|1142764700160|824073928030|73170342118|
+
+## How much does V save?
+
+[Contrast](../Contrast.lean) and its [replay](../Contrast.log) give an exact answer. At each phase take the three widths, square each pairwise difference and sum over all pairs and phases. This is 3U − V. It vanishes precisely when the widths agree in every phase. The improved sufficient condition 3U ≤ x + contrast is equivalent to V ≤ x. This arithmetic identity leaves the uniform bound on V open.
