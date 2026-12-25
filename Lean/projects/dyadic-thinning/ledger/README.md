@@ -46,3 +46,5 @@ The transport lemmas require their stated cut or flow data. The weighted energy 
 [Small divisors and the Fourier cross term](FOURIER27.md)
 
 [Pairing neighboring prime counts](PATHS28.md)
+
+[Signed surpluses modulo 36](MOD36.md)
