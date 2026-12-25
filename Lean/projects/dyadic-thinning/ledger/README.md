@@ -28,3 +28,5 @@ The next proof must show that the actual downstream inequality can use the block
 Use the parent project's prebuilt Family and Potential dependencies. Build RowTransport, MinimumExcess, LayerTransport, CutBounds, Collision, Grouping, Opposition, Gram, Overlap, Shared, Diagonal, Coarsen and Boundary from the parent directory. Then use a separate module directory here with this directory first on LEAN_PATH for Bridge, Tables, Pool, Joint, Absorb, Witness, Ledger, Lift and SignedLift. The parent Bridge is an older module used by Paths. Keep the two builds separate. Compile each module with lean -o Name.olean Name.lean and run leanchecker Name. Each source has a matching .log.
 
 The transport lemmas require their stated cut or flow data. The weighted energy estimates need arithmetic bounds. Neither family establishes a uniform Hall or cancellation theorem.
+
+[Signed blocks, parity and the composite stopping rule](STOPPING.md)
