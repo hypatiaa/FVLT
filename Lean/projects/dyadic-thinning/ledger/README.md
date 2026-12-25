@@ -30,3 +30,5 @@ Use the parent project's prebuilt Family and Potential dependencies. Build RowTr
 The transport lemmas require their stated cut or flow data. The weighted energy estimates need arithmetic bounds. Neither family establishes a uniform Hall or cancellation theorem.
 
 [Signed blocks, parity and the composite stopping rule](STOPPING.md)
+
+[Signed transport and matching bounds](BALANCE.md)

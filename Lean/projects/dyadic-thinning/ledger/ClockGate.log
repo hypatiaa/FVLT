@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ClockGate.lean:3:44: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CommonPair.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonPair.onlyPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonPair.lastClock' depends on axioms: [propext, Quot.sound]
+PASS
