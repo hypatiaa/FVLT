@@ -28,3 +28,7 @@ The second estimate still has a linear upper bound. Independent cancellation and
 [Returning to the signed endpoint](Endpoint41.lean) imports Character40. [Replay log](Endpoint41.log).
 
 [Cost of restoring signs](Price41.lean) imports Endpoint41 and Count. [Replay log](Price41.log).
+
+[The square support identity](Collapse41.lean) imports Parity40. [Replay](Collapse41.log).
+
+[The occupation polynomial](PolyParity.lean) imports LayerBalance. [Replay](PolyParity.log).

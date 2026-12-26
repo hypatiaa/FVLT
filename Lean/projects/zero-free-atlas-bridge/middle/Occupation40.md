@@ -41,3 +41,15 @@ The product now depends on X. The theorem supplies neither a uniform square-root
 [Price41](Price41.lean) shows that the product times √X alone is at least X/24 at every multiple of twelve. This lower bound concerns the price of the estimate, not the magnitude of the signed sum. [Replay](Price41.log).
 
 For quadratic characters modulo 17, 41 and 73 masked to entries coprime to six, the nine [measured bands](data41.json) met all three [frozen thresholds](lock41.json). The extra tests found an initial zero with a nonzero signed endpoint for each modulus. [Reveal](trial41.log). In each seven-entry record the fields are modulus, height, initial sum, sum after flips through √X, final sum, absolute work over primes in (X/2, X] and signed increment on those primes. Each four-entry record gives modulus, height, initial and final sums. These are finite observations.
+
+The [price challenge](priceGate.prefix) applies the replayed lower bound at multiples of twelve. [Comparator receipt](priceGate.log).
+
+## Dirichlet convolution
+
+[Collapse41](Collapse41.lean) expresses the squarefree indicator as the Dirichlet convolution of the constant one function on positive integers with the arithmetic function supported on squares and taking value μ(r) at r². Convolving the indicator with μ leaves exactly that square-supported function. This is an exact identity under Dirichlet convolution, distinct from a pointwise product or an estimate of a dyadic sum. [Replay](Collapse41.log).
+
+## The occupation polynomial
+
+[PolyParity](PolyParity.lean) evaluates the polynomial of signed layer totals at +1 and −1. These are E + O and E − O. For the completely multiplicative QuadChar model, assume the character masked to entries coprime to six has a positive period T and zero sum over a period. Then |P(−1)| ≤ T floor(√X). The explicit comparison of |P(1)| with 2|E| uses the weaker error 2T floor(√X) in both directions and supplies no independent bound on either quantity.
+
+The masked convolution is supported on squares. A separate abstract inverse pair illustrates why a convolution identity alone cannot transfer a dyadic envelope. This example is not a character counterexample. [Replay](PolyParity.log).

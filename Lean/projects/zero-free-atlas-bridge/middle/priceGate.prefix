@@ -1,0 +1,4 @@
+import Price41
+open Endpoint Finset
+theorem priceGate (m : ℕ) :
+    (12*m : ℝ)/24 ≤ (∏ p ∈ through (12*m), cost p) * Real.sqrt ↑(12*m : ℕ) := by
