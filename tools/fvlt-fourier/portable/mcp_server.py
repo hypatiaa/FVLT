@@ -1,4 +1,4 @@
-# FVLT 0.25.3 adds PairedFourier, KnotPhase and JEPA.
+# FVLT 0.25.4 adds PairedFourier, KnotPhase and JEPA.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
@@ -127,7 +127,13 @@ def serve():
                 return func(**kw)
             except wire.engine.ToolError:
                 raise
-            except (ValueError, subprocess.SubprocessError, OSError) as e:
+            except (ValueError, subprocess.SubprocessError, OSError, RuntimeError) as e:
+                if tool_id == 'Comparator':
+                    if isinstance(e,comparator.ComparatorSetupError):
+                        raise wire.engine.ToolError('STAGE_ERROR',str(e)) from None
+                    if isinstance(e,ValueError):
+                        raise wire.engine.ToolError('INVALID_ARGUMENT',str(e)[:1200]) from None
+                    raise wire.engine.ToolError('STAGE_ERROR','Comparator storage or Lean runtime unavailable') from None
                 raise wire.engine.ToolError('STAGE_ERROR',str(e)[:1200])
         fields['operation']=dict(type='string',enum=modes,default=modes[0])
         wire.TOOLS.append(dict(name=tool_id,description=func.__doc__,inputSchema=dict(type='object',

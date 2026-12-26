@@ -2,6 +2,9 @@
 import json,hashlib,unicodedata
 from fractions import Fraction
 from pathlib import Path
+MAX_DEFINITION=2000
+def valid_length(value):
+ return isinstance(value,str) and len(value)<=MAX_DEFINITION and bool(value.strip())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def unique(pairs):
  d=dict(pairs)
@@ -16,8 +19,11 @@ def labels(v):
  if len(set(a))!=len(a):raise ValueError('duplicate assumption')
  return a
 def canonical(s):
- if len(s)>1996:raise ValueError('contract too long')
- d=json.loads(s[4:],object_pairs_hook=unique)
+ if not valid_length(s) or not s.startswith('M1::'):raise ValueError('expected M1:: contract of at most 2000 characters')
+ try:
+  d=json.loads(s[4:],object_pairs_hook=unique)
+ except (json.JSONDecodeError,RecursionError):
+  raise ValueError('invalid M1:: JSON') from None
  if not isinstance(d,dict) or set(d)!={'domain','quantifiers','normalization','exponent','hypotheses','independent','goal'}:raise ValueError('use math contract fields from Comparator show')
  d['domain']=label(d['domain']);d['goal']=label(d['goal'])
  for k in ('hypotheses','independent'):d[k]=labels(d[k])
@@ -29,10 +35,14 @@ def canonical(s):
  if len(set(q[1] for q in d['quantifiers']))!=len(d['quantifiers']):raise ValueError('duplicate variable')
  for k in ('normalization','exponent'):
   if not isinstance(d[k],dict) or not d[k]:raise ValueError('use a map of rational parameters')
+  parameters={}
   for key,v in d[k].items():
+   key=label(key)
+   if key in parameters:raise ValueError('duplicate parameter after normalization')
    import re
    if type(v)!=str or not re.fullmatch(r'-?[0-9]{1,30}(?:/[1-9][0-9]{0,29}|[.][0-9]{1,30})?',v):raise ValueError('use rational strings')
-   d[k][key]=str(Fraction(v))
+   parameters[key]=str(Fraction(v))
+  d[k]=parameters
  return d
 def compare(a,b):
  x=canonical(a);y=canonical(b)
@@ -43,7 +53,7 @@ def compare(a,b):
 def load(name,root):
  path=root/(name+'.json')
  if not path.exists():return None
- m=json.loads(path.read_text())
+ m=json.loads(path.read_text(encoding='utf8'))
  if m['prefix']!=digest(root/(name+'.prefix')):raise ValueError('locked Lean statement changed')
  for key,h in m['dependencies'].items():
   if digest(root/key)!=h:raise ValueError('dependency changed '+key)

@@ -24,7 +24,7 @@ def score(a,y,metric):
 def version():
     return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in map(Path,[__file__,kp.__file__,fd.__file__,st.__file__])}
 def run(operation,trial='',**kw):
-    """JEPA 0.25.3. For a registered research target pass challenge at mask (e.g. cubicIngham). Definition auto-loaded from Comparator show. Read it independently at predict. Custom M1:: JSON contracts compare quantifier order, exact rationals and dependency sets. Plain strings remain lexical only. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup."""
+    """JEPA 0.25.4. For a registered research target pass challenge at mask (e.g. cubicIngham). Definition auto-loaded from Comparator show. Read it independently at predict. Custom M1:: JSON contracts compare quantifier order, exact rationals and dependency sets. Plain strings remain lexical only. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup."""
     require(len(pack(kw))<=24000,'Payload too large')
     if isolated_mode() and operation in ('mask','reveal'):
         raise PermissionError('JEPA mask and reveal are disabled when FVLT_JEPA_ISOLATED=1. Use a separate curator session.')
@@ -73,7 +73,7 @@ def run(operation,trial='',**kw):
             definition=kw_definition
             if 'cutoffs' in public:
                 definition='KnotPhase.positive_excess/v1'
-            require(isinstance(definition,str) and 0<len(definition.strip())<=2000,'Declare the intended definition at mask')
+            require(st.valid_length(definition),'Declare the intended definition at mask')
             public.update(definition=definition,source=version(),python=sys.version.split()[0])
             return dict(add(dict(public=public,private=private,salt=secrets.token_hex(32))),visible=public)
         require(history,'Unknown trial on this host')
@@ -90,7 +90,7 @@ def run(operation,trial='',**kw):
         if operation=='predict':
             require(len(history)==1,'Only one prediction per trial')
             reading=kw.pop('reading','')
-            require(isinstance(reading,str) and 0<len(reading.strip())<=2000,'Declare reading at predict')
+            require(st.valid_length(reading),'Declare reading at predict')
             probe=kw.pop('probe_row',None)
             if v.get('definition')==fd.FULL:fd.validate_row(probe)
             values=vector(kw.pop('values',v.get('phase')),n)

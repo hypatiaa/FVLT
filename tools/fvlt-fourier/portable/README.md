@@ -1,18 +1,52 @@
-# FVLT Fourier 0.25.3
+# FVLT Fourier 0.25.4
 
-[Structured JEPA, 17 challenges and optional SageBatch](JEPA.md)
+## Start locally
 
-Discovery mode lets you freeze before the answer exists. See the [JEPA guide](JEPA.md) for the evidence requirements.
+Use the MCP archive for a standard client. The Hermes archive adds a profile example and an optional skill. Both include 44 tools. The core server uses Python 3.11 or newer and NumPy. No FVLT account, remote computer or SSH setup is required.
 
-Before freezing, run fidelity on JEPA or Comparator. Declare the intended definition at mask and the reading at predict. For WindCap.supp/v1 submit the actual probe_row for x = 62 and d = 7. Preserve failures. A matching declaration alone does not establish mathematical equivalence. Use the returned fidelity_receipt at freeze and retain the resulting commitment or frozen_receipt for reveal or check. Comparator requires Lean 4.35.0 installed through elan. Finish ongoing work in its original process and version. [Guide](JEPA.md)
+First compare the ZIP digest to the release's SHA256SUMS. Extract the whole archive into a new writable folder. From inside the extracted folder run the commands for your operating system.
 
-Choose one archive per client. Both serve the 44 names in catalog.json over newline-delimited MCP stdio. The Hermes edition adds a worker skill and YAML configuration.
+### Linux or macOS
 
-Both editions include PairedFourier, KnotPhase and JEPA. PairedFourier uses positive-angle `exp(+2*pi*i*t)` turn phasors (opposite sign to the negative-sign forward DFT used in FourierComb/DualFockCRT). See [JEPA.md](JEPA.md) for a worked trial and isolated prediction mode. By default JEPA writes `jepa-v1.sqlite3` beside the installation folder; set `FVLT_JEPA_DB` to a private writable path per installation or trust boundary (required if the parent directory is read-only or shared). Set `FVLT_JEPA_ISOLATED=1` on predictor sessions to disable `JEPA` `mask`/`reveal` and `KnotPhase` `reveal` on that server process while keeping all 44 tools listed. JEPA saves targets in clear text in its SQLite ledger—keep it private. See [LICENSE.txt](LICENSE.txt) and [NOTICE.txt](NOTICE.txt).
+```sh
+python3 -m venv ../fvlt-env
+../fvlt-env/bin/python -m pip install -r requirements.txt
+../fvlt-env/bin/python -B check_install.py
+```
 
-Extract the entire directory. Use Python 3.11 or newer in a virtual environment. Run python -m pip install -r requirements.txt and point the client to that interpreter and the absolute path of the top-level mcp_server.py. Merge the example entry into your client configuration, replacing both placeholders. Restart the connection and check tools/list. Run python -B mcp_server.py for a direct stdio connection.
+### Windows PowerShell
 
-For Hermes merge hermes.example.yaml under the active profile's mcp_servers key. Copy skills/fvlt-fourier into the profile's skills directory. Reload the profile and use tool_search for CrystalClip. The skill is optional.
+```powershell
+py -3 -m venv ..\fvlt-env
+..\fvlt-env\Scripts\python.exe -m pip install -r requirements.txt
+..\fvlt-env\Scripts\python.exe -B check_install.py
+```
+
+The check verifies every packaged file and starts the local server in a temporary profile. It compares the live catalog with catalog.json, reads all 17 challenges, probes validation and creates a disposable discovery record. It needs neither Lean nor Sage. It does not run every mathematical operation.
+
+Merge the entry in [mcp.example.json](mcp.example.json) into your client settings. Replace both placeholders with absolute paths to the virtual environment's Python and the extracted mcp_server.py. The client runs this program over standard input and output. Starting it in a terminal without a client will wait for requests. Use forward slashes in Windows JSON paths or double each backslash.
+
+For Hermes, merge the entry from hermes.example.yaml into the profile's existing mcp_servers map. Optionally copy skills/fvlt-fourier into your profile's skills folder. Reload the profile, then check tools/list for Comparator and JEPA.
+
+## Before real research
+
+Set environment variables in the client that launches the server. Give each trust boundary its own private writable locations. Never share live ledgers, receipts or a prepared installation.
+
+| Setting | Purpose |
+| --- | --- |
+| FVLT_JEPA_DB | Private SQLite file. The default is jepa-v1.sqlite3 in the parent of the installation. Targets are stored in plain text. |
+| FVLT_COMPARATOR_DIR | Private folder for proof receipts. The default is ~/.fvlt-comparator. Keep freeze and check on the same receipt store. |
+| FVLT_JEPA_ISOLATED | Set to 1 on a predictor to disable mask and reveal operations. This is a procedural safeguard. Filesystem access requires separate controls. |
+
+Use the [JEPA guide](JEPA.md) for a discovery trial, definition checks and Comparator's restricted proof grammar. Comparator list, show and fidelity work without Lean. Freeze and check require Lean 4.35.0 installed through elan. For the two cubic challenges, first build Mathlib with that version and run prepare_frontier.py under lake env as described in the guide. Separate compilation and replay are necessary for a proof split across multiple files. Finish ongoing trials with the version that created them.
+
+SageBatch is a separate, optional server. On Linux, use a Python environment that can import sage.all. Launch `python -B /absolute/path/to/sage_batch.py` with that interpreter. This tool can execute arbitrary Python with your operating system permissions. Expose it only to trusted callers. The default server does not start it.
+
+## Additional capabilities
+
+
+
+See [SageBatch setup and tests](SAGE_BATCH.md).
 
 Node.js 18+ on PATH supports shell and rank computations. The policy 3 fresh C++ computation needs a compatible compiler. DirichletLFunction needs SageMath with PARI. Set FVLT_SAGE_PYTHON to a Sage interpreter or provide sage on PATH. An existing user-configured Sage SSH alias may also be used by that tool. The archives include no credentials.
 

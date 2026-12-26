@@ -1,6 +1,7 @@
 """Definition checks for FVLT. No model-generated code is executed."""
 import hashlib, json, math
 from pathlib import Path
+import structure253 as st
 
 FULL = 'WindCap.supp/v1'
 DIV = 'WindCap.supp/divisor-only'
@@ -29,13 +30,12 @@ def validate_row(probe):
         raise ValueError('Supply probe_row for x=62,d=7 as a list of integer entries')
 
 def review(intent,reading,binding,probe=None):
-    if not all(isinstance(x,str) and 0<len(x.strip())<=2000 for x in (intent,reading)):
+    if not all(st.valid_length(x) for x in (intent,reading)):
         raise ValueError('Supply the intended definition and an independent reading')
     report = dict(intent=intent,reading=reading,match=intent==reading,
                   scope='Exact declaration agreement only. Semantic review remains open.',
                   binding=binding,checker=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if intent.startswith('M1::'):
-        import structure253 as st
         changes=st.compare(intent,reading) if reading.startswith('M1::') else {'format':'expected M1:: JSON'}
         report.update(match=not changes,changes=changes,scope='Ordered binders, domain, exact rational parameters and declared dependency sets. No proof of semantic equivalence.',structure_sha256=st.digest(Path(st.__file__)))
     if intent==FULL:

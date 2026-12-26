@@ -5,6 +5,8 @@ from structure253 import digest,load
 from comparator import ROOT,VER
 def main():
     lean=Path.home()/'.elan/toolchains'/VER/'bin'
+    suffix='.exe' if os.name=='nt' else ''
+    if not all((lean/(name+suffix)).is_file() for name in ('lean','leanchecker')):sys.exit('Install Lean 4.35.0 via elan and build Mathlib before preparing the two cubic challenges.')
     env=os.environ.copy()
     paths=env.get('LEAN_PATH','')
     if not paths:sys.exit('Missing LEAN_PATH. Run under lake env in a built Mathlib project.')

@@ -7,11 +7,36 @@ ROOT=Path(__file__).resolve().parent/'targets'
 VER='leanprover--lean4---v4.35.0'
 ALLOW={'propext','Classical.choice','Quot.sound'}
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
+class ComparatorSetupError(RuntimeError):
+    """Actionable configuration error with no host details."""
+
+def receipt_dir():
+    override=os.environ.get('FVLT_COMPARATOR_DIR','').strip()
+    return Path(override).expanduser() if override else Path.home()/'.fvlt-comparator'
+
+def read_freeze(key):
+    if not re.fullmatch('[a-f0-9]{64}',key):
+        raise ValueError('Supply frozen_receipt')
+    path=receipt_dir()/(key+'.json')
+    failure='Missing or stale fidelity freeze'
+    try:
+        if not path.is_file():
+            raise ValueError(failure)
+        data=path.read_bytes().decode('utf8')
+        if sha(data)!=key:
+            raise ValueError(failure)
+        locked=json.loads(data)
+    except (OSError,UnicodeError,json.JSONDecodeError,RecursionError):
+        raise ValueError(failure) from None
+    if not isinstance(locked,dict) or not isinstance(locked.get('fidelity'),dict) or 'reading' not in locked['fidelity']:
+        raise ValueError(failure)
+    return locked
+
 def save(r):
     data=json.dumps(r,sort_keys=True,ensure_ascii=True)
     key=sha(data)
-    folder=Path.home()/'.fvlt-comparator'
-    folder.mkdir(mode=0o700,exist_ok=True)
+    folder=receipt_dir()
+    folder.mkdir(mode=0o700,parents=True,exist_ok=True)
     try:
         with (folder/(key+'.json')).open('x') as f:f.write(data)
     except FileExistsError:
@@ -19,6 +44,8 @@ def save(r):
     return dict(r,receipt=key)
 def compile_src(src,name,frontier=False,replay=False):
     lean=Path.home()/'.elan/toolchains'/VER/'bin'/('lean.exe' if os.name=='nt' else 'lean')
+    if not lean.is_file():
+        raise ComparatorSetupError('Install Lean 4.35.0 via elan for freeze and check. List, show and fidelity work without Lean.')
     with tempfile.TemporaryDirectory() as t:
         p=Path(t)/'Check.lean'
         p.write_bytes((src+'\n#print axioms '+name+'\n').encode())
@@ -26,7 +53,7 @@ def compile_src(src,name,frontier=False,replay=False):
         flags=[]
         if frontier:
             meta=ROOT/'runtime.json'
-            if not meta.exists():raise ValueError('Run prepare_frontier.py in a trusted Mathlib lake env first')
+            if not meta.exists():raise ComparatorSetupError('Run prepare_frontier.py in a trusted Mathlib lake env first')
             local=json.loads(meta.read_text(encoding='utf8'))
             for key in ('Mod9Energy.lean','CubicSupport.lean','Mod9Energy.olean','CubicSupport.olean','mathlib.path'):
                 if st.digest(ROOT/key)!=local.get(key):raise ValueError('Rebuild changed Lean dependency '+key)
@@ -43,7 +70,7 @@ def compile_src(src,name,frontier=False,replay=False):
             if b.returncode:return b.returncode,(b.stdout+b.stderr).decode(errors='replace')[-1400:],axs
         return a.returncode,out[-1800:],axs
 def run(operation='list',challenge='',digest='',proof='',candidate='',reading='',fidelity_receipt='',frozen_receipt='',probe_row=None):
-    """JEPA companion 0.25.3. For the cubic witness request show cubicIngham (open convolution estimate) or cubicCoordinates (conditional bridge only). Read frontier for assumptions and remaining obligations. Supply M1:: JSON reading at fidelity and freeze. Use check with proof tactics, digest and frozen_receipt. Frontier acceptances require leanchecker. List trusted Lean targets, For cutoff62 include probe_row (your row at x=62,d=7) at fidelity and freeze. Call show then fidelity with reading matching definition, freeze with reading + fidelity_receipt, check with frozen_receipt from freeze, show statement, check with challenge + digest + proof (tactic lines only, Greek γ, δ, ε and subscript ₁ allowed). Exact locked prefix, Lean 4.35 and axiom audit. Legacy scalar checks do not replay. A failed tactic leaves the claim unresolved."""
+    """JEPA companion 0.25.4. For the cubic witness request show cubicIngham (convolution implication) or cubicCoordinates (conditional bridge only). Read frontier for assumptions and remaining obligations. Supply M1:: JSON reading at fidelity and freeze. Use check with proof tactics, digest and frozen_receipt. Frontier acceptances require leanchecker. List trusted Lean targets, For cutoff62 include probe_row (your row at x=62,d=7) at fidelity and freeze. Call show then fidelity with reading matching definition, freeze with reading + fidelity_receipt, check with frozen_receipt from freeze, show statement, check with challenge + digest + proof (tactic lines only, Greek γ, δ, ε and subscript ₁ allowed). Exact locked prefix, Lean 4.35 and axiom audit. Legacy scalar checks do not replay. Strict inline grammar, at most 32 lines and 1800 characters. Build multi-module proofs offline. Set FVLT_COMPARATOR_DIR to redirect receipts. A failed tactic leaves the claim unresolved."""
     targets={f.stem:f for suffix in ('*.lean','*.prefix') for f in ROOT.glob(suffix) if f.stem not in {'Mod9Energy','CubicSupport'}}
     names=sorted(targets)
     if operation=='list':return dict(challenges=names,frontiers=[n for n in names if (ROOT/(n+'.json')).exists()],tactics='rfl simp grind omega decide trivial assumption contradiction constructor intro cases exact apply rw',method='FVLT locked prefix v1')
@@ -72,14 +99,11 @@ def run(operation='list',challenge='',digest='',proof='',candidate='',reading=''
     if operation=='freeze':
         if candidate or proof:raise ValueError('freeze separately')
         rc,out,axs=compile_src(src+'  sorry',challenge,bool(spec))
-        if rc or axs is None or 'sorryAx' not in axs:raise ValueError('template elaboration failed '+out)
+        if rc or axs is None or 'sorryAx' not in axs:raise RuntimeError('template elaboration failed')
         return save(dict(r,status='frozen template only',time_ns=time.time_ns()))
     if operation!='check' or digest!=key:raise ValueError('expected exact frozen digest')
-    if not re.fullmatch('[a-f0-9]{64}',frozen_receipt):raise ValueError('Supply frozen_receipt')
-    path=Path.home()/'.fvlt-comparator'/(frozen_receipt+'.json')
-    data=path.read_text()
-    locked=json.loads(data)
-    if sha(data)!=frozen_receipt or locked.get('operation')!='freeze' or locked.get('digest')!=key or locked.get('definition')!=intent:
+    locked=read_freeze(frozen_receipt)
+    if locked.get('operation')!='freeze' or locked.get('digest')!=key or locked.get('definition')!=intent:
         raise ValueError('Missing or stale fidelity freeze')
     report=fd.review(intent,locked["fidelity"]["reading"],dict(challenge=challenge,digest=key),locked.get('fidelity',{}).get('probe_row'))
     if locked.get('fidelity')!=report:raise ValueError('Definition changed since freeze')

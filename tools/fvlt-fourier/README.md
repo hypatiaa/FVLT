@@ -6,11 +6,13 @@ Discovery mode lets you freeze before the answer exists. See the [JEPA guide](po
 
 [44-tool guide with JEPA and Comparator](portable/JEPA.md) | [Lean and experiment records](../../Lean/projects/phase-jepa/)
 
-## Stable release · v0.25.3
+## Stable release · v0.25.4
+
+Start with the [installation guide](portable/README.md). Run `python -B check_install.py` in the extracted folder. Both editions include the same 44 tools. SageBatch is optional and requires trusted callers on Linux.
 
 [Definition fidelity](portable/JEPA.md) checks the declared reading before JEPA or Comparator can freeze. The cutoff example rejects an incorrect divisor restriction. Complete ongoing trials in their original process and version.
 
-[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.25.3) · [Install the 44-tool server](portable/README.md) · [All 44 names](portable/catalog.json)
+[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.25.4) · [Install the 44-tool server](portable/README.md) · [All 44 names](portable/catalog.json)
 
 Run the server from [portable/mcp_server.py](portable/mcp_server.py). Both editions include PairedFourier, KnotPhase, JEPA, Comparator, LICENSE.txt, NOTICE.txt, VernierCrossSpectrum, CrystalClip, MinimumRouting, StageReplay, FormulaAudit, and DagExport. The Hermes ZIP also includes the profile skill and YAML example.
 
