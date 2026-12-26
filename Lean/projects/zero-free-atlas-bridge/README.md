@@ -16,3 +16,5 @@ There is also a direct comparison between the two upstream statements. For a rea
 Nucleus compiled and kernel-replayed `ZeroDomains`, `CharacterFourMap`, `FourierMap`, and `ConductorMap` with Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The seven audited conclusions use only `propext`, `Classical.choice`, and `Quot.sound`. Their hypotheses are explicit. [Character and phase replay](NUCLEUS_REPLAY.log) · [Conductor replay](CONDUCTOR_REPLAY.log)
 
 OpenAI pins Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. The source adapter imports the upstream solution declarations directly. The joint entry point applies those declarations to the FVLT bridges. A common-toolchain build and kernel replay of these two files are pending. The published replays above cover the receiving FVLT implications. [Source adapter](OpenAIInputs.lean) · [Joint entry point](Joined.lean) · [Upstream toolchain](https://github.com/hypatiaa/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/lean-toolchain)
+
+[Primitive conductors, complete alignment and a fixed-character loss](middle/README.md)

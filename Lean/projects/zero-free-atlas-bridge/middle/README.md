@@ -1,0 +1,18 @@
+# Primitive conductors and the middle strip
+
+The strip is 1/2 < Re(s) ≤ 7/8. [Primitive.lean](Primitive.lean) reduces nonvanishing there to primitive characters, including conductor one. [StripGate.lean](StripGate.lean) connects this to EveryCharacter **assuming RightStrip**. Neither proves the missing nonvanishing. [Loss.lean](Loss.lean) shows why deleting Euler factors can preserve nonvanishing while losing any conductor-independent positive lower bound along a fixed real argument in (0,1).
+
+## Two orders of quantification
+
+For integer X, let U count squarefree integers n coprime to 6 in (X/2, X]. Let V sum μ(n)χ(n) on the same band.
+
+* **Choose χ after X.** [Align](Align.lean) and [Band](Band.lean) prescribe finitely many prime values via quadratic reciprocity. [Obstruction](Obstruction.lean) obtains V = U for arbitrarily large prime conductors and [Count](Count.lean) supplies U ≥ X/24 for X divisible by 12. This rules out a common sublinear envelope starting at a common threshold over all such characters.
+* **Fix χ first.** [Fixed](Fixed.lean) gives arbitrarily late negative terms. [Loss38](Loss38.lean) goes further. Given primes 150 ≤ a < b ≤ 1.02a with χ(a) = −χ(b), put k = floor(X/(12b)). For X ≥ 2400b, at least k/8 squarefree cofactors m survive the exclusions. The disjoint pairs am and bm lie in the same band and cancel. Thus |V| + k/4 ≤ U. The prime pair is an explicit input and both the threshold and the saving depend on it.
+
+[Boundary39](Boundary39.lean) proves that for fixed primes 150 ≤ a < b and prime q ≥ 150 distinct from a, arbitrarily large X have at least X/(4225ab) squarefree band entries coprime to 6q divisible by a but not b for which swapping a to b overshoots X. This obstructs a power saving by counting survivors of a fixed first exchange chosen by occupancy without retry. The theorem counts exits. It does not bound their signed sum or address moving first pairs.
+
+The second estimate still has a linear upper bound. Independent cancellation and the complex middle strip remain open. Neither band argument assumes a principal-window estimate.
+
+## Replay
+
+[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the ten modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
