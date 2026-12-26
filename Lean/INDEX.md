@@ -1,5 +1,7 @@
 # FVLT Lean source index
 
+[Arithmetic Atlas graphs and divisor products](projects/atlas-graphs/README.md)
+
 This source index includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.
 
 [Search the public index](https://hypatiaa.github.io/FVLT/lean/) · [FVLT guide](https://hypatiaa.github.io/FVLT/)

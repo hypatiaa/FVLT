@@ -1,5 +1,7 @@
 # FVLT Lean sources
 
+[Arithmetic Atlas graphs and divisor products](projects/atlas-graphs/README.md)
+
 [Public Lean index](https://hypatiaa.github.io/FVLT/lean/) · [Browse every file on GitHub](INDEX.md)
 
 The index includes all 120 FVLT-named theorem modules in the v36 snapshot, their project-owned imports, and links to the imported upstream kit. The following notes describe the original v21 backup and later additions.
