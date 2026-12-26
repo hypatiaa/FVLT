@@ -1,0 +1,8 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 c5727e2bc43fe37648ea6a38b24c0a8422fdf8deab8c148a3001d71ac5475108
+lean -o NeonL1.olean NeonL1.lean PASS
+'kerFixed253_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kerFixed253_invFourier_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kerFixed253_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker NeonL1 PASS
+PASS

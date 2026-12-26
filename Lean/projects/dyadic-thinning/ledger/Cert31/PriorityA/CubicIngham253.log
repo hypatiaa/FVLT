@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 b2fe554a63f66be70c9d929fe96900fb9495ea97a9501d588dc3a5c61d08484c
+lean -o CubicIngham253.olean CubicIngham253.lean PASS
+'cubicIngham' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker CubicIngham253 PASS
+PASS

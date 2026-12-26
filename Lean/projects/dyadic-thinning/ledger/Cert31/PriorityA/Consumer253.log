@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 a45edb126b711c020ceb383866a6aac7e1a8db9c37f81ab088484ea56316b5e4
+lean -o Consumer253.olean Consumer253.lean PASS
+'applyIngham253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Consumer253 PASS
+PASS

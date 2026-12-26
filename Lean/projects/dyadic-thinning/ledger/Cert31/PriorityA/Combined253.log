@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 a0d100962b12004cf8af24dce95615fd435c5646f1cfdb7d2fa8b54cec56caf1
+lean -o Combined253.olean Combined253.lean PASS
+'combinedCoordinates253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Combined253 PASS
+PASS

@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 e211d9dcc66cbe3aa22dc6c0d423ee95eef69f2aeea8e67c51f8df5160e89990
+lean -o Reduction253.olean Reduction253.lean PASS
+'analyticReduction253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Reduction253 PASS
+PASS

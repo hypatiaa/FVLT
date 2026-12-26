@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 18f5ab9b8a14d8be2508720a9ce08026b6f7458685ee5d29815588319b9c4822
+lean -o Abel253.olean Abel253.lean PASS
+'abel253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Abel253 PASS
+PASS

@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 5b4bcce958c18e0d3b5d5475d59c8cc6d57e53fc90c6abfa9a499fb3b8d6ac9f
+lean -o MicaTail.olean MicaTail.lean PASS
+'kerFixed253_integral_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ker253_integral_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kerFixed253_left_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'kerFixed253_left_tail_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ker253_left_tail_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mica_inv253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mica_mode253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mica_audit_cubicIngham' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker MicaTail PASS
+PASS

@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 ca8995a2e8e8618133358e7be37aa7b54d411da77dc57da88a271491012ab4b3
+lean -o NeonL2.olean NeonL2.lean PASS
+'band253_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'damped_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'damped_split253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'split253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker NeonL2 PASS
+PASS

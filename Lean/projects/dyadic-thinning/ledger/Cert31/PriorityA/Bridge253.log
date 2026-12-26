@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 f1d5e2ae743ca963992d8c139d02153de481047a996f2d1c4d6746fb823879e4
+lean -o Bridge253.olean Bridge253.lean PASS
+'bridge253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Bridge253 PASS
+PASS

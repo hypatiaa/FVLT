@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 e048ec752acb8fa8c278083ca85dfc90f0c3424cab8d4139d0253737b54ee66d
+lean -o Boundary253.olean Boundary253.lean PASS
+'boundary253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Boundary253 PASS
+PASS

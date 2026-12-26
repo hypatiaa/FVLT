@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 e0d515979eadbeb6c8dcf28ce22ce56fbad5be9ca51c049642963e4c961be4d7
+lean -o Swap253.olean Swap253.lean PASS
+'swap253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Swap253 PASS
+PASS
