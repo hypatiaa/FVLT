@@ -139,3 +139,27 @@ On polynomials, multiplication by z² commutes with reflection. Four successive 
 ~~~sh
 lean -DwarningAsError=true -o AtlasOpsAlgebra.olean AtlasOpsAlgebra.lean && leanchecker AtlasOpsAlgebra
 ~~~
+
+## The missing sites in neighboring bands
+
+[Boundary45](Boundary45.lean) locates the four corners 91r, 133r, 143r and 209r relative to (X/2, X]. When only the lowest corner is absent, 209r ≤ X < 266r. When only the highest is absent, 143r ≤ X < 182r. The omitted site belongs to the neighboring band in each case. The arithmetic part uses the real character modulo five. [Replay](Boundary45.log)
+
+Choose one prime from each pair (41, 43), (71, 73), (101, 103), and let r be their product. All eight lower corners are missing with the other corners present exactly for 67,573,253 ≤ X < 78,206,926. At X = 70,000,000 they form a cube under the three swaps in the band with cutoff 35,000,000. Flipping the first coordinate negates the signed term, so the sum over those eight sites vanishes.
+
+[Scale45](Scale45.lean) scales both endpoints of that window by t. A live multiplier coprime to each of the eight sites preserves the zero sum. To preserve eligibility of any additional corner, coprimality is needed with that corner as well. [Replay](Scale45.log)
+
+[PrimeBoundary45](PrimeBoundary45.lean) limits such constructions. Starting at Ar for prime r, a swap that introduces a new prime and ends at a multiple of A or B must remove r if A is positive and B is neither one nor prime and is coprime to Ar. Different inserted primes may still be possible. [Replay](PrimeBoundary45.log)
+
+Use the PrimePairSwap environment described above.
+
+~~~sh
+for m in Boundary45 Scale45 PrimeBoundary45; do
+  lean -DwarningAsError=true -o "$m.olean" "$m.lean" && leanchecker "$m" || exit 1
+done
+~~~
+
+### Finite checks and the targeted example
+
+The [forecast](lock45.json) covered 13 cutoffs from 20,000 through 81,920,000 by doubling. The [finite run](trial45.log) reports 43 of 52 binary forecasts correct. No three-dimensional cube using those fixed pairs appeared in these 13 samples. The last row of the [data](boundary45.json) is a separate targeted example at 70,000,000. It contains one cube among 31,664 missing sites, with total signed sum −100 across the missing sites. The known example at 10,000 and this targeted cutoff both lie outside the score. Each data row lists the cutoff, number of missing sites, signed sum, square count and cube count, followed by a sample square and cube when present. The [prime survey](prime45.py) and [its results](prime45.log) are separate finite observations. No uniform cancellation estimate follows.
+
+The [freeze script](lock45.py) and [enumeration](trial45.py) require FVLT JEPA. Run in a scratch copy with a fresh local JEPA database, directing the output of lock45.py to lock45.json before running trial45.py against that same database. The archived identifiers describe the historical run. The chain check covers the experiment record, not the correctness of the arithmetic.
