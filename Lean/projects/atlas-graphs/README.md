@@ -40,3 +40,18 @@ lean -DwarningAsError=true -o Grid43.olean Grid43.lean && leanchecker Grid43
 ~~~
 
 [CheckGrid43](CheckGrid43.lean) uses run_cmd after loading Grid43 and the same compiled modules as Extract42. Run `lean CheckGrid43.lean` with the middle strip modules ahead of dyadic thinning on LEAN_PATH. The [environment check](CheckGrid43.log) compares the entire eight-element interval, all 64 entries in the direct-reference table, and the six covers in the obstruction. This audit uses the loaded environment and is separate from the kernel theorem for the table.
+
+## The divisor interval of 24
+
+[Divisor24](Divisor24.lean) identifies the reduced eight-site graph with the directed prime covers of the divisors of 24. Reading the rows in the table above, the address of row i and column j is 3^i × 2^j.
+
+| Row | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 2 | 4 | 8 |
+| 1 | 3 | 6 | 12 | 24 |
+
+Every address divides both 720 and 720720. Since the edge test uses divisibility with a prime quotient, the same eight divisors induce this graph in each. The comparison is local. Reproduce the [kernel replay](Divisor24.log) after Grid43.
+
+~~~sh
+lean -DwarningAsError=true -o Divisor24.olean Divisor24.lean && leanchecker Divisor24
+~~~
