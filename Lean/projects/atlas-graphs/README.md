@@ -83,3 +83,25 @@ lean -DwarningAsError=true -o DirectedDiamondProduct.olean DirectedDiamondProduc
 ~~~sh
 lean -DwarningAsError=true -o Boolean1001.olean Boolean1001.lean && leanchecker Boolean1001
 ~~~
+
+![Three independent prime directions versus a repeated direction](CubeAndGrid43.svg)
+
+## The prime exchange cube at 1729
+
+[SwapCube44](SwapCube44.lean) uses three disjoint prime pairs (5, 7), (11, 13) and (17, 19), with the real character modulo three. Choosing one prime from each pair gives eight distinct live sites in the interval (1729/2, 1729]. A single specified exchange toggles the corresponding bit. Applying all three exchanges in any of the six orders reaches the opposite corner.
+
+A priority list instead chooses the first eligible pair. From 935, starting with the first pair gives 1309 while starting with the second gives 1105. The band can obstruct even an explicit sequence of exchanges. From 77, just one of the two orders reaches 65 at cutoff 80. Both reach it at cutoff 100. These are finite results. [Replay](SwapCube44.log)
+
+Build [PrimePairSwap](../zero-free-atlas-bridge/middle/PrimePairSwap.lean) and [LayerBalance](../zero-free-atlas-bridge/middle/LayerBalance.lean) and add their output directory to LEAN_PATH before running the next commands.
+
+~~~sh
+lean -DwarningAsError=true -o SwapCube44.olean SwapCube44.lean && leanchecker SwapCube44
+~~~
+
+## The exact window and layer weights
+
+[SignedOrbit44](SignedOrbit44.lean) proves that all eight sites lie in the dyadic band exactly for 1729 ≤ X < 1870. Flipping the first bit reverses the signed term and preserves the prime occupation layer. Thus the eight terms sum to zero with any real weight depending only on that layer. This gives no estimate for sites outside this cube. The general halving identity retains a final prefix after k bands. [Replay](SignedOrbit44.log)
+
+~~~sh
+lean -DwarningAsError=true -o SignedOrbit44.olean SignedOrbit44.lean && leanchecker SignedOrbit44
+~~~
