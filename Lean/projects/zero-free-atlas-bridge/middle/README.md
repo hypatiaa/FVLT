@@ -13,8 +13,10 @@ For integer X, let U count squarefree integers n coprime to 6 in (X/2, X]. Let V
 
 [Exchange39](Exchange39.lean) proves that all those exits survive for every list after the fixed first swap. Separately, when the maps are commuting involutions that negate weights on the entries they move, the sum on a finite set reduces to the fixed and escaping entries. The abstract hypotheses of this identity are not asserted for arbitrary prime swaps on all naturals.
 
+[Order39](Order39.lean) proves the signed exit sum is invariant under permutations of the same commuting involutions reversing moved weights. It does not assert that the exit sets coincide or that their common signed sum is small.
+
 The second estimate still has a linear upper bound. Independent cancellation and the complex middle strip remain open. Neither band argument assumes a principal-window estimate.
 
 ## Replay
 
-[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the eleven modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
+[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the twelve modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
