@@ -163,3 +163,26 @@ done
 The [forecast](lock45.json) covered 13 cutoffs from 20,000 through 81,920,000 by doubling. The [finite run](trial45.log) reports 43 of 52 binary forecasts correct. No three-dimensional cube using those fixed pairs appeared in these 13 samples. The last row of the [data](boundary45.json) is a separate targeted example at 70,000,000. It contains one cube among 31,664 missing sites, with total signed sum −100 across the missing sites. The known example at 10,000 and this targeted cutoff both lie outside the score. Each data row lists the cutoff, number of missing sites, signed sum, square count and cube count, followed by a sample square and cube when present. The [prime survey](prime45.py) and [its results](prime45.log) are separate finite observations. No uniform cancellation estimate follows.
 
 The [freeze script](lock45.py) and [enumeration](trial45.py) require FVLT JEPA. Run in a scratch copy with a fresh local JEPA database, directing the output of lock45.py to lock45.json before running trial45.py against that same database. The archived identifiers describe the historical run. The chain check covers the experiment record, not the correctness of the arithmetic.
+
+## Dilation by 13/19
+
+[Dilation46](Dilation46.lean) uses squarefree cofactors r coprime to 30 × 91 × 209 and the real character modulo five. The equation 19r = 13s would align the two windows at the same cutoff. It cannot hold for an eligible r, since 13 would divide r. Instead we keep the cofactor and change the cutoff. The multipliers 91 and 209 each preserve the signed term. For the corresponding restricted prefix F, the exact identities are
+
+- L(X) = F(⌊X/209⌋) − F(⌊X/266⌋)
+- H(X) = F(⌊X/143⌋) − F(⌊X/182⌋)
+- L(X) = H(⌊13X/19⌋)
+- F(n) = H(143n) + F(⌊11n/14⌋)
+
+These are identities, with no estimate for the signed sum at a common height. [Replay](Dilation46.log). Use the Boundary45 environment.
+
+~~~sh
+lean -DwarningAsError=true -o Dilation46.olean Dilation46.lean && leanchecker Dilation46
+~~~
+
+The [freeze](lock46.json) specifies eleven cutoffs X = 120013 × 2^k + 37 for k from zero through ten. The [data](data46.json) list cutoff, low and high counts, L, H, their product, number of exact partners and H at the rescaled cutoff. [Finite run](trial46.log). Use the same JEPA procedure as above with [lock46.py](lock46.py) followed by [test46.py](test46.py). The finite signs are observations separate from the proofs.
+
+[Witness46](Witness46.lean) gives a separate exact example at X = 3553. Both sides equal +1, disproving universal opposition at a common cutoff. This witness lies outside the eleven forecast cutoffs. [Replay](Witness46.log)
+
+~~~sh
+lean -DwarningAsError=true -o Witness46.olean Witness46.lean && leanchecker Witness46
+~~~
