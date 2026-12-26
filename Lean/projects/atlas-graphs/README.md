@@ -200,3 +200,11 @@ The restricted cofactor prefix F here includes only squarefree r coprime to 30 �
 ### Comparator receipts
 
 The [scaled cube challenge](boundaryGate.prefix) tests the scaled zero sum under its coprimality assumptions. [Result](boundaryGate.log). The [dilation challenge](dilationGate.prefix) tests the equivalence statement with the same Budget definition. [Result](dilationGate.log). These are custom challenge prefixes ending before the proof. Acceptance checks application of the replayed results and supplies no independent estimate.
+
+## Sixty cutoffs and a direct check of visible terms
+
+The independent [audit](audit46.py) uses 60 cutoffs X = ⌊10⁶ × 120^(k/59)⌋ for k from 0 through 59. It verifies the rounded cutoffs by integer inequalities. For every eligible square with three corners in the band, the audit factors the three visible integers and the missing integer separately. Their totals add to zero at every sampled cutoff. Computing the visible total simply by negating the missing total would not test this equality.
+
+For lower and upper missing sums L and H, put T = L + H. The frozen predictions were 38 cutoffs with opposite signs, 22 with reinforcement and a weighted ratio of 0.620. The [results](audit46.log) show 32 with opposite signs and 28 with reinforcement. In seven cases T² exceeds the missing count. The ratio Σ(T²/X) divided by Σ((L² + H²)/X) is approximately 1.014234. At X = 45,320,732, L = 123 and H = 181, giving T = 304 for 20,502 missing sites. These observations concern a finite sample. They do not settle either uniform square-root budget.
+
+[Per-cutoff table](audit46.csv). Run the script in a scratch directory with Python 3 to regenerate the table and print the summary. This independent enumeration is separate from the Lean replay.
