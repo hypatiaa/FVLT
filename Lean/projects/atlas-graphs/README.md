@@ -105,3 +105,13 @@ lean -DwarningAsError=true -o SwapCube44.olean SwapCube44.lean && leanchecker Sw
 ~~~sh
 lean -DwarningAsError=true -o SignedOrbit44.olean SignedOrbit44.lean && leanchecker SignedOrbit44
 ~~~
+
+## A square with one missing corner
+
+[Corner44](Corner44.lean) implements a different response to blocked swaps from the optional-valued sequence in SwapCube44. The map invFun stays at the current site when the proposed swap is outside the window. Start at a retained site where the two uncut operations agree after applying both, and the two intermediate sites and common destination are pairwise distinct. The clipped orders disagree exactly when two of those three sites survive. [Replay](Corner44.log)
+
+At 5369 with pairs (7, 11) and (13, 19), both uncut orders reach 12331. At cutoff 10000 the endpoint is missing. The clipped orders finish at 7847 and 8437. The [separate enumeration](corners44.py) considers the 1,267 squarefree entries coprime to 30 in (5000, 10000]. All 18 disagreements come from six distinct squares retaining three sites each. [Finite run](corners44.log)
+
+~~~sh
+lean -DwarningAsError=true -o Corner44.olean Corner44.lean && leanchecker Corner44
+~~~
