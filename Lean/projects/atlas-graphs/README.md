@@ -65,3 +65,13 @@ lean -DwarningAsError=true -o Divisor24.olean Divisor24.lean && leanchecker Divi
 ~~~sh
 lean -DwarningAsError=true -o Limit1001.olean Limit1001.lean && leanchecker Limit1001
 ~~~
+
+## Directed diamond tests
+
+[DirectedDiamondProduct](DirectedDiamondProduct.lean) proves unique completion of two orthogonal outgoing edges in a directed Cartesian product. Every edge lies in an induced diamond if neither factor has an isolated vertex. For divisor graphs with two coprime factors greater than one, each directed edge lies in such a diamond and the two middle vertices of any diamond have a unique common successor. The specializations include 720, 1001 and 720720. [Axioms](DirectedDiamondProduct.log) · [Replay](replay43.log)
+
+The abstract three-by-two product contains two neighboring diamonds. The raw declaration sample contains 147 induced diamonds, covering 274 of its 1,045 edges. Transitive reduction changes the edge set and exposes a larger two-by-four interval. These sample counts are separate from the abstract product theorem.
+
+~~~sh
+lean -DwarningAsError=true -o DirectedDiamondProduct.olean DirectedDiamondProduct.lean && leanchecker DirectedDiamondProduct
+~~~
