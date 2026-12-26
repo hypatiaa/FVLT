@@ -27,3 +27,17 @@ Indeed, multiplication by the parity sign removes μ on squarefree support. Expa
 For the last row the six layer sums are −47, −497, −823, 231, 1081, 17. The between-layer reduction was 2658 of 2696. The forecasts missed all twelve exact ppm values. The earlier ordering control had already evaluated V for 5 and −163 at this X. Those totals are retrospective controls, not blind evidence. The independent Sage reconstruction refactored the integers and confirmed the layer counts and sums, not the swap assignments.
 
 [Separate freeze](lock40.json) · [Reveal](reveal40.log) · [All layers](data40.json). For q=13,29,53 at X=300007,1200023,4800101 all 27 binary predictions held. Every band had |E−O|<|V|, B²≤4X and 2|L1|<B. Seven had B=|V|. These are finite observations. D=7213 in the four-character experiment already exceeds the heuristic B≤2√X.
+
+## Returning to the signed endpoint
+
+[Endpoint41](Endpoint41.lean) starts with the squarefree restriction of a nonprincipal integer Dirichlet character of positive level T. A sign flip at multiples of p subtracts twice the subtotal on those multiples. Rescaling and excluding repetitions bounds the cost of a prime flip by a factor 1 + 2/(√p − 1) in the square-root envelope. A fixed finite set has a fixed product cost.
+
+Turning every prime through X restores the exact signed sum. The resulting upper bound is
+
+    2T √X ∏_{p ≤ X} (1 + 2/(√p − 1)).
+
+The product now depends on X. The theorem supplies neither a uniform square-root constant nor a power saving. [Replay](Endpoint41.log).
+
+[Price41](Price41.lean) shows that the product times √X alone is at least X/24 at every multiple of twelve. This lower bound concerns the price of the estimate, not the magnitude of the signed sum. [Replay](Price41.log).
+
+For quadratic characters modulo 17, 41 and 73 masked to entries coprime to six, the nine [measured bands](data41.json) met all three [frozen thresholds](lock41.json). The extra tests found an initial zero with a nonzero signed endpoint for each modulus. [Reveal](trial41.log). In each seven-entry record the fields are modulus, height, initial sum, sum after flips through √X, final sum, absolute work over primes in (X/2, X] and signed increment on those primes. Each four-entry record gives modulus, height, initial and final sums. These are finite observations.
