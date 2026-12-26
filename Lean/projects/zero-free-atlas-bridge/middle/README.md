@@ -15,8 +15,10 @@ For integer X, let U count squarefree integers n coprime to 6 in (X/2, X]. Let V
 
 [Order39](Order39.lean) proves the signed exit sum is invariant under permutations of the same commuting involutions reversing moved weights. It does not assert that the exit sets coincide or that their common signed sum is small.
 
+[PrimePairSwap](PrimePairSwap.lean) proves exact cancellation by first occupancy for a list of disjoint prime pairs, coprime to six with opposite nonzero values. QuadChar models completely multiplicative values in {−1,0,1} with value 1 at 1. Appending more pairs shrinks the unhit set but preserves all previous exits. A bound C X^θ on the combined counts at every positive integer height implies a bound of the same order on the cumulative sum restricted to integers coprime to six, for θ > 0. A power saving needs θ < 1 and the count hypothesis. Neither is derived. [Replay](PrimePairSwap.log).
+
 The second estimate still has a linear upper bound. Independent cancellation and the complex middle strip remain open. Neither band argument assumes a principal-window estimate.
 
 ## Replay
 
-[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the twelve modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
+[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the thirteen modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
