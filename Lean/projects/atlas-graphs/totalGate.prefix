@@ -1,0 +1,4 @@
+import Total49
+open Balance49 Progression49 IsolatedCriterion49
+theorem totalGate (finite : SieveInput) (ap : GroupedAP) (n : ℕ) :
+    (isolatedCount n : ℝ) ≤ Real.sqrt n := by
