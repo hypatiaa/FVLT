@@ -1,0 +1,8 @@
+import Character40
+open Occupation Finset
+theorem crossGate {T : ℕ} [NeZero T] (chi : DirichletCharacter ℤ T) (hne : chi ≠ 1)
+    (X : ℕ) :
+    |part (fun n => chi n) X 0| + |part (fun n => chi n) X 1| =
+      max |total (fun n => chi n) X| |alt (fun n => chi n) X| ∧
+    |part (fun n => chi n) X 0| + |part (fun n => chi n) X 1| ≤
+      max |total (fun n => chi n) X| (2*(T : ℤ)*X.sqrt) := by

@@ -22,3 +22,5 @@ The second estimate still has a linear upper bound. Independent cancellation and
 ## Replay
 
 [Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the thirteen modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
+
+[Prime occupation, signed layer sums and parity](Occupation40.md) extends the prime-pair analysis. Replay Parity40, Character40 and LayerBalance after the original modules. Their individual logs and theorem hypotheses are linked in the study.

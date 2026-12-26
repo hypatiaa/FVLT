@@ -21,3 +21,8 @@ accepted True 'lossGate' depends on axioms: [propext, Classical.choice, Quot.sou
 Comparator gate on the boundary theorem, with Boundary39 as a dependency.
 b62e50fafff8ceae9993e33b684da2403a3b6156dedba88a5aa7e5aea31bd880 0df9e043d490d9f387e083edd66332c3daec9070195212218be27542fe3f281a
 accepted True 'exitGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.35.0 • occupation extension
+leanchecker Parity40 PASS  61d88c42bf31bf9e925dfd272c110ce7bf9197e22b051796442f7b959118749f  Parity40.lean
+leanchecker Character40 PASS  06ef79b704b97faaa69496830b2f964d72439b1949eb1babe59d9d7997b053b0  Character40.lean
+leanchecker LayerBalance PASS  52050053acdc08f772915bc2a8351c589008f8ae52e532c2b08bd556a95e7e93  LayerBalance.lean

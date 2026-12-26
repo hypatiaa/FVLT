@@ -1,0 +1,52 @@
+{
+  "trial": "a97b9cd27384baf94a81f003b64d3be2",
+  "predict": {
+    "trial": "a97b9cd27384baf94a81f003b64d3be2",
+    "operation": "predict",
+    "receipt": "a28f22a9a0761b5dfc4b7babaa228f78f47dd5de4886512fe3ba4fe8f3786656",
+    "utc": "2026-12-26T08:08:35.805785+00:00",
+    "values": [
+      3500,
+      1000,
+      700000,
+      6000,
+      2000,
+      650000,
+      15000,
+      8000,
+      450000,
+      12000,
+      3000,
+      750000
+    ]
+  },
+  "reveal": {
+    "trial": "a97b9cd27384baf94a81f003b64d3be2",
+    "operation": "reveal",
+    "receipt": "0ec142e7b7e2d74fdd3aedef3cea1c59522c91247c384660e1b230c9f748a2ec",
+    "utc": "2026-12-26T08:13:19.682697+00:00",
+    "target": [
+      608,
+      568,
+      64935,
+      3025,
+      2526,
+      165208,
+      6686,
+      6354,
+      49705,
+      4451,
+      63,
+      985905
+    ],
+    "evidence_source": "layer_results.json",
+    "evidence_sha256": "b735f60495aa1f8b0a30905209e841c6730aa67c5151c9079230ff105bc8d9e1",
+    "attestation": "Caller supplied, not independently verified",
+    "freeze": "3626739c3a7036f734ec38c16dcf721ed4c91d81fdc873168fdae4019135e666"
+  },
+  "freeze": {
+    "receipt": "3626739c3a7036f734ec38c16dcf721ed4c91d81fdc873168fdae4019135e666",
+    "utc": "2026-12-26T08:08:35.807751+00:00"
+  },
+  "scope": "Receipt excerpt with evidence location shortened. Order of discriminants 5, -163, 7213, 8752453 at X=4000000. In order for each, ppm of B/D, |V|/D and (B-|V|)/B. The earlier calculations at 5 and -163 make those signed totals retrospective controls."
+}
