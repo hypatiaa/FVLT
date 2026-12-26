@@ -222,3 +222,20 @@ for m in Dilation19Over13 Power46; do
   lean -DwarningAsError=true -o "$m.olean" "$m.lean" && leanchecker "$m" || exit 1
 done
 ~~~
+
+## Removing the fixed mask
+
+Write S(d, X) for the sum of μ(n)χ(n) over 1 ≤ n ≤ X with gcd(n,d) = 1. Here χ is the real character modulo five. [Filter47](Filter47.lean) identifies F with S(30 × 91 × 209, X) and splits off multiples of any prime p coprime to d.
+
+    S(d, X) = S(dp, X) − χ(p) S(dp, ⌊X/p⌋).
+
+[Exponent47](Exponent47.lean) transfers a uniform power bound with exponent θ > 0 through one prime. Inserting a filter costs at most a factor 1/(1 − p^(−θ)) and removing it costs at most two. The seven primes are 2, 3, 5, 7, 11, 13 and 19. Combining this with Power46 gives the equivalence of the bounds for T and S(1, X). The character twist remains. Neither a saving for S(1, X) nor uniformity in a growing set of primes follows here.
+
+Use the Power46 environment with Power46.olean on the import path. [Filter replay](Filter47.log) and [exponent replay](Exponent47.log).
+
+~~~sh
+lean -DwarningAsError=true -o Filter47.olean Filter47.lean && leanchecker Filter47
+lean -DwarningAsError=true -o Exponent47.olean Exponent47.lean && leanchecker Exponent47
+~~~
+
+The [Comparator challenge](filterGate.prefix) tests the exact statement of stripFilters with the proof `exact Exponent47.stripFilters ht`. Its [acceptance record](filterGate.log) checks statement fidelity and replay. The proof itself is in Exponent47.
