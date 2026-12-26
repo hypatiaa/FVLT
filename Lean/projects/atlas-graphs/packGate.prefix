@@ -1,0 +1,4 @@
+import Rewire48
+open Power46 Dilation46 Rewire48
+theorem packGate (pack : ∀ n, Packing n) (h : ∀ n, ((pack n).rest.card : ℝ) ≤ Real.sqrt n) :
+    Bound (1/2) T ∧ Bound (1/2) (Filter47.S 1) := by

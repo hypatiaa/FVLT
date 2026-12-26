@@ -1,0 +1,23 @@
+{
+  "challenge": "rewireGate",
+  "digest": "b860ffadcf0e0fd4242f7d523c26b0edb36d204a5a2290cfc79250bd7e0c3722",
+  "negative_fidelity_match": false,
+  "fidelity_receipt": "550eebf3f2dc1fe4b42ed8ba683481817cb459712a8ff02294a0af58b59ca086",
+  "freeze_receipt": "d25730ff42e56447ab486c210df9834da7e7ba840cc1329aa2443a1f7aab2b3d",
+  "check_status": "accepted",
+  "check_receipt": "b99e654ae60d994521861a77a071a8570487a323e8bf34048a4d8e0d18da22ff",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_scope": {
+    "checked_statement": "import Rewire48\nopen Rewire48 Power46 Filter47\ntheorem rewireGate\n    (h : \u2203 X\u2080 : \u2115, \u2200 X : \u2115, X\u2080 \u2264 X \u2192 \u2203 M : FullRewireMatching X, (U X M : \u211d) < Real.sqrt X) :\n    Power46.Bound (1 / 2) (Filter47.S 1) := by\n",
+    "challenge_id": "rewireGate",
+    "broader_claim_verified": false,
+    "scope_transfer": "Requires a separate Lean proof",
+    "kernel_replayed": true,
+    "limitation": "Only the locked theorem with its displayed hypotheses."
+  },
+  "diagnostic": "'rewireGate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

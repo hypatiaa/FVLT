@@ -267,3 +267,11 @@ Use the Dilation46 environment with its compiled dependencies on the import path
 lean -DwarningAsError=true -o FilteredPrefixInvolution.olean FilteredPrefixInvolution.lean && leanchecker FilteredPrefixInvolution
 lean -DwarningAsError=true -o Rematch47.olean Rematch47.lean && leanchecker Rematch47
 ~~~
+
+## Freeing all earlier matches
+
+Use the Lean environment above after building the round 47 imports. Compile and run leanchecker on Rewire48, MicaPacking48, Isolated48 and Bridge48 in that order. Run lean on AuditMicaPacking48.lean and Refs48.lean for the axioms and direct proof reference lists. Mica's original Rewire48 namespace and module are renamed MicaPacking48 to avoid a name collision. comparator_gate.json pertains to its original name. The two Comparator gates verify implications only. The numerical results below are external to Lean.
+
+Build rewire48.cpp with C++17 and optimization. Supply 500000 1500000 4000000 15000000 as arguments for fresh_results.json. The frozen forecasts for the unmatched counts were 130, 185, 310 and 640. The optima were 152, 223, 365 and 699. All four predictions of zero additional loss and a strict square-root pass held. The follow-up arguments 2000000 10000000 give back48.json. Matching and cover agree. The separate layer48.py JEPA study tests a necessary condition only.
+
+Run python3 witness48.py to enumerate the entire 30-factor layer at the X in Isolated48. The largest possible prime is bounded by dividing X by the product of the first 29 allowed primes. The recursion lists increasing prime tuples, pruning when the smallest possible completion exceeds X. Rows show index, sign, primes outside the common core, and neighbors. Four of each sign occur. Row 5 is isolated and three pairs (0,3), (1,4), (2,6) attain the minimum of two unmatched in this layer. Lean proves eligibility and compulsory survival of that vertex in every full matching. The eight-row census is a separate computation. This refutes universal saturation of the layer imbalance lower bound. The eventual square-root estimate remains open.
