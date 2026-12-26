@@ -75,3 +75,11 @@ The abstract three-by-two product contains two neighboring diamonds. The raw dec
 ~~~sh
 lean -DwarningAsError=true -o DirectedDiamondProduct.olean DirectedDiamondProduct.lean && leanchecker DirectedDiamondProduct
 ~~~
+
+## The Boolean cube of 1001
+
+[Boolean1001](Boolean1001.lean) assigns one bit each to 7, 11 and 13. The eight choices give the eight divisors bijectively. Divisibility corresponds to inclusion, and an upward prime step sets one previously unset bit. Fixing one of the three bits to either value gives the six square faces. This explains why the directed graph differs from the two-by-four interval despite having the same number of sites. [Replay](Boolean1001.log)
+
+~~~sh
+lean -DwarningAsError=true -o Boolean1001.olean Boolean1001.lean && leanchecker Boolean1001
+~~~
