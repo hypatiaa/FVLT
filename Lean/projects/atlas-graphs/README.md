@@ -125,3 +125,15 @@ Use the [PolyParity](../zero-free-atlas-bridge/middle/PolyParity.lean) environme
 ~~~sh
 lean -DwarningAsError=true -o Readout44.olean Readout44.lean && leanchecker Readout44
 ~~~
+
+## Arithmetic and polynomial operations
+
+[AtlasOpsAlgebra](AtlasOpsAlgebra.lean) proves that unwindowed swaps with disjoint prime supports commute. Three switches using (7, 11), (13, 19) and (17, 29) give eight distinct outputs from 1547. These pairs differ from the example at 1729. Overlap and windowing can each break commutation.
+
+On polynomials, multiplication by z² commutes with reflection. Four successive shift choices indexed from zero, together with a reflection bit, give eight distinct polynomials whenever reflection changes the starting polynomial. Even projection is idempotent. Multiplication by z anticommutes with reflection. These statements concern operations before endpoint evaluation and give no uniform cancellation estimate.
+
+[Axioms](AtlasOpsAlgebra.log) · [Kernel replay](replay44.log). Use the PolyParity environment.
+
+~~~sh
+lean -DwarningAsError=true -o AtlasOpsAlgebra.olean AtlasOpsAlgebra.lean && leanchecker AtlasOpsAlgebra
+~~~
