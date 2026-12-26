@@ -1,4 +1,8 @@
-# FVLT Fourier v0.25.4
+# FVLT Fourier v0.26.0
+
+Adds [Rule30TernaryPen](RULE30.md) with 325 bounded scan selections and eleven finite completion checks.
+
+## Previous release v0.25.4
 
 - Comparator validates missing or stale receipts without exposing local paths, classifies invalid arguments and supplies structured results to modern MCP clients. FVLT_COMPARATOR_DIR redirects private receipts.
 - JEPA and Comparator align structured reading limits and normalize map keys. The inline proof grammar stays restricted. See [JEPA.md](JEPA.md).

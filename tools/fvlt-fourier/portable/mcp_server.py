@@ -1,4 +1,4 @@
-# FVLT 0.25.4 adds PairedFourier, KnotPhase and JEPA.
+# FVLT 0.26.0 adds Rule30TernaryPen.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
@@ -172,7 +172,9 @@ def serve():
     string=dict(type='string')
     register('Comparator',comparator.run,['list','fidelity','freeze','show','check'],annotations=rw_ann,
              challenge=string,digest=string,proof=string,candidate=string,reading=string,fidelity_receipt=string,frozen_receipt=string,probe_row=dict(type="array",items=dict(type="integer")))
-    assert len(wire.TOOLS)==44
+    import rule30
+    rule30.install(wire, register)
+    assert len(wire.TOOLS)==len({t["name"] for t in wire.TOOLS})==45
     return wire.main()
 
 if __name__=="__main__":

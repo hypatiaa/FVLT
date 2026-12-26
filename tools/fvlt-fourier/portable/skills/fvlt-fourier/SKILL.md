@@ -5,6 +5,7 @@ description: Explore exact Fourier energy, divisor lattices, finite cancellation
 
 Use tool_search with a name from catalog.json, then tool_describe and tool_call using the discovered name. Inspect the schema first. Report parameters, denominators, and exact values.
 
+- Rule30TernaryPen with {} returns the even-age square. Use {"operation":"completions"} to replay finite parity forecasts. No recurrence proof follows.
 - VernierCrossSpectrum with {"x":1418,"w":2} gives R_w = 2756. Distinguish full conductor energy from Ramanujan-line energy.
 - CrystalClip with {"primes":[5,7,11,101]} gives eta = 53/4896.
 - MinimumRouting with {"policy":"fixed"} gives 5912 reopenings at the supplied row capacities. Free routing allows survivor locations to change.
