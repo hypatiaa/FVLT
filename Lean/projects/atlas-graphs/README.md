@@ -239,3 +239,31 @@ lean -DwarningAsError=true -o Exponent47.olean Exponent47.lean && leanchecker Ex
 ~~~
 
 The [Comparator challenge](filterGate.prefix) tests the exact statement of stripFilters with the proof `exact Exponent47.stripFilters ht`. Its [acceptance record](filterGate.log) checks statement fidelity and replay. The proof itself is in Exponent47.
+
+## Matching the first-pass residual
+
+At each cutoff the [C++ program](eval_prime47.cpp) compares prime lists on the seven-prime filtered support. In the descending run, scan eligible primes from the largest down, pairing each prime if possible with the last available prime of opposite character. For a squarefree integer use the first pair with precisely one member dividing the integer. A swap that exceeds the cutoff is a leak. If there is no eligible pair, the integer is unhit. The [results](prime47_results.json) count matched **integers** on this first pass. An [independent Python enumeration](audit47.py) reconstructs that pass by generating products in increasing prime order. See its [data](audit47.json) and [log](audit47.log).
+
+On the already known unhit and leaking populations, the [follow-up freeze](lock47.json) preceded the search for new edges. Join two remaining integers if they have opposite signs and deleting one prime from each leaves the same cofactor. The first-pass pairs stay fixed.
+
+| Cutoff | Unhit | Leaks | Forecast left | New pairs | Left | Signed sum left |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2,000,000 | 573 | 2,591 | 1,200 | 1,197 | 770 | 26 |
+| 10,000,000 | 1,390 | 9,747 | 4,000 | 4,368 | 2,401 | 233 |
+
+The [matching and vertex cover](matching47.json) have equal size in each graph. Every edge meets the cover, so no disjoint matching in **that residual graph** can use more edges. This leaves open the effect of changing the initial pairs, allowing other moves or increasing the cutoff. These are finite program checks. The Lean statements have their own hypotheses and do not certify the JSON.
+
+To reproduce the finite checks use a scratch directory with Python 3, NetworkX and the linked scripts. Run [residual47.py](residual47.py) then [match47.py](match47.py) with assertions enabled. Compare the [residual populations](residual47.json) and [log](matching47.log). Optimal covers and matchings can vary. To repeat the forecast protocol in a fresh FVLT JEPA database, redirect the output of [lock47.py](lock47.py) to lock47.json before the matching run and execute [score47.py](score47.py) afterwards. This produces a new receipt.
+
+## First-hit cancellation and disjoint rematching
+
+[FilteredPrefixInvolution](FilteredPrefixInvolution.lean) separates the least-prime triangle cost from the signed prefix, proves exact cancellation of matched terms under valid first-hit exchanges, and bounds the contribution left after using a single pair. Appending choices at the end leaves existing leaks in place. [Dependencies](FilteredPrefixInvolution.log) and [replay hashes](replay47.log).
+
+[Rematch47](Rematch47.lean) proves that a cover bounds the size of any disjoint matching it hits and that disjoint opposite pairs leave the signed residual unchanged. [Replay](Rematch47.log). For the finite graphs, run [verify47.py](verify47.py) with Python 3.10 or later in the directory containing matching47.json and residual47.json. The [independent cover check](verify47.log) needs no graph library and takes the supplied residual weights and factorizations as inputs. No estimate uniform in the cutoff follows from these two computations.
+
+Use the Dilation46 environment with its compiled dependencies on the import path.
+
+~~~sh
+lean -DwarningAsError=true -o FilteredPrefixInvolution.olean FilteredPrefixInvolution.lean && leanchecker FilteredPrefixInvolution
+lean -DwarningAsError=true -o Rematch47.olean Rematch47.lean && leanchecker Rematch47
+~~~

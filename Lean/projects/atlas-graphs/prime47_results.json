@@ -1,0 +1,7 @@
+{
+  "cutoffs": [
+    {"N": 2000000, "Q": 358456, "F": 26, "absF_ppm": 73, "pi_ok": 148926, "pi_ok_tail": 148710, "lp": {"C_lp": 150132, "C_lp_ppm": 418830, "C_lp_small": 1422, "C_lp_tail": 148710}, "fix5": {"k": 5, "matched": 74406, "unhit": 268812, "leak": 15238, "unhit_ppm": 749916, "leak_ppm": 42510, "s_unhit": 18, "s_leak": 8}, "grow50": {"k": 50, "matched": 167728, "unhit": 172605, "leak": 18123, "unhit_ppm": 481524, "leak_ppm": 50559, "s_unhit": 35, "s_leak": -9}, "hd_dec": {"k": 74406, "matched": 355292, "unhit": 573, "leak": 2591, "unhit_ppm": 1599, "leak_ppm": 7228, "s_unhit": 141, "s_leak": -115}},
+    {"N": 10000000, "Q": 1792263, "F": 233, "absF_ppm": 130, "pi_ok": 664572, "pi_ok_tail": 664133, "lp": {"C_lp": 668387, "C_lp_ppm": 372929, "C_lp_small": 4254, "C_lp_tail": 664133}, "fix5": {"k": 5, "matched": 373446, "unhit": 1342687, "leak": 76130, "unhit_ppm": 749157, "leak_ppm": 42477, "s_unhit": 139, "s_leak": 94}, "grow50": {"k": 50, "matched": 814260, "unhit": 888719, "leak": 89284, "unhit_ppm": 495864, "leak_ppm": 49816, "s_unhit": 137, "s_leak": 96}, "hd_dec": {"k": 332134, "matched": 1781126, "unhit": 1390, "leak": 9747, "unhit_ppm": 776, "leak_ppm": 5438, "s_unhit": 342, "s_leak": -109}}
+  ],
+  "targets": [749916, 42510, 418830, 1599, 7228, 73, 749157, 42477, 372929, 776, 5438, 130]
+}
