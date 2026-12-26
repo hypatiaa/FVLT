@@ -3,6 +3,7 @@ import hashlib,json,os,sqlite3,secrets,datetime,contextlib,sys
 from pathlib import Path
 import knot_phase as kp
 import fidelity as fd
+import structure253 as st
 DEFAULT_DB=Path(__file__).resolve().parent.parent/'jepa-v1.sqlite3'
 DB=DEFAULT_DB
 def db_path():
@@ -21,9 +22,9 @@ def score(a,y,metric):
     d=[p-t for p,t in zip(a,y)]
     return dict(absolute_error_sum=sum(map(abs,d)),squared_error_sum=sum(v*v for v in d),underestimates=sum(v<0 for v in d),overestimates=sum(v>0 for v in d),**({"violations":sum(v<0 for v in d)} if metric=="upper_bound" else {}),signed_gap=sum(d))
 def version():
-    return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in map(Path,[__file__,kp.__file__,fd.__file__])}
+    return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in map(Path,[__file__,kp.__file__,fd.__file__,st.__file__])}
 def run(operation,trial='',**kw):
-    """JEPA local trials. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup."""
+    """JEPA 0.25.3. For a registered research target pass challenge at mask (e.g. cubicIngham). Definition auto-loaded from Comparator show. Read it independently at predict. Custom M1:: JSON contracts compare quantifier order, exact rationals and dependency sets. Plain strings remain lexical only. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup."""
     require(len(pack(kw))<=24000,'Payload too large')
     if isolated_mode() and operation in ('mask','reveal'):
         raise PermissionError('JEPA mask and reveal are disabled when FVLT_JEPA_ISOLATED=1. Use a separate curator session.')
@@ -46,6 +47,13 @@ def run(operation,trial='',**kw):
         if operation=='mask':
             require(not history,'ID collision')
             kw_definition=kw.pop('definition',None)
+            challenge=kw.pop("challenge",None)
+            if challenge is not None:
+                import comparator
+                target=comparator.run('show',challenge)
+                require('frontier' in target and not 'cutoffs' in kw and kw_definition in (None,target["definition"]),"Need a registered frontier with matching definition")
+                kw_definition=target['definition']
+            if isinstance(kw_definition,str) and kw_definition.startswith('M1::'):st.canonical(kw_definition)
             discovery=kw.pop("discovery",False)
             require(type(discovery)==bool and not (discovery and ("target" in kw or "cutoffs" in kw)),"Discovery prohibits prefilled answers and cutoffs")
             if 'cutoffs' in kw:
@@ -60,6 +68,7 @@ def run(operation,trial='',**kw):
                 public=dict(visible=kw.pop('visible',''),metric=kw.pop('metric','absolute_error_sum'),controls={'baseline':vector(kw.pop('baseline',None),None if discovery else len(private))})
                 require(isinstance(public['visible'],str) and public['visible'].strip() and public['metric'] in ('absolute_error_sum','upper_bound'),'Supply nonblank visible context and valid metric')
             require(not kw,'Unexpected mask parameters')
+            if challenge:public.update(challenge=challenge,challenge_digest=target["digest"])
             if discovery:public['discovery']=True
             definition=kw_definition
             if 'cutoffs' in public:
@@ -74,6 +83,9 @@ def run(operation,trial='',**kw):
             revealed=len(history)>=4
             events=[dict(op=e['op'],utc=e['utc'],receipt=sha(e) if (revealed or e['op']!='freeze') else '<withheld until reveal>') for e in history]
             return dict(trial=trial,chain_valid=True,fidelity=history[2]['data'].get('fidelity') if len(history)>2 else None,events=events,visible=v,prediction=history[1]['data'] if len(history)>1 else None,revealed=history[3]['data'] if revealed else None)
+        if v.get("challenge") and operation in ("fidelity","freeze","reveal"):
+            import comparator
+            require(comparator.run('show',v["challenge"])["digest"]==v["challenge_digest"],"Target has drifted")
         if operation=='observe':return dict(trial=trial,visible=v)
         if operation=='predict':
             require(len(history)==1,'Only one prediction per trial')
@@ -135,7 +147,7 @@ def install(wire):
         try:return run(**kw)
         except PermissionError as e:raise wire.engine.ToolError('ISOLATED_MODE',str(e)) from e
         except (ValueError,TypeError,AttributeError,sqlite3.Error,OSError) as e:raise wire.engine.ToolError('INVALID_ARGUMENT',str(e)) from e
-    fields={k:dict(type='string') for k in 'operation trial method assumptions commitment visible metric definition reading fidelity_receipt evidence_source evidence_sha256'.split()}
+    fields={k:dict(type='string') for k in 'operation trial challenge method assumptions commitment visible metric definition reading fidelity_receipt evidence_source evidence_sha256'.split()}
     fields['operation']['enum']='mask observe predict fidelity freeze reveal score formalize audit'.split()
     fields['discovery']=dict(type='boolean')
     fields['seed']=dict(type='integer')

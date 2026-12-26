@@ -1,0 +1,3 @@
+import Init
+theorem twistSign (p n q r : Int) :
+    (p-n)*(q-r) - (p+n)*(q+r) = -2*(p*r+n*q) := by

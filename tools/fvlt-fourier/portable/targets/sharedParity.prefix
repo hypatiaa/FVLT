@@ -1,0 +1,4 @@
+import Init
+theorem sharedParity (g a b : Nat) (l r : Int) :
+    (l * (-1:Int)^(g+a)) * (r * (-1:Int)^(g+b)) =
+    (l*r) * (-1:Int)^(a+b) := by

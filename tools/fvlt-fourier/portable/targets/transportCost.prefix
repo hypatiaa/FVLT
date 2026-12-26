@@ -1,0 +1,3 @@
+import Init
+theorem transportCost (p n : Int) :
+    (p+n)*(p+n) = (p-n)*(p-n) + 4*p*n := by

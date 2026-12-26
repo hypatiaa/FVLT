@@ -1,4 +1,6 @@
-# FVLT Fourier 0.25.2
+# FVLT Fourier 0.25.3
+
+[Structured JEPA, 17 challenges and optional SageBatch](JEPA.md)
 
 Discovery mode lets you freeze before the answer exists. See the [JEPA guide](JEPA.md) for the evidence requirements.
 

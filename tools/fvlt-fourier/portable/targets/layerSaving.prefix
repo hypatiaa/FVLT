@@ -1,0 +1,3 @@
+import Init
+theorem layerSaving (s c : Int) :
+    (s+c)*(s+c) - s*s = c*(2*s+c) := by

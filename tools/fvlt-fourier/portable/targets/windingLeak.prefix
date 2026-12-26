@@ -1,0 +1,3 @@
+import Init
+theorem windingLeak (u v : Int) :
+    (u+v)*(u+v)+(u-v)*(u-v) = 2*(u*u+v*v) := by

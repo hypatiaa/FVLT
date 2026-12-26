@@ -34,6 +34,10 @@ def review(intent,reading,binding,probe=None):
     report = dict(intent=intent,reading=reading,match=intent==reading,
                   scope='Exact declaration agreement only. Semantic review remains open.',
                   binding=binding,checker=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    if intent.startswith('M1::'):
+        import structure253 as st
+        changes=st.compare(intent,reading) if reading.startswith('M1::') else {'format':'expected M1:: JSON'}
+        report.update(match=not changes,changes=changes,scope='Ordered binders, domain, exact rational parameters and declared dependency sets. No proof of semantic equivalence.',structure_sha256=st.digest(Path(st.__file__)))
     if intent==FULL:
         validate_row(probe)
         report.update(probe_row=probe,probe_matches=sorted(probe)==reference(62,7))

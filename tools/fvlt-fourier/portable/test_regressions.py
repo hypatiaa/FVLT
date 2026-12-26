@@ -1,4 +1,4 @@
-"""Regression tests for FVLT Fourier 0.25.2 fixes (H1-H3, M1-M4). Uses temporary data only."""
+"""Regression tests for FVLT Fourier 0.25.3 fixes (H1-H3, M1-M4). Uses temporary data only."""
 import hashlib
 import json
 import os

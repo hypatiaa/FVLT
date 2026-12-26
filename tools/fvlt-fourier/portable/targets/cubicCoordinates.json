@@ -1,0 +1,65 @@
+{
+  "consumer": "Mod9Energy.eventual_exceedance_of_ingham.hIngham",
+  "contract": {
+    "domain": "Mod9Energy.Wc on (X/2,X], X=floor(exp t), causal",
+    "exponent": {
+      "exp_t": "-1/2"
+    },
+    "goal": "scaledCoordinateConvolutionLimit",
+    "hypotheses": [
+      "complexLimit"
+    ],
+    "independent": [
+      "RH",
+      "GRH",
+      "principalWindow"
+    ],
+    "normalization": {
+      "T": "120",
+      "scaleSquared": "2",
+      "terms": "158"
+    },
+    "quantifiers": [
+      [
+        "forall",
+        "r",
+        "Fin158→Complex"
+      ],
+      [
+        "forall",
+        "gamma",
+        "Fin158→Real"
+      ],
+      [
+        "forall",
+        "delta",
+        "Real>0"
+      ],
+      [
+        "exists",
+        "Y1",
+        "Real"
+      ],
+      [
+        "forall",
+        "Y",
+        "Real>=Y1"
+      ]
+    ]
+  },
+  "definitions": "import Mod9Energy\nopen MeasureTheory Filter Topology Mod9Energy\nnoncomputable section\ndef band253 (t : ℝ) : ℂ :=\n  let n := ⌊Real.exp t⌋₊\n  if t < 0 then 0 else (Real.exp (-t/2) : ℂ) * Wc (A n) (B n) (C n)\ndef lap253 (z : ℂ) : ℂ :=\n  ∫ t : ℝ, Complex.exp (-z * t) * band253 t\ndef win253 (u : ℝ) : ℝ :=\n  if |u| ≤ 1 then (1-|u|)*Real.cos (Real.pi*u) + Real.sin (Real.pi*|u|)/Real.pi else 0\ndef ker253 (t : ℝ) : ℝ :=\n  4*Real.pi*120 * Real.cos (120*t/2)^2 / (Real.pi^2-(120*t)^2)^2\ndef conv253 (Y : ℝ) : ℂ :=\n  ∫ u : ℝ, (ker253 (Y-u) : ℂ) * band253 u\ndef wave253 (r : Fin 158 → ℂ) (γ : Fin 158 → ℝ) (Y : ℝ) : ℂ :=\n  ∑ k, (win253 (γ k/120) : ℂ) * r k * Complex.exp ((γ k * Y : ℝ) * Complex.I)\nopen MeasureTheory Filter Topology\n",
+  "dependencies": {
+    "CubicSupport.lean": "aaaaec57efdfab3c4a05269ed3ebe0b25139929e3efbb4d1b82174ea0075c599",
+    "Mod9Energy.lean": "705a4a39a2441b87fccb8171daaf79b097dd4865fc830449405c73dd4ba921f2"
+  },
+  "prefix": "b839e991d044025f893d0243e35fcd3ed9f38ed7b4831a138744a12026df35b2",
+  "remaining": [
+    "instantiate residues and pole data",
+    "verify numerical enclosures",
+    "kernel normalization and tails",
+    "integral sqrt(2) scaling",
+    "prove complexLimit"
+  ],
+  "source": "https://github.com/hypatiaa/FVLT/tree/209a7b315a99da948c46276eb8fcaa9a4e2746c7/Lean/projects/dyadic-thinning/ledger/Cert31",
+  "status": "conditional coordinate conversion only"
+}
