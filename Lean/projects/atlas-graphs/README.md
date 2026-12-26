@@ -208,3 +208,17 @@ The independent [audit](audit46.py) uses 60 cutoffs X = ⌊10⁶ × 120^(k/59)�
 For lower and upper missing sums L and H, put T = L + H. The frozen predictions were 38 cutoffs with opposite signs, 22 with reinforcement and a weighted ratio of 0.620. The [results](audit46.log) show 32 with opposite signs and 28 with reinforcement. In seven cases T² exceeds the missing count. The ratio Σ(T²/X) divided by Σ((L² + H²)/X) is approximately 1.014234. At X = 45,320,732, L = 123 and H = 181, giving T = 304 for 20,502 missing sites. These observations concern a finite sample. They do not settle either uniform square-root budget.
 
 [Per-cutoff table](audit46.csv). Run the script in a scratch directory with Python 3 to regenerate the table and print the summary. This independent enumeration is separate from the Lean replay.
+
+## Every positive power
+
+[Dilation19Over13](Dilation19Over13.lean) uses a real cutoff Y and a filtered prefix A(Y) over squarefree positive r coprime to 30 × 91 × 209, weighted by the Möbius sign and the character modulo five. Set W(Y) = A(Y/11) − A(Y/14). The missing sum at X is W(X/19) + W(X/13). At 4000 both terms are +1. For every θ > 0 a uniform bound C X^θ for the missing sum transfers to A, with multiplier 143^θ / ((1 − (13/19)^θ)(1 − (11/14)^θ)). [Axioms](Dilation19Over13.log) · [Kernel replay](replay46.log)
+
+[Power46](Power46.lean) identifies these functions with the integer sums at the floored cutoff. For each positive real θ, the existence of a uniform power bound of exponent θ for T is equivalent to its existence for F. The constant may depend on θ. No independent square-root estimate follows. [Replay](Power46.log)
+
+Use the Dilation46 environment.
+
+~~~sh
+for m in Dilation19Over13 Power46; do
+  lean -DwarningAsError=true -o "$m.olean" "$m.lean" && leanchecker "$m" || exit 1
+done
+~~~
