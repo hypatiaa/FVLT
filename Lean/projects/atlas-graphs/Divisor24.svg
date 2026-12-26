@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 602" width="860" height="602" role="img" aria-labelledby="title">
+<title id="title">Three adjoining squares in the reduced Lean graph match the divisor lattice of 24</title>
+<defs><marker id="m" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#98e9c9"/></marker><marker id="n" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#ffd48e"/></marker></defs>
+<rect width="860" height="602" rx="20" fill="#0b1918"/>
+<g font-family="Segoe UI, sans-serif" fill="#eef8ec"><text x="34" y="40" fill="#a4dbc7" letter-spacing="3" font-size="14">THE ARITHMETIC ATLAS   /   43</text>
+<text x="34" y="86" font-weight="600" font-size="32">Three squares inside the Lean graph</text>
+<g font-size="19"><text x="34" y="123" fill="#98e9c9">↓  ×2 along a column</text><text x="440" y="123" fill="#ffd48e">→  ×3 across a row</text></g>
+<g stroke-width="3" fill="none"><path d="M343 208v50" stroke="#98e9c9" marker-end="url(#m)"/><path d="M343 307v50" stroke="#98e9c9" marker-end="url(#m)"/><path d="M343 406v50" stroke="#98e9c9" marker-end="url(#m)"/><path d="M517 208v50" stroke="#98e9c9" marker-end="url(#m)"/><path d="M517 307v50" stroke="#98e9c9" marker-end="url(#m)"/><path d="M517 406v50" stroke="#98e9c9" marker-end="url(#m)"/>
+<path d="M370 184H489" stroke="#ffd48e" marker-end="url(#n)"/><path d="M370 283H489" stroke="#ffd48e" marker-end="url(#n)"/><path d="M370 382H489" stroke="#ffd48e" marker-end="url(#n)"/><path d="M370 481H489" stroke="#ffd48e" marker-end="url(#n)"/></g>
+<g fill="#193731" stroke="#9be6cd" stroke-width="2">
+<circle cx="343" cy="184" r="24"/><circle cx="343" cy="283" r="24"/><circle cx="343" cy="382" r="24"/><circle cx="343" cy="481" r="24"/>
+<circle cx="517" cy="184" r="24"/><circle cx="517" cy="283" r="24"/><circle cx="517" cy="382" r="24"/><circle cx="517" cy="481" r="24"/></g>
+<g text-anchor="middle" font-size="21" font-weight="600" dy="7"><text x="343" y="191">1</text><text x="343" y="290">2</text><text x="343" y="389">4</text><text x="343" y="488">8</text><text x="517" y="191">3</text><text x="517" y="290">6</text><text x="517" y="389">12</text><text x="517" y="488">24</text></g>
+<g font-family="Consolas, monospace" font-size="18"><g text-anchor="end"><text x="299" y="190">layerOf</text><text x="299" y="289">layerSet</text><text x="299" y="388">Tlayer</text><text x="299" y="487">Ppoly</text></g>
+<text x="561" y="190">layerOf_le_self</text><text x="561" y="289">sum_liveSet_eq_sum_layers</text><text x="561" y="388">Vchi_eq_sum_layers</text><text x="561" y="487">Ppoly_one</text></g>
+<path d="M34 533H826" stroke="#32514e"/><text x="34" y="574" font-size="18" fill="#bdd3cd">Arrows show dependency covers. The original graph also has 1 → 6 and 4 → 24.</text></g></svg>

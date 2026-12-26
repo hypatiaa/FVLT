@@ -50,6 +50,10 @@ lean -DwarningAsError=true -o Grid43.olean Grid43.lean && leanchecker Grid43
 | 0 | 1 | 2 | 4 | 8 |
 | 1 | 3 | 6 | 12 | 24 |
 
+The diagram displays the two rows as columns.
+
+![Dependency covers and their prime multipliers](Divisor24.svg)
+
 Every address divides both 720 and 720720. Since the edge test uses divisibility with a prime quotient, the same eight divisors induce this graph in each. The comparison is local. Reproduce the [kernel replay](Divisor24.log) after Grid43.
 
 ~~~sh
