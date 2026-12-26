@@ -17,3 +17,26 @@ export LEAN_PATH="$PWD:$LEAN_PATH"
 lean -DwarningAsError=true -o Hub42.olean Hub42.lean && leanchecker Hub42
 lean -DautoImplicit=false -DwarningAsError=true -o HubQuotientSeparation.olean HubQuotientSeparation.lean && leanchecker HubQuotientSeparation
 ~~~
+
+## Directed squares
+
+[Grid43](Grid43.lean) proves that unit coordinate increments commute. A path of two such increments between fixed endpoints has at most two distinct intermediate sites. The proof also checks an explicit eight-site graph. Removing its two shortcuts with two-step witnesses leaves exactly the directed covers of a 2 × 4 grid. [Replay](Grid43.log)
+
+The rows of this snapshot run from left to right. Each column also has a step down.
+
+| Row | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | LayerBalance.layerOf | LayerBalance.layerSet | LayerBalance.Tlayer | PolyParity.Ppoly |
+| 1 | LayerBalance.layerOf_le_self | LayerBalance.sum_liveSet_eq_sum_layers | LayerBalance.Vchi_eq_sum_layers | PolyParity.Ppoly_one |
+
+The separate [finite audit](square43.log) uses [303 compiled declarations](extract42.log) and a [theorem-only pilot](direct41.log). The 1,045 direct references in the larger sample reduce to 495 edges after removing transitive shortcuts. Of these, 290 lie in at least one of 120 induced directed diamonds. The divisor cover graphs for 720, 1001 and 720720 have 38, 6 and 1,192 such diamonds, covering all their edges.
+
+In the reduced graph, PrimePairSwap.QuadChar reaches PrimePairSwap.firstHit_swap_props in two steps through three different declarations in the same namespace, isLive, prime_swap_chi and term. This rules out an injective assignment sending every reduced edge to a single unit increment. It leaves other representations open. Neither the finite audit nor the checked eight-site table asserts equality of maps composed along two proof routes.
+
+Reproduce the finite graph audit from this directory with Python and NetworkX using `python square43.py`. [Extract41](Extract41.lean) and [Extract42](Extract42.lean) document the selection of names and direct references. These inspection scripts require prebuilt imports including the [middle strip](../zero-free-atlas-bridge/middle/) modules and [dyadic thinning](../dyadic-thinning/). Use the middle strip version of Band for the primitive declarations. They are separate from the proof modules. Recheck Grid43 in the Lean environment described above.
+
+~~~sh
+lean -DwarningAsError=true -o Grid43.olean Grid43.lean && leanchecker Grid43
+~~~
+
+[CheckGrid43](CheckGrid43.lean) uses run_cmd after loading Grid43 and the same compiled modules as Extract42. Run `lean CheckGrid43.lean` with the middle strip modules ahead of dyadic thinning on LEAN_PATH. The [environment check](CheckGrid43.log) compares the entire eight-element interval, all 64 entries in the direct-reference table, and the six covers in the obstruction. This audit uses the loaded environment and is separate from the kernel theorem for the table.
