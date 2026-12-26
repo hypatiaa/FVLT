@@ -11,8 +11,10 @@ For integer X, let U count squarefree integers n coprime to 6 in (X/2, X]. Let V
 
 [Boundary39](Boundary39.lean) proves that for fixed primes 150 ≤ a < b and prime q ≥ 150 distinct from a, arbitrarily large X have at least X/(4225ab) squarefree band entries coprime to 6q divisible by a but not b for which swapping a to b overshoots X. This obstructs a power saving by counting survivors of a fixed first exchange chosen by occupancy without retry. The theorem counts exits. It does not bound their signed sum or address moving first pairs.
 
+[Exchange39](Exchange39.lean) proves that all those exits survive for every list after the fixed first swap. Separately, when the maps are commuting involutions that negate weights on the entries they move, the sum on a finite set reduces to the fixed and escaping entries. The abstract hypotheses of this identity are not asserted for arbitrary prime swaps on all naturals.
+
 The second estimate still has a linear upper bound. Independent cancellation and the complex middle strip remain open. Neither band argument assumes a principal-window estimate.
 
 ## Replay
 
-[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the ten modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
+[Kernel replay and source hashes](Replay.log) · Lean 4.35.0. Reuse Mathlib, [ZeroDomains](../ZeroDomains.lean), [FourierMap](../FourierMap.lean) and [CrystalBridge](../../farey-character-bridge/CrystalBridge.lean) on the import path. Compile the eleven modules in log order, each with `lean -o NAME.olean NAME.lean`, then run `leanchecker NAME`. The Comparator check is an application of the replayed theorem.
