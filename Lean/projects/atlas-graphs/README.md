@@ -59,3 +59,9 @@ Every address divides both 720 and 720720. Since the edge test uses divisibility
 ~~~sh
 lean -DwarningAsError=true -o Divisor24.olean Divisor24.lean && leanchecker Divisor24
 ~~~
+
+[Limit1001](Limit1001.lean) excludes even a noninjective map from the same eight-site graph to the divisors of 1001 that sends each reduced edge to an upward prime step. Four consecutive steps would multiply the starting divisor by at least 7⁴. The inequality uses orientation. Every undirected edge of the divisor graph of 1001 can still belong to a square. [Replay](Limit1001.log)
+
+~~~sh
+lean -DwarningAsError=true -o Limit1001.olean Limit1001.lean && leanchecker Limit1001
+~~~
