@@ -115,3 +115,13 @@ At 5369 with pairs (7, 11) and (13, 19), both uncut orders reach 12331. At cutof
 ~~~sh
 lean -DwarningAsError=true -o Corner44.olean Corner44.lean && leanchecker Corner44
 ~~~
+
+## Which operations do the two endpoints detect?
+
+[Readout44](Readout44.lean) multiplies a function P(z) by (z²)^i. This commutes with reflection z ↦ −z and leaves both endpoint readings at 1 and −1 unchanged. For a fixed P with P(2) nonzero, evaluation at 2 distinguishes the exponents. Applied to the occupation polynomial, the endpoint pair records the signed band and alternating value, with reflection exchanging the two. These operations alone cannot establish a bound on the band. [Replay](Readout44.log)
+
+Use the [PolyParity](../zero-free-atlas-bridge/middle/PolyParity.lean) environment for this check.
+
+~~~sh
+lean -DwarningAsError=true -o Readout44.olean Readout44.lean && leanchecker Readout44
+~~~
