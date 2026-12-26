@@ -19,7 +19,16 @@
         const url = prefix + "mcp-" + match[1] + ".zip";
         const hermes = prefix + "hermes-" + match[1] + ".zip";
         const assets = new Set(release.assets.map(asset => asset.browser_download_url));
-        if (!assets.has(url) || !assets.has(hermes)) continue;
+        const checksum = project + release.tag_name + "/SHA256SUMS";
+        if (!assets.has(url) || !assets.has(hermes) || !assets.has(checksum)) continue;
+        const hashes = document.getElementById("release-hashes");
+        if (hashes) {
+          hashes.href = checksum;
+          hashes.textContent = match[1] + " checksums";
+        }
+        document.querySelectorAll('a[href*="/portable/README.md"]').forEach(a => {
+          a.href = a.href.replace(/fvlt-fourier-v[0-9.]+\//, release.tag_name + "/");
+        });
         document.getElementById("hermes-download").href = hermes;
         current = version;
         versionLabel.textContent = match[1];
