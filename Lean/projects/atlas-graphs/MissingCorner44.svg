@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="424" viewBox="0 0 772 424" role="img" aria-labelledby="ttl">
+<title id="ttl">Two prime swaps starting at 5369 both reach 12331 before clipping. A cutoff of 10000 removes the far corner.</title>
+<rect width="772" height="424" fill="#0c1c1b" rx="16"/>
+<g font-family="Segoe UI, sans-serif" fill="#e4f5ea">
+<text x="32" y="42" font-size="23" font-weight="600">One missing corner changes the answer</text>
+<text x="32" y="73" font-size="17" fill="#b4cfc5">Live band　5,000 &lt; n ≤ 10,000</text>
+<g fill="none" stroke-width="4">
+<path d="M100 319H315" stroke="#9ce0ae"/><path d="M100 319V139" stroke="#85ceff"/>
+<path d="M100 139H315" stroke="#9ce0ae" stroke-dasharray="7 7"/><path d="M315 319V139" stroke="#85ceff" stroke-dasharray="7 7"/>
+</g>
+<g fill="#143631" stroke="#9ce0ae" stroke-width="2"><rect x="52" y="296" width="96" height="46" rx="23"/><rect x="267" y="296" width="96" height="46" rx="23"/><rect x="52" y="116" width="96" height="46" rx="23" stroke="#85ceff"/><rect x="267" y="116" width="96" height="46" rx="23" stroke="#f9b378" stroke-dasharray="4 3" fill="#34251d"/></g>
+<g font-size="20" text-anchor="middle" font-weight="600"><text x="100" y="326">5,369</text><text x="315" y="326">8,437</text><text x="100" y="146">7,847</text><text x="315" y="146" fill="#f9b378">12,331</text></g>
+<g font-size="17"><text x="180" y="352" fill="#9ce0ae">7 ↔ 11</text><text x="118" y="237" fill="#85ceff">13 ↔ 19</text>
+<text x="415" y="138" fill="#f9b378">Both routes would end here.</text><text x="415" y="165">The upper cutoff blocks the move.</text>
+<text x="415" y="224" fill="#85ceff">Swap 13 for 19 first</text><text x="415" y="250">5,369 → 7,847 → 7,847</text>
+<text x="415" y="301" fill="#9ce0ae">Swap 7 for 11 first</text><text x="415" y="327">5,369 → 8,437 → 8,437</text>
+<text x="32" y="395" fill="#b4cfc5">A blocked swap leaves the current integer unchanged.</text></g></g></svg>
