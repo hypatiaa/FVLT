@@ -1,0 +1,4 @@
+import Scale45
+open PrimePairSwap Boundary45
+theorem boundaryGate (t : ℕ) (ht : isLive chi t) (hc : ∀ u, Nat.Coprime (site u) t) :
+    ∑ u : Bits, term chi (site u * t) = 0 := by

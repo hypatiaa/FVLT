@@ -186,3 +186,17 @@ The [freeze](lock46.json) specifies eleven cutoffs X = 120013 × 2^k + 37 for k 
 ~~~sh
 lean -DwarningAsError=true -o Witness46.olean Witness46.lean && leanchecker Witness46
 ~~~
+
+## The square-root budget is equivalent
+
+[Budget46](Budget46.lean) defines a budget as a bound on the absolute value at every natural n by C√n for some fixed nonnegative C. A budget on T = L + H implies one on F with constant 1200C. Conversely a budget on F gives one on T with constant 4C. These constants are sufficient, without a claim of optimality. Neither bound is established by this equivalence. [Replay](Budget46.log)
+
+~~~sh
+lean -DwarningAsError=true -o Budget46.olean Budget46.lean && leanchecker Budget46
+~~~
+
+The restricted cofactor prefix F here includes only squarefree r coprime to 30 × 91 × 209, weighted by μ(r) times the character modulo five. Both uniform bounds remain open.
+
+### Comparator receipts
+
+The [scaled cube challenge](boundaryGate.prefix) tests the scaled zero sum under its coprimality assumptions. [Result](boundaryGate.log). The [dilation challenge](dilationGate.prefix) tests the equivalence statement with the same Budget definition. [Result](dilationGate.log). These are custom challenge prefixes ending before the proof. Acceptance checks application of the replayed results and supplies no independent estimate.
