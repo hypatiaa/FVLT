@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 455e6d39ad56a0738fb8888c8b8af9c1ac522b6ad0c7bbe8075f517b82e0d805
+lean -o KernelFixed253.olean KernelFixed253.lean PASS
+'convFixed253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker KernelFixed253 PASS
+PASS

@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 d8da7266fdfc64a66a652f81af4216eda6f483ce924b32c212cced7e028b0915
+lean -o Equivalence253.olean Equivalence253.lean PASS
+'convolutionIff253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Equivalence253 PASS
+PASS

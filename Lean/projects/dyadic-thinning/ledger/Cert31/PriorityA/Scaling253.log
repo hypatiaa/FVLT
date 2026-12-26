@@ -1,0 +1,7 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 0a7615dbd8c5dc1ba5b901f6ff14dd423aef0d71fda7abeadb5217b7bdaf6849
+lean -o Scaling253.olean Scaling253.lean PASS
+'scale253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'coordinateInput253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Scaling253 PASS
+PASS

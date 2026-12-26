@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 3a80efd0436672a01dddedd5c860107ca0486c800bac41eda00a75d747db4666
+lean -o Trace253.olean Trace253.lean PASS
+'remainderDecay253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Trace253 PASS
+PASS

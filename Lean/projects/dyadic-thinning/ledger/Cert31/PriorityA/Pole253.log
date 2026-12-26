@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 dff2177fa5dd4fd424aacfad022b6b02db520c6094ce06e21bde1b714f989e3b
+lean -o Pole253.olean Pole253.lean PASS
+'poleLimit253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Pole253 PASS
+PASS

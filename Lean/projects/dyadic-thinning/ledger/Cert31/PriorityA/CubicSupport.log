@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA-256 aaaaec57efdfab3c4a05269ed3ebe0b25139929e3efbb4d1b82174ea0075c599
+lean -o CubicSupport.olean CubicSupport.lean PASS
+'fromComplex253' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker CubicSupport PASS
+PASS

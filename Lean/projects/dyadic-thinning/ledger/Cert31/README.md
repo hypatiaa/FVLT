@@ -99,3 +99,5 @@ The explicit error alone is too big at y₀. In the compact torus take the vecto
 
 
 Neon's [Mod9Energy](Neon/Mod9Energy.lean) includes the 94-term certificates, exponential-sum recurrence and the conditional integral transfer eventual_exceedance_of_ingham. A separate [Nucleus kernel replay](Neon/Mod9Energy.log) succeeded. In this formulation take x,y to be the real and imaginary parts of √2 f. The analytic input hIngham and tail hypotheses remain external.
+
+[Cubic witness · Kernel repair and analytic bridge](PriorityA/README.md)
