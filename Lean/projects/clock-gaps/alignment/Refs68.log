@@ -1,0 +1,87 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ce06bf054916f6462736c81b2fa5e41000b1ce6069c9eb242f0a35d59fb851f7  Refs68.lean
+Rect43.expand <- Rect43.off
+Rect43.expand <- Rect43.off.eq_1
+Rect43.spaced <- Rect43.fiber
+Rect43.spaced <- Rect43.spaced._proof_1_1
+Rect43.spaced <- Rect43.spaced._proof_1_2
+Rect43.spaced <- Rect43.spaced._proof_1_3
+Rect43.spaced <- Rect43.spaced._proof_1_4
+Rect43.occupied <- Rect43.rows
+Rect43.occupied <- Rect43.fiber
+Rect43.occupied <- Rect43.off
+Rect43.occupied <- Rect43.expand
+Rect43.occupied <- Rect43.partition
+Rect43.bound <- Actual.A
+Rect43.bound <- Actual.D
+Rect43.bound <- Rect43.rectangles
+Rect43.bound <- Actual.identity
+Rect43.bound <- Rect43.rows
+Rect43.bound <- Rect43.pairWeight
+Rect43.bound <- Rect43.off
+Rect43.bound <- Rect43.fiber
+Rect43.bound <- Rect43.partition
+Rect43.bound <- Rect43.expand
+Rect43.bound <- Rect43.occupied
+Rect43.layer <- Rect43.rectangles
+Rect43.layer <- Actual.A
+Rect43.layer <- Actual.D
+Rect43.layer <- Rect43.bound
+Rect43.easy <- Rect43.gaps
+Rect43.easy <- Rect43.easy._proof_1_1
+Rect43.easy <- Rect43.easy._proof_1_2
+Rect43.easy <- Rect43.easy._proof_1_3
+Rect43.actual <- Rect43.gaps
+Rect43.actual <- Rect43.rectangles
+Rect43.actual <- Rect43.band
+Rect43.actual <- Rect43.starts
+Rect43.actual <- Rect43.actual._proof_1_1
+Rect43.actual <- Rect43.strict
+Rect43.actual <- Rect43.F
+Rect43.actual <- Rect43.layer
+Rect43.parity <- Rect43.band
+Rect43.parity <- Rect43.starts
+Rect43.parity <- Rect43.parity._proof_1_1
+Rect43.by_count <- Rect43.F
+Rect43.by_count <- Rect43.gaps
+Rect43.by_count <- Rect43.parity
+Rect43.by_count <- Rect43.band
+Rect43.by_count <- Rect43.by_count._proof_1_2
+Rect43.by_count <- Actual.A
+Rect43.by_count <- Actual.D
+Rect43.by_count <- Actual.identity
+Rect43.by_count <- Rect43.easy
+Rect43.positive_only <- Rect43.gaps
+Rect43.positive_only <- Rect43.rectangles
+Rect43.positive_only <- Rect43.band
+Rect43.positive_only <- Rect43.actual
+MicaD43.sq_nonneg <- MicaD43.sq_nonneg._proof_1_1
+MicaD43.markov_sum_bound <- MicaD43.countExc
+MicaD43.markov_sum_bound <- MicaD43.sumSq
+MicaD43.markov_sum_bound <- MicaD43.markov_sum_bound._f
+MicaD43.markov_exception_cap <- MicaD43.sumSq
+MicaD43.markov_exception_cap <- MicaD43.countExc
+MicaD43.markov_exception_cap <- MicaD43.markov_sum_bound
+MicaD43.markov_exception_cap <- MicaD43.markov_exception_cap._proof_1_1
+MicaD43.markov_exception_cap <- MicaD43.markov_exception_cap._proof_1_2
+MicaD43.markov_exception_cap <- MicaD43.markov_exception_cap._proof_1_3
+MicaD43.markov_exception_cap <- MicaD43.markov_exception_cap._proof_1_4
+MicaD43.harmonic_interference_identity <- MicaD43.harmonic_interference_identity._proof_1_1
+'Rect43.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.by_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect43.positive_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD43.sq_nonneg' depends on axioms: [propext, Quot.sound]
+'MicaD43.markov_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD43.markov_exception_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD43.same_residue_part_of_F_sq' does not depend on any axioms
+'MicaD43.harmonic_interference_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Refs68

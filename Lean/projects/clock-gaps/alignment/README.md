@@ -23,3 +23,21 @@ No uniform count of exceptional shifts, independent signed saving or analytic di
 ## Replay
 
 Run `lake env bash replay.sh` from this directory with Lean 4.36.0 and matching Mathlib. Use a separate build directory from the parent project because the two Growth modules are distinct. Each module log records the source digest and kernel replay. [Refs67](Refs67.log) reports direct references within the selected namespaces and axioms of the named theorems. D41 retains two unused-variable warnings. Numerical experiments are outside this proof.
+
+## Signed rectangles across aligned gaps
+
+Let L = 2ʲ, Y = L⁴ and G = ⌊√L⌋. For an admissible layer 1 ≤ g ≤ G and 0 < gt < L, [Gate43](Gate43.lean) selects starts u with gu and g(u+t) in the same physical L-block of [Y,2Y). Both reduced endpoints must be squarefree and coprime to 6g and to each other. Write Fₜ for the sum of μ(u)μ(u+t) on these starts and B = ⌊Y/(Gg)⌋.
+
+**Counting without a moment estimate.** Both endpoints are odd. [Parity43](Parity43.lean) proves that a nonempty gap is even. If L ≤ 2g(G+1), at most G shifts can exceed any nonnegative absolute cap. This counts possible exceptions without bounding the individual sums.
+
+**Residue classes.** Group the starts by gu modulo L, including classes whose signed total is zero. For mₜ occupied classes with totals Vₜ(r), [Rect43](Rect43.lean) gives Fₜ² ≤ mₜ ∑ᵣ Vₜ(r)². Each squared total includes the diagonal and both orientations of every distinct pair. Let Rₜ be the sum of these ordered off-diagonal products within classes. For coprime g and L the paired starts differ by dL, so a product uses u, u+t, u+dL, u+dL+t. Cross-class products can have either sign. [D43](D43.lean) includes elementary examples and a one-sided list bound.
+
+**Conditional moment transfer.** For 0 < Gg ≤ L and the positive even shifts with gt < L, [Layer43](Layer43.lean) and Gate43 give
+
+    ∑ₜ Rₜ ≤ (G−1)L⁵  ⇒  ∑ₜ Fₜ² ≤ GB²  ⇒  #{t with |Fₜ| > B} < G.
+
+At most L shifts with at most L⁴ starts apiece cost at most L⁶ on the diagonal after multiplying by L. Also B ≥ L³. The stronger assumption ∑ₜ max(Rₜ,0) ≤ (G−1)L⁵ suffices by [positive_only](Parity43.lean). The positive part is taken once per gap after summing the signed products.
+
+**OPEN.** Neither arithmetic assumption has been proved uniformly. Finite full-band tests and truncated windows are outside the Lean proofs. A moment test can fail while the exception count still passes.
+
+After the preceding replay, run `lake env bash replay68.sh` here with Lean and Mathlib 4.36.0. The [audit](Refs68.log) lists direct proof references within selected namespaces and checks the axioms of 17 declarations.
