@@ -16,6 +16,8 @@ The [one-sided budget](../README.md) allows offsets between A and D. [Ratio38](R
 
 [Top42](Top42.lean) gives the conditional transfer to an aligned sum with cost (2 + log L)M if every twisted sum has magnitude at most M. At even period, subtracting the window translated by half a period isolates twice the odd-frequency contribution.
 
+[Energy42](Energy42.lean) groups integer weights by gu modulo L. If L times the sum of squares of these signed totals is at most B² for nonnegative B, the absolute aligned sum is at most B. An independent bound on the residue energy remains open.
+
 No uniform count of exceptional shifts, independent signed saving or analytic distribution theorem follows from these results.
 
 ## Replay

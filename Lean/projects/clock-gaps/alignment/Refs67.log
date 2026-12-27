@@ -1,5 +1,5 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-ddd48be48b178a260bac62be0891508d34688542cd91f90d8e1e8a33f7e6a5bc  Refs67.lean
+41a58b9e79dae369fce41c8be20931d126fb52c31675458aaf16e5e952e231c3  Refs67.lean
 Ratio38.edgeSize <- Ratio38.edge
 Ratio38.edgeSize <- Ratio38.edgeSize._proof_1_2
 Ratio38.primeRead <- Ratio38.edge
@@ -144,6 +144,8 @@ MicaD42.kernel_l1_bound_from_max_mode <- MicaD42.sumProd
 MicaD42.kernel_l1_bound_from_max_mode <- MicaD42.sumAbsK
 MicaD42.kernel_l1_bound_from_max_mode <- MicaD42.kernel_l1_bound_from_max_mode._f
 MicaD42.flat_units_zero_high_cond <- MicaD42.flat_units_zero_high_cond._proof_1_1
+Phase42.energy <- Phase42.row
+Phase42.energy <- Phase42.same
 Phase42.same <- Phase42.same._proof_1_1
 Phase42.same <- Phase42.same._proof_1_2
 Phase42.expansion <- Phase42.cut
@@ -220,6 +222,7 @@ Phase42.top <- Phase42.halfChar
 'MicaD42.principal_plus_harmonic_split' depends on axioms: [propext, Quot.sound]
 'MicaD42.kernel_l1_bound_from_max_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MicaD42.flat_units_zero_high_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase42.same' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase42.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase42.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
