@@ -1,0 +1,340 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+239429dad12aacf2325f0091735df131fc25ae865ab7b1a6379d61640fd7f072  Refs66.lean
+Shift.exposure <- Shift.exposure._proof_1_1
+Shift.exposure <- Shift.exposure._proof_1_2
+Shift.exposure <- Shift.exposure._proof_1_3
+Shift.drift <- Shift.exposure
+Shift.drift <- Shift.drift._proof_1_1
+Shift.drift <- Shift.drift._proof_1_2
+Shift.drift <- Shift.corr
+Shift.drift <- Shift.flip
+Shift.drift <- Shift.drift._proof_1_3
+Shift.drift <- Shift.drift._proof_1_4
+Shift.drift <- Shift.drift._proof_1_5
+Shift.drift <- Shift.drift._proof_1_6
+Shift.drift <- Shift.drift._proof_1_7
+Shift.successive <- Shift.corr
+Shift.successive <- Shift.flip
+Shift.successive <- Shift.cost
+Shift.successive <- Shift.successive._simp_1_2
+Shift.successive <- Shift.successive._proof_1_4
+Shift.successive <- Shift.drift
+Shift.successive <- Shift.successive._proof_1_5
+Shift.exceptionCover <- Shift.corr
+Shift.exceptionCover <- Shift.flip
+Shift.exceptionCover <- Shift.cost
+Shift.exceptionCover <- Shift.successive
+Shift.cut <- Shift.corr
+Shift.cut <- Shift.flip
+Shift.cut <- Shift.crossing
+Last.member <- Last.support
+Last.member <- Last.member._proof_1_1
+Last.member <- Last.prior
+Last.member <- Last.lastPrime
+Last.plus <- Last.primes
+Last.plus <- Last.lastPrime
+Last.plus <- Last.plus._proof_1_1
+Last.plus <- Last.plus._proof_1_2
+Last.minus <- Last.w
+Last.minus <- Last.primes
+Last.minus <- Last.prior
+Last.minus <- Last.minus._proof_1_1
+Last.minus <- Last.minus._proof_1_2
+Last.minus <- Last.minus._proof_1_3
+Last.lastRise <- Shift.crossing
+Last.lastRise <- Last.support
+Last.lastRise <- Last.lastRise._proof_1_1
+Last.lastRise <- Last.member
+Last.lastRise <- Last.lastRise._proof_1_2
+Last.lastRise <- Shift.corr
+Last.lastRise <- Shift.flip
+Last.lastRise <- Last.w
+Last.lastRise <- Shift.cut
+Last.lastRise <- Last.minus
+Last.lastRise <- Last.plus
+Last.lastRise <- Last.lastRise._proof_1_3
+Last.small <- Last.support
+Last.small <- Last.small._proof_1_1
+Last.small <- Last.small._proof_1_2
+Last.small <- Last.small._proof_1_3
+Last.below <- Shift.corr
+Last.below <- Last.support
+Last.below <- Last.small
+Last.below <- Last.below._proof_1_1
+Last.unitW <- Last.w
+Last.unitW <- Last.primes
+Last.safeRise <- Shift.corr
+Last.safeRise <- Last.support
+Last.safeRise <- Shift.flip
+Last.safeRise <- Last.w
+Last.safeRise <- Last.lastRise
+Last.safeRise <- Last.below
+Last.safeRise <- Last.unitW
+Fixed.local5 <- Fixed.local5._proof_1_1
+Fixed.local7 <- Fixed.local7._proof_1_1
+Fixed.aligned <- Fixed.aligned._proof_1_1
+Fixed.joint <- Fixed.align
+Fixed.joint <- Fixed.localScore
+Fixed.joint <- Fixed.joint._simp_1_1
+Fixed.joint <- Fixed.local7
+Fixed.joint <- Fixed.joint._simp_1_2
+Fixed.joint <- Fixed.local5
+Fixed.joint <- Fixed.aligned
+Transfer.splitPair <- Transfer.pair
+Transfer.splitPair <- Transfer.sign
+Transfer.act <- Transfer.pair
+Transfer.act <- Transfer.splitPair
+Transfer.act <- Transfer.act._simp_1_1
+Transfer.act <- Transfer.act._abel_1_2
+Transfer.constantMode <- Transfer.pair
+Transfer.constantMode <- Transfer.act
+Transfer.independent <- Transfer.pair
+Transfer.independent <- Transfer.act
+Transfer.independent <- Transfer.independent._proof_1_1
+Transfer.nonzeroResidues <- Transfer.pair
+Transfer.nonzeroResidues <- Transfer.act
+Transfer.nonzeroResidues <- Transfer.sign
+Transfer.centeredKernel <- Transfer.pair
+Transfer.centeredKernel <- Transfer.act
+Transfer.blockRank <- Transfer.blockRank._proof_1_1
+Transfer.blockRank <- Transfer.blockRank._proof_1_2
+Transfer.blockRank <- Transfer.blockRank._proof_1_3
+Mix.result <- Mix.result._proof_1_1
+Mix.value_eq <- Mix.value
+Mix.value_eq <- Mix.value_eq._proof_1_1
+Mix.value_eq <- Mix.value.eq_2
+Mix.value_eq <- Mix.value_eq._proof_1_4
+Mix.value_eq <- Mix.value_eq._proof_1_5
+Mix.exact <- Mix.entry
+Mix.exact <- Mix.tally
+Mix.exact <- Mix.tally.eq_1
+Mix.exact <- Mix.tally.eq_2
+Mix.exact <- Mix.actual
+Mix.exact <- Mix.result
+Mix.exact <- Mix.exact._proof_1_3
+Mix.exact <- Mix.exact._proof_1_4
+Mix.exact <- Mix.exact._simp_1_7
+Mix.exact <- Mix.value
+Mix.exact <- Mix.value_eq
+Mix.exact <- Mix.exact._proof_1_8
+Mix.exact <- Mix.exact._proof_1_9
+Mix.exact <- Mix.exact._proof_1_10
+Mix.exact <- Mix.exact._proof_1_11
+Mix.aligned <- Mix.eligible
+Mix.aligned <- Mix.aligned._proof_1_1
+Mix.aligned <- Mix.aligned._proof_1_2
+Mix.aligned <- Mix.aligned._proof_1_3
+Mix.aligned <- Mix.aligned._proof_1_4
+Mix.signedResidual <- Mix.actual
+Mix.signedResidual <- Mix.exact
+Positive.edge <- Positive.flip
+Positive.properComposite <- Positive.properComposite._proof_1_1
+Positive.gram <- Positive.gram._simp_1_1
+Positive.gram <- Positive.gram._simp_1_2
+Positive.mass <- Positive.mass._proof_1_1
+Positive.signedTest <- Positive.signedTest._proof_1_1
+MicaOrbit32.single_prime_step_exact <- MicaOrbit32.single_prime_step_exact._proof_1_1
+MicaOrbit32.single_prime_step_stall_iff <- MicaOrbit32.single_prime_step_stall_iff._proof_1_1
+MicaOrbit32.single_prime_step_strict_increase_iff <- MicaOrbit32.single_prime_step_strict_increase_iff._proof_1_1
+MicaOrbit32.parity_rotation_half_turn_all_pos <- MicaOrbit32.paritySign
+MicaOrbit32.parity_rotation_pair_all_pos <- MicaOrbit32.paritySign
+MicaOrbit32.parity_rotation_pair_all_pos <- MicaOrbit32.parity_rotation_half_turn_all_pos
+MicaOrbit33.debtStep_eq_accounting <- MicaOrbit33.debtStep
+MicaOrbit33.debtStep_eq_accounting <- MicaOrbit33.riseOf
+MicaOrbit33.debtStep_eq_accounting <- MicaOrbit33.repaidOf
+MicaOrbit33.debtStep_eq_accounting <- MicaOrbit33.debtStep_eq_accounting._proof_1_5
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.LedgerState
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.validInv
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.LedgerState.D
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.LedgerState.F
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.LedgerState.minF
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.LedgerState.repaid
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.LedgerState.rises
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.stepLedger
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.stepLedger_preserves._proof_1_7
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.stepLedger_preserves._proof_1_8
+MicaOrbit33.stepLedger_preserves <- MicaOrbit33.stepLedger_preserves._proof_1_9
+MicaOrbit33.foldl_preserves <- MicaOrbit33.LedgerState
+MicaOrbit33.foldl_preserves <- MicaOrbit33.validInv
+MicaOrbit33.foldl_preserves <- MicaOrbit33.stepLedger
+MicaOrbit33.foldl_preserves <- MicaOrbit33.stepLedger_preserves
+MicaOrbit33.lindley_and_conservation <- MicaOrbit33.foldl_preserves
+MicaOrbit33.lindley_and_conservation <- MicaOrbit33.LedgerState.mk
+MicaOrbit33.lindley_and_conservation <- MicaOrbit33.validInv
+MicaOrbit33.lindley_and_conservation <- MicaOrbit33.lindley_and_conservation._proof_1_2
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.full_repayment_iff_final_is_min.match_1_1
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.LedgerState
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.runLedger
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.LedgerState.D
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.LedgerState.F
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.LedgerState.minF
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.LedgerState.repaid
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.LedgerState.rises
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.lindley_and_conservation
+MicaOrbit33.full_repayment_iff_final_is_min <- MicaOrbit33.full_repayment_iff_final_is_min._proof_1_3
+MicaOrbit33.cap_excess_zero_with_positive_debt <- MicaOrbit33.LedgerState
+MicaOrbit33.cap_excess_zero_with_positive_debt <- MicaOrbit33.runLedger
+MicaOrbit33.cap_excess_zero_with_positive_debt <- MicaOrbit33.LedgerState.F
+MicaOrbit33.cap_excess_zero_with_positive_debt <- MicaOrbit33.LedgerState.D
+MicaBsd34.prime_pair_no_cancellation <- MicaBsd34.sumPrimePairs
+MicaBsd34.prime_pair_no_cancellation <- MicaBsd34.prime_pair_no_cancellation._f
+MicaBsd34.composite_mixing_forced <- MicaBsd34.composite_mixing_forced._proof_1_1
+MicaBsd34.smooth_ck_blowup_beats_sqrt <- MicaBsd34.smooth_ck_blowup_beats_sqrt._proof_1_1
+MicaBsd34.smooth_ck_blowup_beats_sqrt <- MicaBsd34.smooth_ck_blowup_beats_sqrt._proof_1_2
+MicaBsd34.smooth_ck_blowup_beats_sqrt <- MicaBsd34.smooth_ck_blowup_beats_sqrt._proof_1_3
+MicaBsd34.smooth_ck_blowup_beats_sqrt <- MicaBsd34.smooth_ck_blowup_beats_sqrt._proof_1_4
+MicaBsd34.smooth_ck_blowup_beats_sqrt <- MicaBsd34.smooth_ck_blowup_beats_sqrt._proof_1_5
+MicaBsd34.smooth_ck_blowup_beats_sqrt <- MicaBsd34.smooth_ck_blowup_beats_sqrt._proof_1_6
+MicaBsd34.smoothing_loss_nonneg <- MicaBsd34.smoothing_loss_nonneg._proof_1_1
+MicaMix35.mean_field_1m2p1_identity <- MicaMix35.mean_field_1m2p1_identity._proof_1_1
+MicaMix35.balanced_forces_pc_neg_cc_pos <- MicaMix35.balanced_forces_pc_neg_cc_pos._proof_1_1
+MicaMix35.balanced_forces_pc_neg_cc_pos <- MicaMix35.balanced_forces_pc_neg_cc_pos._proof_1_2
+MicaMix35.balanced_forces_pc_neg_cc_pos <- MicaMix35.balanced_forces_pc_neg_cc_pos._proof_1_3
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_1
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_2
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_3
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_4
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_5
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_6
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_7
+MicaMix35.pc_neg_cc_pos_insufficient_for_cap <- MicaMix35.pc_neg_cc_pos_insufficient_for_cap._proof_1_8
+MicaMix35.exact_F_le_0_implies_not_exc <- MicaMix35.exact_F_le_0_implies_not_exc._proof_1_1
+MicaPos36.sq_nonneg <- MicaPos36.sq_nonneg._proof_1_1
+MicaPos36.sumSqList_nonneg <- MicaPos36.sumSqList
+MicaPos36.sumSqList_nonneg <- MicaPos36.sumSqList_nonneg._f
+MicaPos36.cs_step <- MicaPos36.sq_nonneg
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_1
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_2
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_3
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_4
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_5
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_6
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_7
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_8
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_9
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_10
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_11
+MicaPos36.cs_step <- MicaPos36.cs_step._proof_1_12
+MicaPos36.cauchy_schwarz_blocks <- MicaPos36.sumList
+MicaPos36.cauchy_schwarz_blocks <- MicaPos36.sumSqList
+MicaPos36.cauchy_schwarz_blocks <- MicaPos36.cauchy_schwarz_blocks._f
+MicaPos36.sumPairsDoubled_eq <- MicaPos36.sumPairsDoubled
+MicaPos36.sumPairsDoubled_eq <- MicaPos36.sumSqList
+MicaPos36.sumPairsDoubled_eq <- MicaPos36.sumList
+MicaPos36.sumPairsDoubled_eq <- MicaPos36.sumPairsDoubled_eq._f
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.sumList
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.sumSqList
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.cauchy_schwarz_blocks
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.sumPairsDoubled
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.sumPairsDoubled_eq
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.aggregated_prime_pairs_lower_bound._proof_1_1
+MicaPos36.aggregated_prime_pairs_lower_bound <- MicaPos36.aggregated_prime_pairs_lower_bound._proof_1_2
+MicaPos36.pp_exemption_budget_contradiction <- MicaPos36.sumList
+MicaPos36.pp_exemption_budget_contradiction <- MicaPos36.sumPairsDoubled
+MicaPos36.pp_exemption_budget_contradiction <- MicaPos36.aggregated_prime_pairs_lower_bound
+MicaPos36.pp_exemption_budget_contradiction <- MicaPos36.pp_exemption_budget_contradiction._proof_1_1
+MicaPos36.true_pos_count_identity <- MicaPos36.true_pos_count_identity._proof_1_1
+Pooled.coprimePrime <- Pooled.coprimePrime._proof_1_1
+Pooled.necessary <- Pooled.mixedBlock
+Pooled.poolingFails <- Pooled.poolingFails._proof_1_1
+Pooled.poolingFails <- Pooled.poolingFails._simp_1_2
+Pooled.poolingFails <- Pooled.poolingFails._simp_1_3
+Pooled.poolingFails <- Pooled.poolingFails._simp_1_4
+Pooled.poolingFails <- Pooled.poolingFails._proof_1_5
+Pooled.poolingFails <- Pooled.poolingFails._proof_1_6
+Pooled.poolingFails <- Pooled.poolingFails._proof_1_7
+MicaPc37.failure_partition_exact <- MicaPc37.countFail
+MicaPc37.failure_partition_exact <- MicaPc37.countUnrepaidH
+MicaPc37.failure_partition_exact <- MicaPc37.countNewPCPos
+MicaPc37.failure_partition_exact <- MicaPc37.failure_partition_exact._f
+MicaPc37.prime_flip_invariance_of_H <- MicaPc37.prime_flip_invariance_of_H._proof_1_1
+MicaPc37.prime_flip_invariance_of_H <- MicaPc37.prime_flip_invariance_of_H._proof_1_2
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_1
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_2
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_3
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_4
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_5
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_6
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_7
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_8
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_9
+MicaPc37.comp_pos_unrepaid_despite_pc_neg <- MicaPc37.comp_pos_unrepaid_despite_pc_neg._proof_1_10
+MicaPc37.same_gap_offset_equiv_F_cap <- MicaPc37.same_gap_offset_equiv_F_cap._proof_1_1
+'Shift.exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.successive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.exceptionCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.lastPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.lastRise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.unitW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Last.safeRise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.local5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.local7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.splitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.constantMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.nonzeroResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.centeredKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.blockRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mix.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mix.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mix.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mix.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mix.signedResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.properComposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.signedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.forcedMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaOrbit32.single_prime_step_exact' depends on axioms: [propext, Quot.sound]
+'MicaOrbit32.single_prime_step_stall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaOrbit32.single_prime_step_strict_increase_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaOrbit32.worst_gap_promotion' does not depend on any axioms
+'MicaOrbit32.parity_rotation_half_turn_all_pos' depends on axioms: [propext]
+'MicaOrbit32.parity_rotation_pair_all_pos' depends on axioms: [propext]
+'MicaOrbit32.count_cap_does_not_imply_joint_cap' does not depend on any axioms
+'MicaOrbit33.debtStep_eq_accounting' depends on axioms: [propext, Quot.sound]
+'MicaOrbit33.stepLedger_preserves' depends on axioms: [propext, Quot.sound]
+'MicaOrbit33.foldl_preserves' depends on axioms: [propext, Quot.sound]
+'MicaOrbit33.lindley_and_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaOrbit33.full_repayment_iff_final_is_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaOrbit33.cap_excess_zero_with_positive_debt' does not depend on any axioms
+'MicaBsd34.prime_pair_no_cancellation' depends on axioms: [propext, Quot.sound]
+'MicaBsd34.composite_mixing_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaBsd34.smooth_ck_blowup_beats_sqrt' depends on axioms: [propext, Quot.sound]
+'MicaBsd34.smoothing_loss_nonneg' depends on axioms: [propext, Quot.sound]
+'MicaMix35.raw_g_gt_1_composite' does not depend on any axioms
+'MicaMix35.mean_field_1m2p1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaMix35.balanced_forces_pc_neg_cc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaMix35.pc_neg_cc_pos_insufficient_for_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaMix35.exact_F_le_0_implies_not_exc' depends on axioms: [propext, Quot.sound]
+'MicaPos36.sq_nonneg' depends on axioms: [propext, Quot.sound]
+'MicaPos36.sumSqList_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPos36.cs_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPos36.cauchy_schwarz_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPos36.sumPairsDoubled_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPos36.aggregated_prime_pairs_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPos36.pp_exemption_budget_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPos36.true_pos_count_identity' depends on axioms: [propext, Quot.sound]
+'Pooled.coprimePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pooled.mixedBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pooled.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pooled.poolingFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPc37.failure_partition_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPc37.prime_flip_invariance_of_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPc37.comp_pos_unrepaid_despite_pc_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPc37.same_gap_offset_equiv_F_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Refs66

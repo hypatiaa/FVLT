@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+1152a49af763d2e063dbb1243bcad045079b7e804d3e9c76c21d753c1eff3322  D41.lean
+D41.lean:16:5: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D41.lean:16:18: warning: Variable name `hGg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MicaD41.block_alignment_exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD41.mask40_crossing_exceeds_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD41.diagonal_linear_cannot_cover_exponential' depends on axioms: [propext, Quot.sound]
+'MicaD41.negative_shift_det_nonzero' depends on axioms: [propext, Quot.sound]
+PASS D41

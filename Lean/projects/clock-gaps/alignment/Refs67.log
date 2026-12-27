@@ -1,0 +1,219 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2365e8f957c1b7bfdea76fcaa97ee0da81fd7c388d950f1a5ccc8a71a25505c8  Refs67.lean
+Ratio38.edgeSize <- Ratio38.edge
+Ratio38.edgeSize <- Ratio38.edgeSize._proof_1_2
+Ratio38.primeRead <- Ratio38.edge
+Ratio38.slots <- Ratio38.slots._proof_1_1
+Ratio38.slots <- Ratio38.slots._proof_1_2
+Ratio38.slots <- Ratio38.slots._proof_1_3
+Ratio38.slots <- Ratio38.slots._proof_1_4
+Ratio38.edgeBudget <- Ratio38.edge
+Ratio38.edgeBudget <- Ratio38.edgeSize
+Ratio38.edgeBudget <- Ratio38.slots
+PrimeGate.oneSide <- PrimeGate.oneSide._proof_1_1
+PrimeGate.primeError <- PrimeGate.oneSide
+Actual.components <- Actual.A
+Actual.components <- Actual.PC
+Actual.components <- Actual.PP
+Actual.components <- Actual.D
+Actual.components <- Actual.CC
+Actual.components <- Actual.E
+Actual.components <- Ratio38.edge
+Actual.identity <- Actual.A
+Actual.identity <- Actual.D
+Actual.identity <- Actual.E
+Actual.identity <- Ratio38.edge
+Actual.identity <- Ratio38.primeRead
+Actual.logarithmic <- PrimeGate.primeError
+Actual.logarithmic <- Actual.A
+Actual.logarithmic <- Actual.E
+Actual.logarithmic <- Ratio38.edge
+Actual.logarithmic <- Ratio38.primeRead
+Actual.boundary <- Ratio38.edgeBudget
+Actual.boundary <- Ratio38.narrowEnough
+MicaRatio38.gapwise_A_plus_D_eq_F <- MicaRatio38.gapwise_A_plus_D_eq_F._proof_1_1
+MicaRatio38.prime_conditioned_neighbor_identity <- MicaRatio38.PairItem
+MicaRatio38.prime_conditioned_neighbor_identity <- MicaRatio38.sumPC
+MicaRatio38.prime_conditioned_neighbor_identity <- MicaRatio38.sumPP
+MicaRatio38.prime_conditioned_neighbor_identity <- MicaRatio38.sumPrimeNbr
+MicaRatio38.prime_conditioned_neighbor_identity <- MicaRatio38.prime_conditioned_neighbor_identity._f
+MicaRatio38.abs_sum_implies_F_le_B <- MicaRatio38.abs_sum_implies_F_le_B._proof_1_1
+MicaRatio38.abs_sum_strictly_stronger_than_F <- MicaRatio38.abs_sum_strictly_stronger_than_F._proof_1_1
+MicaRatio38.abs_sum_strictly_stronger_than_F <- MicaRatio38.abs_sum_strictly_stronger_than_F._proof_1_2
+MicaRatio38.abs_sum_strictly_stronger_than_F <- MicaRatio38.abs_sum_strictly_stronger_than_F._proof_1_3
+MicaA39.two_direction_triangle_bound <- MicaA39.two_direction_triangle_bound._proof_1_1
+MicaA39.same_sign_no_between_cancellation <- MicaA39.same_sign_no_between_cancellation._proof_1_1
+MicaA39.comp_pos_saturates_direction_bound <- MicaA39.comp_pos_saturates_direction_bound._proof_1_1
+MicaA39.boundary_unsigned_beats_budget <- MicaA39.boundary_unsigned_beats_budget._proof_1_1
+Trim39.lost <- Trim39.lost._proof_1_1
+Trim39.lost <- Trim39.lost._proof_1_2
+Trim39.lost <- Trim39.lost._proof_1_3
+Trim39.lost <- Trim39.lost._proof_1_4
+Trim39.trim <- Actual.A
+Trim39.trim <- Actual.E
+Trim39.trim <- Ratio38.edge
+Trim39.trim <- Ratio38.primeRead
+Trim39.trim <- Trim39.trim._proof_1_1
+Trim39.trim <- Trim39.trim._proof_1_2
+Trim39.trim <- Trim39.trim._proof_1_3
+Trim39.trim <- Trim39.trim._proof_1_4
+Trim39.trim <- Trim39.lost
+Trim39.read <- Trim39.read._proof_1_1
+Trim39.read <- Trim39.read._proof_1_2
+Trim39.read <- Trim39.read._proof_1_3
+Trim39.read <- Trim39.eligible
+Trim39.read <- Actual.E
+Trim39.read <- Trim39.shift
+Trim39.read <- Ratio38.edge
+Trim39.read <- Ratio38.primeRead
+Trim39.read <- Trim39.read._proof_1_5
+Trim39.bridge <- Trim39.eligible
+Trim39.bridge <- Actual.A
+Trim39.bridge <- Trim39.shift
+Trim39.bridge <- Actual.E
+Trim39.bridge <- Trim39.read
+Trim39.bridge <- Trim39.bridge._proof_1_1
+Trim39.bridge <- Trim39.trim
+Mask40.pair <- Trim39.eligible
+Mask40.pair <- Mask40.w
+Mask40.pair <- Mask40.pair._simp_1_1
+Mask40.pair <- Mask40.pair._simp_1_2
+Mask40.reduction <- Trim39.eligible
+Mask40.reduction <- Actual.A
+Mask40.reduction <- Actual.D
+Mask40.reduction <- Mask40.w
+Mask40.reduction <- Actual.identity
+Mask40.reduction <- Mask40.pair
+Mask40.reduction <- Trim39.lost
+Mask40.reduction <- Mask40.reduction._proof_1_1
+Mask40.reduction <- Mask40.reduction._proof_1_2
+Mask40.sparse <- Mask40.sparse._proof_1_1
+Mask40.removeLarge <- Mask40.sparse
+Gap40.growing <- Gap40.growing._proof_1_1
+MicaD40.D_eq_F_minus_A <- MicaD40.D_eq_F_minus_A._proof_1_1
+MicaD40.D_and_A_imply_F_cap <- MicaD40.D_and_A_imply_F_cap._proof_1_1
+MicaD40.comp_pos_D_breaks_cap <- MicaD40.comp_pos_D_breaks_cap._proof_1_1
+MicaD40.comp_pos_D_breaks_cap <- MicaD40.comp_pos_D_breaks_cap._proof_1_2
+MicaD40.comp_pos_D_breaks_cap <- MicaD40.comp_pos_D_breaks_cap._proof_1_3
+MicaD40.comp_pos_D_breaks_cap <- MicaD40.comp_pos_D_breaks_cap._proof_1_4
+MicaD40.comp_pos_D_breaks_cap <- MicaD40.comp_pos_D_breaks_cap._proof_1_5
+MicaD40.comp_pos_D_breaks_cap <- MicaD40.comp_pos_D_breaks_cap._proof_1_6
+Align41.exactCross <- Trim39.eligible
+Align41.exactCross <- Mask40.w
+Align41.exactCross <- Actual.A
+Align41.exactCross <- Actual.D
+Align41.exactCross <- Actual.identity
+Align41.exactCross <- Mask40.pair
+Fiber41.fiber <- Fiber41.fiber._proof_1_1
+Fiber41.fiber <- Fiber41.fiber._proof_1_2
+Arc41.mass <- Arc41.mass._simp_1_1
+MicaD41.block_alignment_exact_split <- MicaD41.block_alignment_exact_split._proof_1_1
+MicaD41.mask40_crossing_exceeds_budget <- MicaD41.mask40_crossing_exceeds_budget._proof_1_1
+MicaD41.mask40_crossing_exceeds_budget <- MicaD41.mask40_crossing_exceeds_budget._proof_1_2
+MicaD41.mask40_crossing_exceeds_budget <- MicaD41.mask40_crossing_exceeds_budget._proof_1_3
+MicaD41.lt_two_pow <- MicaD41.lt_two_pow._f
+MicaD41.diagonal_linear_cannot_cover_exponential <- MicaD41.lt_two_pow
+MicaD41.negative_shift_det_nonzero <- MicaD41.negative_shift_det_nonzero._proof_1_1
+Phase42.geom <- Phase42.cut
+Phase42.geom <- Phase42.geom._simp_1_2
+Phase42.geom <- Phase42.geom._proof_1_3
+Phase42.small <- Phase42.cut
+Phase42.small <- Phase42.chord
+Phase42.small <- Phase42.geom
+Phase42.small <- Phase42.cost
+Phase42.symCost <- Phase42.cost
+Phase42.symCost <- Phase42.cut
+Phase42.symCost <- Phase42.geom
+Phase42.symCost <- Phase42.symCost._simp_1_1
+Phase42.symCost <- Phase42.symCost._simp_1_2
+Phase42.total <- Phase42.cost
+Phase42.total <- Phase42.small
+Phase42.total <- Phase42.total._proof_1_2
+Phase42.total <- Phase42.symCost
+Phase42.total <- Phase42.cut
+Phase42.total <- Phase42.geom
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_1
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_2
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_3
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_4
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_5
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_6
+MicaD42.block_alignment_iff_mod_lt <- MicaD42.block_alignment_iff_mod_lt._proof_1_7
+MicaD42.principal_plus_harmonic_split <- MicaD42.principal_plus_harmonic_split._proof_1_1
+MicaD42.kernel_l1_bound_from_max_mode <- MicaD42.sumProd
+MicaD42.kernel_l1_bound_from_max_mode <- MicaD42.sumAbsK
+MicaD42.kernel_l1_bound_from_max_mode <- MicaD42.kernel_l1_bound_from_max_mode._f
+MicaD42.flat_units_zero_high_cond <- MicaD42.flat_units_zero_high_cond._proof_1_1
+Phase42.same <- Phase42.same._proof_1_1
+Phase42.same <- Phase42.same._proof_1_2
+Phase42.expansion <- Phase42.cut
+Phase42.expansion <- Phase42.same
+Phase42.retain <- Phase42.diagonal
+Phase42.actual <- Trim39.eligible
+Phase42.actual <- Actual.A
+Phase42.actual <- Actual.D
+Phase42.actual <- Phase42.cut
+Phase42.actual <- Actual.identity
+Phase42.actual <- Phase42.expansion
+Phase42.actual <- Phase42.retain
+'Ratio38.edgeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio38.primeRead' depends on axioms: [propext]
+'Ratio38.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio38.edgeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio38.narrowEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGate.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGate.primeError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaRatio38.gapwise_A_plus_D_eq_F' depends on axioms: [propext, Quot.sound]
+'MicaRatio38.prime_conditioned_neighbor_identity' depends on axioms: [propext, Quot.sound]
+'MicaRatio38.abs_sum_implies_F_le_B' depends on axioms: [propext, Quot.sound]
+'MicaRatio38.abs_sum_strictly_stronger_than_F' depends on axioms: [propext, Quot.sound]
+'MicaA39.two_direction_triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaA39.same_sign_no_between_cancellation' depends on axioms: [propext, Quot.sound]
+'MicaA39.comp_pos_saturates_direction_bound' depends on axioms: [propext, Quot.sound]
+'MicaA39.boundary_unsigned_beats_budget' depends on axioms: [propext, Quot.sound]
+'Trim39.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trim39.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trim39.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trim39.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask40.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask40.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask40.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask40.removeLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap40.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap40.noRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD40.D_eq_F_minus_A' depends on axioms: [propext, Quot.sound]
+'MicaD40.D_and_A_imply_F_cap' depends on axioms: [propext, Quot.sound]
+'MicaD40.comp_pos_D_breaks_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD40.log_rate_exceeds_power_cap' does not depend on any axioms
+'Align41.exactCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber41.bandUnit' depends on axioms: [propext, Quot.sound]
+'Fiber41.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber41.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber41.noShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc41.phase' depends on axioms: [propext, Quot.sound]
+'Arc41.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arc41.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD41.block_alignment_exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD41.mask40_crossing_exceeds_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD41.lt_two_pow' depends on axioms: [propext, Quot.sound]
+'MicaD41.diagonal_linear_cannot_cover_exponential' depends on axioms: [propext, Quot.sound]
+'MicaD41.negative_shift_det_nonzero' depends on axioms: [propext, Quot.sound]
+'Phase42.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.symCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD42.block_alignment_iff_mod_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD42.principal_plus_harmonic_split' depends on axioms: [propext, Quot.sound]
+'MicaD42.kernel_l1_bound_from_max_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD42.flat_units_zero_high_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Refs67

@@ -25,3 +25,11 @@ The separate Init-only control uses Lean 4.35.0. Run `lean -o Mix29Obstruction.o
 [Prime31](Prime31.lean) checks flip commutation, coprimality at locked gaps and periodic sign reinforcement. Its final cost inequality multiplies a given bound by a nonnegative factor. The full recurrence estimate is outside the proof.
 
 Run `lake env bash replay65.sh` in the same Lean 4.36.0 environment to rebuild Mixed, Cap, Cap30, PrimeLock, LockCount and Prime31 and check their [direct references](Refs65.log). The controls concern the symbolic statements. No numerical scan is certified here.
+
+## Signed contributions within one gap
+
+For a reduced shift t in layer g, let PP count prime pairs, PC sum the signed products on mixed pairs and CC sum those on nonprime pairs. The band and common physical block restrict both endpoints. For Y = L⁴, G = ⌊√L⌋, the question is whether at most G eligible shifts in each layer g ≤ G have F = PP + PC + CC above ⌊Y/(Gg)⌋.
+
+[Pc37](Pc37.lean) partitions failures by whether PP + CC already exceeded the budget. [Pooled](Pooled.lean) gives an abstract obstruction to deducing the count from a pooled total. [Pos36](Pos36.lean) relates prime pairs to block counts. For modules through Pc37, run `lake env bash replay66.sh` with Lean and Mathlib 4.36.0. The [reference audit](Refs66.log) records direct proof constants and axioms for the named declarations.
+
+Continue to [prime neighbors, masked correlations and exact block alignment](alignment/README.md) for the next reductions. The uniform count remains open.
