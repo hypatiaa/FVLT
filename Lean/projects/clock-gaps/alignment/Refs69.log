@@ -1,0 +1,93 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fd342a2e115031132dada81c1af34d832bf1ea889f94765de2f357e3fcc45424  Refs69.lean
+Shift44.corner <- Shift44.corner._proof_1_1
+Shift44.units <- Rect43.band
+Shift44.units <- Rect43.starts
+Shift44.support <- Rect43.band
+Shift44.support <- Shift44.units
+Shift44.support <- Shift44.corner
+Shift44.commute <- Shift44.commute._proof_1_1
+Shift44.nonsquare <- Shift44.nonsquare._proof_1_1
+Shift44.horizontal <- Rect43.band
+Shift44.horizontal <- Rect43.starts
+Shift44.noToggle <- Rect43.band
+Shift44.noToggle <- Shift44.nonsquare
+Shift44.noToggle <- Shift44.horizontal
+Shift44.noToggle <- Shift44.noToggle._proof_1_1
+Shift44.small <- Rect43.pairWeight
+Shift44.small <- Rect43.pairWeight.eq_1
+Shift44.small <- Shift44.near
+Shift44.small <- Shift44.edge
+Shift44.few <- Shift44.short
+Shift44.few <- Rect43.rows
+Shift44.few <- Rect43.fiber
+Shift44.few <- Shift44.edge
+Shift44.few <- Shift44.small
+Shift44.few <- Rect43.partition
+Shift44.sparse <- Rect43.gaps
+Shift44.sparse <- Rect43.easy
+Shift44.sparse <- Shift44.sparse._proof_1_1
+Shift44.sparse <- Shift44.sparse._proof_1_2
+Shift44.sparse <- Shift44.short
+Shift44.sparse <- Rect43.band
+Shift44.sparse <- Rect43.starts
+Shift44.sparse <- Shift44.sparse._proof_1_3
+Shift44.sparse <- Shift44.few
+Shift44.sparse <- Shift44.sparse._proof_1_5
+Shift44.split <- Rect43.rectangles
+Shift44.split <- Shift44.short
+Shift44.split <- Shift44.bulk
+Shift44.split <- Rect43.rows
+Shift44.split <- Rect43.off
+Shift44.split <- Rect43.fiber
+Shift44.split <- Rect43.pairWeight
+Shift44.split <- Shift44.edge
+Shift44.split <- Shift44.near
+Shift44.transfer <- Rect43.gaps
+Shift44.transfer <- Shift44.bulk
+Shift44.transfer <- Rect43.band
+Shift44.transfer <- Rect43.positive_only
+Shift44.transfer <- Shift44.short
+Shift44.transfer <- Shift44.sparse
+Shift44.transfer <- Rect43.rectangles
+Shift44.transfer <- Shift44.split
+Shift44.windows <- Shift44.windowCS
+Shift44.windowGate <- Rect43.strict
+Shift44.windowGate <- Shift44.windows
+Shift44.merge <- Shift44.merge._simp_1_1
+Shift44.scale <- Shift44.scale._proof_1_1
+MicaD44.vertical_shift_identity <- MicaD44.sumList
+MicaD44.vertical_shift_identity <- MicaD44.sumSq
+MicaD44.vertical_shift_identity <- MicaD44.sumUpperPairs
+MicaD44.vertical_shift_identity <- MicaD44.vertical_shift_identity._f
+MicaD44.parity_vertical_partition <- MicaD44.parity_vertical_partition._proof_1_1
+MicaD44.reduced_to_physical_block_diff <- MicaD44.reduced_to_physical_block_diff._proof_1_1
+MicaD44.reduced_to_physical_block_diff <- MicaD44.reduced_to_physical_block_diff._proof_1_2
+MicaD44.reduced_to_physical_block_diff <- MicaD44.reduced_to_physical_block_diff._proof_1_3
+MicaD44.cs_window_transfer_to_markov <- MicaD44.cs_window_transfer_to_markov._proof_1_1
+MicaD44.cs_window_transfer_to_markov <- MicaD44.cs_window_transfer_to_markov._proof_1_2
+MicaD44.cs_window_transfer_to_markov <- MicaD44.cs_window_transfer_to_markov._proof_1_3
+'Shift44.corner' depends on axioms: [propext, Quot.sound]
+'Shift44.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.physical' depends on axioms: [propext]
+'Shift44.commute' depends on axioms: [propext, Quot.sound]
+'Shift44.defect' depends on axioms: [propext]
+'Shift44.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.noToggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.windowCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.windowGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift44.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD44.vertical_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD44.parity_vertical_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD44.reduced_to_physical_block_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD44.cs_window_transfer_to_markov' depends on axioms: [propext, Quot.sound]
+PASS Refs69

@@ -41,3 +41,25 @@ At most L shifts with at most L⁴ starts apiece cost at most L⁶ on the diagon
 **OPEN.** Neither arithmetic assumption has been proved uniformly. Finite full-band tests and truncated windows are outside the Lean proofs. A moment test can fail while the exception count still passes.
 
 After the preceding replay, run `lake env bash replay68.sh` here with Lean and Mathlib 4.36.0. The [audit](Refs68.log) lists direct proof references within selected namespaces and checks the axioms of 17 declarations.
+
+## Selected shifts and the bulk estimate
+
+For each gap t in the preceding full band, choose any finite set Sₜ of at most H reduced vertical shifts. Both orientations are included. The vertical step dL changes the physical block index by gd. [Third44](Third44.lean) proves that when three does not divide L, two eligible starts u and u+dL force three to divide t or d. This excludes some shifts but supplies no sign estimate.
+
+[Square44](Square44.lean) proves that additive moves commute and that the product u(u+t)v(v+t) is never a square for distinct eligible starts u < v. Indeed each horizontal product is squarefree and the second is larger. Independent changes of prime occupancy by XOR along the two directions would make the four-corner product a square, since each prime would occur an even number of times. Thus this model cannot describe the rectangle. The nonsquare conclusion alone does not determine the sign.
+
+[Sparse44](Sparse44.lean) counts at most two neighbors per chosen shift at each start, with the two directions combined by set union and the diagonal removed. At most L⁴ starts and ⌊L/2⌋ eligible gaps suffice. Writing Pₜ for the selected signed sum and Uₜ for its complement, we obtain
+
+    ∑ₜ max(Pₜ,0) ≤ H L⁵.
+
+This holds for every selection satisfying the size limit, with positive g. The positive part is taken after summing within a gap. The argument uses counting and unit bounds, without a cancellation hypothesis. [Bulk44](Bulk44.lean) proves the exact split Rₜ = Pₜ + Uₜ. For 0 < Gg ≤ L it gives the conditional implication
+
+    ∑ₜ max(Uₜ,0) ≤ (G−1−H)L⁵  ⇒  #{t with |Fₜ| > ⌊L⁴/(Gg)⌋} < G.
+
+**OPEN.** The bulk hypothesis is unproved uniformly. It can only hold for H ≤ G−1 under these size conditions. The support restriction and nonsquare obstruction are separate results. Neither is needed for the counting bound.
+
+[D44](D44.lean) counts unordered index pairs once before doubling, checks the block displacement algebra and gives a scalar transfer from supplied inequalities. [Window44](Window44.lean) proves the two Cauchy–Schwarz steps and the strict count under a weighted sum-of-squares assumption. The arithmetic window budget remains open. No large-sieve theorem or numerical experiment is part of this replay.
+
+[Merge44](Merge44.lean) proves that merging 2n windows in pairs reduces their Cauchy–Schwarz cost by n times the sum of squared differences of the paired totals. Its scalar estimate keeps the floor. For 0 < Gg ≤ L⁴, 8GJ ≤ L² and g²E ≤ 2L⁵, we have LJE ≤ G⌊L⁴/(Gg)⌋². To use this with at most L rows per gap and at most J windows per row, E must bound the sum of the squared window totals across all gaps and rows. Establishing the required arithmetic energy bound remains **OPEN**.
+
+After replaying through the previous section, run `lake env bash replay69.sh` with Lean and Mathlib 4.36.0. The [D44 audit](Refs69.log) lists direct proof references in selected namespaces and checks axioms for all 23 new declarations.
