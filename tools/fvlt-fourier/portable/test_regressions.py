@@ -1,4 +1,4 @@
-"""Regression tests for FVLT Fourier 0.26.0 fixes (H1-H3, M1-M4). Uses temporary data only."""
+"""Regression tests for FVLT Fourier 0.27.0 fixes (H1-H3, M1-M4). Uses temporary data only."""
 import hashlib
 import json
 import os
@@ -50,7 +50,7 @@ def test_h1_isolated_prediction_mode(tmp_db):
     curator_env = {"FVLT_JEPA_DB": str(tmp_db)}
     isolated_env = {"FVLT_JEPA_DB": str(tmp_db), "FVLT_JEPA_ISOLATED": "1"}
 
-    # Isolated server still lists all 45 tools and announces isolated mode
+    # Isolated server still lists all 48 tools and announces isolated mode
     resps = rpc_session(
         [
             {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}},
@@ -59,7 +59,7 @@ def test_h1_isolated_prediction_mode(tmp_db):
         env_overrides=isolated_env,
     )
     assert "FVLT_JEPA_ISOLATED=1" in resps[0]["result"]["instructions"]
-    assert len(resps[1]["result"]["tools"]) == 45
+    assert len(resps[1]["result"]["tools"]) == 48
 
     # KnotPhase predict works, reveal is blocked in isolated mode
     _, kp_pred = call_tool("KnotPhase", {"operation": "predict", "x": 1418, "seed": 731}, isolated_env)
@@ -192,13 +192,13 @@ def test_m2_and_m4_metadata_and_clean_strings(tmp_db):
     assert entry["command"] == "/ABSOLUTE/PATH/TO/python"
     assert entry["args"] == ["-B", "/ABSOLUTE/PATH/mcp_server.py"]
 
-    # M4: all 45 tools have annotations; JEPA/FormulaAudit are non-readonly; structuredContent present
+    # M4: all 48 tools have annotations; JEPA/FormulaAudit are non-readonly; structuredContent present
     resps = rpc_session([
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
     ])
     tools = resps[1]["result"]["tools"]
-    assert len(tools) == 45
+    assert len(tools) == 48
     by_name = {t["name"]: t for t in tools}
     for t in tools:
         ann = t.get("annotations")

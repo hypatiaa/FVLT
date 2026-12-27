@@ -96,8 +96,8 @@ def test_stdio(tmp, script, version):
                    for i,(m,p) in enumerate(requests)).encode()
     raw = subprocess.check_output([sys.executable,'-B',str(script)],input=body,env=env,cwd=tmp,timeout=45)
     init,listing,*rows = [json.loads(line)['result'] for line in raw.splitlines()]
-    assert init['serverInfo']['version']=='0.26.0'
-    assert len(listing['tools'])==45
+    assert init['serverInfo']['version']=='0.27.0'
+    assert len(listing['tools'])==48
     if script.name=='mcp_server.py':
         assert listing['tools']==json.loads((HERE/'catalog.json').read_text(encoding='utf8'))
     data = [json.loads(row['content'][0]['text']) for row in rows]

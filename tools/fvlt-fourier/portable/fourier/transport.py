@@ -43,7 +43,7 @@ from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_t
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.26.0"
+SERVER_VERSION = "0.27.0"
 
 
 def _tool_spec(
@@ -541,6 +541,8 @@ def validate_arguments(spec: Dict[str, Any], arguments: Dict[str, Any]) -> None:
     extra = set(arguments) - set(schema["properties"])
     missing = set(schema["required"]) - set(arguments)
     if extra or missing:
+        if spec.get('name') in ('MultiscaleSignedEnergy','ArithmeticInteractionSpectrum','ProofBudget'):
+            raise engine.ToolError('INVALID_ARGUMENT','Check the documented fields.')
         raise engine.ToolError("TOOL_ARGUMENTS_INVALID", f"extra={sorted(extra)}, missing={sorted(missing)}")
     for key, value in arguments.items():
         _validate_value(value, schema["properties"][key], key)
@@ -618,7 +620,7 @@ class FVLTFourierServer:
                     "OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout",
                     "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport",
                     "LeanVectorTranslator", "LongCoreCharge", "SignedCofactorReadout", "VernierCrossSpectrum", "CrystalClip", "MinimumRouting",
-                    "StageReplay", "FormulaAudit", "DagExport", "PairedFourier", "KnotPhase", "JEPA", "Comparator", "Rule30TernaryPen",
+                    "StageReplay", "FormulaAudit", "DagExport", "PairedFourier", "KnotPhase", "JEPA", "Comparator", "Rule30TernaryPen", "MultiscaleSignedEnergy", "ArithmeticInteractionSpectrum", "ProofBudget",
                 ) and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:

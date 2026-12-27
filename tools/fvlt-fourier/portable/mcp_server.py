@@ -1,4 +1,4 @@
-# FVLT 0.26.0 adds Rule30TernaryPen.
+# FVLT 0.27.0 includes exact signed energies, interactions and proof budgets.
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
@@ -175,6 +175,8 @@ def serve():
     import rule30
     rule30.install(wire, register)
     assert len(wire.TOOLS)==len({t["name"] for t in wire.TOOLS})==45
+    import signed_tools
+    signed_tools.install(wire, register)
     return wire.main()
 
 if __name__=="__main__":

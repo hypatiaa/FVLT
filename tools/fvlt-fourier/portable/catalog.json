@@ -3789,5 +3789,199 @@
       "destructiveHint": false,
       "openWorldHint": false
     }
+  },
+  {
+    "name": "MultiscaleSignedEnergy",
+    "description": "Exact signed dyadic merges, Mobius band controls or WindCap slow clocks. Request detail for records and blocks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "maxItems": 4096
+        },
+        "start": {
+          "type": "integer"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 512
+        },
+        "detail": {
+          "type": "boolean"
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "[lo,hi,weight] half open"
+          },
+          "maxItems": 128
+        },
+        "x": {
+          "type": "integer"
+        },
+        "row": {
+          "type": "integer"
+        },
+        "Y": {
+          "type": "integer"
+        },
+        "policy": {
+          "type": "string",
+          "enum": [
+            "mobius",
+            "positive",
+            "ones",
+            "alternating",
+            "zero"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "series",
+            "band",
+            "windcap"
+          ],
+          "default": "series"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "ArithmeticInteractionSpectrum",
+    "description": "Exact packet Gram matrix. Group by named labels or explicitly split overlapping memberships.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "conductors": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 12
+        },
+        "detail": {
+          "type": "object",
+          "description": "Complete blocks detail page from VernierCrossSpectrum"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "value, weight (default 1), packet (default all), labels or members"
+          },
+          "maxItems": 512
+        },
+        "groupBy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4
+        },
+        "memberships": {
+          "type": "boolean"
+        },
+        "normalization": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "matrix",
+            "vernier"
+          ],
+          "default": "matrix"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "ProofBudget",
+    "description": "Audit exact powers, logs, constants and explicit assumptions on a target DAG. Scalar mode uses ScaleBudgetProbe.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "id, op (input/transfer/multiply/sum), deps, cost, power, log, uniform (yes/no/unknown), standing, evidence, assumptions, equivalentTo"
+          },
+          "maxItems": 64
+        },
+        "target": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32
+        },
+        "derive": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32
+        },
+        "precision": {
+          "type": "integer"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "audit",
+            "scalar"
+          ],
+          "default": "audit"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
   }
 ]

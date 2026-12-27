@@ -5,6 +5,9 @@ description: Explore exact Fourier energy, divisor lattices, finite cancellation
 
 Use tool_search with a name from catalog.json, then tool_describe and tool_call using the discovered name. Inspect the schema first. Report parameters, denominators, and exact values.
 
+- MultiscaleSignedEnergy with {"operation":"windcap","x":62,"row":7,"detail":true} returns slow endpoints. Bill the full clock n.
+- ArithmeticInteractionSpectrum accepts those records with groupBy ["rank","exchange"]. Use vernier mode only with complete conductor blocks.
+- ProofBudget checks declared costs and dependencies. Inspect standing, cycles, equivalenceCycles and missing evidence. It cannot verify a proof. See SIGNED_TOOLS.md.
 - Rule30TernaryPen with {} returns the even-age square. Use {"operation":"completions"} to replay finite parity forecasts. No recurrence proof follows.
 - VernierCrossSpectrum with {"x":1418,"w":2} gives R_w = 2756. Distinguish full conductor energy from Ramanujan-line energy.
 - CrystalClip with {"primes":[5,7,11,101]} gives eta = 53/4896.

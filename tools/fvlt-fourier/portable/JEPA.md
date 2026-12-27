@@ -1,6 +1,6 @@
-# FVLT Fourier 0.26.0 · Definition fidelity
+# FVLT Fourier 0.27.0 · Definition fidelity
 
-## Research challenges in 0.26.0
+## Research challenges in 0.27.0
 
 Comparator lists 17 challenges. Run show with cubicIngham for the conditional convolution limit, or cubicCoordinates for the coordinate implication under an assumed limit. Both expose a structured M1:: contract. Compare an independently written reading at fidelity, then pass that reading and fidelity_receipt to freeze. Check with challenge, digest, frozen_receipt and proof tactics. For example, on cubicCoordinates only, try `exact fromComplex253 conv253 (wave253 r γ) limit`. A successful frontier check requires kernel replay. An unresolved result records a failed submission. A separate [Lean proof of the analytic bridge](https://github.com/hypatiaa/FVLT/tree/597cef81cddbcfc576bb6618d1a2a581b8bbab4e/Lean/projects/dyadic-thinning/ledger/Cert31/PriorityA) discharges the implication under the locked hypotheses. The bundled challenge metadata records the original scope. The concrete arithmetic and numerical hypotheses still require verification.
 
@@ -16,7 +16,7 @@ In a trusted built Mathlib project using Lean 4.35.0 via elan, run `lake env pyt
 
 For JEPA use challenge=cubicIngham at mask with discovery=true, visible and baseline. Use the structured reading at predict, fidelity and freeze. M1:: compares ordered quantifiers, exact rational parameters, domains, goals and declared dependencies. Reordered sets and equivalent fractions are accepted. This does not establish semantic equivalence or catch undisclosed assumptions. The numeric probe design belongs in visible. Evidence hashes remain caller-supplied.
 
-[SageBatch](SAGE_BATCH.md) is a separate optional stdio server for trusted Linux users. Launch sage_batch.py with a Sage-enabled Python and -B. It accepts Python code, precision (default 200 bits) and timeConstraint (default 60 seconds). It provides CBF and RBF, retains no interactive session and writes private job artifacts and SHA-256 receipts under ~/.fvlt-sage/batch-results. Code runs with full user privileges. Never expose this server to untrusted callers. It is separate from the 45-tool default catalog.
+[SageBatch](SAGE_BATCH.md) is a separate optional stdio server for trusted Linux users. Launch sage_batch.py with a Sage-enabled Python and -B. It accepts Python code, precision (default 200 bits) and timeConstraint (default 60 seconds). It provides CBF and RBF, retains no interactive session and writes private job artifacts and SHA-256 receipts under ~/.fvlt-sage/batch-results. Code runs with full user privileges. Never expose this server to untrusted callers. It is separate from the 48-tool default catalog.
 
 
 Before freezing, run fidelity on JEPA or Comparator. Declare the intended definition at mask and the reading at predict. For WindCap.supp/v1 submit the actual probe_row for x = 62 and d = 7. Preserve failures. A matching declaration alone does not establish mathematical equivalence. Use the returned fidelity_receipt at freeze and retain the resulting commitment or frozen_receipt for reveal or check. Comparator requires Lean 4.35.0 installed through elan. Finish ongoing work in its original process and version.
@@ -47,5 +47,5 @@ The seven support comparisons use two implementations. A submitted row can be co
 
 The idea of testing altered definitions is discussed in [David Jordan's account of the golden library](https://www.anthropic.com/research/tools-for-a-golden-library). The cutoff example and implementation here are FVLT's.
 
-## Discovery in 0.26.0
+## Discovery in 0.27.0
 Use discovery=true at mask with a declared definition, visible description and a genuine baseline. Omit target. Predict and pass fidelity as usual. At reveal supply the freeze commitment, measured target vector, evidence_source and evidence_sha256 of the underlying file. This records a caller assertion. Independently check the file and derivation. An unknown result is never a vector of zeros. Only upper bounds report violations. Underestimates and overestimates describe direction for both metrics. Comparator proof_scope covers the displayed statement only.

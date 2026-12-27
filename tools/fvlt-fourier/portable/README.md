@@ -1,12 +1,14 @@
-# FVLT Fourier 0.26.0
+# FVLT Fourier 0.27.0
 
 [Rule 30 ternary derivative pen](RULE30.md) · [Open the viewer](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/rule30.html)
 
+[Signed tools and proof accounting](SIGNED_TOOLS.md) · Version 0.27.0 includes all three signed tools in both distributions.
+
 ## Start locally
 
-Use the MCP archive for a standard client. The Hermes archive adds a profile example and an optional skill. Both include 45 tools. The core server uses Python 3.11 or newer and NumPy. No FVLT account, remote computer or SSH setup is required.
+The MCP and Hermes archives each expose 48 tools. The Hermes archive includes its profile example and skill. The core server uses Python 3.11 or newer and NumPy. No FVLT account, remote computer or SSH setup is required.
 
-First compare the ZIP digest to the release's SHA256SUMS. Extract the whole archive into a new writable folder. From inside the extracted folder run the commands for your operating system.
+Compare the release ZIP digest to the accompanying checksum. Extract the whole archive into a new writable folder. From inside the extracted folder run the commands for your operating system.
 
 ### Linux or macOS
 

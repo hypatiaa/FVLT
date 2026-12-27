@@ -1,4 +1,14 @@
-# FVLT Fourier v0.26.0
+# FVLT Fourier v0.27.0
+
+Both archives contain 48 MCP tools. See [signed arithmetic and proof budgets](SIGNED_TOOLS.md) for examples.
+
+- MultiscaleSignedEnergy evaluates exact signed dyadic and WindCap clock energies.
+- ArithmeticInteractionSpectrum resolves packet energy and cross terms by group.
+- ProofBudget tracks named dependencies, declared equivalences and uniformity. Only target ancestry is audited. Evidence references are supplied by callers.
+
+The uniform estimate remains open. Run python -B test_candidate.py for the new stdio checks.
+
+## Previous release v0.26.0
 
 Adds [Rule30TernaryPen](RULE30.md) with 325 bounded scan selections and eleven finite completion checks.
 

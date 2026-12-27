@@ -1,6 +1,6 @@
 # Optional SageBatch setup
 
-The standard 45 tools run without SageBatch. This separate MCP server needs Linux and a Python interpreter that imports SageMath. Windows users can run both the server and client inside a Linux environment such as WSL.
+The standard 48 tools run without SageBatch. This separate MCP server needs Linux and a Python interpreter that imports SageMath. Windows users can run both the server and client inside a Linux environment such as WSL.
 
 **Only enable this server for trusted clients.** SageBatch executes arbitrary Python as the user running it. Jobs can change files and access the network. The time limit and output cap provide no security boundary.
 
