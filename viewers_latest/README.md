@@ -11,6 +11,7 @@ Every page is a single HTML file; open it in a browser. Support files:
 
 | Viewer | File | Versions on Neo | SHA-256 |
 |---|---|---|---|
+| [Guided Atom Viewer](https://hypatiaa.github.io/FVLT/viewers_latest/atom_four_views_v0_4.html?walk=0) · Follow 12, 720 and 720720, then compare prime orders in 30, 900 and 30030. | [Offline HTML](atom_four_views_v0_4.html) | 0.4 | `bfded9f9f9b7…` |
 | [Atom Viewer · Four views](https://hypatiaa.github.io/FVLT/viewers_latest/atom_four_views_v0_3.html) · Prime strands, p-adic trees, CRT cells and additive spectrum. Select Doily walk to explore the Ω layers of 720720. | [Offline HTML](atom_four_views_v0_3.html) | 0.3 | `df4cf2aaa03c…` |
 | Divisor comb on the Riemann sphere (phone layout) | [`1-divisor-comb-riemann-phone-2-.html`](1-divisor-comb-riemann-phone-2-.html) | 1 | `061a998edc55…` |
 | Collapse hierarchy (FVLT) | [`CollapseHierarchyFVLT_v11.21.3.html`](CollapseHierarchyFVLT_v11.21.3.html) | 1 | `0944373afb67…` |
