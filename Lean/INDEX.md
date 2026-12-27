@@ -1,5 +1,7 @@
 # FVLT Lean source index
 
+[Clock survivors, gcd layers and exceptional gaps](projects/clock-gaps/README.md) · [Rule 30 and same-residue cubes](projects/rule30-cube/README.md)
+
 [Arithmetic Atlas graphs and divisor products](projects/atlas-graphs/README.md)
 
 This source index includes theorem modules, statement checks, assembly fragments, and historical copies. Each citation opens the named Lean declaration or source line.

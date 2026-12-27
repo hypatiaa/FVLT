@@ -1,0 +1,13 @@
+# Clock survivors, gcd layers and exceptional gaps
+
+[Clock two](Clock2Residual.lean) and [the retained strip](Tail.lean) separate a common displacement from migration. [Clock three](Clock3Survivors.lean) and [exchange examples](Exchange.lean) distinguish offset, reinforcement and unmatched mass. [Isolate](Isolate.lean), [Locked](Locked.lean) and [Growth](Growth.lean) bound the cost of counting isolated terms without signs. [Anchor](Anchor.lean) checks an opposite-sign pair. Its cancellation is compatible with that unsigned obstruction.
+
+[Dyadic](Dyadic.lean) and [Dyadic27](Dyadic27.lean) expand the block energy. [Gaps](Gaps.lean), [Gaps28](Gaps28.lean) and [Sparse](Sparse.lean) separate rescaling from bounds on exceptional contributions. [SmallGcdObstruction](SmallGcdObstruction.lean) gives consequences of a one-sided bound. [TypeOne](TypeOne.lean) centers the sieve count. [Mixed](Mixed.lean) gives the signed interaction law on squarefree inputs. [Mix29Obstruction](Mix29Obstruction.lean) tests weaker statements on abstract integers. These examples do not realize particular arithmetic inputs.
+
+The uniform estimate for exceptional gaps and independent cancellation remain open.
+
+## Checking the sources
+
+Use Lean 4.36.0 with matching Mathlib and run `lake env bash replay.sh` here under that project environment. This regenerates the corresponding module logs and [direct references and assumptions](Refs64.log). The reference scan is restricted to named declarations in the listed namespaces. The direct references differ from the reading order.
+
+The separate Init-only control uses Lean 4.35.0. Run `lean -o Mix29Obstruction.olean Mix29Obstruction.lean` and `LEAN_PATH=. leanchecker Mix29Obstruction` with that version. [Replay](Mix29Obstruction.log) omits the host name and retains the unused variable warning.

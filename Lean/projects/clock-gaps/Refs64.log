@@ -1,0 +1,568 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2cfe87d480e9953ceacde18fade96d42d752613cc58b7f2db4d958db1a8e1e43  Refs64.lean
+Locked.band <- Locked.tick
+Locked.band <- Locked.band._proof_1_1
+Locked.band <- Locked.band._proof_1_2
+Locked.band <- Locked.X
+Locked.band <- Locked.band._proof_1_3
+Locked.isolated <- Locked.tick
+Locked.isolated <- Locked.Swap
+Locked.isolated <- Locked.rigid
+Locked.isolated <- Locked.X
+Locked.unavoidable <- Locked.tick
+Locked.unavoidable <- Locked.Swap
+Locked.unavoidable <- Locked.band
+Locked.unavoidable <- Locked.isolated
+Locked.unavoidable <- Locked.unavoidable._proof_1_1
+Locked.unavoidable <- Locked.rowCost
+Locked.unavoidable <- Locked.unavoidable._proof_1_2
+Locked.primeBand <- Locked.pool
+Locked.primeBand <- Locked.tick
+Locked.primeBand <- Locked.Swap
+Locked.primeBand <- Locked.primeBand._proof_1_1
+Locked.primeBand <- Locked.unavoidable
+Locked.choose_bound <- Locked.choose_bound._proof_1_1
+Locked.choose_bound <- Locked.choose_bound._proof_1_2
+Locked.ninth <- Locked.choose_bound
+Locked.noUniform <- Locked.pool
+Locked.noUniform <- Locked.tick
+Locked.noUniform <- Locked.Swap
+Locked.noUniform <- Locked.X
+Locked.noUniform <- Locked.cost
+Locked.noUniform <- Locked.abundant
+Locked.noUniform <- Locked.noUniform._proof_1_1
+Locked.noUniform <- Locked.noUniform._proof_1_2
+Locked.noUniform <- Locked.ninth
+Locked.noUniform <- Locked.noUniform._proof_1_4
+Locked.noUniform <- Locked.primeBand
+Locked.noUniform <- Locked.noUniform._proof_1_5
+Locked.noUniform <- Locked.noUniform._proof_1_6
+Locked.noUniform <- Locked.noUniform._simp_1_7
+Exchange.reinforce <- Exchange.reinforce._proof_1_1
+Exchange.offset <- Exchange.offset._proof_1_1
+Exchange.obstruction <- Exchange.noExchange
+Exchange.obstruction <- Exchange.obstruction._proof_1_1
+Exchange.obstruction <- Exchange.obstruction._proof_1_2
+MicaSurvivors.energy_change_eq <- MicaSurvivors.energy_change_eq._proof_1_1
+MicaSurvivors.strict_offset_iff <- MicaSurvivors.energy_change_eq
+MicaSurvivors.strict_offset_iff <- MicaSurvivors.strict_offset_iff._proof_1_1
+MicaSurvivors.reinforcement_increases_energy <- MicaSurvivors.reinforcement_increases_energy._proof_1_1
+MicaSurvivors.reinforcement_increases_energy <- MicaSurvivors.reinforcement_increases_energy._proof_1_2
+MicaSurvivors.reinforcement_increases_energy <- MicaSurvivors.reinforcement_increases_energy._proof_1_3
+MicaSurvivors.overshoot_fails_offset <- MicaSurvivors.overshoot_fails_offset._proof_1_1
+MicaSurvivors.overshoot_fails_offset <- MicaSurvivors.overshoot_fails_offset._proof_1_2
+MicaSurvivors.strict_overshoot_increases_energy <- MicaSurvivors.strict_overshoot_increases_energy._proof_1_1
+MicaSurvivors.strict_overshoot_increases_energy <- MicaSurvivors.strict_overshoot_increases_energy._proof_1_2
+MicaSurvivors.greedy_unmatched_ge_signed <- MicaSurvivors.greedy_unmatched_ge_signed._proof_1_1
+MicaSurvivors.clock3_ratio_lt_five <- MicaSurvivors.xOf
+MicaSurvivors.clock3_ratio_lt_five <- MicaSurvivors.clock3_ratio_lt_five._proof_1_1
+MicaSurvivors.clock3_ratio_lt_five <- MicaSurvivors.clock3_ratio_lt_five._proof_1_2
+MicaSurvivors.clock3_ratio_lt_five <- MicaSurvivors.clock3_ratio_lt_five._proof_1_3
+MicaSurvivors.clock3_ratio_lt_five <- MicaSurvivors.clock3_ratio_lt_five._proof_1_4
+MicaSurvivors.no_prime_divides_semiprime_in_clock3 <- MicaSurvivors.xOf
+MicaSurvivors.no_prime_divides_semiprime_in_clock3 <- MicaSurvivors.no_prime_divides_semiprime_in_clock3._proof_1_1
+MicaSurvivors.no_prime_divides_semiprime_in_clock3 <- MicaSurvivors.no_prime_divides_semiprime_in_clock3._proof_1_2
+MicaSurvivors.no_prime_divides_semiprime_in_clock3 <- MicaSurvivors.clock3_ratio_lt_five
+MicaSurvivors.no_prime_divides_semiprime_in_clock3 <- MicaSurvivors.no_prime_divides_semiprime_in_clock3._proof_1_3
+MicaSurvivors.no_prime_divides_semiprime_in_clock3 <- MicaSurvivors.no_prime_divides_semiprime_in_clock3._proof_1_4
+MicaSurvivors.legal_exchange_preserves_sum <- MicaSurvivors.legal_exchange_preserves_sum._proof_1_1
+MicaSurvivors.matching_unmatched_ge_signed <- MicaSurvivors.matching_unmatched_ge_signed._proof_1_1
+MicaSurvivors.weighted_unmatched_mass_ge_signed_floor <- MicaSurvivors.weightedSignedFloor
+MicaSurvivors.weighted_unmatched_mass_ge_signed_floor <- MicaSurvivors.weightedUnmatchedMass
+MicaSurvivors.weighted_unmatched_mass_ge_signed_floor <- MicaSurvivors.matching_unmatched_ge_signed
+MicaSurvivors.weighted_unmatched_mass_ge_signed_floor <- MicaSurvivors.weighted_unmatched_mass_ge_signed_floor._proof_1_5
+MicaSurvivors.witnesses_q1_q2 <- MicaSurvivors.xOf
+Isolate.separation <- Isolate.Edge
+Isolate.separation <- Isolate.adjacent
+Isolate.necessary <- Isolate.mass
+ClockGrid.packing <- ClockGrid.Pair
+ClockGrid.packing <- ClockGrid.Short
+ClockGrid.packing <- ClockGrid.common
+ClockGrid.packing <- ClockGrid.packing._proof_1_2
+ClockGrid.packing <- ClockGrid.packing._proof_1_1
+ClockGrid.packing <- ClockGrid.packing._proof_1_4
+ClockGrid.packing <- ClockGrid.packing._proof_1_3
+ClockGrid.packing <- ClockGrid.packing._proof_1_5
+ClockGrid.packing <- ClockGrid.packing._proof_1_6
+ClockGrid.tail <- ClockGrid.Pair
+ClockGrid.tail <- ClockGrid.Short
+ClockGrid.tail <- ClockGrid.common
+ClockGrid.tail <- ClockGrid.tail._proof_1_1
+ClockGrid.tail <- ClockGrid.tail._proof_1_2
+ClockGrid.tail <- ClockGrid.packing
+ClockGrid.tail <- ClockGrid.tail._proof_1_3
+ClockGrid.expand <- ClockGrid.upper
+ClockGrid.expand <- ClockGrid.cells
+ClockGrid.reduction <- ClockGrid.cells
+ClockGrid.reduction <- ClockGrid.Pair
+ClockGrid.reduction <- ClockGrid.common
+ClockGrid.reduction <- ClockGrid.upper
+ClockGrid.reduction <- ClockGrid.expand
+ClockGrid.reduction <- ClockGrid.tail
+ClockGrid.reduction <- ClockGrid.Short
+ClockGrid.clockWidth <- ClockGrid.clockWidth._proof_1_1
+ClockGrid.gridWidth <- ClockGrid.gridWidth._proof_1_1
+ClockGrid.signedReduction <- ClockGrid.signed
+ClockGrid.signedReduction <- ClockGrid.cells
+ClockGrid.signedReduction <- ClockGrid.Pair
+ClockGrid.signedReduction <- ClockGrid.common
+ClockGrid.signedReduction <- ClockGrid.upper
+ClockGrid.signedReduction <- ClockGrid.reduction
+ClockGrid.signedReduction <- ClockGrid.primitive
+ClockGrid.signedReduction <- ClockGrid.strip
+MicaDyadic27.sq_nonneg_int <- MicaDyadic27.sq_nonneg_int._proof_1_1
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.sumInt
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.sumSqInt
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_5
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.sq_nonneg_int
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_6
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_7
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_8
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_9
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_10
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_11
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_12
+MicaDyadic27.cauchy_schwarz_blocks <- MicaDyadic27.cauchy_schwarz_blocks._proof_1_13
+MicaDyadic27.dyadic_block_quasi_rh_obstruction <- MicaDyadic27.sumSqInt
+MicaDyadic27.dyadic_block_quasi_rh_obstruction <- MicaDyadic27.sumInt
+MicaDyadic27.dyadic_block_quasi_rh_obstruction <- MicaDyadic27.cauchy_schwarz_blocks
+MicaDyadic27.dyadic_block_quasi_rh_obstruction <- MicaDyadic27.dyadic_block_quasi_rh_obstruction._proof_1_1
+MicaDyadic27.dyadic_block_quasi_rh_obstruction <- MicaDyadic27.dyadic_block_quasi_rh_obstruction._proof_1_2
+MicaDyadic27.odd_shift_sibling_vanishes <- MicaDyadic27.odd_shift_sibling_vanishes._proof_1_1
+MicaDyadic27.cross_layer_gap_eq <- MicaDyadic27.cross_layer_gap_eq._proof_1_1
+MicaDyadic27.cross_layer_le_unsigned <- MicaDyadic27.cross_layer_gap_eq
+MicaDyadic27.cross_layer_le_unsigned <- MicaDyadic27.cross_layer_le_unsigned._proof_1_1
+MicaDyadic27.cross_layer_le_unsigned <- MicaDyadic27.cross_layer_le_unsigned._proof_1_2
+MicaDyadic27.cross_layer_le_unsigned <- MicaDyadic27.cross_layer_le_unsigned._proof_1_3
+MicaDyadic27.singleton_isolate_no_cancel <- MicaDyadic27.singleton_isolate_no_cancel._proof_1_1
+MicaDyadic27.mixed_parity_strict_cancel <- MicaDyadic27.cross_layer_gap_eq
+MicaDyadic27.mixed_parity_strict_cancel <- MicaDyadic27.mixed_parity_strict_cancel._proof_1_1
+MicaDyadic27.mixed_parity_strict_cancel <- MicaDyadic27.mixed_parity_strict_cancel._proof_1_2
+MicaDyadic27.mixed_parity_strict_cancel <- MicaDyadic27.mixed_parity_strict_cancel._proof_1_3
+MicaDyadic27.weighted_signed_le_unsigned <- MicaDyadic27.weightedSigned
+MicaDyadic27.weighted_signed_le_unsigned <- MicaDyadic27.weightedUnsigned
+MicaDyadic27.weighted_signed_le_unsigned <- MicaDyadic27.cross_layer_le_unsigned
+MicaDyadic27.weighted_signed_le_unsigned <- MicaDyadic27.weighted_signed_le_unsigned._proof_1_5
+MicaDyadic27.weighted_signed_le_unsigned <- MicaDyadic27.weighted_signed_le_unsigned._proof_1_6
+MicaSmallGcd27.sq_nonneg_int <- MicaSmallGcd27.sq_nonneg_int._proof_1_1
+MicaSmallGcd27.sumSqInt_nonneg <- MicaSmallGcd27.sumSqInt
+MicaSmallGcd27.sumSqInt_nonneg <- MicaSmallGcd27.sq_nonneg_int
+MicaSmallGcd27.sumSqInt_nonneg <- MicaSmallGcd27.sumSqInt_nonneg._proof_1_3
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.sumInt
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.sumSqInt
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_5
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.sq_nonneg_int
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_6
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_7
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_8
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_9
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_10
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_11
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_12
+MicaSmallGcd27.cauchy_schwarz_blocks <- MicaSmallGcd27.cauchy_schwarz_blocks._proof_1_13
+MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound <- MicaSmallGcd27.sumSqInt
+MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound <- MicaSmallGcd27.sumInt
+MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound <- MicaSmallGcd27.cauchy_schwarz_blocks
+MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound <- MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound._proof_1_1
+MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound <- MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound._proof_1_2
+MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound <- MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound._proof_1_3
+MicaSmallGcd27.unconditional_small_gcd_lower_bound <- MicaSmallGcd27.sumSqInt
+MicaSmallGcd27.unconditional_small_gcd_lower_bound <- MicaSmallGcd27.sumSqInt_nonneg
+MicaSmallGcd27.unconditional_small_gcd_lower_bound <- MicaSmallGcd27.unconditional_small_gcd_lower_bound._proof_1_1
+MicaSmallGcd27.no_mid_gcd_below_five <- MicaSmallGcd27.no_mid_gcd_below_five.match_1_1
+MicaSmallGcd27.no_mid_gcd_below_five <- MicaSmallGcd27.gcd_not_dvd_two_three
+MicaSmallGcd27.no_mid_gcd_below_five <- MicaSmallGcd27.no_mid_gcd_below_five._proof_1_3
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8._proof_1_1
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8._proof_1_2
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8.match_1_3
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.gcd_not_dvd_two_three
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8._proof_1_5
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_mid_gcd_below_five
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8._proof_1_6
+MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8 <- MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8._proof_1_7
+ClockGrid.exceptionPacking <- ClockGrid.Pair
+ClockGrid.exceptionPacking <- ClockGrid.Short
+ClockGrid.exceptionPacking <- ClockGrid.common
+ClockGrid.exceptionPacking <- ClockGrid.exceptionPacking._proof_1_2
+ClockGrid.exceptionPacking <- ClockGrid.exceptionPacking._proof_1_1
+ClockGrid.exceptionPacking <- ClockGrid.exceptionPacking._proof_1_3
+ClockGrid.exceptionPacking <- ClockGrid.exceptionPacking._proof_1_4
+ClockGrid.sparse <- ClockGrid.Pair
+ClockGrid.sparse <- ClockGrid.Short
+ClockGrid.sparse <- ClockGrid.common
+ClockGrid.sparse <- ClockGrid.gap
+ClockGrid.sparse <- ClockGrid.primitive
+ClockGrid.sparse <- ClockGrid.price
+ClockGrid.sparse <- ClockGrid.price.eq_1
+ClockGrid.sparse <- ClockGrid.exceptionPacking
+ClockGrid.sparse <- ClockGrid.signed
+ClockGrid.sparse <- ClockGrid.primitive.eq_1
+ClockGrid.afterExceptions <- ClockGrid.Pair
+ClockGrid.afterExceptions <- ClockGrid.common
+ClockGrid.afterExceptions <- ClockGrid.upper
+ClockGrid.afterExceptions <- ClockGrid.gap
+ClockGrid.afterExceptions <- ClockGrid.primitive
+ClockGrid.afterExceptions <- ClockGrid.price
+ClockGrid.afterExceptions <- ClockGrid.sparse
+ClockGrid.afterExceptions <- ClockGrid.Short
+ClockGrid.afterExceptions <- ClockGrid.cells
+ClockGrid.afterExceptions <- ClockGrid.signed
+ClockGrid.afterExceptions <- ClockGrid.signedReduction
+ClockGrid.priceBound <- ClockGrid.price
+ClockGrid.priceBound <- ClockGrid.price.eq_1
+ClockGrid.sparseGrid <- ClockGrid.cells
+ClockGrid.sparseGrid <- ClockGrid.signed
+ClockGrid.sparseGrid <- ClockGrid.Pair
+ClockGrid.sparseGrid <- ClockGrid.common
+ClockGrid.sparseGrid <- ClockGrid.gap
+ClockGrid.sparseGrid <- ClockGrid.upper
+ClockGrid.sparseGrid <- ClockGrid.primitive
+ClockGrid.sparseGrid <- ClockGrid.price
+ClockGrid.sparseGrid <- ClockGrid.afterExceptions
+ClockGrid.sparseGrid <- ClockGrid.priceBound
+ClockGrid.typicalUpper <- ClockGrid.Pair
+ClockGrid.typicalUpper <- ClockGrid.bucket
+ClockGrid.typicalUpper <- ClockGrid.upper
+ClockGrid.typicalUpper <- ClockGrid.primitive
+ClockGrid.typicalUpper <- ClockGrid.common
+ClockGrid.typicalUpper <- ClockGrid.gap
+ClockGrid.typicalUpper <- ClockGrid.typicalUpper._simp_1_1
+ClockGrid.typicalUpper <- ClockGrid.typicalUpper._simp_1_3
+ClockGrid.typicalUpper <- ClockGrid.typicalUpper.match_1_4
+ClockGrid.typicalUpper <- ClockGrid.cells
+ClockGrid.typicalUpper <- ClockGrid.signed
+ClockGrid.typicalUpper <- ClockGrid.sparseGrid
+ClockGrid.noThree <- ClockGrid.noThree._proof_1_1
+ClockGrid.exactLayer <- ClockGrid.Pair
+ClockGrid.exactLayer <- ClockGrid.common
+ClockGrid.exactLayer <- ClockGrid.upper
+ClockGrid.exactLayer <- ClockGrid.signed
+ClockGrid.exactLayer <- ClockGrid.bucket
+ClockGrid.exactLayer <- ClockGrid.exactLayer._simp_1_2
+ClockGrid.exactLayer <- ClockGrid.exactLayer._simp_1_3
+ClockGrid.exactLayer <- ClockGrid.exactLayer._simp_1_6
+ClockGrid.exactLayer <- ClockGrid.gap
+ClockGrid.exactLayer <- ClockGrid.strip
+ClockGrid.automatic <- ClockGrid.upper
+ClockGrid.automatic <- ClockGrid.bucket
+ClockGrid.automatic <- ClockGrid.automatic._simp_1_2
+ClockGrid.automatic <- ClockGrid.automatic._simp_1_3
+ClockGrid.automatic <- ClockGrid.common
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_5
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_6
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_7
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_8
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_9
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_10
+ClockGrid.automatic <- ClockGrid.automatic._proof_1_11
+Anchor.certify <- Anchor.K
+Anchor.certify <- Locked.tick
+Anchor.certify <- Anchor.certify._proof_1_1
+Anchor.certify <- Anchor.InPacket
+Anchor.certify <- Locked.Swap
+Anchor.certify <- Locked.isolated
+Anchor.isolatedCancellation <- Anchor.InPacket
+Anchor.isolatedCancellation <- Anchor.certify
+Anchor.isolatedCancellation <- Anchor.isolatedCancellation._proof_1_1
+Anchor.isolatedCancellation <- Anchor.isolatedCancellation._proof_1_2
+TypeOne.unit <- TypeOne.mult
+TypeOne.sieve <- TypeOne.mult
+TypeOne.sieve <- TypeOne.unit
+TypeOne.sieve <- TypeOne.count
+TypeOne.sieve <- TypeOne.count.eq_1
+TypeOne.centered <- TypeOne.count
+TypeOne.centered <- TypeOne.sieve
+TypeOne.centeredEnergy <- TypeOne.count
+TypeOne.centeredEnergy <- TypeOne.centered
+MicaGaps28.smooth_isolation_threshold <- MicaGaps28.smooth_isolation_threshold._proof_1_1
+MicaGaps28.smooth_isolation_threshold <- MicaGaps28.smooth_isolation_threshold._proof_1_2
+MicaGaps28.occupation_one_no_cancel <- MicaGaps28.occupation_one_no_cancel._proof_1_1
+MicaGaps28.rescaling_gcd_iff <- MicaGaps28.rescaling_gcd_iff._proof_1_1
+MicaGaps28.hall_cut_positive_iff <- MicaGaps28.hall_cut_positive_iff._proof_1_1
+MicaGaps28.vaughan_block_energy_split <- MicaGaps28.vaughan_block_energy_split._proof_1_1
+MicaGaps28.vaughan_list_energy_split <- MicaGaps28.sumSqPair
+MicaGaps28.vaughan_list_energy_split <- MicaGaps28.sumSqFst
+MicaGaps28.vaughan_list_energy_split <- MicaGaps28.sumSqSnd
+MicaGaps28.vaughan_list_energy_split <- MicaGaps28.sumMixed
+MicaGaps28.vaughan_list_energy_split <- MicaGaps28.vaughan_block_energy_split
+MicaGaps28.vaughan_list_energy_split <- MicaGaps28.vaughan_list_energy_split._proof_1_9
+MicaClock2.six_x_bounds <- MicaClock2.xOf
+MicaClock2.six_x_bounds <- MicaClock2.six_x_bounds._proof_1_1
+MicaClock2.clock_ge_two <- MicaClock2.xOf
+MicaClock2.clock_ge_two <- MicaClock2.six_x_bounds
+MicaClock2.clock_ge_two <- MicaClock2.clock_ge_two._proof_1_1
+MicaClock2.above_sqrt_two_thirds_clock_eq_two <- MicaClock2.xOf
+MicaClock2.above_sqrt_two_thirds_clock_eq_two <- MicaClock2.clock_ge_two
+MicaClock2.above_sqrt_two_thirds_clock_eq_two <- MicaClock2.six_x_bounds
+MicaClock2.above_sqrt_two_thirds_clock_eq_two <- MicaClock2.above_sqrt_two_thirds_clock_eq_two._proof_1_1
+MicaClock2.above_sqrt_two_thirds_clock_eq_two <- MicaClock2.above_sqrt_two_thirds_clock_eq_two._proof_1_2
+MicaClock2.common_row_bound <- MicaClock2.common_row_bound._proof_1_1
+MicaClock2.common_row_clock_eq_two_K <- MicaClock2.common_row_clock_eq_two_K._proof_1_1
+MicaClock2.common_row_clock_eq_two_K <- MicaClock2.above_sqrt_two_thirds_clock_eq_two
+MicaClock2.common_row_clock_eq_two_K <- MicaClock2.common_row_bound
+MicaClock2.common_row_clock_eq_two_H <- MicaClock2.common_row_clock_eq_two_H._proof_1_1
+MicaClock2.common_row_clock_eq_two_H <- MicaClock2.common_row_bound
+MicaClock2.common_row_clock_eq_two_H <- MicaClock2.common_row_clock_eq_two_H._proof_1_2
+MicaClock2.common_row_clock_eq_two_H <- MicaClock2.above_sqrt_two_thirds_clock_eq_two
+MicaClock2.clock_eq_three_criterion <- MicaClock2.xOf
+MicaClock2.clock_eq_three_criterion <- MicaClock2.six_x_bounds
+MicaClock2.clock_eq_three_criterion <- MicaClock2.clock_eq_three_criterion._proof_1_1
+MicaClock2.clock_eq_three_criterion <- MicaClock2.clock_eq_three_criterion._proof_1_2
+MicaClock2.clock_eq_three_criterion <- MicaClock2.clock_eq_three_criterion._proof_1_3
+MicaClock2.migration_2_to_3 <- MicaClock2.xOf
+MicaClock2.migration_2_to_3 <- MicaClock2.clock_ge_two
+MicaClock2.migration_2_to_3 <- MicaClock2.six_x_bounds
+MicaClock2.migration_2_to_3 <- MicaClock2.migration_2_to_3._proof_1_1
+MicaClock2.migration_2_to_3 <- MicaClock2.migration_2_to_3._proof_1_2
+MicaClock2.migration_2_to_3 <- MicaClock2.clock_eq_three_criterion
+MicaClock2.common_delta_annihilation <- MicaClock2.common_delta_annihilation._proof_1_1
+MicaClock2.sumSq_append <- MicaClock2.sumSq
+MicaClock2.sumSq_append <- MicaClock2.sumSq.eq_2
+MicaClock2.sumSq_append <- MicaClock2.sumSq_append._proof_1_3
+MicaClock2.sumSq_replicate <- MicaClock2.sumSq
+MicaClock2.sumSq_replicate <- MicaClock2.sumSq.eq_1
+MicaClock2.sumSq_replicate <- MicaClock2.sumSq.eq_2
+MicaClock2.sumSq_replicate <- MicaClock2.sumSq_replicate._proof_1_3
+MicaClock2.energy_split_common_sub <- MicaClock2.sumSq
+MicaClock2.energy_split_common_sub <- MicaClock2.sumSq_append
+MicaClock2.energy_split_common_sub <- MicaClock2.sumSq_replicate
+MicaClock2.six_mul_sumSqNat <- MicaClock2.sumSqNat
+MicaClock2.six_mul_sumSqNat <- MicaClock2.six_mul_sumSqNat._proof_1_1
+MicaClock2.arrival_cubic_lower_bound <- MicaClock2.sumSqNat
+MicaClock2.arrival_cubic_lower_bound <- MicaClock2.six_mul_sumSqNat
+MicaClock2.arrival_cubic_lower_bound <- MicaClock2.arrival_cubic_lower_bound._proof_1_1
+MicaClock2.arrival_cubic_lower_bound <- MicaClock2.arrival_cubic_lower_bound._proof_1_2
+MicaClock2.positive_uniform_row_lower_bound <- MicaClock2.sumSqListNat
+MicaClock2.positive_uniform_row_lower_bound <- MicaClock2.positive_uniform_row_lower_bound._proof_1_3
+MicaClock2.concrete_migration_19_20 <- MicaClock2.xOf
+ClockStrip.two <- ClockStrip.two._proof_1_1
+ClockStrip.two <- ClockStrip.two._proof_1_2
+ClockStrip.two <- ClockStrip.x
+ClockStrip.two <- ClockStrip.two._proof_1_3
+ClockStrip.two <- ClockStrip.two._proof_1_4
+ClockStrip.flat <- ClockStrip.x
+ClockStrip.flat <- ClockStrip.two
+ClockStrip.retained <- ClockStrip.residual
+ClockStrip.retained <- ClockStrip.packet
+ClockStrip.retained <- ClockStrip.retained._proof_1_1
+ClockStrip.retained <- ClockStrip.flat
+ClockStrip.retained <- ClockStrip.retained._proof_1_2
+ClockStrip.retained <- ClockStrip.retained._proof_1_3
+ClockStrip.retained <- ClockStrip.retained._proof_1_4
+ClockStrip.three <- ClockStrip.three._proof_1_1
+ClockStrip.three <- ClockStrip.three._proof_1_2
+ClockStrip.three <- ClockStrip.x
+ClockStrip.three <- ClockStrip.three._proof_1_3
+ClockStrip.three <- ClockStrip.three._proof_1_4
+ClockStrip.remains <- ClockStrip.p3
+ClockStrip.remains <- ClockStrip.x
+ClockStrip.remains <- ClockStrip.three
+ClockStrip.remains <- ClockStrip.remains._simp_1_1
+ClockStrip.remains <- ClockStrip.remains._simp_1_2
+ClockStrip.highClock <- ClockStrip.span
+ClockStrip.highClock <- ClockStrip.highClock._proof_1_1
+ClockStrip.highClock <- ClockStrip.highClock._proof_1_2
+ClockStrip.highClock <- ClockStrip.highClock._proof_1_3
+ClockStrip.highClock <- ClockStrip.highClock._proof_1_4
+Mixed.identityV <- Mixed.AF
+Mixed.identityV <- Mixed.first
+Mixed.identityV <- Mixed.second
+Mixed.point <- Mixed.AF
+Mixed.point <- Mixed.first
+Mixed.point <- Mixed.second
+Mixed.point <- Mixed.identityV
+Mixed.forcedDiag <- Mixed.forcedDiag._proof_1_1
+Mixed.forcedDiag <- Mixed.forcedDiag._proof_1_2
+Mixed.forcedDiag <- Mixed.forcedDiag._proof_1_3
+Mixed.diagV <- Mixed.AF
+Mixed.diagV <- Mixed.forcedDiag
+Mixed.diagV <- Mixed.first
+Mixed.diagV <- Mixed.second
+Mixed.diagV <- Mixed.point
+Mixed.affine <- Mixed.Pair
+Mixed.affine <- Mixed.AF
+Mixed.affine <- Mixed.mix
+Mixed.affine <- Mixed.first
+Mixed.affine <- Mixed.second
+Mixed.affine <- Mixed.corr
+Mixed.affine <- Mixed.mix.eq_1
+Mixed.affine <- Mixed.corr.eq_1
+Mixed.affine <- Mixed.point
+Mixed.total <- Mixed.Pair
+Mixed.total <- Mixed.AF
+Mixed.total <- Mixed.corr
+Mixed.total <- Mixed.first
+Mixed.total <- Mixed.second
+Mixed.total <- Mixed.mix
+Mixed.total <- Mixed.total._simp_1_3
+Mixed.total <- Mixed.point
+Mixed.offZero <- Mixed.Pair
+Mixed.offZero <- Mixed.AF
+Mixed.offZero <- Mixed.corr
+Mixed.offZero <- Mixed.mix
+Mixed.offZero <- Mixed.first
+Mixed.offZero <- Mixed.second
+Mixed.offZero <- Mixed.total
+Mixed.sameMixed <- Mixed.Pair
+Mixed.sameMixed <- Mixed.mix
+Mixed.sameMixed <- Mixed.corr
+Mixed.sameMixed <- Mixed.mix.eq_1
+Mixed.sameMixed <- Mixed.corr.eq_1
+Mixed.doubleCorr <- Mixed.Pair
+Mixed.doubleCorr <- Mixed.corr
+Mixed.oddCut <- Mixed.entry
+Mixed.oddCut <- Mixed.cut
+Mixed.direction <- Mixed.forcedDiag
+Mixed.direction <- Mixed.cross
+Mixed.equalCutDirection <- Mixed.cut
+Mixed.equalCutDirection <- Mixed.cross
+Mixed.equalCutDirection <- Mixed.oddCut
+Mixed.equalCutDirection <- Mixed.direction
+Mixed.equalCutDirection <- Mixed.equalCutDirection._proof_1_1
+Mixed.equalCutDirection <- Mixed.equalCutDirection._proof_1_2
+Mixed.truncSum <- Mixed.truncSum._simp_1_1
+Mixed.truncSum <- Mixed.truncSum._simp_1_2
+Mixed.truncSum <- Mixed.truncSum._simp_1_3
+Mixed.truncSum <- Mixed.truncSum.match_1_4
+Mixed.truncSum <- Mixed.truncSum.match_1_6
+Mixed.truncSum <- Mixed.AF
+Mixed.truncSum <- Mixed.low
+Mixed.cut_is_first <- Mixed.AF
+Mixed.cut_is_first <- Mixed.low
+Mixed.cut_is_first <- Mixed.first
+Mixed.cut_is_first <- Mixed.cut
+Mixed.cut_is_first <- Mixed.truncSum
+Mixed.cut_is_first <- Mixed.entry
+Mixed.cut_is_first <- Mixed.cut.eq_1
+Mixed.shape <- Mixed.cut
+Mixed.shape <- Mixed.cross
+Mixed.shape <- Mixed.equalCutDirection
+Mixed.shape <- Mixed.AF
+Mixed.shape <- Mixed.first
+Mixed.shape <- Mixed.low
+Mixed.shape <- Mixed.second
+Mixed.shape <- Mixed.point
+Mixed.shape <- Mixed.cut_is_first
+Mixed.indistinguishable <- Mixed.cross
+'Locked.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.rowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.primeBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.choose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locked.noUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.reinforce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.noExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSurvivors.energy_change_eq' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.strict_offset_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSurvivors.reinforcement_increases_energy' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.overshoot_fails_offset' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.strict_overshoot_increases_energy' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.greedy_unmatched_ge_signed' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.clock3_ratio_lt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSurvivors.no_prime_divides_semiprime_in_clock3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSurvivors.legal_exchange_preserves_sum' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.matching_unmatched_ge_signed' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.weighted_unmatched_mass_ge_signed_floor' depends on axioms: [propext, Quot.sound]
+'MicaSurvivors.witnesses_q1_q2' does not depend on any axioms
+'Isolate.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Isolate.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Isolate.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Isolate.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Isolate.floorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.clockWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.gridWidth' depends on axioms: [propext, Quot.sound]
+'ClockGrid.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.signedReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaDyadic27.sq_nonneg_int' depends on axioms: [propext, Quot.sound]
+'MicaDyadic27.cauchy_schwarz_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaDyadic27.dyadic_block_quasi_rh_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaDyadic27.odd_shift_sibling_vanishes' depends on axioms: [propext, Quot.sound]
+'MicaDyadic27.cross_layer_gap_eq' depends on axioms: [propext, Quot.sound]
+'MicaDyadic27.cross_layer_le_unsigned' depends on axioms: [propext, Quot.sound]
+'MicaDyadic27.singleton_isolate_no_cancel' depends on axioms: [propext, Quot.sound]
+'MicaDyadic27.same_parity_isolate_no_cancel' depends on axioms: [propext]
+'MicaDyadic27.mixed_parity_strict_cancel' depends on axioms: [propext, Quot.sound]
+'MicaDyadic27.weighted_signed_le_unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSmallGcd27.sq_nonneg_int' depends on axioms: [propext, Quot.sound]
+'MicaSmallGcd27.sumSqInt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSmallGcd27.cauchy_schwarz_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSmallGcd27.one_sided_small_gcd_forces_mertens_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSmallGcd27.unconditional_small_gcd_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaSmallGcd27.gcd_not_dvd_two_three' depends on axioms: [propext, Quot.sound]
+'MicaSmallGcd27.no_mid_gcd_below_five' depends on axioms: [propext, Quot.sound]
+'MicaSmallGcd27.no_coprime6_gcd_gt1_in_block8' depends on axioms: [propext, Quot.sound]
+'ClockGrid.exceptionPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.afterExceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.priceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.sparseGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.typicalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.noThree' depends on axioms: [propext, Quot.sound]
+'ClockGrid.exactLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockGrid.residualFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anchor.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anchor.isolatedCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeOne.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeOne.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeOne.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TypeOne.centeredEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaGaps28.smooth_isolation_threshold' depends on axioms: [propext, Quot.sound]
+'MicaGaps28.occupation_one_no_cancel' depends on axioms: [propext, Quot.sound]
+'MicaGaps28.occupation_two_mixed_vanishes' does not depend on any axioms
+'MicaGaps28.rescaling_gcd_iff' depends on axioms: [propext, Quot.sound]
+'MicaGaps28.rescaling_gap_eq' depends on axioms: [propext]
+'MicaGaps28.hall_cut_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaGaps28.vaughan_block_energy_split' depends on axioms: [propext, Quot.sound]
+'MicaGaps28.vaughan_list_energy_split' depends on axioms: [propext, Quot.sound]
+'MicaClock2.six_x_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.clock_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.above_sqrt_two_thirds_clock_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.common_row_bound' depends on axioms: [propext, Quot.sound]
+'MicaClock2.common_row_clock_eq_two_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.common_row_clock_eq_two_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.clock_eq_three_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.migration_2_to_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.common_delta_annihilation' depends on axioms: [propext, Quot.sound]
+'MicaClock2.sumSq_append' depends on axioms: [propext, Quot.sound]
+'MicaClock2.sumSq_replicate' depends on axioms: [propext, Quot.sound]
+'MicaClock2.energy_split_common_sub' depends on axioms: [propext, Quot.sound]
+'MicaClock2.six_mul_sumSqNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.arrival_cubic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaClock2.positive_uniform_row_lower_bound' depends on axioms: [propext, Quot.sound]
+'MicaClock2.concrete_migration_19_20' does not depend on any axioms
+'ClockStrip.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockStrip.highClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.identityV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.forcedDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.diagV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.offZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sameMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.doubleCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.oddCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.equalCutDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.truncSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.cut_is_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.indistinguishable' depends on axioms: [propext, Quot.sound]
+PASS

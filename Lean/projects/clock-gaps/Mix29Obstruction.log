@@ -1,0 +1,18 @@
+=== KERNEL REPLAY RECEIPT ===
+2026-12-27T07:04:07Z
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f64617482e055b45e8b2705365d3e6a4d262d7f580da1ec5d93d080eee098bb8  Mix29Obstruction.lean
+Mix29Obstruction.lean:62:48: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MicaMix29.nonsqfree_diag_mixed_nonpos' depends on axioms: [propext, Quot.sound]
+'MicaMix29.pair_fourway_identity' depends on axioms: [propext, Quot.sound]
+'MicaMix29.nonsqfree_pair_fourway_vanishes' depends on axioms: [propext, Quot.sound]
+'MicaMix29.level1_neg_block_mixed_no_force' depends on axioms: [propext, Quot.sound]
+'MicaMix29.level2_neg_gt_mixed_no_force' depends on axioms: [propext, Quot.sound]
+'MicaMix29.asymmetric_orientations_exist' does not depend on any axioms
+1dd82c58cb72c27e046af4dc4c0c3ee9b5ab919e51a8a27cfe7f1e8fabf8515f  Mix29Obstruction.olean
+LEANCHECKER_STATUS=PASS

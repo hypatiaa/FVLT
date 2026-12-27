@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'PhaseCone.wan_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseCone.family_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseCone.every_stencil_hole' depends on axioms: [propext, Quot.sound]
+replaying OneEdge
+replaying CubeLane
+replaying PhaseCone
+PASS
+efd8a21bb5bbd9d9a427eec2f9ca6aa9f2a0acf9a76eb7b7d93dc8583436d5d9  PhaseCone.lean
+a179642809c6cd497419abf2bf822d650023dcfde8d3182c298d900e7a638784  CubeLane.lean
+f648b566b4ec6d58022876f6c624dcd206304537491c4f922addf514c65b4c90  OneEdge.lean
