@@ -1,5 +1,5 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-2365e8f957c1b7bfdea76fcaa97ee0da81fd7c388d950f1a5ccc8a71a25505c8  Refs67.lean
+ddd48be48b178a260bac62be0891508d34688542cd91f90d8e1e8a33f7e6a5bc  Refs67.lean
 Ratio38.edgeSize <- Ratio38.edge
 Ratio38.edgeSize <- Ratio38.edgeSize._proof_1_2
 Ratio38.primeRead <- Ratio38.edge
@@ -156,6 +156,15 @@ Phase42.actual <- Phase42.cut
 Phase42.actual <- Actual.identity
 Phase42.actual <- Phase42.expansion
 Phase42.actual <- Phase42.retain
+Phase42.budget <- Phase42.twist
+Phase42.budget <- Phase42.cut
+Phase42.budget <- Phase42.expansion
+Phase42.budget <- Phase42.cost
+Phase42.budget <- Phase42.total
+Phase42.flip <- Phase42.twist
+Phase42.top <- Phase42.twist
+Phase42.top <- Phase42.flip
+Phase42.top <- Phase42.halfChar
 'Ratio38.edgeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ratio38.primeRead' depends on axioms: [propext]
 'Ratio38.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -216,4 +225,8 @@ Phase42.actual <- Phase42.retain
 'Phase42.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase42.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Phase42.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.halfChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase42.top' depends on axioms: [propext, Classical.choice, Quot.sound]
 PASS Refs67

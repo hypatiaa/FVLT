@@ -14,6 +14,8 @@ The [one-sided budget](../README.md) allows offsets between A and D. [Ratio38](R
 
 [Cost42](Cost42.lean) proves that the sum of normalized absolute cutoff coefficients is at most 2 + log L for every positive L. [D42](D42.lean) provides elementary controls. Its principal split is algebraic, its maximum-mode bound concerns integer lists and its flat-unit example is a polynomial identity. None estimates the actual additive modes.
 
+[Top42](Top42.lean) gives the conditional transfer to an aligned sum with cost (2 + log L)M if every twisted sum has magnitude at most M. At even period, subtracting the window translated by half a period isolates twice the odd-frequency contribution.
+
 No uniform count of exceptional shifts, independent signed saving or analytic distribution theorem follows from these results.
 
 ## Replay
