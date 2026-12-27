@@ -1,0 +1,490 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f5795b0cf6d15d2ae688f4a1b67d302430d35e00ae6fe1dfcd8b7d47dd6143fc  Refs70A.lean
+MicaD45.windowEnergy_cast <- MicaD45.windowEnergy
+MicaD45.offPairs_eq_rect_off <- MicaD45.offPairs
+MicaD45.sq_sum_eq_diag_add_ordered_pairs <- MicaD45.offPairs
+MicaD45.sq_sum_eq_diag_add_ordered_pairs <- MicaD45.offPairs.eq_1
+MicaD45.sum_even_add_sum_odd <- MicaD45.sum_even_add_sum_odd._simp_1_2
+MicaD45.sum_even_add_sum_odd <- MicaD45.sum_even_add_sum_odd._simp_1_1
+MicaD45.sq_sum_even_add_odd <- MicaD45.sum_even_add_sum_odd
+MicaD45.sum_mod_three_decomp <- MicaD45.modThreePart
+MicaD45.sq_sum_mod_three <- MicaD45.modThreePart
+MicaD45.sq_sum_mod_three <- MicaD45.sum_mod_three_decomp
+MicaD45.verticalSupport_eq_filter_three <- Rect43.band
+MicaD45.verticalSupport_eq_filter_three <- MicaD45.verticalSupport
+MicaD45.verticalSupport_eq_filter_three <- MicaD45.verticalSupport_eq_filter_three._simp_1_2
+MicaD45.verticalSupport_eq_filter_three <- Shift44.support
+MicaD45.sum_verticalSupport_eq_three_div <- Rect43.band
+MicaD45.sum_verticalSupport_eq_three_div <- MicaD45.verticalSupport
+MicaD45.sum_verticalSupport_eq_three_div <- MicaD45.verticalSupport_eq_filter_three
+MicaD45.three_dvd_four_corner_product <- Shift44.corner
+MicaD45.mod3Gate_four_corner_product_eq_zero <- MicaD45.mod3Gate
+MicaD45.mod3Gate_four_corner_product_eq_zero <- Shift44.corner
+MicaD45.even_of_odd_four_corners <- MicaD45.even_of_odd_four_corners._proof_1_1
+MicaD45.even_of_odd_four_corners <- MicaD45.even_of_odd_four_corners._proof_1_2
+MicaD45.oddGate_four_corner_product_eq_zero_of_not_even <- MicaD45.oddGate
+MicaD45.oddGate_four_corner_product_eq_zero_of_not_even <- MicaD45.oddGate_four_corner_product_eq_zero_of_not_even._proof_1_1
+MicaD45.windowEnergy_le_card_mul_bound <- MicaD45.windowEnergy
+MicaD45.range_windowEnergy_le <- MicaD45.windowEnergy
+MicaD45.range_windowEnergy_le <- MicaD45.windowEnergy_le_card_mul_bound
+MicaD45.sq_sum_le_card_mul_windowEnergy <- MicaD45.windowEnergy
+MicaD45.sq_sum_le_card_mul_windowEnergy <- MicaD45.windowEnergy_cast
+MicaD45.sq_sum_le_card_mul_windowEnergy <- Shift44.windowCS
+MicaD45.pairWeight_sq_le_one <- Rect43.pairWeight
+MicaD45.abs_pairWeight_le_one <- Rect43.pairWeight
+MicaD45.abs_pairWeight_le_one <- MicaD45.pairWeight_sq_le_one
+MicaD45.natAbs_sum_pairWeight_le_card <- MicaD45.natAbs_le_of_abs_le_natCast
+MicaD45.natAbs_sum_pairWeight_le_card <- Rect43.pairWeight
+MicaD45.natAbs_sum_pairWeight_le_card <- MicaD45.abs_pairWeight_le_one
+MicaD45.sum_pairWeight_sq_le_card <- Rect43.pairWeight
+MicaD45.sum_pairWeight_sq_le_card <- MicaD45.pairWeight_sq_le_one
+MicaD45.windowEnergy_pairWeight_le <- MicaD45.windowEnergy_le_card_mul_bound
+MicaD45.windowEnergy_pairWeight_le <- Rect43.pairWeight
+MicaD45.windowEnergy_pairWeight_le <- MicaD45.natAbs_sum_pairWeight_le_card
+MicaD45.offPairs_eq_zero_of_mul_eq_zero <- MicaD45.offPairs
+MicaD45.sq_sum_eq_diag_of_mul_eq_zero <- MicaD45.offPairs
+MicaD45.sq_sum_eq_diag_of_mul_eq_zero <- MicaD45.sq_sum_eq_diag_add_ordered_pairs
+MicaD45.sq_sum_eq_diag_of_mul_eq_zero <- MicaD45.offPairs_eq_zero_of_mul_eq_zero
+MicaD45.windowEnergy_exception_cap <- MicaD45.windowEnergy
+MicaD45.windowEnergy_exception_cap <- Rect43.strict
+MicaD45.windowEnergy_exception_cap <- MicaD45.windowEnergy_cast
+MicaD45.scaled_energy_bound_of_card_bound <- MicaD45.scaled_energy_bound_of_card_bound._proof_1_1
+MicaD45.scaled_energy_bound_at_floor <- MicaD45.scaled_energy_bound_of_card_bound
+MicaD45.scaled_energy_bound_at_floor <- MicaD45.eight_mul_floor_window
+MicaD45.scaled_windowEnergy_bound_at_floor <- MicaD45.scaled_energy_bound_at_floor
+MicaD45.scaled_windowEnergy_bound_at_floor <- MicaD45.windowEnergy
+MicaD45.scaled_windowEnergy_bound_at_floor <- MicaD45.range_windowEnergy_le
+MicaD45.scaled_pairWeight_windowEnergy_bound_at_floor <- MicaD45.scaled_windowEnergy_bound_at_floor
+MicaD45.scaled_pairWeight_windowEnergy_bound_at_floor <- Rect43.pairWeight
+MicaD45.scaled_pairWeight_windowEnergy_bound_at_floor <- MicaD45.natAbs_sum_pairWeight_le_card
+Gain45.band_size <- Rect43.band
+Gain45.band_size <- Rect43.starts
+Gain45.band_size <- Gain45.band_size._simp_1_1
+Gain45.band_size <- Gain45.band_size._simp_1_2
+Gain45.band_size <- Gain45.band_size._proof_1_3
+Gain45.band_size <- Gain45.band_size._proof_1_4
+Gain45.band_size <- Gain45.band_size._proof_1_5
+Gain45.band_size <- Gain45.band_size._proof_1_6
+Gain45.band_size <- Gain45.band_size._proof_1_7
+Gain45.band_size <- Gain45.band_size._proof_1_8
+Gain45.diagonal <- Rect43.gaps
+Gain45.diagonal <- Rect43.easy
+Gain45.diagonal <- Gain45.diagonal._proof_1_1
+Gain45.diagonal <- Gain45.diagonal._proof_1_2
+Gain45.diagonal <- Rect43.band
+Gain45.diagonal <- Gain45.band_size
+Gain45.near_budget <- Rect43.gaps
+Gain45.near_budget <- Gain45.forward
+Gain45.near_budget <- Rect43.band
+Gain45.near_budget <- Rect43.pairWeight
+Gain45.near_budget <- Shift44.support
+Gain45.near_budget <- MicaD45.pairWeight_sq_le_one
+Gain45.near_budget <- Gain45.diagonal
+Cube45.distinct <- Rect43.band
+Cube45.distinct <- Cube45.sig
+Cube45.distinct <- Cube45.distinct._proof_1_2
+Cube45.distinct <- Shift44.horizontal
+Cube45.distinct <- Cube45.distinct._proof_1_3
+Cube45.orth <- Cube45.twist
+Cube45.orth <- Cube45.sig
+Cube45.orth <- Cube45.bit
+Cube45.orth <- Cube45.orth._simp_1_2
+Cube45.orth <- Cube45.orth._simp_1_3
+Cube45.orth <- Cube45.orth._simp_1_4
+Cube45.averaged <- Rect43.band
+Cube45.averaged <- Cube45.sig
+Cube45.averaged <- Rect43.pairWeight
+Cube45.averaged <- Cube45.twist
+Cube45.averaged <- Cube45.orth
+Cube45.averaged <- Cube45.distinct
+Cube45.averaged <- Rect43.starts
+Cube45.averaged <- Shift44.horizontal
+Cube45.periodic_step <- Cube45.periodic_step._proof_1_1
+Local45.localChoice <- Local45.clean
+Local45.localChoice <- Local45.localChoice._proof_1_1
+Local45.localChoice <- Local45.localChoice._simp_1_3
+Local45.localChoice <- Local45.localChoice._simp_1_4
+Local45.localChoice <- Local45.localChoice._proof_1_5
+Local45.localChoice <- Local45.localChoice._proof_1_6
+Local45.joint <- Local45.clean
+Local45.joint <- Local45.localChoice
+Local45.joint <- Local45.joint._proof_1_1
+Ten45.third_size <- Rect43.band
+Ten45.third_size <- Rect43.starts
+Ten45.third_size <- Ten45.third_size._simp_1_1
+Ten45.third_size <- Ten45.third_size._simp_1_2
+Ten45.third_size <- Ten45.third_size._proof_1_3
+Ten45.third_size <- Ten45.third_size._proof_1_4
+Ten45.third_size <- Ten45.third_size._proof_1_5
+Ten45.third_size <- Ten45.third_size._proof_1_6
+Ten45.third_size <- Shift44.units
+Ten45.third_size <- Ten45.third_size._proof_1_7
+Ten45.third_size <- Ten45.third_size._proof_1_8
+Ten45.tripleCount <- Rect43.gaps
+Ten45.tripleCount <- Ten45.tripleCount._proof_1_1
+Ten45.tripleCount <- Ten45.tripleCount._proof_1_2
+Ten45.tripleCount <- Ten45.tripleCount._proof_1_3
+Ten45.ten <- Rect43.gaps
+Ten45.ten <- Gain45.forward
+Ten45.ten <- Rect43.band
+Ten45.ten <- Rect43.pairWeight
+Ten45.ten <- Shift44.support
+Ten45.ten <- MicaD45.pairWeight_sq_le_one
+Ten45.ten <- Rect43.easy
+Ten45.ten <- Ten45.ten._proof_1_1
+Ten45.ten <- Ten45.ten._proof_1_2
+Ten45.ten <- Ten45.third_size
+Ten45.ten <- Ten45.tripleCount
+Sharp45.explicitTen <- Rect43.gaps
+Sharp45.explicitTen <- Gain45.forward
+Sharp45.explicitTen <- Rect43.band
+Sharp45.explicitTen <- Rect43.pairWeight
+Sharp45.explicitTen <- Shift44.support
+Sharp45.explicitTen <- MicaD45.pairWeight_sq_le_one
+Sharp45.explicitTen <- Rect43.easy
+Sharp45.explicitTen <- Sharp45.explicitTen._proof_1_1
+Sharp45.explicitTen <- Sharp45.explicitTen._proof_1_2
+Sharp45.explicitTen <- Ten45.third_size
+Sharp45.explicitTen <- Ten45.tripleCount
+FirstDiff46.diffSet_symm <- Cube45.sig
+FirstDiff46.firstDiff_symm <- FirstDiff46.diffSet
+FirstDiff46.firstDiff_symm <- FirstDiff46.firstDiff
+FirstDiff46.firstDiff_symm <- FirstDiff46.diffSet_symm
+FirstDiff46.diffSet_nonempty <- Rect43.band
+FirstDiff46.diffSet_nonempty <- FirstDiff46.diffSet
+FirstDiff46.diffSet_nonempty <- Cube45.distinct
+FirstDiff46.diffSet_nonempty <- Cube45.sig
+FirstDiff46.firstDiff_mem <- Rect43.band
+FirstDiff46.firstDiff_mem <- FirstDiff46.diffSet
+FirstDiff46.firstDiff_mem <- FirstDiff46.diffSet_nonempty
+FirstDiff46.firstDiff_mem <- FirstDiff46.firstDiff
+FirstDiff46.firstDiff_le <- Rect43.band
+FirstDiff46.firstDiff_le <- FirstDiff46.diffSet
+FirstDiff46.firstDiff_le <- FirstDiff46.diffSet_nonempty
+FirstDiff46.firstDiff_le <- FirstDiff46.firstDiff
+FirstDiff46.firstDiff_prime_ge_five <- Rect43.band
+FirstDiff46.firstDiff_prime_ge_five <- FirstDiff46.diffSet
+FirstDiff46.firstDiff_prime_ge_five <- FirstDiff46.firstDiff
+FirstDiff46.firstDiff_prime_ge_five <- FirstDiff46.firstDiff_mem
+FirstDiff46.firstDiff_prime_ge_five <- Cube45.sig
+FirstDiff46.firstDiff_prime_ge_five <- Rect43.starts
+FirstDiff46.firstDiff_prime_ge_five <- FirstDiff46.firstDiff_prime_ge_five._proof_1_1
+FirstDiff46.firstDiff_prime_ge_five <- FirstDiff46.firstDiff_prime_ge_five._proof_1_2
+FirstDiff46.firstDiff_prime_ge_five <- FirstDiff46.firstDiff_prime_ge_five._proof_1_3
+FirstDiff46.firstDiff_not_dvd_L <- Rect43.band
+FirstDiff46.firstDiff_not_dvd_L <- FirstDiff46.firstDiff
+FirstDiff46.firstDiff_not_dvd_L <- FirstDiff46.diffSet
+FirstDiff46.firstDiff_not_dvd_L <- FirstDiff46.firstDiff_mem
+FirstDiff46.firstDiff_not_dvd_L <- FirstDiff46.firstDiff_prime_ge_five
+FirstDiff46.firstDiff_not_dvd_L <- Shift44.horizontal
+FirstDiff46.firstDiff_not_dvd_L <- FirstDiff46.firstDiff_not_dvd_L._proof_1_1
+FirstDiff46.firstDiff_not_dvd_L <- Cube45.sig
+FirstDiff46.firstDiff_partition_eq_off <- Rect43.band
+FirstDiff46.firstDiff_partition_eq_off <- Cube45.sig
+FirstDiff46.firstDiff_partition_eq_off <- FirstDiff46.sliceR
+FirstDiff46.firstDiff_partition_eq_off <- Rect43.off
+FirstDiff46.firstDiff_partition_eq_off <- Rect43.pairWeight
+FirstDiff46.firstDiff_partition_eq_off <- FirstDiff46.firstDiff
+FirstDiff46.firstDiff_partition_eq_off <- FirstDiff46.diffSet
+FirstDiff46.firstDiff_partition_eq_off <- FirstDiff46.firstDiff_mem
+FirstDiff46.energy_eq_card_add_sum_sliceR <- Rect43.band
+FirstDiff46.energy_eq_card_add_sum_sliceR <- Cube45.sig
+FirstDiff46.energy_eq_card_add_sum_sliceR <- Rect43.pairWeight
+FirstDiff46.energy_eq_card_add_sum_sliceR <- FirstDiff46.sliceR
+FirstDiff46.energy_eq_card_add_sum_sliceR <- Rect43.off
+FirstDiff46.energy_eq_card_add_sum_sliceR <- Rect43.expand
+FirstDiff46.energy_eq_card_add_sum_sliceR <- FirstDiff46.firstDiff_partition_eq_off
+FirstDiff46.energy_eq_card_add_sum_sliceR <- Rect43.starts
+FirstDiff46.large_firstDiff_positive <- Rect43.band
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.firstDiff
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.firstDiff_prime_ge_five
+FirstDiff46.large_firstDiff_positive <- Rect43.starts
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_1
+FirstDiff46.large_firstDiff_positive <- Rect43.pairWeight
+FirstDiff46.large_firstDiff_positive <- Cube45.sig
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._simp_1_2
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.firstDiff_le
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_3
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_4
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._simp_1_5
+FirstDiff46.large_firstDiff_positive <- Shift44.horizontal
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_6
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_7
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_8
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_9
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_10
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_11
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_12
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_13
+FirstDiff46.large_firstDiff_positive <- FirstDiff46.large_firstDiff_positive._proof_1_14
+FirstDiff46.large_firstDiff_positive <- Rect43.pairWeight.eq_1
+FirstDiff46.large_sliceR_nonneg <- Rect43.band
+FirstDiff46.large_sliceR_nonneg <- FirstDiff46.sliceR
+FirstDiff46.large_sliceR_nonneg <- FirstDiff46.firstDiff
+FirstDiff46.large_sliceR_nonneg <- Rect43.pairWeight
+FirstDiff46.large_sliceR_nonneg <- FirstDiff46.large_firstDiff_positive
+SecondPass46.restrictedSwap_mem <- SecondPass46.restrictedSwap
+SecondPass46.restrictedSwap_mem <- SecondPass46.restrictedSwap.match_1
+SecondPass46.restrictedSwap_invol <- FilteredPrefixInvolution.ValidAdmPairs
+SecondPass46.restrictedSwap_invol <- FilteredPrefixInvolution.okSet
+SecondPass46.restrictedSwap_invol <- SecondPass46.restrictedSwap
+SecondPass46.restrictedSwap_invol <- SecondPass46.restrictedSwap.match_1
+SecondPass46.restrictedSwap_invol <- FilteredPrefixInvolution.validAdm_to_validPairs
+SecondPass46.restrictedSwap_invol <- FilteredPrefixInvolution.ok_to_isLive
+SecondPass46.restrictedSwap_exact_cancel <- FilteredPrefixInvolution.ValidAdmPairs
+SecondPass46.restrictedSwap_exact_cancel <- FilteredPrefixInvolution.okSet
+SecondPass46.restrictedSwap_exact_cancel <- SecondPass46.restrictedSwap
+SecondPass46.restrictedSwap_exact_cancel <- SecondPass46.restrictedSwap_exact_cancel._simp_1_1
+SecondPass46.restrictedSwap_exact_cancel <- SecondPass46.restrictedSwap_mem
+SecondPass46.restrictedSwap_exact_cancel <- SecondPass46.restrictedSwap.match_1
+SecondPass46.restrictedSwap_exact_cancel <- FilteredPrefixInvolution.validAdm_to_validPairs
+SecondPass46.restrictedSwap_exact_cancel <- FilteredPrefixInvolution.ok_to_isLive
+SecondPass46.restrictedSwap_exact_cancel <- SecondPass46.restrictedSwap_invol
+SecondPass46.restrictedSwap_exact_cancel <- SecondPass46.restrictedRem
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.ValidAdmPairs
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.prefixMatched
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.prefixUnhit
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.prefixLeak
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.okSet
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.prefixSwap_exact_cancel
+SecondPass46.two_pass_disjoint_cancel <- FilteredPrefixInvolution.prefixSwapMap
+SecondPass46.two_pass_disjoint_cancel <- SecondPass46.restrictedRem
+SecondPass46.two_pass_disjoint_cancel <- SecondPass46.restrictedSwap_exact_cancel
+Regime47.regime_partition <- Rect43.band
+Regime47.regime_partition <- Cube45.sig
+Regime47.regime_partition <- Regime47.smallSlice
+Regime47.regime_partition <- Regime47.mediumSlice
+Regime47.regime_partition <- Regime47.tailSlice
+Regime47.regime_partition <- Rect43.off
+Regime47.regime_partition <- Rect43.pairWeight
+Regime47.regime_partition <- FirstDiff46.sliceR
+Regime47.regime_partition <- FirstDiff46.firstDiff_partition_eq_off
+Regime47.regime_partition <- Regime47.regime_partition._proof_1_1
+Regime47.regime_partition <- Regime47.regime_partition._simp_1_2
+Regime47.regime_partition <- Regime47.regime_partition._simp_1_3
+Regime47.regime_partition <- Regime47.regime_partition._proof_1_4
+Regime47.regime_partition <- Regime47.regime_partition._proof_1_5
+Regime47.regime_partition <- Regime47.regime_partition._proof_1_6
+Regime47.regime_partition <- Regime47.regime_partition._proof_1_7
+Regime47.energy_eq_diag_add_SMT <- Rect43.band
+Regime47.energy_eq_diag_add_SMT <- Cube45.sig
+Regime47.energy_eq_diag_add_SMT <- Rect43.pairWeight
+Regime47.energy_eq_diag_add_SMT <- Regime47.smallSlice
+Regime47.energy_eq_diag_add_SMT <- Regime47.mediumSlice
+Regime47.energy_eq_diag_add_SMT <- Regime47.tailSlice
+Regime47.energy_eq_diag_add_SMT <- FirstDiff46.sliceR
+Regime47.energy_eq_diag_add_SMT <- FirstDiff46.energy_eq_card_add_sum_sliceR
+Regime47.energy_eq_diag_add_SMT <- Rect43.off
+Regime47.energy_eq_diag_add_SMT <- FirstDiff46.firstDiff_partition_eq_off
+Regime47.energy_eq_diag_add_SMT <- Regime47.regime_partition
+Regime47.inter_eq_iff_firstDiff_not_mem <- Rect43.band
+Regime47.inter_eq_iff_firstDiff_not_mem <- Cube45.sig
+Regime47.inter_eq_iff_firstDiff_not_mem <- FirstDiff46.firstDiff
+Regime47.inter_eq_iff_firstDiff_not_mem <- FirstDiff46.diffSet
+Regime47.inter_eq_iff_firstDiff_not_mem <- FirstDiff46.firstDiff_mem
+Regime47.inter_eq_iff_firstDiff_not_mem <- Regime47.inter_eq_iff_firstDiff_not_mem._simp_1_1
+Regime47.inter_eq_iff_firstDiff_not_mem <- FirstDiff46.firstDiff_le
+Regime47.classEnergy_eq_card_add_complement <- Rect43.band
+Regime47.classEnergy_eq_card_add_complement <- Cube45.sig
+Regime47.classEnergy_eq_card_add_complement <- Regime47.classEnergy
+Regime47.classEnergy_eq_card_add_complement <- FirstDiff46.sliceR
+Regime47.classEnergy_eq_card_add_complement <- Rect43.pairWeight
+Regime47.classEnergy_eq_card_add_complement <- Rect43.off
+Regime47.classEnergy_eq_card_add_complement <- Rect43.expand
+Regime47.classEnergy_eq_card_add_complement <- Rect43.starts
+Regime47.classEnergy_eq_card_add_complement <- Regime47.classEnergy_eq_card_add_complement._simp_1_1
+Regime47.classEnergy_eq_card_add_complement <- Regime47.classEnergy_eq_card_add_complement._simp_1_2
+Regime47.classEnergy_eq_card_add_complement <- FirstDiff46.firstDiff
+Regime47.classEnergy_eq_card_add_complement <- FirstDiff46.firstDiff_mem
+Regime47.classEnergy_eq_card_add_complement <- Regime47.inter_eq_iff_firstDiff_not_mem
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Rect43.band
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Cube45.sig
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.classEnergy
+Regime47.medium_plus_tail_eq_smallClassEnergy <- FirstDiff46.sliceR
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.classEnergy_eq_card_add_complement
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.mediumSlice
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.tailSlice
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._proof_1_1
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._simp_1_2
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._simp_1_3
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._simp_1_4
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy.match_1_5
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._proof_1_7
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._proof_1_8
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._proof_1_9
+Regime47.medium_plus_tail_eq_smallClassEnergy <- Regime47.medium_plus_tail_eq_smallClassEnergy._proof_1_10
+Regime47.tail_eq_unsigned_collisions <- Rect43.band
+Regime47.tail_eq_unsigned_collisions <- Cube45.sig
+Regime47.tail_eq_unsigned_collisions <- Regime47.tailSlice
+Regime47.tail_eq_unsigned_collisions <- Regime47.classEnergy
+Regime47.tail_eq_unsigned_collisions <- FirstDiff46.sliceR
+Regime47.tail_eq_unsigned_collisions <- Regime47.classEnergy_eq_card_add_complement
+Regime47.tail_eq_unsigned_collisions <- Regime47.tail_eq_unsigned_collisions._simp_1_1
+Regime47.tail_eq_unsigned_collisions <- Regime47.tail_eq_unsigned_collisions._simp_1_2
+Regime47.tail_eq_unsigned_collisions <- Regime47.tail_eq_unsigned_collisions._proof_1_3
+Regime47.tail_eq_unsigned_collisions <- Regime47.tail_eq_unsigned_collisions.match_1_4
+Regime47.tail_eq_unsigned_collisions <- Regime47.tail_eq_unsigned_collisions._proof_1_6
+Regime47.tail_eq_unsigned_collisions <- Rect43.pairWeight
+Regime47.tail_eq_unsigned_collisions <- Rect43.starts
+Regime47.tail_eq_unsigned_collisions <- FirstDiff46.firstDiff
+Regime47.tail_eq_unsigned_collisions <- Regime47.inter_eq_iff_firstDiff_not_mem
+Regime47.tail_eq_unsigned_collisions <- FirstDiff46.firstDiff_mem
+Regime47.tail_eq_unsigned_collisions <- Regime47.tail_eq_unsigned_collisions._proof_1_7
+Regime47.tail_eq_unsigned_collisions <- FirstDiff46.large_firstDiff_positive
+Regime47.medium_plus_tail_ge_neg_card <- Rect43.band
+Regime47.medium_plus_tail_ge_neg_card <- Cube45.sig
+Regime47.medium_plus_tail_ge_neg_card <- Regime47.mediumSlice
+Regime47.medium_plus_tail_ge_neg_card <- Regime47.tailSlice
+Regime47.medium_plus_tail_ge_neg_card <- Regime47.classEnergy
+Regime47.medium_plus_tail_ge_neg_card <- Regime47.medium_plus_tail_eq_smallClassEnergy
+Regime47.medium_plus_tail_ge_neg_card <- Rect43.pairWeight
+Occ48.small_occ_decomp <- Occ48.sumY
+Occ48.small_occ_decomp <- Occ48.sumZ1
+Occ48.small_occ_decomp <- Occ48.sumZ2
+Occ48.small_occ_decomp <- Rect43.pairWeight
+Occ48.small_occ_decomp <- Occ48.occCount
+Occ48.small_occ_decomp <- Occ48.small_occ_decomp._proof_1_1
+Occ48.small_occ_decomp <- Occ48.small_occ_decomp._proof_1_4
+Occ48.small_occ_decomp <- Occ48.small_occ_decomp._simp_1_2
+Occ48.small_occ_decomp <- Occ48.small_occ_decomp._simp_1_3
+Occ48.small_occ_decomp <- Occ48.small_occ_decomp._proof_1_5
+Occ48.y_sq_le_smallClassEnergy <- Occ48.sumY
+Occ48.y_sq_le_smallClassEnergy <- Regime47.classEnergy
+Occ48.y_sq_le_smallClassEnergy <- Occ48.occCount
+Occ48.y_sq_le_smallClassEnergy <- Cube45.sig
+Occ48.y_sq_le_smallClassEnergy <- Rect43.pairWeight
+Occ48.m0_monochromatic <- Rect43.band
+Occ48.m0_monochromatic <- Cube45.sig
+Occ48.m0_monochromatic <- Occ48.occCount
+Occ48.m0_monochromatic <- Occ48.m0_monochromatic._simp_1_1
+Occ48.m0_monochromatic <- Occ48.m0_monochromatic._simp_1_2
+Occ48.m0_monochromatic <- Occ48.m0_monochromatic._proof_1_3
+Occ48.m0_monochromatic <- Rect43.pairWeight
+Occ48.m0_monochromatic <- Rect43.starts
+Occ48.m0_monochromatic <- FirstDiff46.firstDiff
+Occ48.m0_monochromatic <- Regime47.inter_eq_iff_firstDiff_not_mem
+Occ48.m0_monochromatic <- FirstDiff46.firstDiff_mem
+Occ48.m0_monochromatic <- Occ48.m0_monochromatic._proof_1_4
+Occ48.m0_monochromatic <- FirstDiff46.large_firstDiff_positive
+Occ48.medium_parity_flip <- Rect43.band
+Occ48.medium_parity_flip <- Cube45.sig
+Occ48.medium_parity_flip <- Occ48.occCount
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._proof_1_3
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._simp_1_1
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._simp_1_2
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._simp_1_4
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._proof_1_5
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._proof_1_6
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._proof_1_7
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._proof_1_8
+Occ48.medium_parity_flip <- Occ48.medium_parity_flip._proof_1_9
+Occ48.medium_parity_flip <- Rect43.pairWeight
+Occ48.medium_parity_flip <- Rect43.starts
+Occ48.medium_parity_flip <- Shift44.horizontal
+Occ48.medium_parity_flip <- Rect43.pairWeight.eq_1
+'MicaD45.windowEnergy_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.offPairs_eq_rect_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sq_sum_eq_diag_add_ordered_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.product_sum_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.four_corner_energy_expansion' depends on axioms: [propext]
+'MicaD45.four_corner_product_expansion' depends on axioms: [propext]
+'MicaD45.sum_even_add_sum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sq_sum_even_add_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sum_mod_three_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sq_sum_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.verticalSupport_eq_filter_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sum_verticalSupport_eq_three_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.three_dvd_four_corner_product' depends on axioms: [propext, Quot.sound]
+'MicaD45.mod3Gate_four_corner_product_eq_zero' depends on axioms: [propext, Quot.sound]
+'MicaD45.even_of_odd_four_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.oddGate_four_corner_product_eq_zero_of_not_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.windowEnergy_le_card_mul_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.range_windowEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sq_sum_le_card_mul_windowEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.abs_sum_le_card_of_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.natAbs_le_of_abs_le_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.pairWeight_sq_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.abs_pairWeight_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.natAbs_sum_pairWeight_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sum_pairWeight_sq_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.windowEnergy_pairWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.two_mul_le_sq_add_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.offPairs_eq_zero_of_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.sq_sum_eq_diag_of_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.windowEnergy_exception_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.eight_mul_floor_window' depends on axioms: [propext]
+'MicaD45.scaled_energy_bound_of_card_bound' depends on axioms: [propext, Quot.sound]
+'MicaD45.scaled_energy_bound_at_floor' depends on axioms: [propext, Quot.sound]
+'MicaD45.scaled_windowEnergy_bound_at_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaD45.scaled_pairWeight_windowEnergy_bound_at_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain45.band_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain45.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain45.near_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube45.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube45.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube45.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube45.split_change' depends on axioms: [propext, Quot.sound]
+'Cube45.periodic_pair' depends on axioms: [propext]
+'Cube45.periodic_step' depends on axioms: [propext, Quot.sound]
+'Cube45.rowSplit' depends on axioms: [propext]
+'Cube45.orbitEnergy' depends on axioms: [propext, Quot.sound]
+'Local45.localChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local45.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten45.third_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten45.tripleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten45.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp45.explicitTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipts45.layer100g1' does not depend on any axioms
+'Receipts45.layer100g5' does not depend on any axioms
+'Receipts45.layer100g7' does not depend on any axioms
+'Receipts45.layer196g1' does not depend on any axioms
+'Receipts45.layer196g5' does not depend on any axioms
+'Receipts45.layer196g7' does not depend on any axioms
+'Receipts45.layer196g11' does not depend on any axioms
+'Receipts45.layer196g13' does not depend on any axioms
+'Receipts45.dir100p3' does not depend on any axioms
+'Receipts45.dir100p5' does not depend on any axioms
+'Receipts45.dir100p7' does not depend on any axioms
+'Receipts45.dir100p11' does not depend on any axioms
+'Receipts45.dir100p13' does not depend on any axioms
+'Receipts45.dir100p17' does not depend on any axioms
+'Receipts45.dir100p19' does not depend on any axioms
+'Receipts45.dir196p3' does not depend on any axioms
+'Receipts45.dir196p5' does not depend on any axioms
+'Receipts45.dir196p7' does not depend on any axioms
+'Receipts45.dir196p11' does not depend on any axioms
+'Receipts45.dir196p13' does not depend on any axioms
+'Receipts45.dir196p17' does not depend on any axioms
+'Receipts45.dir196p19' does not depend on any axioms
+'Receipts45.prefixMoves' does not depend on any axioms
+'FirstDiff46.diffSet_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.firstDiff_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.diffSet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.firstDiff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.firstDiff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.firstDiff_prime_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.firstDiff_not_dvd_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.firstDiff_partition_eq_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.energy_eq_card_add_sum_sliceR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.large_firstDiff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDiff46.large_sliceR_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondPass46.restrictedSwap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondPass46.restrictedSwap_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondPass46.restrictedSwap_exact_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondPass46.same_strip_ratio_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondPass46.two_pass_disjoint_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.regime_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.energy_eq_diag_add_SMT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.inter_eq_iff_firstDiff_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.classEnergy_eq_card_add_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.medium_plus_tail_eq_smallClassEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.tail_eq_unsigned_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.medium_plus_tail_ge_neg_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regime47.sign_uniform_no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occ48.small_occ_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occ48.add_z1_reduces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occ48.y_sq_le_smallClassEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occ48.m0_monochromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occ48.medium_parity_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occ48.medium_occ_cascade' depends on axioms: [propext]
+PASS Refs70A

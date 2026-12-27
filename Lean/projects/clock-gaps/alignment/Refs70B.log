@@ -1,0 +1,125 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+1d867da92b94510cfbd8902deb9aad878f7eb3026cda37363bf78b65f0dec4f3  Refs70B.lean
+Prime46.exclude <- Rect43.band
+Prime46.exclude <- Rect43.starts
+Prime46.gate <- Rect43.band
+Prime46.gate <- Prime46.exclude
+Prime46.gate <- Prime46.gate._proof_1_1
+Tail46.count <- Tail46.one
+Tail46.compare <- Tail46.compare._proof_1_1
+Tail46.compare <- Tail46.compare._proof_1_2
+Tail46.compare <- Tail46.compare._proof_1_3
+Tail46.compare <- Tail46.compare._proof_1_4
+Tail46.compare <- Tail46.compare._proof_1_6
+Tail46.compare <- Tail46.compare._proof_1_5
+Tail46.side <- Tail46.both
+Tail46.positive <- Tail46.both
+Tail46.positive <- Tail46.compare
+Tail46.positive <- Tail46.side
+Tail46.positive <- Tail46.count
+Tail46.positive <- Tail46.positive._proof_1_1
+Tail46.positive <- Tail46.positive._proof_1_2
+Tail46.positive <- Tail46.positive._proof_1_3
+Tail46.positive <- Tail46.positive._proof_1_4
+Tail46.positive <- Tail46.value
+Crowd46.crowd <- Crowd46.crowd._proof_1_1
+Crowd46.crowd <- Crowd46.crowd._proof_1_3
+Price46.deficit <- Price46.deficit._proof_1_1
+Price46.price <- Price46.deficit
+Price46.price <- Price46.price._proof_1_1
+Price46.smooth2 <- Price46.smooth2._proof_1_1
+Price46.smooth10 <- Price46.smooth10._proof_1_1
+Cross46.obstruction <- Crowd46.exceeds
+Cross46.obstruction <- Crowd46.crowd
+Prefix47.regroup <- Prefix47.kept
+Prefix47.regroup <- Prefix47.bucket
+Prefix47.regroup <- Prefix47.bucket.eq_1
+Prefix47.empty_bound <- Prefix47.bucket
+Prefix47.empty_bound <- Prefix47.kept
+Prefix47.empty_bound <- Prefix47.regroup
+Prefix47.empty_bound <- Prefix47.empty_bound._simp_1_1
+Prefix47.empty_bound <- Prefix47.empty_bound._simp_1_2
+Prefix47.split <- Prefix47.kept
+Prefix47.split <- Prefix47.kept.eq_1
+Rough47.lower <- Prefix47.bucket
+Rough47.lower <- Rough47.lower._proof_1_2
+Rough47.lower <- Prefix47.kept
+Rough47.lower <- Prefix47.empty_bound
+Support47.avoid <- Support47.rough
+Support47.valid <- Support47.rough
+Support47.valid <- Support47.avoid
+Support47.valid <- Rect43.band
+Support47.valid <- Rect43.starts
+Support47.valid <- Support47.valid._proof_1_1
+Support47.empty <- Support47.rough
+Support47.empty <- Support47.empty._simp_1_1
+Support47.empty <- Support47.empty._simp_1_2
+Support47.empty <- Support47.empty._simp_1_3
+Pair47.expand <- Pair47.upper
+Pair47.expand <- Pair47.upper.eq_1
+Pair47.expand <- Pair47.expand._proof_1_2
+Pair47.expand <- Pair47.expand._proof_1_3
+Pair47.expand <- Pair47.expand._proof_1_4
+Pair47.expand <- Pair47.expand._proof_1_5
+Pair47.expand <- Pair47.expand._proof_1_6
+Pair47.expand <- Pair47.expand._proof_1_7
+Pair47.expand <- Pair47.expand._proof_1_8
+Pair47.counted <- Pair47.upper
+Pair47.counted <- Pair47.expand
+Cell48.correct <- Cell48.fast
+Cell48.cell <- Cell48.cell._proof_1_1
+Cell48.local_gain <- Cell48.total
+Cell48.local_gain <- Cell48.cell
+Cell48.signs <- Cell48.signs._proof_1_1
+Factor48.singleton <- Rect43.pairWeight
+Medium48.prime_rest <- Medium48.prime_rest._proof_1_1
+Medium48.prime_rest <- Medium48.prime_rest._proof_1_2
+Medium48.zero_row <- Medium48.tail
+Medium48.zero_row <- Medium48.prime_rest
+Medium48.one_row <- Medium48.tail
+Medium48.one_row <- Medium48.one_row._proof_1_1
+Medium48.one_row <- Factor48.strip
+Medium48.one_row <- Medium48.prime_rest
+Split48.failure <- Split48.failure._proof_1_1
+'Prime46.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prime46.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail46.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail46.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail46.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail46.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail46.both' depends on axioms: [propext]
+'Tail46.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail46.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd46.crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd46.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price46.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price46.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price46.smooth2' depends on axioms: [propext, Quot.sound]
+'Price46.smooth10' depends on axioms: [propext, Quot.sound]
+'Cross46.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix47.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix47.empty_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix47.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough47.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough47.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support47.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support47.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support47.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair47.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair47.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constant47.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupling47.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cell48.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cell48.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cell48.local_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cell48.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor48.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor48.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Medium48.prime_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Medium48.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Medium48.one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Medium48.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split48.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split48.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split48.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Refs70B
