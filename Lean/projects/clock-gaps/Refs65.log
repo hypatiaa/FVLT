@@ -1,0 +1,180 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+64295553b4d30284ce30df1f4e3be015b44089f596f4d31971d911949ad80fb4  Refs65.lean
+Mixed.identityV <- Mixed.AF
+Mixed.identityV <- Mixed.first
+Mixed.identityV <- Mixed.second
+Mixed.point <- Mixed.AF
+Mixed.point <- Mixed.first
+Mixed.point <- Mixed.second
+Mixed.point <- Mixed.identityV
+Mixed.forcedDiag <- Mixed.forcedDiag._proof_1_1
+Mixed.forcedDiag <- Mixed.forcedDiag._proof_1_2
+Mixed.forcedDiag <- Mixed.forcedDiag._proof_1_3
+Mixed.diagV <- Mixed.AF
+Mixed.diagV <- Mixed.forcedDiag
+Mixed.diagV <- Mixed.first
+Mixed.diagV <- Mixed.second
+Mixed.diagV <- Mixed.point
+Mixed.affine <- Mixed.Pair
+Mixed.affine <- Mixed.AF
+Mixed.affine <- Mixed.mix
+Mixed.affine <- Mixed.first
+Mixed.affine <- Mixed.second
+Mixed.affine <- Mixed.corr
+Mixed.affine <- Mixed.mix.eq_1
+Mixed.affine <- Mixed.corr.eq_1
+Mixed.affine <- Mixed.point
+Mixed.total <- Mixed.Pair
+Mixed.total <- Mixed.AF
+Mixed.total <- Mixed.corr
+Mixed.total <- Mixed.first
+Mixed.total <- Mixed.second
+Mixed.total <- Mixed.mix
+Mixed.total <- Mixed.total._simp_1_3
+Mixed.total <- Mixed.point
+Mixed.offZero <- Mixed.Pair
+Mixed.offZero <- Mixed.AF
+Mixed.offZero <- Mixed.corr
+Mixed.offZero <- Mixed.mix
+Mixed.offZero <- Mixed.first
+Mixed.offZero <- Mixed.second
+Mixed.offZero <- Mixed.total
+Mixed.sameMixed <- Mixed.Pair
+Mixed.sameMixed <- Mixed.mix
+Mixed.sameMixed <- Mixed.corr
+Mixed.sameMixed <- Mixed.mix.eq_1
+Mixed.sameMixed <- Mixed.corr.eq_1
+Mixed.doubleCorr <- Mixed.Pair
+Mixed.doubleCorr <- Mixed.corr
+Mixed.oddCut <- Mixed.entry
+Mixed.oddCut <- Mixed.cut
+Mixed.direction <- Mixed.forcedDiag
+Mixed.direction <- Mixed.cross
+Mixed.equalCutDirection <- Mixed.cut
+Mixed.equalCutDirection <- Mixed.cross
+Mixed.equalCutDirection <- Mixed.oddCut
+Mixed.equalCutDirection <- Mixed.direction
+Mixed.equalCutDirection <- Mixed.equalCutDirection._proof_1_1
+Mixed.equalCutDirection <- Mixed.equalCutDirection._proof_1_2
+Mixed.truncSum <- Mixed.truncSum._simp_1_1
+Mixed.truncSum <- Mixed.truncSum._simp_1_2
+Mixed.truncSum <- Mixed.truncSum._simp_1_3
+Mixed.truncSum <- Mixed.truncSum.match_1_4
+Mixed.truncSum <- Mixed.truncSum.match_1_6
+Mixed.truncSum <- Mixed.AF
+Mixed.truncSum <- Mixed.low
+Mixed.cut_is_first <- Mixed.AF
+Mixed.cut_is_first <- Mixed.low
+Mixed.cut_is_first <- Mixed.first
+Mixed.cut_is_first <- Mixed.cut
+Mixed.cut_is_first <- Mixed.truncSum
+Mixed.cut_is_first <- Mixed.entry
+Mixed.cut_is_first <- Mixed.cut.eq_1
+Mixed.shape <- Mixed.cut
+Mixed.shape <- Mixed.cross
+Mixed.shape <- Mixed.equalCutDirection
+Mixed.shape <- Mixed.AF
+Mixed.shape <- Mixed.first
+Mixed.shape <- Mixed.low
+Mixed.shape <- Mixed.second
+Mixed.shape <- Mixed.point
+Mixed.shape <- Mixed.cut_is_first
+Mixed.indistinguishable <- Mixed.cross
+Cap.freeSigns <- Mixed.cut
+Cap.freeSigns <- Mixed.cross
+Cap.freeSigns <- Mixed.equalCutDirection
+Cap.sharp <- Mixed.Pair
+Cap.sharp <- Cap.obeys
+Cap.sharp <- Cap.bad
+Cap.sharp <- Mixed.corr
+Cap.sharp <- Cap.freeSigns
+Cap.sharp <- Mixed.cut
+Cap.sharp <- Mixed.cross
+Cap.phaseObeys <- Cap.freeSigns
+Cap.phaseObeys <- Cap.phase6
+Cap.lockedGap <- Mixed.Pair
+Cap.lockedGap <- Mixed.corr
+Cap.lockedGap <- Cap.phase6
+Cap.jointSufficient <- Mixed.Pair
+Cap.jointSufficient <- Mixed.corr
+Cap.jointSufficient <- Cap.jointSufficient._proof_1_1
+MicaCap30.forced_diag_pos <- MicaCap30.forced_diag_pos._proof_1_1
+MicaCap30.forced_diag_pos <- MicaCap30.forced_diag_pos._proof_1_2
+MicaCap30.forced_diag_pos <- MicaCap30.forced_diag_pos._proof_1_3
+MicaCap30.sq_nonneg_int <- MicaCap30.sq_nonneg_int._proof_1_1
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_1
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.sq_nonneg_int
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.forced_diag_pos
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_2
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_3
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_4
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_5
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_6
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_7
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_8
+MicaCap30.shape_holds_for_all_pos <- MicaCap30.shape_holds_for_all_pos._proof_1_9
+MicaCap30.no_dilation_in_dyadic <- MicaCap30.no_dilation_in_dyadic._proof_1_1
+MicaCap30.all_gt_implies_sum_gt <- MicaCap30.sumList
+MicaCap30.all_gt_implies_sum_gt <- MicaCap30.all_gt_implies_sum_gt._f
+MicaCap30.block_pair_sum_via_sign_counts <- MicaCap30.block_pair_sum_via_sign_counts._proof_1_1
+MicaCap30.overload_ge_net <- MicaCap30.overload_ge_net._proof_1_1
+MicaCap30.overload_ge_net <- MicaCap30.overload_ge_net._proof_1_2
+MicaCap30.overload_ge_net <- MicaCap30.overload_ge_net._proof_1_3
+PrimeLock.locked <- PrimeLock.primeSign
+PrimeLock.locked <- PrimeLock.locked._simp_1_1
+PrimeLock.step <- PrimeLock.primeSign
+PrimeLock.overload <- PrimeLock.mass
+PrimeLock.overload <- PrimeLock.primeSign
+PrimeLock.overload <- PrimeLock.overload._proof_1_1
+PrimeLock.overload <- PrimeLock.locked
+PrimeLock.sieveTransfer <- PrimeLock.overload
+PrimeLock.sieveTransfer <- PrimeLock.sieveTransfer._proof_1_1
+PrimeLock.sieveTransfer <- PrimeLock.sieveTransfer._proof_1_2
+PrimeLock.sieveTransfer <- PrimeLock.sieveTransfer._proof_1_3
+MicaPrime31.coprime_div_gap_neither_div <- MicaPrime31.coprime_div_gap_neither_div._proof_1_1
+MicaPrime31.coprime_div_gap_neither_div <- MicaPrime31.coprime_div_gap_neither_div._proof_1_2
+MicaPrime31.prefix_flip_commutes <- MicaPrime31.flipAt
+MicaPrime31.fixed_prefix_periodic_all_pos <- MicaPrime31.fixed_prefix_periodic_all_pos._proof_1_1
+'Mixed.identityV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.forcedDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.diagV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.offZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sameMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.doubleCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.oddCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.equalCutDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.truncSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.cut_is_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.indistinguishable' depends on axioms: [propext, Quot.sound]
+'Cap.freeSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap.noDilation' does not depend on any axioms
+'Cap.cycle' depends on axioms: [propext]
+'Cap.phaseObeys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap.lockedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap.jointSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaCap30.forced_diag_pos' depends on axioms: [propext, Quot.sound]
+'MicaCap30.sq_nonneg_int' depends on axioms: [propext, Quot.sound]
+'MicaCap30.shape_holds_for_all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaCap30.no_dilation_in_dyadic' depends on axioms: [propext, Quot.sound]
+'MicaCap30.all_gt_implies_sum_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaCap30.block_pair_sum_via_sign_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaCap30.overload_ge_net' depends on axioms: [propext, Quot.sound]
+'PrimeLock.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLock.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLock.overload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLock.normalizedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLock.repeatedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLock.sieveTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLock.inverseSquareBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicaPrime31.sign_flip_invariance_both_div' depends on axioms: [propext]
+'MicaPrime31.coprime_div_gap_neither_div' depends on axioms: [propext, Quot.sound]
+'MicaPrime31.prefix_flip_commutes' depends on axioms: [propext]
+'MicaPrime31.fixed_prefix_periodic_all_pos' depends on axioms: [propext, Quot.sound]
+'MicaPrime31.prop52_cost_bound' depends on axioms: [propext]
+PASS
