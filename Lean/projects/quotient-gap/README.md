@@ -14,3 +14,9 @@ The adjacent logs give source SHA-256 and axiom reports. The period and reflecti
 ## The first quotient
 
 Corner03 takes K = floor(sqrt X) at least two. In the first quotient bin the exact restriction is 2de > X. For arbitrary integer weights, the ordered sum is the square of the sum over 2d² > X plus twice the mixed sum over 2d² ≤ X < 2de. Use the positive integers through K coprime to six and the Möbius function for the arithmetic application. This is the coefficient sum before multiplying by R(1) = −9 or by −g(1) = −1. The mixed sum has no proved uniform sign here.
+
+## The moving boundary
+
+Boundary04 proves a finite summation by parts identity, a square completion with an endpoint correction, and two arithmetic bounds. For the first quotient take K = floor √X ≥ 2, h = floor √(X/2), l = floor(X/(2K)), n = h − l. Write P for the Möbius prefix restricted to integers coprime to six. Use A = P(K) − P(h), f(i) = P(l+i) − P(l), g(i) = P(K) − P(min(K, floor(X/(2(l+i))))). Then g(i) counts the signed partners above the moving threshold. The endpoint A − g(n) contains at most two integers by edge_width and may be nonzero. The remaining weighted differences require a signed estimate.
+
+For square cutoffs X = y² the successive high strips telescope. Two iterations at least halve y by nested_half. Consequently a separate uniform bound A² ≪ X^(1/2+ε) would already imply P(y) ≪ y^(1/2+ε) by geometric summation, hence the same bound for M(y) by inclusion-exclusion at 2 and 3. This implication is a hand deduction. No such bound is assumed or obtained here.
