@@ -103,3 +103,7 @@ An endpoint has interval support in the quotient constraint as the row varies. C
 ## Moment17 — what two packet moments can certify
 
 For an integer packet p the quadratic (z−256)(1089−z) at z=p² is positive exactly for 17 ≤ |p| ≤ 32. Its sharp integer maximum is 173460 at |p|=26. The same upper comparison with 173460 times the band indicator allows clipping outside the band under the stated hypotheses. A matching nonnegative four-point probability law supported where a quadratic is nonpositive rules out a positive certificate from its two moments. Existence of such a law is a separate hypothesis. These results supply no uniform count or signed estimate.
+
+## Edge17 — connected edge loads
+
+For a unit-step walk in magnitudes, a paired traversal of the edge i to i+1 contributes the powers of its two endpoints. Relative to the edge 15 to 16 the fourth-power deficit factors as the second-power deficit times 242+i(i+1). Nonnegative integer loads on edges 0 through 14 with upward-closed positive support cannot realize deficits 1512 and 491712 simultaneously. This is a finite obstruction. Deriving the edge loads from any specific packet sequence and extending to moving endpoints are separate obligations.
