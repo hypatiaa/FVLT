@@ -1,4 +1,4 @@
-# Signed mass across orders · D50–55
+# Signed mass across orders · D50–57
 
 The open question `psAcross` asks whether the sum V(X) of μ(a) over X/2 < a ≤ X with gcd(a,6) = 1 is Oε(X^(1/2+ε)) for every ε > 0, independently of the principal window. This package leaves it **open**.
 
@@ -26,6 +26,28 @@ Integrating the contributions on [a,2a) gives the Mellin transform ∫₁^∞ V(
 
 These expansions leave a remainder much larger than the requested square-root scale. The analytic estimates and the integral argument are separate from the Lean replay.
 
-## Replay
+## Replay D50–55
 
 Use Lean 4.35.0 with matching built Mathlib and its dependencies on LEAN_PATH. Run `sha256sum -c SHA256SUMS` before rebuilding, then `bash replay.sh` in this directory. Each module log includes its source hash and leanchecker result. [Refs71.log](Refs71.log) records direct in-package references and axiom checks for 136 named declarations. Route comparisons in the atlas do not add logical dependencies.
+
+## D56–57 · Coupled endpoints and wheel inversion
+
+The estimate for `psAcross` remains open. Here V(x) is the signed band defined above. Two different uses of a wheel matter.
+
+### Restricting the multipliers
+
+[D56Coupling](D56Coupling.lean) shows that the upper arrival and lower departure never contribute at the same step. The product of the two block sums still includes pairs at different steps. In a finite check at block length 100,000 over 160 blocks the normalized uncentered dot product was approximately −0.10735 and the energy ratio was 1.10286. These missed the proposed absolute threshold 0.05 and interval [0.95, 1.05]. The check was external to Lean. The one-step identity gives no zero-covariance conclusion for blocks.
+
+[Coupled56](Coupled56.lean) and [Scales56](Scales56.lean) show that the sum of V(⌊x/k⌋) over positive k ≤ x with 3 ∤ k is one for x ≥ 1. [Wheel56](Wheel56.lean) filters these multipliers further. For any nonempty finite set of distinct primes excluding three, with product P ≤ x, the sum over k coprime to 3P is zero. Taking out the term k = 1 leaves exactly −V(x). Bounding that entire remainder at square-root scale still requires the original estimate. At P = 2, eligible k above x/2 each contribute one, so the sum of absolute values is at least x/6 + O(1) by elementary counting. This interpretation is by hand.
+
+### Restricting the summands
+
+[Wheel57](Wheel57.lean) writes M(W,x) for the sum of μ(n) through x restricted to n coprime to W. For any positive W, including those with prime powers,
+
+    M(1,x) = Σ_{d ∣ W} μ(d) M(W,⌊x/d⌋).
+
+For a prime p coprime to W, M(W,x) = M(pW,x) − M(pW,⌊x/p⌋). [Rough57](Rough57.lean) shows that at a primorial through y ≥ ⌊√x⌋ and positive x, M(W,x) equals one minus the count of primes in (y,x]. A large term here gives no lower bound for the entire signed inversion.
+
+[D57Lifts](D57Lifts.lean) counts the p − 1 versus one split for the lifts r + kW with 0 ≤ k < p. Use 0 ≤ r < W to place these in [0,pW). The exact root cancellation uses all powers of a primitive root through its full period. Restricting to primitive roots alone changes the sum. The Möbius function has no positive period. [Fibre57](Fibre57.lean) gives exact cancellation of the full phase sum separately for each residue r across the p lifts, whether or not p divides W. The p − 1 versus one count additionally assumes p coprime to W. Neither formula includes the actual Möbius signs.
+
+To replay just D56–57 and their two earlier prerequisites, run `bash replay72.sh` with the same Lean 4.35.0 and Mathlib setup. [Refs72.log](Refs72.log) includes 39 named declarations and their direct proof references within the recorded namespaces.

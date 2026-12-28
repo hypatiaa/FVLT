@@ -1,0 +1,186 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+76798b5cd79ab978ec4010d66ac811fc1f51ec321d00402f9b55cf44f0d96a6f  Refs72.lean
+D56Coupling.arrival_eq_zero_of_two_dvd <- D56Coupling.arrival
+D56Coupling.arrival_eq_zero_of_two_dvd <- D56Coupling.arrival_eq_zero_of_two_dvd._proof_1_1
+D56Coupling.arrival_mul_departure_eq_zero <- D56Coupling.arrival
+D56Coupling.arrival_mul_departure_eq_zero <- D56Coupling.departure
+D56Coupling.arrival_mul_departure_eq_zero <- D56Coupling.arrival_eq_zero_of_two_dvd
+D56Coupling.step_sq_eq_arrival_sq_add_departure_sq <- D56Coupling.arrival
+D56Coupling.step_sq_eq_arrival_sq_add_departure_sq <- D56Coupling.departure
+D56Coupling.step_sq_eq_arrival_sq_add_departure_sq <- D56Coupling.arrival_mul_departure_eq_zero
+D56Coupling.arrival_eq_ite_cut3 <- D56Coupling.arrival
+D56Coupling.arrival_eq_ite_cut3 <- D56Coupling.cut3
+D56Coupling.arrival_sub_departure_eq_cut3 <- D56Coupling.arrival
+D56Coupling.arrival_sub_departure_eq_cut3 <- D56Coupling.departure
+D56Coupling.arrival_sub_departure_eq_cut3 <- D56Coupling.cut3
+D56Coupling.arrival_sub_departure_eq_cut3 <- D56Coupling.arrival_eq_ite_cut3
+D56Coupling.arrival_sub_departure_eq_cut3 <- D56Coupling.arrival_sub_departure_eq_cut3._simp_1_1
+D56Coupling.arrival_sub_departure_eq_cut3 <- D56Coupling.moebius_mul_prime
+D56Coupling.block_energy_covariance_identity <- D56Coupling.block_energy_covariance_identity._simp_1_1
+D56Coupling.interval_cauchy_schwarz_bound <- D56Coupling.interval_cauchy_schwarz_bound._simp_1_1
+D56Coupling.interval_cauchy_schwarz_bound <- D56Coupling.interval_cauchy_schwarz_bound._simp_1_2
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.M6
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.band
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._simp_1_2
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._simp_1_3
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._simp_1_1
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._proof_1_4
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._proof_1_5
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._proof_1_6
+D56Coupling.V_eq_M6_sub_M6_half <- D56Coupling.V_eq_M6_sub_M6_half._proof_1_7
+Coupled56.diff <- Restrict55.M
+Coupled56.diff <- Coupled56.diff._proof_1_1
+Coupled56.total <- Restrict55.M
+Coupled56.total <- Coupled56.diff
+Coupled56.total <- Coupled56.total._simp_1_1
+Coupled56.total <- Coupled56.total._proof_1_2
+Coupled56.total <- Coupled56.total._proof_1_3
+Coupled56.dilation <- D55Dynamics.V
+Coupled56.dilation <- Restrict55.M
+Coupled56.dilation <- Coupled56.dilation._simp_1_1
+Coupled56.dilation <- Coupled56.total
+Scales56.vz <- D55Dynamics.V
+Scales56.vz <- D55Dynamics.band
+Scales56.scales <- D55Dynamics.V
+Scales56.scales <- Scales56.scales._proof_1_1
+Scales56.scales <- Scales56.scales._proof_1_3
+Scales56.scales <- Scales56.scales._simp_1_2
+Scales56.scales <- Scales56.vz
+Scales56.scales <- Scales56.scales._proof_1_4
+Scales56.scales <- Scales56.scales._proof_1_5
+Scales56.scales <- Scales56.scales._proof_1_6
+Scales56.scales <- Coupled56.dilation
+Scales56.scales <- Scales56.scales._proof_1_7
+Scales56.count3 <- Scales56.A
+Scales56.count3 <- Scales56.count3._proof_1_2
+Scales56.count3 <- Scales56.count3._proof_1_3
+Scales56.balance <- D55Dynamics.V
+Scales56.balance <- Scales56.balance._proof_1_1
+Scales56.balance <- Scales56.balance._proof_1_4
+Scales56.balance <- Scales56.balance._simp_1_2
+Scales56.balance <- Scales56.balance._simp_1_3
+Scales56.balance <- Scales56.balance._proof_1_5
+Scales56.balance <- Scales56.balance._proof_1_6
+Scales56.balance <- Restrict55.cut
+Scales56.balance <- Restrict55.step
+Scales56.balance <- Scales56.vz
+Scales56.balance <- Scales56.A
+Scales56.balance <- Scales56.balance._proof_1_7
+Scales56.balance <- Scales56.count3
+Scales56.balance <- Scales56.scales
+Wheel56.base <- Wheel56.W
+Wheel56.base <- D55Dynamics.V
+Wheel56.base <- Scales56.scales
+Wheel56.remove <- Wheel56.W
+Wheel56.remove <- D55Dynamics.V
+Wheel56.remove <- Wheel56.remove._proof_1_1
+Wheel56.remove <- Wheel56.remove._proof_1_2
+Wheel56.remove <- Wheel56.remove._proof_1_3
+Wheel56.remove <- Wheel56.remove._simp_1_4
+Wheel56.remove <- Wheel56.remove._proof_1_5
+Wheel56.wheel <- Wheel56.W
+Wheel56.wheel <- Wheel56.remove
+Wheel56.wheel <- Wheel56.base
+Wheel57.step <- Wheel57.w
+Wheel57.stepDiv <- Wheel57.M
+Wheel57.stepDiv <- Wheel57.w
+Wheel57.stepDiv <- Wheel57.step
+Wheel57.stepDiv <- Wheel57.stepDiv._proof_1_1
+Wheel57.prime_mul <- Wheel57.w
+Wheel57.prime_mul <- Wheel57.prime_mul._simp_1_2
+Wheel57.prime_mul <- Wheel57.prime_mul._simp_1_3
+Wheel57.insert_prime <- Wheel57.M
+Wheel57.insert_prime <- Wheel57.w
+Wheel57.insert_prime <- Wheel57.step
+Wheel57.insert_prime <- Wheel57.stepDiv
+Wheel57.insert_prime <- Wheel57.prime_mul
+Wheel57.insert_prime <- Wheel57.insert_prime._simp_1_3
+Wheel57.insert_prime <- Wheel57.insert_prime._proof_1_4
+Wheel57.insert_prime <- Wheel57.insert_prime._proof_1_5
+Wheel57.local_echo <- Wheel57.w
+Wheel57.local_echo <- Wheel57.unique_echo
+Wheel57.inversion <- Wheel57.M
+Wheel57.inversion <- Wheel57.w
+Wheel57.inversion <- Wheel57.step
+Wheel57.inversion <- Wheel57.inversion._simp_1_2
+Wheel57.inversion <- Wheel57.stepDiv
+Wheel57.inversion <- Wheel57.local_echo
+Rough57.excluded <- Rough57.excluded._proof_1_1
+Rough57.included <- Rough57.primorial
+Rough57.included <- Rough57.included._proof_1_1
+Rough57.classify <- Wheel57.w
+Rough57.classify <- Rough57.primorial
+Rough57.classify <- Rough57.classify._simp_1_1
+Rough57.classify <- Rough57.included
+Rough57.classify <- Rough57.excluded
+Rough57.classify <- Rough57.classify._proof_1_2
+Rough57.rough <- Wheel57.M
+Rough57.rough <- Rough57.primorial
+Rough57.rough <- Rough57.survivors
+Rough57.rough <- Wheel57.w
+Rough57.rough <- Rough57.classify
+Rough57.rough <- Rough57.rough._simp_1_1
+Rough57.rough <- Rough57.rough._simp_1_2
+Rough57.rough <- Rough57.rough._simp_1_3
+Rough57.rough <- Rough57.rough._proof_1_4
+D57Lifts.lift_count_eq_p <- D57Lifts.lifts
+D57Lifts.lift_count_eq_p <- D57Lifts.lift_count_eq_p._proof_1_1
+D57Lifts.lift_div_p_card_eq_one <- D57Lifts.lifts
+D57Lifts.lift_div_p_card_eq_one <- D57Lifts.lift_div_p_card_eq_one._simp_1_2
+D57Lifts.lift_div_p_card_eq_one <- D57Lifts.lift_div_p_card_eq_one._simp_1_3
+D57Lifts.lift_div_p_card_eq_one <- D57Lifts.lift_div_p_card_eq_one._simp_1_4
+D57Lifts.lift_split_p_minus_one_vs_one <- D57Lifts.lifts
+D57Lifts.lift_split_p_minus_one_vs_one <- D57Lifts.lift_div_p_card_eq_one
+D57Lifts.lift_split_p_minus_one_vs_one <- D57Lifts.lift_count_eq_p
+D57Lifts.lift_split_p_minus_one_vs_one <- D57Lifts.lift_split_p_minus_one_vs_one._proof_1_1
+D57Lifts.full_roots_sum_zero <- D57Lifts.full_roots_sum_zero._proof_1_1
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_sum_zero
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_lift_conservation._simp_1_1
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_lift_conservation._simp_1_2
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_lift_conservation._simp_1_3
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_lift_conservation._proof_1_4
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_lift_conservation._proof_1_5
+D57Lifts.full_roots_lift_conservation <- D57Lifts.full_roots_lift_conservation._proof_1_6
+D57Lifts.moebius_not_periodic <- D57Lifts.moebius_not_periodic._proof_1_1
+D57Lifts.moebius_not_periodic <- D57Lifts.moebius_not_periodic._proof_1_2
+'D56Coupling.arrival_eq_zero_of_two_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.arrival_mul_departure_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.step_sq_eq_arrival_sq_add_departure_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.moebius_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.arrival_eq_ite_cut3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.arrival_sub_departure_eq_cut3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.block_energy_covariance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.interval_cauchy_schwarz_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D56Coupling.aligned_signflip_parallelogram' depends on axioms: [propext, Quot.sound]
+'D56Coupling.V_eq_M6_sub_M6_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled56.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled56.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled56.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scales56.vz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scales56.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scales56.count3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scales56.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel56.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel56.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel56.wheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel57.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel57.stepDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel57.prime_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel57.insert_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel57.unique_echo' depends on axioms: [propext, Quot.sound]
+'Wheel57.local_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel57.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough57.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough57.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough57.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough57.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.lift_count_eq_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.lift_div_p_card_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.lift_split_p_minus_one_vs_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.totient_lift_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.full_roots_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.full_roots_lift_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D57Lifts.moebius_not_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fibre57.per_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Refs72

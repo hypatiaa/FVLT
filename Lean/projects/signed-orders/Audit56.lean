@@ -1,0 +1,8 @@
+import D56Coupling
+#print axioms D56Coupling.arrival_mul_departure_eq_zero
+#print axioms D56Coupling.step_sq_eq_arrival_sq_add_departure_sq
+#print axioms D56Coupling.arrival_sub_departure_eq_cut3
+#print axioms D56Coupling.block_energy_covariance_identity
+#print axioms D56Coupling.interval_cauchy_schwarz_bound
+#print axioms D56Coupling.aligned_signflip_parallelogram
+#print axioms D56Coupling.V_eq_M6_sub_M6_half
