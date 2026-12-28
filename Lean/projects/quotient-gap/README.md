@@ -135,3 +135,7 @@ Write N = 6x. Exchanging row d and clock n preserves the upper inequality dne �
 ## Anchor22 — a necessary condition for distinct endpoint assignments
 
 Suppose every higher packet participating in external payments requires its own distinct base endpoint. If t of b higher packets in a row are marked, all four copies of ordered pairs among the unmarked packets must fit inside a squared base count. Thus at least max(0,b − floor(a/2)) packets need marking. Summing these requirements gives a necessary capacity test. This does not cover assignments that attach a single certificate to a group or require only one side of an external pair to be marked.
+
+## Flow23 — signed changes at three thresholds
+
+Within a row, keep a and b completed packets in the two bands. For the current packet, let l, m and h indicate strict exceedance of 16, 32 and 64 in absolute value. Adding this packet changes the row margin by (2a+1)l − (2a+1+4(2b+1))m + 4(2b+1)h. The crossing lemma subtracts two states of that packet with the same completed counts. The collection lemma sums row differences at each endpoint before summing over endpoints. This telescopes from zero without squaring pooled row amplitudes. The identities do not establish a favorable sign or an injection.
