@@ -42,3 +42,18 @@ Blind07 concerns the coefficient g(n) counting integers coprime to six in (n/2,n
 The abstract example at clocks 5 and 6 refutes a deduction from a zero weighted row alone. Its two signed packets are arbitrary and do not claim to arise from Möbius arithmetic. The interval theorem fixes the exact endpoints for clock 4 in one row. It does not certify any Möbius enumeration. Splitting the row count into b zero-coefficient packets and v others requires all three terms b², v² and 2bv. A wider auxiliary window (n/5,n] has positive counts, but this alone gives no layer bound and changes the weights.
 
 The question whether 4^(j−4) Q_j ≤ Q_4 for every required cutoff and layer remains open.
+
+## Capacity within a layer and across layers
+
+Reserve08 distinguishes a single injection for all heavy layers from one injection per layer. For a stronger clock-respecting test, sort demand copies and supply slots by nonincreasing clock label. The rank theorem proves that matching in order works exactly when any injection respecting the weak label inequality works. A pair touching clocks 2–4 can be tagged low, and each other pair tagged by its larger clock. Mixed pairs count in both orders but each ordered pair receives exactly one tag.
+
+At x = 33017419 the low group is short 588 after assigning every low supply slot. Clocks 5–7 supply 718 and require 268, leaving 450. Including clock 8 raises the net to 623, enough with 35 remaining. No further layer 5 demand occurs above 8 at this cutoff.
+
+At x = 30001000009 two finite enumerations gave Q₄ = 19784312, Q₅ = 2997483, Q₆ = 248395 and Q₇ = 59774. Those last three alone require 19789788 slots. No higher-clock rearrangement can erase the 5476 deficit under one-use pooling. Each separate bill fits. This leaves the uniform per-layer BaseCharge and the existence of a fixed larger reuse cap open.
+
+To reproduce the external counts, take H = floor √(3x), prefix P of Möbius restricted to integers coprime to six. For each such squarefree row d through H and each n from 2 through H, put
+
+    L = max(d, floor(H/d), n, floor(6x/(d(n+1))))
+    R = min(H, floor(6x/(dn)))
+
+When R > L count the clock once in layer j if 2^j < |P(R)−P(L)| ≤ 2^(j+1). Sum the square of each row count. An interval of length under 17 cannot matter. The two implementations used quotient grouping with a sieve and direct clock enumeration with trial division. Lean checks the numerical conclusions conditional on these counts. It does not verify the enumeration.
