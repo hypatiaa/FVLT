@@ -41,7 +41,7 @@ def replay(group,rows,src,paths):
  graph=TopologicalSorter({n:[i for i in r['imports'] if i in rows] for n,r in rows.items()})
  graph.prepare()
  with tempfile.TemporaryDirectory(prefix='fvlt-r30-') as work:
-  env=dict(os.environ,LEAN_PATH=os.pathsep.join([work]+paths))
+  env=dict(os.environ,LEAN_NUM_THREADS='2',LEAN_PATH=os.pathsep.join([work]+paths))
   def build(n):
    p=Path(*n.split('.')).with_suffix('.lean')
    (Path(work)/p).parent.mkdir(exist_ok=True,parents=True)

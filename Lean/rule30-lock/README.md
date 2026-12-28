@@ -33,7 +33,7 @@ For compilation, provide a Lake packages directory with an already built [Mathli
 python3 Lean/rule30-lock/replay.py "$kits" /path/to/.lake/packages
 ```
 
-Append one or more group names from the table to limit compilation. Each group gets its own temporary directory. The script compiles by import order and runs `leanchecker -v` on the group. A PASS line belongs only to that group. Large kernel certificates can take time.
+Append one or more group names from the table to limit compilation. Each group gets its own temporary directory. The script compiles by import order and runs `leanchecker -v` on the group. A PASS line belongs only to that group. The replay sets LEAN_NUM_THREADS=2 to limit concurrent checker tasks and peak memory use. Large kernel certificates can take time.
 
 ## Scope
 
