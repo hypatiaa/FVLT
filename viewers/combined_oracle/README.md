@@ -36,4 +36,8 @@ Run:
 node verify.mjs
 ```
 
-The checks execute the embedded script and event handlers with a simulated DOM and stubbed canvas. They also inspect the mobile CSS breakpoint. Both source-package Python checks passed, including 4,630 exact shared-level pair comparisons. Desktop and mobile browser rendering remain unverified. The Playwright CLI bootstrap stalled, and the in-app browser could neither reach the loopback server nor open the local file URL.
+The Node checks run the embedded script and event handlers with a simulated DOM and stubbed canvas. They cover both moduli at every cutoff from 0 through 512, character values on integers outside the canonical range, and two deliberately corrupted calculations.
+
+The integrity panel independently enumerates reduced fractions in (0, 1] to check each anchor. At q=21 it compares the exact odd cross term for (1,7) with a separate sum over odd characters. N/A marks an inactive check. A neutral interference reading of ≈ 0 means zero at six decimal places. The unrounded numeric value is available in `#cross` as `data-raw`.
+
+Run `python -B verify_phone.py` with Playwright for Python and Chrome installed to exercise desktop mouse controls and emulated mobile gestures. These finite checks cover the viewer. The mathematical proof records are separate.

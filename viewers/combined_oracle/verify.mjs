@@ -209,4 +209,47 @@ assert.match(value('fiberResult'), /at N=84: 0/);
 console.log('PASS viewer runtime: fixture switching, signed energy, conductor filtering, anchor/row tracing, zero and maximum cutoffs, additive averaging, and reset');
 console.log('PASS static contract: 7/7 markers');
 console.log('PASS offline: no remote URLs');
+const api=vm.runInContext('({state,config,compute,selfChecks,renderEnergy,parity,fmt})',context);
+assert.equal(api.fmt(-0.0000001),'0');
+let energies=0,anchors=0;
+for(const q of [8,21]){
+  api.state.q=q;
+  const {chars,units}=api.config();
+  for(const ch of chars)for(let a=-2*q;a<=2*q;a++){
+    const r=((a%q)+q)%q;
+    const z=ch.value(a);
+    assert.deepEqual(z,ch.value(r));
+    assert.ok(Math.abs(Math.hypot(...z)-(units.includes(r)?1:0))<1e-12);
+  }
+  for(let N=0;N<=512;N++){
+    api.state.N=N;
+    const d=api.compute();
+    api.selfChecks(d);
+    assert.equal(body.dataset.tests,'pass',q+' at '+N);
+    assert.equal((select('#selfChecks').innerHTML.match(/N\/A/g)||[]).length,q===8&&N!==40?2:1);
+    anchors+=units.length;
+    for(const [i,c] of d.coeffs.entries()){
+      api.state.char=i;
+      api.renderEnergy(c,d);
+      const label=value('cross').replace(/^≈ /,'');
+      assert.doesNotMatch(label,/^[-−]0$/);
+      assert.equal(select('#cross').className,label==='0'?'neutral':/^[-−]/.test(label)?'neg':'pos');
+      const raw=Number(select('#cross').dataset.raw);
+      assert.ok(Number.isFinite(raw));
+      assert.equal(label==='0',Math.abs(raw)<5e-7);
+      energies++;
+    }
+  }
+}
+Object.assign(api.state,{q:21,N:84,char:6});
+const damaged=api.compute();
+damaged.numerators[1][1]++;
+api.selfChecks(damaged);
+assert.match(select('#selfChecks').innerHTML,/FAIL<br><b>Farey counts/);
+const altered=api.compute();
+const c=altered.coeffs.find(c=>api.parity(c.ch,21)==='odd');
+c.by[1]=[1,0]; c.by[7]=[1,0];
+api.selfChecks(altered);
+assert.match(select('#selfChecks').innerHTML,/FAIL<br><b>q21 odd/);
+console.log('PASS',anchors,'Farey anchors,',energies,'energy labels, character extension and two injected faults');
 console.log('SHA-256', createHash('sha256').update(html).digest('hex'));
