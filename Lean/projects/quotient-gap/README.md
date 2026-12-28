@@ -61,3 +61,7 @@ When R > L count the clock once in layer j if 2^j < |P(R)−P(L)| ≤ 2^(j+1). S
 ## Reflection and signed row energy
 
 Fold09 proves finite real identities and bounds. Split each axis into nonnegative totals a and b with opposite signs. If each contributing magnitude is at most M, its net square is bounded by M² times the larger sign count squared. Summing these bounds retains orthogonality. The sum and difference channels share a conserved total. Any kernel invariant under a permutation misses the entire difference against that permutation. This explains why a coherent reading can vanish while the full vector has positive energy. Applying these estimates uniformly to the arithmetic population remains open. They leave the ordered pair count unchanged.
+
+## Complementary channels and a center tooth
+
+Comb10 gives an exact correlation threshold for the difference energy. A pair of reflected clock labels with stipulated weights 86 and −86 has zero sum and difference energy 29584. Every gcd kernel at divisors of 1001 misses that signed pair. On a product grid a test of the second coordinate alone annihilates a difference along a permutation of the first. The mixed-share lemma checks the subtraction for two given marginal shares. The three real contrasts conserve energy, and a real center tooth at the carrier phase leaves the quadrature component unchanged. No packet enumeration or uniform analytic estimate is asserted by this module.
