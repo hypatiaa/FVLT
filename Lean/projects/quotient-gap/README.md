@@ -139,3 +139,7 @@ Suppose every higher packet participating in external payments requires its own 
 ## Flow23 — signed changes at three thresholds
 
 Within a row, keep a and b completed packets in the two bands. For the current packet, let l, m and h indicate strict exceedance of 16, 32 and 64 in absolute value. Adding this packet changes the row margin by (2a+1)l − (2a+1+4(2b+1))m + 4(2b+1)h. The crossing lemma subtracts two states of that packet with the same completed counts. The collection lemma sums row differences at each endpoint before summing over endpoints. This telescopes from zero without squaring pooled row amplitudes. The identities do not establish a favorable sign or an injection.
+
+## Leakage24 — when a predictor reveals the answer
+
+For completed packets of one row let m indicate absolute signed mass above 32 and h above 64. Let B count packets with m−h=1, and let M sum m. Weight each m by twice the preceding count of such B packets plus one. The forward total equals B² plus the identically weighted h total. Repeating in reverse order and adding gives 2(M−1)B+2M. Given M and both readings, B is uniquely determined unless M=1. This concerns the higher-count part of the middle coefficient alone. It does not infer B from a full mixed coefficient or bound the population.
