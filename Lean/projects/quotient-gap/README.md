@@ -65,3 +65,9 @@ Fold09 proves finite real identities and bounds. Split each axis into nonnegativ
 ## Complementary channels and a center tooth
 
 Comb10 gives an exact correlation threshold for the difference energy. A pair of reflected clock labels with stipulated weights 86 and −86 has zero sum and difference energy 29584. Every gcd kernel at divisors of 1001 misses that signed pair. On a product grid a test of the second coordinate alone annihilates a difference along a permutation of the first. The mixed-share lemma checks the subtraction for two given marginal shares. The three real contrasts conserve energy, and a real center tooth at the carrier phase leaves the quadrature component unchanged. No packet enumeration or uniform analytic estimate is asserted by this module.
+
+## Where two heavy clocks can meet
+
+Axis11 proves a packing bound for endpoints congruent to 1 or 5 modulo 6. More than 2k such endpoints span at least 6k. In a positive quotient cell n this forces 6k n(n+1)d < X. Two distinct clocks with the same reflected axis require a larger clock of at least 36, so axes are distinct when X ≤ 6k · 36 · 37 · d. The squared count in a nonempty row is less than X/(6kd) for positive k and d.
+
+For the signed packet application set X = 6x and 2k = 2^j. Each contributing term has magnitude one, so exceeding the threshold implies the cardinality premise. The module takes these support conditions as hypotheses. The width bound alone gives inverse first power of the threshold and supplies no lower bound on layer 4 stock. Uniform charge remains open.
