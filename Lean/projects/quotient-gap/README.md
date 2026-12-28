@@ -123,3 +123,7 @@ For fixed even prefix values, swapping signs inside eligible opposite pairs intr
 ## Exchange21 — matched row changes
 
 Use the three strict exceedance counts above 16, 32 and 64. Successive differences are the layer 4 and layer 5 counts. Their changes give an exact quadratic row margin update. When one row loses one base clock and another moves one higher clock into the base, exact compensation occurs precisely when the first base count is the second base count plus four times the second higher count minus one. The finite injection lemma requires an actual no-reuse assignment. Existence of enough such assignments is open.
+
+## Response21 — adjacent boundary effects
+
+Two adjacent intervals receive a split opposite pair in opposite directions. A difference of squares factors into the change of the indicators and the sum of the two row counts. The single interval response is supported at the two integers around either threshold. At central magnitude 32 or 33 the two indicators respond oppositely, so subtracting four times the second makes their individual weighted changes reinforce. The size five is a difference of weighted indicators before squaring. The full row multipliers still matter.
