@@ -10,3 +10,7 @@ With Mathlib on the Lean 4.35.0 search path, run for each module M
     leanchecker -v M
 
 The adjacent logs give source SHA-256 and axiom reports. The period and reflection checks use an additional import of Abel12.
+
+## The first quotient
+
+Corner03 takes K = floor(sqrt X) at least two. In the first quotient bin the exact restriction is 2de > X. For arbitrary integer weights, the ordered sum is the square of the sum over 2d² > X plus twice the mixed sum over 2d² ≤ X < 2de. Use the positive integers through K coprime to six and the Möbius function for the arithmetic application. This is the coefficient sum before multiplying by R(1) = −9 or by −g(1) = −1. The mixed sum has no proved uniform sign here.
