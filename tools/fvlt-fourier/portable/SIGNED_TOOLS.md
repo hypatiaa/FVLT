@@ -1,6 +1,6 @@
 # Signed energy and proof accounting
 
-FVLT Fourier 0.27.0. The server works over standard MCP stdio. From this directory run `python -B check_install.py`, `python -B test_signed.py` and `python -B test_candidate.py`. Configure the client with Python as the command and `-B` followed by the absolute path to `mcp_server.py` as arguments. Python 3.11+ and NumPy suffice. These three tools read arguments only. No saved data, profile or remote host is required.
+FVLT Fourier 0.28.0. The server works over standard MCP stdio. From this directory run `python -B check_install.py`, `python -B test_signed.py` and `python -B test_candidate.py`. Configure the client with Python as the command and `-B` followed by the absolute path to `mcp_server.py` as arguments. Python 3.11+ and NumPy suffice. These three tools read arguments only. No saved data, profile or remote host is required.
 
 Each example below gives the arguments to tools/call for the named tool. Results use JSON integers and reduced rational strings. Inputs accept integers of absolute value at most 10^12 or strings such as "-3/7" with at most 12 numerator digits and a positive denominator of at most 9 digits. Series and matrix inputs have a 192-bit common-denominator limit. Use short public identifiers (1–48 ASCII letters, digits, underscore, colon, plus or minus). Label values may also be nonnegative integers or ordered lists of up to 12 such integers. Each record accepts up to 8 labels. Exceeding a limit rejects the call. No partial result is silently substituted.
 

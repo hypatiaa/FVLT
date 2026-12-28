@@ -2,6 +2,7 @@
 import hashlib,json,os,sqlite3,secrets,datetime,contextlib,sys
 from pathlib import Path
 import knot_phase as kp
+import signed_protocol as sp
 import fidelity as fd
 import structure253 as st
 DEFAULT_DB=Path(__file__).resolve().parent.parent/'jepa-v1.sqlite3'
@@ -28,6 +29,9 @@ def run(operation,trial='',**kw):
     require(len(pack(kw))<=24000,'Payload too large')
     if isolated_mode() and operation in ('mask','reveal'):
         raise PermissionError('JEPA mask and reveal are disabled when FVLT_JEPA_ISOLATED=1. Use a separate curator session.')
+    if operation=='validate':
+        require(not trial and set(kw)=={'contract','rows','values'},'Supply contract, rows and values')
+        return sp.validate(kw['contract'],kw['rows'],kw['values'])
     if operation=='mask':
         require(not trial,'New trials receive random IDs')
         trial=secrets.token_hex(16)
@@ -44,9 +48,18 @@ def run(operation,trial='',**kw):
             h=sha(e)
             db.execute('INSERT INTO events VALUES(?,?,?,?)',(trial,len(history),pack(e),h))
             return dict(trial=trial,operation=operation,receipt=h,utc=e['utc'])
+        if (operation=='mask' and 'contract' in kw) or (history and history[0]['data']['public'].get('protocol')==sp.REV):
+            return sp.handle(db,operation,trial,history,prev,add,kw)
         if operation=='mask':
             require(not history,'ID collision')
             kw_definition=kw.pop('definition',None)
+            if isinstance(kw_definition,str) and ('d50commonfibre' in kw_definition.lower() or ''.join(kw_definition.lower().split())=='fin16'):
+                raise ValueError('Use typed contract for D50 or Fin16')
+            if isinstance(kw_definition,str) and kw_definition.startswith('M1::'):
+                meta=json.loads(kw_definition[4:])
+                if isinstance(meta,dict) and isinstance(meta.get('normalization'),dict) and 'vector_len' in meta['normalization']:
+                    declared=meta['normalization']['vector_len']
+                    require(str(declared)==str(len(kw.get('baseline',[]))),'Typed dimension mismatch')
             challenge=kw.pop("challenge",None)
             if challenge is not None:
                 import comparator
@@ -82,7 +95,7 @@ def run(operation,trial='',**kw):
         if operation=='audit':
             revealed=len(history)>=4
             events=[dict(op=e['op'],utc=e['utc'],receipt=sha(e) if (revealed or e['op']!='freeze') else '<withheld until reveal>') for e in history]
-            return dict(trial=trial,chain_valid=True,fidelity=history[2]['data'].get('fidelity') if len(history)>2 else None,events=events,visible=v,prediction=history[1]['data'] if len(history)>1 else None,revealed=history[3]['data'] if revealed else None)
+            return dict(trial=trial,chain_valid=True,trust=dict(chain=True,digest='not verified',reproduction='not verified',blinding='not established'),fidelity=history[2]['data'].get('fidelity') if len(history)>2 else None,events=events,visible=v,prediction=history[1]['data'] if len(history)>1 else None,revealed=history[3]['data'] if revealed else None)
         if v.get("challenge") and operation in ("fidelity","freeze","reveal"):
             import comparator
             require(comparator.run('show',v["challenge"])["digest"]==v["challenge_digest"],"Target has drifted")
@@ -146,12 +159,19 @@ def install(wire):
     def invoke(**kw):
         try:return run(**kw)
         except PermissionError as e:raise wire.engine.ToolError('ISOLATED_MODE',str(e)) from e
-        except (ValueError,TypeError,AttributeError,sqlite3.Error,OSError) as e:raise wire.engine.ToolError('INVALID_ARGUMENT',str(e)) from e
+        except (ValueError,TypeError,AttributeError,sqlite3.Error,OSError,KeyError,IndexError,RecursionError,ArithmeticError) as e:
+            msg='Invalid typed input, evidence, receipt or history'
+            if type(e)==ValueError and len(str(e))<=160 and 'contract' not in kw and 'recipe' not in kw and 'evidence' not in kw:msg=str(e)
+            raise wire.engine.ToolError('INVALID_ARGUMENT',msg) from None
     fields={k:dict(type='string') for k in 'operation trial challenge method assumptions commitment visible metric definition reading fidelity_receipt evidence_source evidence_sha256'.split()}
-    fields['operation']['enum']='mask observe predict fidelity freeze reveal score formalize audit'.split()
+    fields['operation']['enum']='mask observe predict fidelity freeze reveal score formalize audit validate replay'.split()
+    fields.update(contract=dict(type='object',description='Typed mask with kind sample-sum/v2 or wheel50/v2, family, sorted distinct xs and limit ppm'),
+        recipe=dict(type='object',description='model baseline, fixed with rows, or knn3 with prior training IDs. Include assumptions.'),
+        evidence=dict(type='string',description='UTF8 JSON text with cases. Separate evidence_sha256 required.'),
+        rows=dict(type='array',items=dict(type='array',items=dict(type='integer'))))
     fields['discovery']=dict(type='boolean')
     fields['seed']=dict(type='integer')
     for k in ['cutoffs','values','target','baseline','probe_row']:fields[k]=dict(type='array',items=dict(type='integer'))
-    wire.TOOLS.append(dict(name='JEPA',description=run.__doc__,inputSchema=dict(type='object',properties=fields,required=['operation'],additionalProperties=False),
+    wire.TOOLS.append(dict(name='JEPA',description="Typed v2 trials use mask(contract), predict(recipe), fidelity, freeze, reveal(evidence text and digest), score, audit, replay. validate checks witness rows. Legacy trials are attestation only. "+run.__doc__,inputSchema=dict(type='object',properties=fields,required=['operation'],additionalProperties=False),
         annotations=dict(readOnlyHint=False,idempotentHint=False,destructiveHint=False,openWorldHint=False)))
     wire.TOOL_HANDLERS['JEPA']=invoke

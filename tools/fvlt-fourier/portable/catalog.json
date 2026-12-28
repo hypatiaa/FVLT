@@ -3587,7 +3587,7 @@
   },
   {
     "name": "JEPA",
-    "description": "JEPA 0.26.0. For a registered research target pass challenge at mask (e.g. cubicIngham). Definition auto-loaded from Comparator show. Read it independently at predict. Custom M1:: JSON contracts compare quantifier order, exact rationals and dependency sets. Plain strings remain lexical only. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
+    "description": "Typed v2 trials use mask(contract), predict(recipe), fidelity, freeze, reveal(evidence text and digest), score, audit, replay. validate checks witness rows. Legacy trials are attestation only. JEPA 0.26.0. For a registered research target pass challenge at mask (e.g. cubicIngham). Definition auto-loaded from Comparator show. Read it independently at predict. Custom M1:: JSON contracts compare quantifier order, exact rationals and dependency sets. Plain strings remain lexical only. For unknown results use mask with discovery=true, visible, definition, baseline vector and metric, omit target. After freeze use reveal with commitment, target, evidence_source and evidence_sha256 (hex digest of external results). This records provenance supplied by the caller without independently verifying it. At mask supply definition (WindCap.supp/v1 or exact custom clause). At predict supply reading. For WindCap include probe_row, the row your implementation returns for x=62,d=7. After predict call fidelity with reading (WindCap.supp/v1, WindCap.supp/divisor-only or exact clause). Repeat reading and supply fidelity_receipt at freeze. mask with cutoffs (KnotPhase positive_excess hidden) OR visible text, target integer vector and baseline from a separate curator. Use returned trial for observe, predict (method, assumptions, values or default phase), freeze, reveal (supply freeze receipt as commitment), score, formalize (Lean source only), audit. Set FVLT_JEPA_DB for a private ledger path and FVLT_JEPA_ISOLATED=1 in predictor sessions to disable mask, reveal, and KnotPhase reveal on that server process. Protocol does not prevent filesystem or out-of-band lookup.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3602,7 +3602,9 @@
             "reveal",
             "score",
             "formalize",
-            "audit"
+            "audit",
+            "validate",
+            "replay"
           ]
         },
         "trial": {
@@ -3640,6 +3642,27 @@
         },
         "evidence_sha256": {
           "type": "string"
+        },
+        "contract": {
+          "type": "object",
+          "description": "Typed mask with kind sample-sum/v2 or wheel50/v2, family, sorted distinct xs and limit ppm"
+        },
+        "recipe": {
+          "type": "object",
+          "description": "model baseline, fixed with rows, or knn3 with prior training IDs. Include assumptions."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "UTF8 JSON text with cases. Separate evidence_sha256 required."
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
         },
         "discovery": {
           "type": "boolean"
@@ -3972,6 +3995,204 @@
             "scalar"
           ],
           "default": "audit"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "OrbitGuard",
+    "description": "Check finite exceptional-gap and joint budgets under integer-frequency rotation. orbit uses nodes [sign,frequency] and edges [gap,i,j] (0-based i<j, each pair once). occupation uses trusted [gap,signed sum,pair count] rows for the squarefree Möbius occupation lift. Supply positive Y,G,g with g<=G. Reports exact witnesses, never a uniform arithmetic proof.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Y": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000000
+        },
+        "G": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000000
+        },
+        "g": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000000
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8192,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": -1000000000000,
+              "maximum": 1000000000000
+            }
+          }
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "orbit",
+            "occupation"
+          ],
+          "default": "orbit"
+        }
+      },
+      "required": [
+        "Y",
+        "G",
+        "g"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "CombinedFourierInstrument",
+    "description": "Read three Fourier pens at s. Return Lissajous, Clifford, Hopf, complex interference and E(t2,s) E(2Q-t2,s) minus E(t2,2s). Defaults Q=6, t1=1, t2=5, s=0.5, rho=1. Branch order -1,0,1. Indices default 5,6,7. Mertens uses N=30 by default. Separate oracle operation accepts Q=8 or 21, N,a,k only. Read-only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Q": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "t1": {
+          "type": "integer",
+          "minimum": -8,
+          "maximum": 8
+        },
+        "t2": {
+          "type": "integer",
+          "minimum": -32,
+          "maximum": 32
+        },
+        "betaIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 239
+        },
+        "pens": {
+          "type": "string",
+          "enum": [
+            "odd",
+            "both",
+            "-1",
+            "0",
+            "1"
+          ]
+        },
+        "s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "rho": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5
+        },
+        "weightMode": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "explicit",
+            "mobius",
+            "mertens"
+          ]
+        },
+        "weights": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": -10000,
+            "maximum": 10000
+          }
+        },
+        "indices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "N": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "a": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "oracle"
+          ],
+          "default": "read"
         }
       },
       "required": [],

@@ -1,6 +1,8 @@
-# FVLT Fourier 0.27.0 · Definition fidelity
+[Typed signed trials](TYPED.md)
 
-## Research challenges in 0.27.0
+# FVLT Fourier 0.28.0 · Definition fidelity
+
+## Research challenges in 0.28.0
 
 Comparator lists 17 challenges. Run show with cubicIngham for the conditional convolution limit, or cubicCoordinates for the coordinate implication under an assumed limit. Both expose a structured M1:: contract. Compare an independently written reading at fidelity, then pass that reading and fidelity_receipt to freeze. Check with challenge, digest, frozen_receipt and proof tactics. For example, on cubicCoordinates only, try `exact fromComplex253 conv253 (wave253 r γ) limit`. A successful frontier check requires kernel replay. An unresolved result records a failed submission. A separate [Lean proof of the analytic bridge](https://github.com/hypatiaa/FVLT/tree/597cef81cddbcfc576bb6618d1a2a581b8bbab4e/Lean/projects/dyadic-thinning/ledger/Cert31/PriorityA) discharges the implication under the locked hypotheses. The bundled challenge metadata records the original scope. The concrete arithmetic and numerical hypotheses still require verification.
 
@@ -47,5 +49,5 @@ The seven support comparisons use two implementations. A submitted row can be co
 
 The idea of testing altered definitions is discussed in [David Jordan's account of the golden library](https://www.anthropic.com/research/tools-for-a-golden-library). The cutoff example and implementation here are FVLT's.
 
-## Discovery in 0.27.0
+## Discovery in 0.28.0
 Use discovery=true at mask with a declared definition, visible description and a genuine baseline. Omit target. Predict and pass fidelity as usual. At reveal supply the freeze commitment, measured target vector, evidence_source and evidence_sha256 of the underlying file. This records a caller assertion. Independently check the file and derivation. An unknown result is never a vector of zeros. Only upper bounds report violations. Underestimates and overestimates describe direction for both metrics. Comparator proof_scope covers the displayed statement only.

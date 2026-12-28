@@ -49,7 +49,7 @@ def main():
         require(len(answers) == len(rows)-1, "Unexpected response count.")
         info, listing, catalog = answers[:3]
         tools = listing["tools"]
-        require(info["serverInfo"]["version"]=="0.27.0" and len(tools)==48 and
+        require(info["serverInfo"]["version"]=="0.28.0" and len(tools)==50 and
                 tools == json.loads((ROOT / "catalog.json").read_text(encoding="utf8")) and
                 all(t.get("annotations") for t in tools), "Live tool metadata differs from catalog.json.")
         require(len(names)==17 and sorted(catalog["structuredContent"]["challenges"]) == names,
@@ -61,7 +61,7 @@ def main():
         require(err.get("isError") and "INVALID_ARGUMENT" in str(err), "Validation check failed.")
         require(answers[-1]["structuredContent"].get("trial") and Path(env["FVLT_JEPA_DB"]).is_file(),
                 "Temporary discovery check failed.")
-    print(f"PASS. {len(files)} files checked. All 48 tools listed, 17 challenges opened,")
+    print(f"PASS. {len(files)} files checked. All 50 tools listed, 17 challenges opened,")
     print("and a temporary JEPA record created and discarded. Optional proof engines were not tested.")
 
 if __name__ == "__main__":

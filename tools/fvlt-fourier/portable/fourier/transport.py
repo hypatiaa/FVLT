@@ -43,7 +43,7 @@ from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_t
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.27.0"
+SERVER_VERSION = "0.28.0"
 
 
 def _tool_spec(
@@ -532,7 +532,7 @@ def _validate_value(value: Any, spec: Dict[str, Any], path: str) -> None:
         for i, item in enumerate(value):
             _validate_value(item, spec["items"], f"{path}[{i}]")
     elif kind in ("integer", "number"):
-        if ("minimum" in spec and value < spec["minimum"]) or ("maximum" in spec and value > spec["maximum"]):
+        if ("minimum" in spec and value < (Decimal(str(spec["minimum"])) if path=="rho" and isinstance(value,Decimal) else spec["minimum"])) or ("maximum" in spec and value > spec["maximum"]):
             raise engine.ToolError("OUT_OF_RANGE", f"{path} is outside the advertised range")
 
 
@@ -541,7 +541,7 @@ def validate_arguments(spec: Dict[str, Any], arguments: Dict[str, Any]) -> None:
     extra = set(arguments) - set(schema["properties"])
     missing = set(schema["required"]) - set(arguments)
     if extra or missing:
-        if spec.get('name') in ('MultiscaleSignedEnergy','ArithmeticInteractionSpectrum','ProofBudget'):
+        if spec.get('name') in ('MultiscaleSignedEnergy','ArithmeticInteractionSpectrum','ProofBudget','OrbitGuard','CombinedFourierInstrument'):
             raise engine.ToolError('INVALID_ARGUMENT','Check the documented fields.')
         raise engine.ToolError("TOOL_ARGUMENTS_INVALID", f"extra={sorted(extra)}, missing={sorted(missing)}")
     for key, value in arguments.items():
@@ -620,7 +620,7 @@ class FVLTFourierServer:
                     "OperatorSymmetry", "ScaleBudgetProbe", "GarciaPhaseTorus", "VirasoroReadout",
                     "RandomPick", "DirichletLFunction", "EvenShellImbalance", "RankShellTransport",
                     "LeanVectorTranslator", "LongCoreCharge", "SignedCofactorReadout", "VernierCrossSpectrum", "CrystalClip", "MinimumRouting",
-                    "StageReplay", "FormulaAudit", "DagExport", "PairedFourier", "KnotPhase", "JEPA", "Comparator", "Rule30TernaryPen", "MultiscaleSignedEnergy", "ArithmeticInteractionSpectrum", "ProofBudget",
+                    "StageReplay", "FormulaAudit", "DagExport", "PairedFourier", "KnotPhase", "JEPA", "Comparator", "Rule30TernaryPen", "MultiscaleSignedEnergy", "ArithmeticInteractionSpectrum", "ProofBudget", "OrbitGuard", "CombinedFourierInstrument",
                 ) and self.protocol_version and self.protocol_version >= "2025-06-18":
                     reply["result"]["structuredContent"] = result
             except engine.ToolError as exc:

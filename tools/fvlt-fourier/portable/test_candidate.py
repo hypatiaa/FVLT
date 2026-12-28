@@ -8,7 +8,7 @@ from test_signed import rpc
 M,A,B='MultiscaleSignedEnergy','ArithmeticInteractionSpectrum','ProofBudget'
 def run(cases):
     tools,replies=rpc(cases)
-    assert len(tools)==48 and tools[:45]==json.loads(Path('catalog.json').read_text(encoding='utf8'))[:45]
+    assert len(tools)==50 and tools[:45]==json.loads(Path('catalog.json').read_text(encoding='utf8'))[:45]
     for item in replies:
         assert not item.get('isError'),str(item)[:240]
     return [item['structuredContent'] for item in replies]

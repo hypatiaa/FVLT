@@ -1,4 +1,14 @@
-# FVLT Fourier v0.27.0
+# FVLT Fourier v0.28.0 · 50 tools
+
+The MCP and Hermes downloads share the same 50 tools and preserve all 48 previous tool schemas except the expanded JEPA interface.
+
+- [CombinedFourierInstrument](COMBINED.md) compares three Fourier pens in the plane, on a Clifford torus and on the Hopf sphere. It reports complex sums, interference and exact certificates for supported settings.
+- [OrbitGuard](ORBIT_GUARD.md) checks whether one rotation can align signed frequencies and evaluates finite occupation constraints.
+- [JEPA](TYPED.md) adds typed constraints, history-based prediction and separate evidence checks. Finish ongoing trials with their original version.
+
+Run `python -B check_install.py` after installing requirements. The Hermes edition adds its skill and configuration example. Keep private ledgers outside the extracted folder.
+
+## Previous release v0.27.0
 
 Both archives contain 48 MCP tools. See [signed arithmetic and proof budgets](SIGNED_TOOLS.md) for examples.
 

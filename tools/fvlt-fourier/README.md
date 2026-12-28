@@ -1,5 +1,7 @@
 # FVLT Fourier MCP tools
 
+[Combined Fourier Instrument](portable/COMBINED.md) · [OrbitGuard](portable/ORBIT_GUARD.md) · [Typed JEPA](portable/TYPED.md)
+
 [Signed energy, interaction matrices and proof budgets](portable/SIGNED_TOOLS.md)
 
 [Rule 30 ternary derivative pen](portable/RULE30.md) · [Open the viewer](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/rule30.html)
@@ -8,15 +10,15 @@
 
 Discovery mode lets you freeze before the answer exists. See the [JEPA guide](portable/JEPA.md) for the evidence requirements.
 
-[48-tool guide with JEPA and Comparator](portable/JEPA.md) | [Lean and experiment records](../../Lean/projects/phase-jepa/)
+[50-tool guide with JEPA and Comparator](portable/JEPA.md) | [Lean and experiment records](../../Lean/projects/phase-jepa/)
 
-## Stable release · v0.27.0
+## Stable release · v0.28.0
 
-Start with the [installation guide](portable/README.md). Run `python -B check_install.py` in the extracted folder. Both editions include the same 48 tools. SageBatch is optional and requires trusted callers on Linux.
+Start with the [installation guide](portable/README.md). Run `python -B check_install.py` in the extracted folder. Both editions include the same 50 tools. SageBatch is optional and requires trusted callers on Linux.
 
 [Definition fidelity](portable/JEPA.md) checks the declared reading before JEPA or Comparator can freeze. The cutoff example rejects an incorrect divisor restriction. Complete ongoing trials in their original process and version.
 
-[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.27.0) · [Install the 48-tool server](portable/README.md) · [All 48 names](portable/catalog.json)
+[Download the standard MCP or Hermes edition](https://github.com/hypatiaa/FVLT/releases/tag/fvlt-fourier-v0.28.0) · [Install the 50-tool server](portable/README.md) · [All 50 names](portable/catalog.json)
 
 Run the server from [portable/mcp_server.py](portable/mcp_server.py). Both editions include PairedFourier, KnotPhase, JEPA, Comparator, LICENSE.txt, NOTICE.txt, VernierCrossSpectrum, CrystalClip, MinimumRouting, StageReplay, FormulaAudit, and DagExport. The Hermes ZIP also includes the profile skill and YAML example.
 

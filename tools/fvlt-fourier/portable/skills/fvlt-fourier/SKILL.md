@@ -5,6 +5,9 @@ description: Explore exact Fourier energy, divisor lattices, finite cancellation
 
 Use tool_search with a name from catalog.json, then tool_describe and tool_call using the discovered name. Inspect the schema first. Report parameters, denominators, and exact values.
 
+- CombinedFourierInstrument with {"Q":6,"t2":5,"s":0.5,"weightMode":"mobius"} gives an exact defect of -4 sqrt(3). Report numerical coordinates separately from exact certificates.
+- OrbitGuard checks alignment and finite occupation. Read ORBIT_GUARD.md for its scope.
+- JEPA signed-v2.2 accepts typed contracts. Follow TYPED.md and keep ledgers private. Distinguish digest checks, arithmetic replay and blinding.
 - MultiscaleSignedEnergy with {"operation":"windcap","x":62,"row":7,"detail":true} returns slow endpoints. Bill the full clock n.
 - ArithmeticInteractionSpectrum accepts those records with groupBy ["rank","exchange"]. Use vernier mode only with complete conductor blocks.
 - ProofBudget checks declared costs and dependencies. Inspect standing, cycles, equivalenceCycles and missing evidence. It cannot verify a proof. See SIGNED_TOOLS.md.
