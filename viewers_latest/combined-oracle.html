@@ -28,6 +28,17 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 @media (pointer:coarse) and (hover:none){.geometry-controls .mouse-drag-option{display:none}}
 @media (any-pointer:fine){.geometry-controls .mouse-drag-option{display:flex}}
 .playback-speeds{margin:0;padding:0;border:0;display:flex;gap:2px;flex-wrap:wrap}.playback-speeds legend{font-size:12px;color:var(--muted)}.playback-speeds label{position:relative}.playback-speeds input{position:absolute;opacity:0}.playback-speeds span{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:3px;cursor:pointer}.playback-speeds input:checked+span{background:#245b49;color:white}.playback-speeds input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+#completeSum{border:1px solid #b6caca;margin:14px 0;padding:clamp(10px,2vw,20px);background:#f3f8f7;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:center;scroll-margin-top:8px}
+#completeSum>*{min-width:0}
+#completeSum canvas{width:100%;height:auto;display:block;background:#fffefa}
+#completeSum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:12px 0;font-size:14px}
+#completeSum dd{margin:0;text-align:right;font:600 14px/1.5 monospace;overflow-wrap:anywhere}
+#completeSum .total{color:#563487;border-top:1px solid #c5d7d6;padding-top:6px;font-weight:bold}
+#sumState{display:inline-block;padding:4px 9px;background:#e1e8ee;color:#24455d;font-weight:bold;font-size:13px}
+#sumState[data-zero="true"]{background:#c4efdb;color:#075238}
+#completeSum button{min-height:44px;min-width:44px}
+#completeSum h3{margin:0 0 5px;font: bold 21px Georgia,serif}
+@media(max-width:760px){#completeSum{grid-template-columns:1fr;gap:8px}#completeSum canvas{max-width:400px;margin:auto}}
 </style>
 </head>
 <body>
@@ -53,7 +64,7 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 
 <main>
  <section class="card geometry" aria-labelledby="geometryTitle">
-  <h2 id="geometryTitle">Flat, torus, and Hopf pens</h2>
+  <h2 id="geometryTitle">Flat, torus, and Hopf pens · <a href="#completeSum">Complete sum ↓</a></h2>
   <p class="sub">The selected Vernier branches run on all three views. The odd comb adds the center pen c = 0. Shell Q defaults to the Farey denominator q.</p>
   <div class="geometry-controls">
    <button id="penPlay" aria-pressed="false">Play pens</button>
@@ -87,6 +98,29 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
    <figure><canvas id="penFlat" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Flat Vernier pen trails"></canvas><div id="flatCamera" class="camera-tools" role="group" aria-label="Flat view camera"></div><figcaption id="flatCaption"></figcaption></figure>
    <figure><canvas id="penTorus" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Clifford torus and Vernier pen trails"></canvas><div id="torusCamera" class="camera-tools" role="group" aria-label="Torus camera"></div><figcaption>Clifford torus · stereographic S³ lift with both phases.</figcaption></figure>
    <figure><canvas id="penHopf" width="520" height="410" tabindex="0" aria-describedby="cameraHelp" aria-label="Hopf sphere and Vernier pen trails"></canvas><div id="hopfCamera" class="camera-tools" role="group" aria-label="Hopf camera"></div><figcaption>Hopf sphere · each head follows the relative phase on its latitude.</figcaption></figure>
+  </div>
+  <div id="completeSum" role="region" aria-label="Complete pen sum">
+   <canvas id="sumPlane" width="800" height="620" aria-label="Complex plane with the selected pens added tip to tail and their resultant in violet"></canvas>
+   <div>
+    <h3>Complete sum</h3>
+    <span id="sumState"></span>
+    <div class="geometry-controls">
+     <button id="sumPlay">Play</button>
+     <button id="sumBack" aria-label="Previous integer in sum">−1</button>
+     <strong id="sumClock"></strong>
+     <button id="sumNext" aria-label="Next integer in sum">+1</button>
+    </div>
+    <dl>
+     <dt>Outer pen sum</dt><dd id="sumOuter"></dd>
+     <dt>Center contribution</dt><dd id="sumCenter"></dd>
+     <dt class="total">Complete sum Z</dt><dd class="total" id="sumComplex"></dd>
+     <dt>Magnitude |Z|</dt><dd id="sumMag"></dd>
+     <dt>Squared energy |Z|²</dt><dd id="sumEnergy"></dd>
+    </dl>
+    <p class="sub" id="sumKey"></p>
+    <p class="sub">Arrows add the selected complex pens tip to tail at radius ρ. Violet shows their sum from the origin. The faint curve shows its full path. Exact zeros are checked at integer s.</p>
+    <button id="sumExample">Try Q = 6 at s = 3</button> <a href="#geometryTitle">Pen controls ↑</a>
+   </div>
   </div>
   <div class="readout" id="penReadout" aria-live="off"></div>
   <div class="readout" id="carrierReadout"></div>
@@ -554,12 +588,101 @@ function buildPenGeometry(){
   :null;
  const paths=branches.map(c=>samplePath(count,t=>points(c,t)));
  const torusExtent=(Math.hypot(1,rho)+1)/rho;
- return {p,t2,d,period,mode,points,branches,paths,torusGrid,sphereGrid,torusExtent,betaIndex,companion};
+ function phasor(c,f){
+  const s=period*f;
+  const angle=Math.PI*t1*s-(c===0?beta:-Math.PI*c*t2*s/Q);
+  return [rho*Math.cos(angle),rho*Math.sin(angle)];
+ }
+ const data={p,t2,d,period,mode,points,branches,paths,torusGrid,sphereGrid,torusExtent,betaIndex,companion,Q,rho,phasor};
+ data.sumGrid=drawSumGrid(data,count);
+ return data;
+}
+const sumAdd=([x,y],[u,v])=>[x+u,y+v];
+function sumPoint(data,[x,y]){
+ const scale=253/(data.rho*data.branches.length);
+ return [400+scale*x,310-scale*y];
+}
+function drawSumGrid(data,count){
+ const grid=document.createElement('canvas');
+ grid.width=800;grid.height=620;
+ const c=grid.getContext('2d');
+ c.strokeStyle='#d4dfdf';c.lineWidth=2;
+ for(let j=1;j<=data.branches.length;j++){
+  c.beginPath();c.arc(400,310,253*j/data.branches.length,0,TAU);c.stroke();
+ }
+ c.beginPath();c.moveTo(46,310);c.lineTo(754,310);c.moveTo(400,40);c.lineTo(400,580);c.stroke();
+ c.fillStyle='#465e69';c.font='24px sans-serif';
+ c.fillText('Re',741,295);c.fillText('Im',417,36);
+ c.fillText('0',371,342);c.fillText(fmt(data.rho*data.branches.length),660,343);
+ c.beginPath();
+ for(let j=0;j<=count;j++){
+  const z=data.branches.reduce((v,b)=>sumAdd(v,data.phasor(b,j/count)),[0,0]);
+  c.lineTo(...sumPoint(data,z));
+ }
+ c.strokeStyle='#c7b9dc';c.lineWidth=2;c.stroke();
+ return grid;
+}
+function renderSum(data,f){
+ const {branches,period,Q,t2,betaIndex}=data;
+ const ctx=$('#sumPlane').getContext('2d');
+ ctx.clearRect(0,0,800,620);ctx.drawImage(data.sumGrid,0,0);
+ const outer=branches.filter(b=>b!==0),hasCenter=branches.includes(0);
+ const s=f*period,n=Math.round(s),integer=s===n||f===n/period;
+ // After the common rotation, the pair is 2 cos(π t₂ s / Q).
+ // The center contributes exp(−iβ), so an exact zero requires β = 0 or π.
+ const k=((t2*n)%(2*Q)+2*Q)%(2*Q);
+ const pairZero=integer&&outer.length===2&&(2*k===Q||2*k===3*Q);
+ const exact=integer&&outer.length===2&&(!hasCenter?pairZero:
+   (betaIndex===0&&(3*k===2*Q||3*k===4*Q))||(betaIndex===120&&(3*k===Q||3*k===5*Q)));
+ function arrow(a,b,color,width){
+  const [x,y]=sumPoint(data,a),[u,v]=sumPoint(data,b);
+  const angle=Math.atan2(v-y,u-x),size=Math.min(18,Math.hypot(v-y,u-x)*.45);
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+  const len=Math.hypot(v-y,u-x);
+  ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=width;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len-size*.65,0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(len-size,-size*.56);ctx.lineTo(len-size,size*.56);ctx.closePath();ctx.fill();ctx.restore();
+ }
+ let pair=[0,0];
+ for(const b of outer){
+  const tip=sumAdd(pair,data.phasor(b,f));
+  arrow(pair,tip,penColor(b),6);pair=tip;
+ }
+ if(pairZero)pair=[0,0];
+ const center=hasCenter?data.phasor(0,f):[0,0];
+ const z=exact?[0,0]:sumAdd(pair,center),mag=Math.hypot(...z);
+ if(hasCenter)arrow(pair,z,penColor(0),6);
+ ctx.setLineDash([10,7]);arrow([0,0],z,'#643795',4);ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(...sumPoint(data,z),exact?15:10,0,TAU);
+ ctx.strokeStyle='#643795';ctx.lineWidth=5;ctx.stroke();
+ const num=x=>x!==0&&(Math.abs(x)<.00001)?x.toExponential(3):String(+x.toFixed(6));
+ function complex([x,y]){
+  if(Math.abs(x)<1e-11)x=0;
+  if(Math.abs(y)<1e-11)y=0;
+  if(!y)return String(num(x));
+  const im=(Math.abs(y)===1?'':num(Math.abs(y)))+'i';
+  return x?num(x)+(y<0?' − ':' + ')+im:(y<0?'−':'')+im;
+ }
+ $('#sumOuter').textContent=outer.length?complex(pair):'Off';
+ $('#sumCenter').textContent=hasCenter?complex(center):'Off';
+ $('#sumComplex').textContent=complex(z);
+ $('#sumMag').textContent=num(mag);
+ $('#sumEnergy').textContent=num(mag*mag);
+ $('#sumClock').textContent='s = '+fmt(s);
+ $('#sumBack').disabled=s<=0;
+ $('#sumNext').disabled=s>=period;
+ $('#sumState').dataset.zero=String(exact);
+ $('#sumState').textContent=exact?'Exact cancellation · Z = 0':pairZero?'Outer pair cancels · center remains':
+  !integer&&mag<1e-8?'Near zero · numerical':'Nonzero sum';
+ $('#sumKey').textContent=[...outer,...(hasCenter?[0]:[])].map(b=>b===0?'Green center':b<0?'Blue −1':'Red +1').join(' → ');
 }
 function renderPens(rebuild=false,onlyView=null){
  if(rebuild||!penGeometry.data) penGeometry.data=buildPenGeometry();
  const data=penGeometry.data;
- const fraction=Number($('#penClock').value)||0;
+ const raw=Number($('#penClock').value)||0;
+ // Normalize range-control serialization noise before drawing all four views.
+ const nearest=Math.round(raw*data.period);
+ const fraction=nearest<=data.period && Math.abs(raw-nearest/data.period)<1e-14?nearest/data.period:raw;
  const {mode,paths,branches,period,p,t2,d}=data;
  const baseGrid=[[ [[-1.1,0],[1.1,0]],[[0,-1.1],[0,1.1]] ],data.torusGrid,data.sphereGrid];
  const flatLimit=mode==='shadow'?data.torusExtent:1;
@@ -608,6 +731,7 @@ function renderPens(rebuild=false,onlyView=null){
   });
  });
  if(onlyView!==null)return;
+ renderSum(data,fraction);
  $('#flatCaption').textContent={
   paired:'Paired-frequency Lissajous · normalized real parts for each branch and its mirror. The zero branch mirrors itself, tracing the diagonal.',
   quotient:'Affine Hopf quotient z₁/z₂ · the axes are in units of ρ. Only the relative phase survives.',
@@ -631,6 +755,7 @@ function penColor(c){
  return c===0?'#2f7c62':c<0?'#226a91':'#c85445';
 }
 function stopPens(){
+ $('#sumPlay').textContent='Play';
  if(penGeometry.frame) cancelAnimationFrame(penGeometry.frame);
  Object.assign(penGeometry,{playing:false,frame:0,last:null});
  $('#penPlay').textContent='Play pens';
@@ -649,6 +774,7 @@ function animatePens(time){
 $('#penPlay').addEventListener('click',()=>{
  if(penGeometry.playing){stopPens();return;}
  penGeometry.playing=true;
+ $('#sumPlay').textContent='Pause';
  $('#penPlay').textContent='Pause pens';
  $('#penPlay').setAttribute('aria-pressed','true');
  penGeometry.frame=requestAnimationFrame(animatePens);
@@ -670,6 +796,14 @@ function moveTick(direction){
  const s=Number(($('#penClock').value*penGeometry.data.period).toFixed(10));
  seekTick(direction>0?Math.floor(s)+1:Math.ceil(s)-1);
 }
+$('#sumBack').onclick=()=>moveTick(-1);
+$('#sumNext').onclick=()=>moveTick(1);
+$('#sumPlay').onclick=()=>$('#penPlay').click();
+$('#sumExample').onclick=()=>{
+ stopPens();
+ for(const [id,v] of Object.entries({penShell:6,penT1:1,penT2:1,penRadius:1,carrierBeta:0,penBranches:'odd',flatMode:'paired'}))$('#'+id).value=v;
+ $('#penClock').value=.25;renderPens(true);
+};
 $('#prevTick').onclick=()=>moveTick(-1);
 $('#nextTick').onclick=()=>moveTick(1);
 $('#exactTick').onfocus=()=>{stopPens();$('#exactTick').select();};
