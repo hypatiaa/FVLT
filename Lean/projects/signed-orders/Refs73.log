@@ -1,0 +1,193 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f6c33293e02e13800cbc371787d01bcf5e7617e0a1d8d99370f4eb9f0389ee63  Refs73.lean
+Order58.single <- Order58.ord
+Order58.single <- Wheel57.w
+Order58.single <- Wheel57.local_echo
+Order58.single <- Order58.ord.eq_1
+Order58.single <- Wheel57.unique_echo
+Order58.delta <- Order58.rough
+Order58.delta <- Wheel57.w
+Order58.delta <- Order58.delta._proof_1_1
+Order58.resolution <- Order58.readout
+Order58.resolution <- Order58.rough
+Order58.resolution <- Order58.ord
+Order58.resolution <- Wheel57.w
+Order58.resolution <- Order58.resolution._simp_1_3
+Order58.resolution <- Order58.delta
+Order58.resolution <- Order58.single
+Order58.select <- Order58.rough
+Order58.select <- Order58.pick
+Order58.select <- Wheel57.w
+Order58.fibre <- Order58.readout
+Order58.fibre <- Order58.pick
+Order58.fibre <- Wheel57.w
+Order58.fibre <- Order58.rough
+Order58.fibre <- Order58.resolution
+Order58.fibre <- Order58.select
+Order58.band <- Order58.readout
+Order58.band <- Order58.pick
+Order58.band <- Wheel57.w
+Order58.band <- Order58.fibre
+Order58.band <- Order58.band._proof_1_1
+Order58.band <- Order58.band._proof_1_2
+Order58.band <- Order58.band._proof_1_3
+Order58.band <- Order58.band._proof_1_4
+Order58.band <- Order58.band._proof_1_5
+Order58.band <- Order58.band._proof_1_6
+Order58.band <- Order58.band._proof_1_7
+Mean58.local_sum <- Wheel57.w
+Mean58.local_sum <- Wheel57.w.eq_1
+Mean58.rough_total <- Mean58.avgSum
+Mean58.rough_total <- Wheel57.M
+Mean58.rough_total <- Wheel57.w
+Mean58.rough_total <- Wheel57.stepDiv
+Mean58.rough_total <- Mean58.local_sum
+Mean58.rough_total <- Mean58.rough_total._simp_1_1
+Mean58.rough_total <- Mean58.rough_total._simp_1_2
+Mean58.rough_total <- Mean58.rough_total._proof_1_3
+Mean58.rough_total <- Mean58.rough_total._proof_1_4
+Mean58.shifted <- Mean58.avgSum
+Mean58.shifted <- Wheel57.M
+Mean58.shifted <- Mean58.rough_total
+Mean58.shifted <- Mean58.shifted._proof_1_1
+Mean58.shifted <- Wheel57.w
+Mean58.opposite <- Mean58.avgSum
+Mean58.opposite <- Wheel57.M
+Mean58.opposite <- Mean58.echoes
+Mean58.opposite <- Mean58.rough_total
+Mean58.opposite <- Mean58.opposite._proof_1_1
+Mean58.opposite <- Mean58.opposite._proof_1_2
+Mean58.opposite <- Mean58.shifted
+Mean58.opposite <- Mean58.opposite._proof_1_4
+Mean58.opposite <- Mean58.opposite._proof_1_5
+Mean58.opposite <- Mean58.opposite._proof_1_3
+Band58.decompose <- Order58.readout
+Band58.decompose <- Band58.mask
+Band58.decompose <- Order58.rough
+Band58.decompose <- Order58.resolution
+Band58.decompose <- Wheel57.M
+Band58.decompose <- Order58.ord
+Band58.decompose <- Wheel57.w
+Band58.decompose <- Mean58.echoes
+Band58.decompose <- Band58.decompose._simp_1_2
+Band58.decompose <- Band58.decompose._simp_1_3
+Band58.original <- Wheel57.M
+Band58.original <- Wheel57.insert_prime
+Band58.aggregate <- Mean58.avgSum
+Band58.aggregate <- Wheel57.M
+Band58.aggregate <- Mean58.echoes
+Band58.aggregate <- Mean58.opposite
+Band58.aggregate <- Band58.original
+Band58.aggregate <- Band58.decompose
+Band58.aggregate <- Band58.aggregate._proof_1_1
+Same58.small <- Same58.strip
+Same58.table <- Same58.pos
+Same58.table <- Same58.neg
+Same58.table <- Same58.strip
+Same58.same <- Same58.same._proof_1_1
+Same58.same <- Same58.same._proof_1_2
+Same58.same <- Same58.pos
+Same58.same <- Same58.neg
+Same58.same <- Same58.table
+Same58.same <- Same58.small
+Same58.same <- Same58.same._proof_1_3
+Threshold58.through16 <- Order58.ord
+Threshold58.through16 <- Same58.same
+Threshold58.at17 <- Order58.ord
+Family58.coordinates <- Order58.ord
+Family58.coordinates <- Family58.pos
+Family58.exactOrder <- Order58.ord
+Family58.exactOrder <- Order58.ord.eq_1
+Family58.family <- Order58.ord
+Family58.family <- Family58.family._proof_1_1
+Family58.family <- Family58.family._proof_1_2
+Family58.family <- Family58.exactOrder
+Robin58.mass <- Robin58.coeff
+Robin58.mass <- Robin58.sigma
+Robin58.mass <- Robin58.sigma.eq_1
+Robin58.mass <- Robin58.coeff.eq_1
+Robin58.budget <- Robin58.coeff
+Robin58.budget <- Robin58.sigma
+Robin58.budget <- Robin58.mass
+Wilson59.address <- Order58.ord
+Wilson59.address <- Family58.exactOrder
+Wilson59.address <- Wilson59.loc
+Wilson59.address <- Family58.pos
+Wilson59.address <- Wilson59.loc.eq_1
+Wilson59.address <- Family58.pos.eq_1
+Wilson59.collision <- Wilson59.loc
+Wilson59.collision <- Order58.ord
+Wilson59.collision <- Wilson59.address
+Wilson59.pair41 <- Order58.ord
+Wilson59.pair41 <- Family58.family
+Wilson59.pair41 <- Wilson59.loc
+Wilson59.pair41 <- Family58.pos
+Floor59.unit_term <- Robin58.sigma
+Floor59.unit_term <- Wheel57.M
+Floor59.unit_term <- Floor59.rhs
+Floor59.small_count <- Rough57.survivors
+Floor59.small_count <- Floor59.small_count._proof_1_1
+Floor59.cost_floor <- Rough57.survivors
+Floor59.cost_floor <- Floor59.small_count
+Floor59.cost_floor <- Wheel57.M
+Floor59.cost_floor <- Rough57.primorial
+Floor59.cost_floor <- Rough57.rough
+Floor59.cost_floor <- Floor59.gap
+Floor59.cost_floor <- Floor59.gap._proof_1
+Floor59.cost_floor <- Floor59.rhs
+Floor59.cost_floor <- Floor59.unit_term
+D59Energy.diag_energy_ge_L1 <- D59Energy.diag_energy_ge_L1._proof_1_1
+D59Energy.diag_energy_ge_singletons <- D59Energy.diag_energy_ge_L1
+D59Energy.order_cauchy_schwarz_ceiling <- D59Energy.order_cauchy_schwarz_ceiling._simp_1_1
+D59Energy.order_cauchy_schwarz_ceiling <- D59Energy.order_cauchy_schwarz_ceiling._simp_1_2
+D59Energy.robin_cauchy_schwarz_deficit <- D59Energy.robin_cauchy_schwarz_deficit._simp_1_1
+D59Energy.robin_cauchy_schwarz_deficit <- D59Energy.robin_cauchy_schwarz_deficit._simp_1_2
+Track59.same_position <- Order58.ord
+Track59.same_position <- Family58.pos
+Track59.first_position <- Family58.pos
+Track59.first_position <- Order58.ord
+'Order58.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order58.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order58.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order58.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order58.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order58.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mean58.local_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mean58.rough_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mean58.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mean58.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band58.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band58.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band58.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Same58.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Same58.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Same58.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Same58.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold58.through16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold58.at17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family58.coordinates' does not depend on any axioms
+'Family58.exactOrder' depends on axioms: [propext, Quot.sound]
+'Family58.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin58.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robin58.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D58Residue.euler_prod_eq_sum_powerset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D58Residue.divisor_center_zero_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D58Residue.fluctuation_bound_implies_M_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D58Residue.zero_freq_eq_sum_indexed_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D58Residue.indexed_centering_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson59.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson59.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson59.pair41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor59.unit_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor59.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor59.cost_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D59Energy.zero_energy_eq_diag_add_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D59Energy.diag_energy_ge_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D59Energy.diag_energy_ge_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D59Energy.diag_energy_ge_single_order_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D59Energy.order_cauchy_schwarz_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D59Energy.robin_cauchy_schwarz_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Track59.shared' depends on axioms: [propext]
+'Track59.same_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Track59.first_position' does not depend on any axioms
+PASS Refs73

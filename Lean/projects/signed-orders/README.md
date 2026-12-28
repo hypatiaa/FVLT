@@ -1,4 +1,4 @@
-# Signed mass across orders · D50–57
+# Signed mass across orders · D50–59
 
 The open question `psAcross` asks whether the sum V(X) of μ(a) over X/2 < a ≤ X with gcd(a,6) = 1 is Oε(X^(1/2+ε)) for every ε > 0, independently of the principal window. This package leaves it **open**.
 
@@ -51,3 +51,31 @@ For a prime p coprime to W, M(W,x) = M(pW,x) − M(pW,⌊x/p⌋). [Rough57](Roug
 [D57Lifts](D57Lifts.lean) counts the p − 1 versus one split for the lifts r + kW with 0 ≤ k < p. Use 0 ≤ r < W to place these in [0,pW). The exact root cancellation uses all powers of a primitive root through its full period. Restricting to primitive roots alone changes the sum. The Möbius function has no positive period. [Fibre57](Fibre57.lean) gives exact cancellation of the full phase sum separately for each residue r across the p lifts, whether or not p divides W. The p − 1 versus one count additionally assumes p coprime to W. Neither formula includes the actual Möbius signs.
 
 To replay just D56–57 and their two earlier prerequisites, run `bash replay72.sh` with the same Lean 4.35.0 and Mathlib setup. [Refs72.log](Refs72.log) includes 39 named declarations and their direct proof references within the recorded namespaces.
+
+## D58 · Factorial orders and opposite totals
+
+At factorial cutoff y, group the terms of V(x) by the reduced denominator m = n/gcd(n,y!). [Order58](Order58.lean) resolves each group with an arbitrary integer mask g. Taking g(n) = 1 for n coprime to six and 0 otherwise gives
+
+    Hₘ(x,y) = μ(m) 1_{gcd(m,y!)=1} Σ_{d∣y!, x/2<md≤x} μ(d) g(md).
+
+[Same58](Same58.lean) and [Threshold58](Threshold58.lean) prove that for y ≤ 16, any two nonzero terms in the same order have the same sign at every height. At 17!, the terms 4199 and 7315 in the band ending at 7315 have order 19 and opposite signs. [Family58](Family58.lean) proves the construction for 221m and 385m at x = 385m with positive m coprime to 17!. Their signs are nonzero when m is squarefree. The pair shows what becomes possible at 17. It gives no universal pairing.
+
+[Mean58](Mean58.lean) and [Band58](Band58.lean) separate the band into the W-restricted prefix and the sum of its rescalings weighted by μ(d) over divisors d > 1 of B, with W = 3B and B coprime to three. For x ≥ B > 1 these parts sum separately to +1 and −1 over multipliers k coprime to W at arguments ⌊x/k⌋. The repeated small quotients matter. Opposite totals leave a single-height estimate open.
+
+[Robin58](Robin58.lean) proves that the sum of squared weights μ(d)/√d over divisors of squarefree B is σ(B)/B. Cauchy–Schwarz then separates the coefficient factor from the energy of the input. Applied to the band, the latter uses M(W,⌊x/d⌋) divided by √(x/d), with a real quotient in the denominator. The coefficient identity does not establish an energy bound.
+
+[D58Residue](D58Residue.lean) verifies finite expansion, grouping and centering identities. A separate numerical test used 128 heights from 31 million to 94.5 million at W = 30030. Subtracting a formal residue polynomial removed over 99% of the mean square from each normalized component. The residuals had positive centered correlation of approximately 0.6145, and the combined residual mean square was about 1.503 times the sum of the separate residual mean squares. The residue model and finite test are outside Lean. They give no uniform estimate for the joint residual.
+
+## D59 · An exact phase collision and a cost floor
+
+[Wilson59](Wilson59.lean) gives an address formula. When p is prime and d divides (p − 1)!, the term pd has order p and its location r satisfies rd ≡ −1 modulo p. At p = 41 the multipliers 221 and 385 coincide modulo 41. Their terms share address 23 at order 41, so the pair cancels for every complex function of that address. [Track59](Track59.lean) follows these same terms 9061 and 15785 from 17! through 40!. Their common position starts at 12/41 and ends at 23/41. Their orders stay at 41 throughout those 24 cutoffs. A uniform estimate on all other terms is still missing.
+
+[D59Energy](D59Energy.lean) separates the square of the signed sum from its diagonal and the cross terms between distinct orders. Its Lagrange identity gives the exact difference between the Cauchy–Schwarz upper bound and the square of the inner product. The size of the difference depends on the input.
+
+[Floor59](Floor59.lean) uses the divisor d = 1 to control the cost R of the sum-of-squares majorant from below. With W the primorial through y ≥ ⌊√x⌋ and B,x positive, the checked inequality is
+
+    max(0, x log 2 − log(x + 1) − (y + 1) log x)² ≤ R x (log x)².
+
+Here R is σ(B)/B times the sum of normalized restricted-prefix squares over divisors of B. At y = ⌊√x⌋ this forces R to grow at least on the scale x/(log x)² as x grows. The last asymptotic interpretation is by hand. The lower bound can vanish for larger y and only concerns the cost of this majorant. The signed square-root estimate remains open.
+
+To replay D58–59 with their two earlier prerequisites, run `bash replay73.sh` with the same Lean 4.35.0 and Mathlib setup. [Refs73.log](Refs73.log) records the direct references and axiom checks for 44 named declarations.

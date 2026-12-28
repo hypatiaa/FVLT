@@ -1,0 +1,7 @@
+import D59Energy
+#print axioms D59Energy.zero_energy_eq_diag_add_cross
+#print axioms D59Energy.diag_energy_ge_L1
+#print axioms D59Energy.diag_energy_ge_singletons
+#print axioms D59Energy.diag_energy_ge_single_order_sq
+#print axioms D59Energy.order_cauchy_schwarz_ceiling
+#print axioms D59Energy.robin_cauchy_schwarz_deficit

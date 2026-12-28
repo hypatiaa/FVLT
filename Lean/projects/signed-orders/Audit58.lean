@@ -1,0 +1,6 @@
+import D58Residue
+#print axioms D58Residue.euler_prod_eq_sum_powerset
+#print axioms D58Residue.divisor_center_zero_saving
+#print axioms D58Residue.fluctuation_bound_implies_M_bound
+#print axioms D58Residue.zero_freq_eq_sum_indexed_orders
+#print axioms D58Residue.indexed_centering_invariance
