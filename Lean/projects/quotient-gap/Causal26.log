@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+9e32662d3ff79c181040fc6590d21a5ac0805c4d2bce3f5e42e87f40b1739d8f  Causal26.lean
+'Causal26.increment' depends on axioms: [propext]
+'Causal26.endpoint' depends on axioms: [propext, Quot.sound]
+'Causal26.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Causal26.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Causal26.sharing' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Causal26
+PASS
