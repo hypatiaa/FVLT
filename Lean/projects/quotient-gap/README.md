@@ -87,3 +87,9 @@ Cover13 bounds a signed packet by differences of prefix extrema over the two end
 Jump14 locates each increase of the quotient with denominator D greater than six. The new quotient times D falls at one of the six positions after 6x. If D is coprime to six, the quotient residue is determined up to sign by the position. All six positions must be considered. At an exit where the new quotient equals the endpoint, coprimality of the endpoint restricts the position to one or five. At a height boundary an old product at most the new height cannot remain slow. New endpoints require independent accounting.
 
 The row change identity and loss bound use the net count change after simultaneous transfers. The signed transfer identity instead concerns two packet values. Neither supplies a uniform estimate for total loss.
+
+## A fixed-cutoff source of base slots
+
+Tail15 isolates the region d² > 2x. Every larger endpoint e with e² ≤ 3x has clock two. At a fixed cutoff in this region and d > 2, visit the active rows in decreasing order. The absolute packet value is the magnitude of the restricted Möbius prefix difference from d to the height. The first value is at most one and successive values change by at most one after removing the row sign. If this walk reaches magnitude 32 it supplies at least sixteen distinct rows in the base band, one diagonal slot per row. Use this lower bound once per walk. Repeated high visits can share the same crossing history.
+
+The Lean module proves the clock and finite walk statements, a conditional comparison after opposite shifts and the exact entry and exit levels for a unit increment. It does not formalize the enumeration of active arithmetic rows or prove the uniform capacity bound.
