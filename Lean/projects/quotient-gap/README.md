@@ -34,3 +34,11 @@ More generally let K=floor √X and D=K−a ≥ 1 with a² ≤ K and a ≤ D+1. 
 Ramp06 counts how many square tables with sides K−a for 0 ≤ a ≤ H retain a given positive pair. The inner square of side K−H survives every time.
 
 For a different deformation take the first D rows and E = floor(X/(D+1)) columns of the same matrix. In the Lean rectangle sums the indices start at zero, so use F(i+1,j+1) for the arithmetic entry at (i,j). For 1 ≤ D < floor(X/2), moving to D+1 adds one complete row and removes complete columns above B = floor(X/(D+2)). The row index D+1 and each removed column index lie between 2 and floor(X/2). All possible partners are present since j>B implies X/j < D+2. Complete rows and columns sum to zero by the divisor argument above. For X ≥ 9, D=K gives E=K−1 or K. When E=K−1 we have X<K(K+1), so floor(X/K)=K. The missing column K is complete in the square and sums to zero. Thus every such reciprocal rectangle has the original square total. Equivalently at D=1 the first row alone sums to minus the original signed band by divisor inversion. These are hand applications of the finite Lean identities. Counting visits over L ≤ D < U gives an exact average, without any automatic saving in magnitude.
+
+## What complete rows can see in the layer 4 problem
+
+Blind07 concerns the coefficient g(n) counting integers coprime to six in (n/2,n]. For the full WindCap clock n=floor(6x/(de)) with d,e≤floor √(3x), n≥2. At each fixed clock the vector shares one coordinate and a common reflection sign, so its norm is the absolute signed scalar sum. The coefficient vanishes precisely at 2, 3 and 4 in this range. Any changes supported on these clocks disappear from each weighted entry, hence also from every rectangle of those entries.
+
+The abstract example at clocks 5 and 6 refutes a deduction from a zero weighted row alone. Its two signed packets are arbitrary and do not claim to arise from Möbius arithmetic. The interval theorem fixes the exact endpoints for clock 4 in one row. It does not certify any Möbius enumeration. Splitting the row count into b zero-coefficient packets and v others requires all three terms b², v² and 2bv. A wider auxiliary window (n/5,n] has positive counts, but this alone gives no layer bound and changes the weights.
+
+The question whether 4^(j−4) Q_j ≤ Q_4 for every required cutoff and layer remains open.
