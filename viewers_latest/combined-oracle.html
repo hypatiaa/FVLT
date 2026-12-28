@@ -39,6 +39,14 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 #completeSum button{min-height:44px;min-width:44px}
 #completeSum h3{margin:0 0 5px;font: bold 21px Georgia,serif}
 @media(max-width:760px){#completeSum{grid-template-columns:1fr;gap:8px}#completeSum canvas{max-width:400px;margin:auto}}
+#energyProduct{border:1px solid #cabddc;background:#faf8fd;padding:14px;margin:12px 0;scroll-margin-top:10px}
+#energyProduct h3{margin:0;color:#50337c;font: bold 21px Georgia,serif}
+.energyPair{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:12px 0;color:#563487}
+.energyPair div{min-width:0;padding:10px;background:white;border:1px solid #dfd6eb}
+.energyPair div:last-child{background:#563487;color:white}
+.energyPair strong{display:block;font:600 20px monospace;overflow-wrap:anywhere}
+#energyProduct button{min-height:44px}
+@media(max-width:660px){.energyPair{display:flex;flex-direction:column;align-items:stretch;gap:3px}.energyPair div{display:flex;align-items:center;justify-content:space-between;gap:4px}.energyPair strong{font-size:16px}.energyPair span{text-align:center}}
 </style>
 </head>
 <body>
@@ -64,7 +72,7 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 
 <main>
  <section class="card geometry" aria-labelledby="geometryTitle">
-  <h2 id="geometryTitle">Flat, torus, and Hopf pens · <a href="#completeSum">Complete sum ↓</a></h2>
+  <h2 id="geometryTitle">Flat, torus, and Hopf pens · <a href="#completeSum">Complete sum ↓</a> · <a href="#energyProduct">Energy product ↓</a></h2>
   <p class="sub">The selected Vernier branches run on all three views. The odd comb adds the center pen c = 0. Shell Q defaults to the Farey denominator q.</p>
   <div class="geometry-controls">
    <button id="penPlay" aria-pressed="false">Play pens</button>
@@ -116,12 +124,32 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
      <dt class="total">Complete sum Z</dt><dd class="total" id="sumComplex"></dd>
      <dt>Magnitude |Z|</dt><dd id="sumMag"></dd>
      <dt>Squared energy |Z|²</dt><dd id="sumEnergy"></dd>
+     <dt><a href="#energyProduct">Energy product ↓</a></dt><dd id="productQuick"></dd>
     </dl>
     <p class="sub" id="sumKey"></p>
     <p class="sub">Arrows add the selected complex pens tip to tail at radius ρ. Violet shows their sum from the origin. The faint curve shows its full path. Exact zeros are checked at integer s.</p>
     <button id="sumExample">Try Q = 6 at s = 3</button> <a href="#geometryTitle">Pen controls ↑</a>
    </div>
   </div>
+  <section id="energyProduct" aria-labelledby="productTitle">
+   <h3 id="productTitle">Energy product</h3>
+   <div class="geometry-controls">
+    <button id="productPlay">Play</button>
+    <button id="halfBack" aria-label="Back half a clock unit">−½</button>
+    <strong id="productClock"></strong>
+    <button id="halfNext" aria-label="Forward half a clock unit">+½</button>
+   </div>
+   <div class="energyPair">
+    <div><span id="energyAName"></span><strong id="energyA"></strong></div>
+    <span>×</span>
+    <div><span id="energyBName"></span><strong id="energyB"></strong></div>
+    <span>=</span>
+    <div>Product<strong id="productValue"></strong></div>
+   </div>
+   <p class="sub" id="productNote"></p>
+   <p class="sub">Compare t₂ with its reflection 2Q − t₂. Both sums use the same time, pens, radius and carrier. Energies are multiplied before rounding.</p>
+   <button id="silverExample">Try 7 × 5 at s = 1.5</button> <a href="#completeSum">Complete sum ↑</a>
+  </section>
   <div class="readout" id="penReadout" aria-live="off"></div>
   <div class="readout" id="carrierReadout"></div>
  </section>
@@ -588,9 +616,9 @@ function buildPenGeometry(){
   :null;
  const paths=branches.map(c=>samplePath(count,t=>points(c,t)));
  const torusExtent=(Math.hypot(1,rho)+1)/rho;
- function phasor(c,f){
+ function phasor(c,f,gear=t2){
   const s=period*f;
-  const angle=Math.PI*t1*s-(c===0?beta:-Math.PI*c*t2*s/Q);
+  const angle=Math.PI*t1*s-(c===0?beta:-Math.PI*c*gear*s/Q);
   return [rho*Math.cos(angle),rho*Math.sin(angle)];
  }
  const data={p,t2,d,period,mode,points,branches,paths,torusGrid,sphereGrid,torusExtent,betaIndex,companion,Q,rho,phasor};
@@ -668,6 +696,25 @@ function renderSum(data,f){
  $('#sumComplex').textContent=complex(z);
  $('#sumMag').textContent=num(mag);
  $('#sumEnergy').textContent=num(mag*mag);
+ const partner=2*Q-t2;
+ const other=branches.reduce((v,b)=>sumAdd(v,data.phasor(b,f,partner)),[0,0]);
+ const ea=mag*mag;
+ // On integer ticks the reflected pair simply exchanges its two outer heads.
+ const eb=integer||partner===t2||!outer.length?ea:Math.hypot(...other)**2;
+ const product=num(ea*eb);
+ $('#energyAName').textContent='Energy · t₂ = '+t2;
+ $('#energyBName').textContent='Energy · t₂ = '+partner;
+ $('#energyA').textContent=num(ea);
+ $('#energyB').textContent=num(eb);
+ $('#productQuick').textContent=$('#productValue').textContent=product;
+ $('#productClock').textContent='s = '+fmt(s);
+ $('#halfBack').disabled=s<=0;
+ $('#halfNext').disabled=s>=period;
+ const silver=Q===6&&(t2===5||t2===7)&&branches.length===3&&betaIndex===0&&data.rho===1&&s===1.5;
+ $('#productNote').textContent=silver?'Silver ratio pair · (3 + 2√2)(3 − 2√2) = 1 exactly.':
+  partner===t2?'This setting reflects to itself.':!outer.length?'The center alone is independent of t₂.':
+  branches.length===1?'A single pen has constant magnitude.':integer?'The two energies agree at integer ticks. Try a half step.':
+  'The two energies can differ between integer ticks.';
  $('#sumClock').textContent='s = '+fmt(s);
  $('#sumBack').disabled=s<=0;
  $('#sumNext').disabled=s>=period;
@@ -755,6 +802,7 @@ function penColor(c){
  return c===0?'#2f7c62':c<0?'#226a91':'#c85445';
 }
 function stopPens(){
+ $('#productPlay').textContent='Play';
  $('#sumPlay').textContent='Play';
  if(penGeometry.frame) cancelAnimationFrame(penGeometry.frame);
  Object.assign(penGeometry,{playing:false,frame:0,last:null});
@@ -774,6 +822,7 @@ function animatePens(time){
 $('#penPlay').addEventListener('click',()=>{
  if(penGeometry.playing){stopPens();return;}
  penGeometry.playing=true;
+ $('#productPlay').textContent='Pause';
  $('#sumPlay').textContent='Pause';
  $('#penPlay').textContent='Pause pens';
  $('#penPlay').setAttribute('aria-pressed','true');
@@ -799,6 +848,19 @@ function moveTick(direction){
 $('#sumBack').onclick=()=>moveTick(-1);
 $('#sumNext').onclick=()=>moveTick(1);
 $('#sumPlay').onclick=()=>$('#penPlay').click();
+$('#productPlay').onclick=()=>$('#penPlay').click();
+function halfStep(direction){
+ $('#snapTick').checked=false;
+ seekTick(Number(($('#penClock').value*penGeometry.data.period+direction/2).toFixed(10)));
+}
+$('#halfBack').onclick=()=>halfStep(-1);
+$('#halfNext').onclick=()=>halfStep(1);
+$('#silverExample').onclick=()=>{
+ stopPens();
+ for(const [id,v] of Object.entries({penShell:6,penT1:1,penT2:7,penRadius:1,carrierBeta:0,penBranches:'odd',flatMode:'paired'}))$('#'+id).value=v;
+ $('#snapTick').checked=false;
+ $('#penClock').value=.125;renderPens(true);
+};
 $('#sumExample').onclick=()=>{
  stopPens();
  for(const [id,v] of Object.entries({penShell:6,penT1:1,penT2:1,penRadius:1,carrierBeta:0,penBranches:'odd',flatMode:'paired'}))$('#'+id).value=v;
