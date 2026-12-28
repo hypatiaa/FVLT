@@ -131,3 +131,7 @@ Two adjacent intervals receive a split opposite pair in opposite directions. A d
 ## Reciprocal22 — width of the transposed packet
 
 Write N = 6x. Exchanging row d and clock n preserves the upper inequality dne ≤ N. For n ≤ d the transposed clock interval lies inside the original interval before any additional masks. If the common upper endpoint r satisfies dnr ≤ N and r ≤ k(d+1), the transposed interval lies in the last k integers through r. Every subset with integer weights of magnitude at most one therefore has absolute signed sum at most k. In particular k = 16 rules out direct supply of a base packet after this exchange. Eligibility of the new row is separate. Compensation across multiple rows and the uniform layer bound remain open.
+
+## Anchor22 — a necessary condition for distinct endpoint assignments
+
+Suppose every higher packet participating in external payments requires its own distinct base endpoint. If t of b higher packets in a row are marked, all four copies of ordered pairs among the unmarked packets must fit inside a squared base count. Thus at least max(0,b − floor(a/2)) packets need marking. Summing these requirements gives a necessary capacity test. This does not cover assignments that attach a single certificate to a group or require only one side of an external pair to be marked.
