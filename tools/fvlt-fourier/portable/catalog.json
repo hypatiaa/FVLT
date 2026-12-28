@@ -4098,10 +4098,30 @@
   },
   {
     "name": "CombinedFourierInstrument",
-    "description": "Read three Fourier pens at s. Return Lissajous, Clifford, Hopf, complex interference and E(t2,s) E(2Q-t2,s) minus E(t2,2s). Defaults Q=6, t1=1, t2=5, s=0.5, rho=1. Branch order -1,0,1. Indices default 5,6,7. Mertens uses N=30 by default. Separate oracle operation accepts Q=8 or 21, N,a,k only. Read-only.",
+    "description": "Read three Fourier pens at s. Return Lissajous, Clifford, Hopf, complex interference and E(t2,s) E(2Q-t2,s) minus E(t2,2s). Defaults Q=6, t1=1, t2=5, s=0.5, rho=1. Branch order -1,0,1. Indices default 5,6,7. Mertens uses N=30 by default. Separate oracle operation accepts Q=8 or 21, N,a,k only. phasor accepts N up to 10000, Q, sigma, height for eta, Ramanujan shells and complementary mod-12 energy. coherent accepts X up to 1000 and B for exact fractions. Read-only.",
     "inputSchema": {
       "type": "object",
       "properties": {
+        "sigma": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 199
+        },
+        "X": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "B": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
         "Q": {
           "type": "integer",
           "minimum": 1,
@@ -4190,7 +4210,9 @@
           "type": "string",
           "enum": [
             "read",
-            "oracle"
+            "oracle",
+            "phasor",
+            "coherent"
           ],
           "default": "read"
         }

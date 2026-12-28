@@ -1,10 +1,10 @@
-# FVLT Fourier 0.28.0
+# FVLT Fourier 0.29.0
 
 [Combined Fourier Instrument](COMBINED.md) · [OrbitGuard](ORBIT_GUARD.md) · [Typed JEPA](TYPED.md)
 
 [Rule 30 ternary derivative pen](RULE30.md) · [Open the viewer](https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/rule30.html)
 
-[Signed tools and proof accounting](SIGNED_TOOLS.md) · Version 0.28.0 includes all three signed tools in both distributions.
+[Signed tools and proof accounting](SIGNED_TOOLS.md) · Version 0.29.0 includes all three signed tools in both distributions.
 
 ## Start locally
 

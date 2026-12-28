@@ -49,7 +49,7 @@ def main():
         require(len(answers) == len(rows)-1, "Unexpected response count.")
         info, listing, catalog = answers[:3]
         tools = listing["tools"]
-        require(info["serverInfo"]["version"]=="0.28.0" and len(tools)==50 and
+        require(info["serverInfo"]["version"]=="0.29.0" and len(tools)==50 and
                 tools == json.loads((ROOT / "catalog.json").read_text(encoding="utf8")) and
                 all(t.get("annotations") for t in tools), "Live tool metadata differs from catalog.json.")
         require(len(names)==17 and sorted(catalog["structuredContent"]["challenges"]) == names,

@@ -116,7 +116,88 @@ def sample(q,t1,t,s,r,beta,w):
     return dict(t2=t,s=s,branches=items,sum=pair(total),magnitude=abs(total),energy=abs(total)**2,
         diagonal=diag,interference=cross,reconstructionResidual=abs(total)**2-diag-sum(x['value'] for x in cross))
 
+def coherent(d):
+    require(set(d)<= {'X','B'})
+    x,b=d.get('X',100),d.get('B',6)
+    require(1<=x<=1000 and 1<=b<=100000)
+    _,M=sieve(x)
+
+    J=[F(1)]*(x+1)
+    for k in range(1,x+1):
+        if k>1 and J[k]==1:
+            for j in range(k,x+1,k):J[j]*=F(k*k-1,k*k)
+    cache={}
+    def prefix(y):
+        if y not in cache:
+            cache[y]=sum((F(M[y//k],k) for k in range(1,y+1) if gcd(k,b)==1),F(0))
+        return cache[y]
+    E=sum(J[r]*prefix(x//r)**2 for r in range(1,x+1) if gcd(r,b)==1)
+    return dict(operation='coherent',X=x,B=b,M=M[x],S=str(prefix(x)),energy=str(E),
+                squeeze=prefix(x)**2<=E,scope='Exact finite fractions only.',
+                viewerQuery='?'+urlencode(dict(X=x,B=b))+'#coherent')
+
+def corrected(s,ds,mu,q):
+    # Same Euler-Maclaurin cutoff and shifted log Gamma as viewer v0.6.
+    from cmath import log, exp, sin
+    from math import ceil, sqrt
+    m=ceil(abs(s.imag))+20
+    z=sum(k**(-s) for k in range(1,m))+m**(1-s)/(s-1)+m**(-s)/2
+    rising=s
+    fact=2
+    for k,b in enumerate([1/6,-1/30,1/42,-1/30,5/66,-691/2730,7/6,-3617/510],1):
+        z+=b/fact*rising*m**(1-s-2*k)
+        rising*=(s+2*k-1)*(s+2*k)
+        fact*=(2*k+1)*(2*k+2)
+    u=1-s
+    shift=0j
+    while u.real<12:
+        shift+=log(u)
+        u+=1
+    lg=(u-.5)*log(u)-u+log(2*pi)/2-shift
+    lg+=sum(c/u**(2*k+1) for k,c in enumerate([1/12,-1/360,1/1260,-1/1680]))
+    chi=exp(s*log(2)+(s-1)*log(pi)+log(sin(pi*s/2))+lg)
+    length=int(sqrt(abs(s.imag)/(2*pi)))
+    a=sum((k**(-s) for k in range(1,length+1)),0j)
+    b=chi*sum(k**(s-1) for k in range(1,length+1))
+    return dict(zeta=pair(z),eta=pair((1-2**(1-s))*z),
+        shell=pair(z*sum(mu[q//k]*k**(1-s) for k in ds)) if q>1 else None,
+        twins=dict(length=length,A=pair(a),minusB=pair(-b),remainder=pair(z-a-b)),
+        scope='Numerical Euler-Maclaurin estimate. Twins remainder by subtraction. Q=1 has no convergent shell here.')
+
+def phasor(d):
+    from math import sqrt
+    require(set(d)<= {'N','Q','sigma','height'})
+    n,q=d.get('N',120),d.get('Q',12)
+    sig,t=map(lambda k:float(decimal(k)),(d.get('sigma',.5),d.get('height',14.134725)))
+    require(1<=n<=10000 and 1<=q<=64 and .05<=sig<=.95 and 0<=t<=199)
+    mu,_=sieve(q)
+    ds=[k for k in range(1,q+1) if q%k==0]
+    C=[sum(k*mu[q//k] for k in ds if j%k==0) for j in range(1,q+1)]
+    P=[0j]
+    A=H=eta=R=0j
+    for j in range(1,n+1):
+        z=j**complex(-sig,-t)
+        P.append(P[-1]+z)
+        a=(2,sqrt(3),1,0,-1,-sqrt(3),-2,-sqrt(3),-1,0,1,sqrt(3))[j%12]
+        sign=1 if j%2 else -1
+        A+=a*z
+        H-=sign*a*z
+        eta+=sign*z
+        R+=C[(j-1)%q]*z
+    folded=sum(mu[q//k]*k**complex(1-sig,-t)*P[n//k] for k in ds)
+    settings=dict(Q=q,N=n,sigma=sig,height=t)
+    return dict(operation='phasor',corrected=corrected(complex(sig,t),ds,mu,q),settings=settings,coefficients=C,first=C[0],
+        shell=pair(R),shellTail=pair(R-C[0]),folded=pair(folded),error=abs(R-folded),
+        eta=pair(eta),etaTail=pair(eta-1),rawPrefix=pair(P[-1]),
+        mod12=dict(pair1_11=pair(A),pair5_7=pair(H),joint=pair(A+H),
+            separateEnergy=abs(A)**2+abs(H)**2,cross=2*(A*H.conjugate()).real,jointEnergy=abs(A+H)**2),
+        viewerQuery='?'+urlencode(settings)+'#phasor',
+        scope='Integer coefficients c_Q(1..Q). Floating finite prefixes [real,imag]. Mod 12 is a fixed comparison. No infinite-series or zero certificate.')
+
 def instrument(operation='read',**d):
+    if operation=='phasor':return phasor(d)
+    if operation=='coherent':return coherent(d)
+    require(not {'sigma','height','X','B'}&d.keys())
     if operation=='oracle':return oracle(d)
     require(operation=='read' and not {'a','k'}&d.keys())
     q,t1,t,beta,pens=[d.get(k,v) for k,v in zip(('Q','t1','t2','betaIndex','pens'),(6,1,5,0,'odd'))]
@@ -160,13 +241,15 @@ def instrument(operation='read',**d):
 
 def install(wire,register):
     def call(**kw):
-        """Read three Fourier pens at s. Return Lissajous, Clifford, Hopf, complex interference and E(t2,s) E(2Q-t2,s) minus E(t2,2s). Defaults Q=6, t1=1, t2=5, s=0.5, rho=1. Branch order -1,0,1. Indices default 5,6,7. Mertens uses N=30 by default. Separate oracle operation accepts Q=8 or 21, N,a,k only. Read-only."""
+        """Read three Fourier pens at s. Return Lissajous, Clifford, Hopf, complex interference and E(t2,s) E(2Q-t2,s) minus E(t2,2s). Defaults Q=6, t1=1, t2=5, s=0.5, rho=1. Branch order -1,0,1. Indices default 5,6,7. Mertens uses N=30 by default. Separate oracle operation accepts Q=8 or 21, N,a,k only. phasor accepts N up to 10000, Q, sigma, height for eta, Ramanujan shells and complementary mod-12 energy. coherent accepts X up to 1000 and B for exact fractions. Read-only."""
         try:return instrument(**kw)
         except (ValueError,ArithmeticError,KeyError,TypeError,IndexError):
             raise wire.engine.ToolError('INVALID_ARGUMENT','Check operation, period, weights and index bounds.') from None
     def integer(a,b):return dict(type='integer',minimum=a,maximum=b)
     def triple(a,b):return dict(type='array',minItems=3,maxItems=3,items=integer(a,b))
-    register(NAME,call,['read','oracle'],Q=integer(1,64),t1=integer(-8,8),t2=integer(-32,32),
+    register(NAME,call,['read','oracle','phasor','coherent'],
+        sigma=dict(type='number',minimum=0.05,maximum=0.95),height=dict(type='number',minimum=0,maximum=199),
+        X=integer(1,1000),B=integer(1,100000),Q=integer(1,64),t1=integer(-8,8),t2=integer(-32,32),
         betaIndex=integer(0,239),pens=dict(type='string',enum=list(PENS)),s=dict(type='number',minimum=0,maximum=128),
         rho=dict(type='number',minimum=0.2,maximum=5),weightMode=dict(type='string',enum=['unit','explicit','mobius','mertens']),
         weights=triple(-10000,10000),indices=triple(1,100000),N=integer(1,100000),a=integer(1,20),k=integer(1,100000))

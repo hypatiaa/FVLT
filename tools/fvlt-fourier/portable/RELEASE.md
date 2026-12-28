@@ -1,3 +1,12 @@
+# FVLT Fourier 0.29.0 · 50 tools
+
+[Open the Combined Fourier Instrument](https://hypatiaa.github.io/FVLT/viewers_latest/combined-oracle.html#phasor) and select ζ & Ramanujan.
+
+- Tool 50 adds phasor for finite Dirichlet chains, Ramanujan sums, complementary pairs modulo 12 and numerical zeta estimates.
+- Use coherent for exact rational energy and its first-term lower bound.
+- Both operations return viewer replay settings. The preceding 49 tool schemas stay unchanged.
+- The [Lean identities](https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/Lean/projects/fourier-pen-energy/PhasorBridge.lean) concern finite sums. Uniform signed cancellation remains open.
+
 # FVLT Fourier v0.28.0 · 50 tools
 
 The MCP and Hermes downloads share the same 50 tools and preserve all 48 previous tool schemas except the expanded JEPA interface.

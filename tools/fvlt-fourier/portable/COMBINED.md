@@ -1,4 +1,4 @@
-# CombinedFourierInstrument · FVLT Fourier 0.28.0
+# CombinedFourierInstrument · FVLT Fourier 0.29.0
 Tool 50 is read-only and runs offline with the Python standard library.
 
 Geometry follows combined-oracle.html in clock-pages at c245847bd23a91fbdda57297a298b7adb6e3445a, functions liftedViews, buildPenGeometry and renderSum. Call tools/call with name CombinedFourierInstrument and one argument object per tick.
@@ -20,3 +20,14 @@ At Q6 gears 5 and 7 the unit products at s=0.5,1.5,2,4 are 4-2 sqrt(3), 1, 16, 0
 The separate real oracle supports Q=8 or 21 with a unit a between 1 and Q-1. It uses -M(floor(N/k))*((ka) mod Q)/Q and groups all k by gcd(k,Q), returning exact numerators over Q. No row residue or sector factor is implicit in an experimental lift.
 
 Audit a clean unpack with Python UTF-8 mode and -B. Run check_install.py, test_combined.py, test_orbit.py, test_typed.py and test_candidate.py. No external engine or Lean build needed.
+
+## Zeta and Ramanujan operations
+
+Use the same CombinedFourierInstrument name. Two more operations run offline.
+
+    {"operation":"phasor","Q":12,"N":120,"sigma":0.5,"height":14.134725}
+    {"operation":"coherent","B":6,"X":30}
+
+Phasor takes Q from 1 through 64, N from 1 through 10000, sigma from 0.05 through 0.95 and height from 0 through 199. These are the defaults in the first example. Use up to 12 decimal places. A complex number is [real, imaginary]. Coefficients are exact integers in order 1 through Q. Shell, eta and rawPrefix are finite sums. The folded sum recomputes the shell by divisor floors. Mod12 always compares the two pairs at modulus 12. The corrected field contains numerical Euler-Maclaurin and twin readouts. Its Q=1 shell is null because the plain series diverges here. None of these estimates certifies a zero.
+
+Coherent uses X from 1 through 1000 (default 100), B from 1 through 100000 (default 6). S and energy are reduced rational strings. Append viewerQuery to the matching local combined-oracle.html for either operation.

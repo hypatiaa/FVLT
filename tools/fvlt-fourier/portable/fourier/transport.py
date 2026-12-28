@@ -43,7 +43,7 @@ from lean_vector_tool import PROPERTIES as LEAN_VECTOR_PROPERTIES, lean_vector_t
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE_BYTES = 1_048_576
-SERVER_VERSION = "0.28.0"
+SERVER_VERSION = "0.29.0"
 
 
 def _tool_spec(
@@ -532,7 +532,7 @@ def _validate_value(value: Any, spec: Dict[str, Any], path: str) -> None:
         for i, item in enumerate(value):
             _validate_value(item, spec["items"], f"{path}[{i}]")
     elif kind in ("integer", "number"):
-        if ("minimum" in spec and value < (Decimal(str(spec["minimum"])) if path=="rho" and isinstance(value,Decimal) else spec["minimum"])) or ("maximum" in spec and value > spec["maximum"]):
+        if ("minimum" in spec and value < (Decimal(str(spec["minimum"])) if path in ("rho","sigma") and isinstance(value,Decimal) else spec["minimum"])) or ("maximum" in spec and value > (Decimal(str(spec["maximum"])) if path=="sigma" and isinstance(value,Decimal) else spec["maximum"])):
             raise engine.ToolError("OUT_OF_RANGE", f"{path} is outside the advertised range")
 
 

@@ -1,4 +1,4 @@
-# FVLT Fourier 0.28.0
+# FVLT Fourier 0.29.0
 """Hermes stdio interface to the pinned stage toolkit. Use CLI for other reviewed archives."""
 from pathlib import Path
 import json, subprocess, sys, tempfile
