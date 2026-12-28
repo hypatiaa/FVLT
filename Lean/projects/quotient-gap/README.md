@@ -119,3 +119,7 @@ A packet whose two prefix cuts each have two possible values gives a four-entry 
 ## Mirror21 — joint threshold reflection
 
 For fixed even prefix values, swapping signs inside eligible opposite pairs introduces a shared binary choice at each free odd boundary. Each interval indicator has a two-variable Walsh expansion. When the two intervals in an ordered-pair product use four distinct free cuts, disjointness puts the cuts in a unique order. For a fixed set of four ranks the repeated coefficient has one value, including the factor two for the two orders. Hence there is no cancellation among its copies. This statement assumes common interval coefficient functions and ordered cuts, as specified by quartic_rigidity. Adjacent intervals sharing a boundary contribute to lower degrees. Simultaneous reflection changes odd-degree terms and preserves even-degree terms. A uniform comparison between these contributions remains open. The file proves the finite algebra, not the full arithmetic estimate.
+
+## Exchange21 — matched row changes
+
+Use the three strict exceedance counts above 16, 32 and 64. Successive differences are the layer 4 and layer 5 counts. Their changes give an exact quadratic row margin update. When one row loses one base clock and another moves one higher clock into the base, exact compensation occurs precisely when the first base count is the second base count plus four times the second higher count minus one. The finite injection lemma requires an actual no-reuse assignment. Existence of enough such assignments is open.
