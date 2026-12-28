@@ -93,3 +93,9 @@ The row change identity and loss bound use the net count change after simultaneo
 Tail15 isolates the region d² > 2x. Every larger endpoint e with e² ≤ 3x has clock two. At a fixed cutoff in this region and d > 2, visit the active rows in decreasing order. The absolute packet value is the magnitude of the restricted Möbius prefix difference from d to the height. The first value is at most one and successive values change by at most one after removing the row sign. If this walk reaches magnitude 32 it supplies at least sixteen distinct rows in the base band, one diagonal slot per row. Use this lower bound once per walk. Repeated high visits can share the same crossing history.
 
 The Lean module proves the clock and finite walk statements, a conditional comparison after opposite shifts and the exact entry and exit levels for a unit increment. It does not formalize the enumeration of active arithmetic rows or prove the uniform capacity bound.
+
+## Recovering ordered slots from row totals
+
+Walk16 gives a lower bound on the sum of squared clock counts from the total T over D rows. For any integer k it is (2k+1)T − Dk(k+1). For positive D the floor of T/D maximizes this bound. A balanced distribution of integer counts attains it. The rowwise error is (n−k)(n−k−1), so different bins can use different coefficients without losing cross terms within a row. The coefficients can also be fixed before estimating T. This reduces a sufficient supply test to weighted first moments of the base counts. It leaves the weighted supply estimate and higher-layer demand open.
+
+An endpoint has interval support in the quotient constraint as the row varies. Crossing from magnitude at most 16 to above 32 costs a signed jump of at least 17. This does not rule out such jumps.
