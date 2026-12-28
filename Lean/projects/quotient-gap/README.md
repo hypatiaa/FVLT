@@ -99,3 +99,7 @@ The Lean module proves the clock and finite walk statements, a conditional compa
 Walk16 gives a lower bound on the sum of squared clock counts from the total T over D rows. For any integer k it is (2k+1)T − Dk(k+1). For positive D the floor of T/D maximizes this bound. A balanced distribution of integer counts attains it. The rowwise error is (n−k)(n−k−1), so different bins can use different coefficients without losing cross terms within a row. The coefficients can also be fixed before estimating T. This reduces a sufficient supply test to weighted first moments of the base counts. It leaves the weighted supply estimate and higher-layer demand open.
 
 An endpoint has interval support in the quotient constraint as the row varies. Crossing from magnitude at most 16 to above 32 costs a signed jump of at least 17. This does not rule out such jumps.
+
+## Moment17 — what two packet moments can certify
+
+For an integer packet p the quadratic (z−256)(1089−z) at z=p² is positive exactly for 17 ≤ |p| ≤ 32. Its sharp integer maximum is 173460 at |p|=26. The same upper comparison with 173460 times the band indicator allows clipping outside the band under the stated hypotheses. A matching nonnegative four-point probability law supported where a quadratic is nonpositive rules out a positive certificate from its two moments. Existence of such a law is a separate hypothesis. These results supply no uniform count or signed estimate.
