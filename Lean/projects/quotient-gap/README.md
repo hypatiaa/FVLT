@@ -127,3 +127,7 @@ Use the three strict exceedance counts above 16, 32 and 64. Successive differenc
 ## Response21 — adjacent boundary effects
 
 Two adjacent intervals receive a split opposite pair in opposite directions. A difference of squares factors into the change of the indicators and the sum of the two row counts. The single interval response is supported at the two integers around either threshold. At central magnitude 32 or 33 the two indicators respond oppositely, so subtracting four times the second makes their individual weighted changes reinforce. The size five is a difference of weighted indicators before squaring. The full row multipliers still matter.
+
+## Reciprocal22 — width of the transposed packet
+
+Write N = 6x. Exchanging row d and clock n preserves the upper inequality dne ≤ N. For n ≤ d the transposed clock interval lies inside the original interval before any additional masks. If the common upper endpoint r satisfies dnr ≤ N and r ≤ k(d+1), the transposed interval lies in the last k integers through r. Every subset with integer weights of magnitude at most one therefore has absolute signed sum at most k. In particular k = 16 rules out direct supply of a base packet after this exchange. Eligibility of the new row is separate. Compensation across multiple rows and the uniform layer bound remain open.
