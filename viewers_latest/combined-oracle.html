@@ -66,6 +66,12 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
    </fieldset>
    <button id="penReset">Reset s</button>
    <label class="clock-control">s <input id="penClock" type="range" min="0" max="1" step="any" value="0"></label>
+   <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+    <button id="prevTick" aria-label="Previous integer s">−1</button>
+    <label>s = <input id="exactTick" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+    <button id="nextTick" aria-label="Next integer s">+1</button>
+    <label><input id="snapTick" type="checkbox" checked> Snap to integers</label>
+   </div>
    <label>Shell Q <input id="penShell" type="number" min="1" max="64" step="1" value="8"></label>
    <label>t₁ <input id="penT1" type="number" min="-8" max="8" step="1" value="1"></label>
    <label>t₂ <input id="penT2" type="number" min="-32" max="32" step="1" value="3"></label>
@@ -608,6 +614,12 @@ function renderPens(rebuild=false,onlyView=null){
   shadow:'Side shadow · XZ projection of the same stereographic torus path.',
  }[mode];
  const s=period*fraction;
+ const tick=$('#exactTick');
+ tick.max=period;
+ if(document.activeElement!==tick) tick.value=Number(s.toFixed(10));
+ $('#penClock').setAttribute('aria-valuetext','s = '+fmt(s)+' of '+fmt(period));
+ $('#prevTick').disabled=s<=0;
+ $('#nextTick').disabled=s>=period;
  $('#penReadout').innerHTML=`s = ${fmt(s)} of ${fmt(period)} · common traversal divisor d=${d} · `+
   branches.map(c=>`<span style="color:${penColor(c)}">c=${c}: lift (${p}, ${-c*t2}), quotient winding ${p+c*t2} arithmetic, ${(p+c*t2)/d} drawn</span>`).join(' · ');
  $('#carrierBeta').disabled=!branches.includes(0);
@@ -648,7 +660,38 @@ $('#penRow').addEventListener('click',()=>{
  $('#penClock').value=state.N?(state.k%period)/period:0;
  renderPens();
 });
-$('#penClock').addEventListener('input',()=>{stopPens();renderPens();});
+function seekTick(s){
+ stopPens();
+ const period=penGeometry.data.period;
+ $('#penClock').value=Math.min(period,Math.max(0,s))/period;
+ renderPens();
+}
+function moveTick(direction){
+ const s=Number(($('#penClock').value*penGeometry.data.period).toFixed(10));
+ seekTick(direction>0?Math.floor(s)+1:Math.ceil(s)-1);
+}
+$('#prevTick').onclick=()=>moveTick(-1);
+$('#nextTick').onclick=()=>moveTick(1);
+$('#exactTick').onfocus=()=>{stopPens();$('#exactTick').select();};
+$('#exactTick').oninput=e=>{
+ if(Number.isFinite(e.target.valueAsNumber))seekTick(e.target.valueAsNumber);
+};
+$('#exactTick').onblur=()=>renderPens();
+$('#exactTick').onkeydown=e=>{
+ if(e.key==='Enter'){e.preventDefault();e.target.blur();}
+};
+$('#penClock').addEventListener('keydown',e=>{
+ if(!$('#snapTick').checked)return;
+ const dir={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+ if(dir){e.preventDefault();moveTick(dir);}
+});
+function dragClock(){
+ const period=penGeometry.data.period;
+ const f=Number($('#penClock').value);
+ seekTick($('#snapTick').checked && f<1 && period>=1?Math.round(f*period):f*period);
+}
+$('#penClock').addEventListener('input',dragClock);
+$('#snapTick').onchange=dragClock;
 $('#carrierBeta').addEventListener('input',()=>renderPens(true));
 for(const id of ['penShell','penT1','penT2','penRadius','flatMode','penBranches']){
  $('#'+id).addEventListener('change',()=>renderPens(true));
