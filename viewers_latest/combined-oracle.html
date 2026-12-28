@@ -54,7 +54,66 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
 <header class="mast">
  <div><div class="eyebrow">Ratioque · Farey / Möbius / character laboratory</div><h1>Combined Formula Instrument</h1><p class="dek">Follow one signed Mertens row from its divisor address into a Farey gcd sector, then through multiplicative-character projection. The instrument keeps the sector phases until the last moment, so interference is visible instead of silently discarded.</p></div>
  <div class="seal">FVLT<br>v0.1<br>04·12·26</div>
-</header>
+</header><style>
+[hidden]{display:none!important}
+#labs{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+#labs button{border-radius:24px;padding:9px 16px;color:#235e56}
+#labs .active{color:white;background:#205e52}
+#phasor{padding:clamp(12px,2vw,26px);background:var(--card);border:1px solid var(--rule)}
+#phasor h2,#phasor h3{font-family:Georgia,serif}
+#phasor h2{font-size:clamp(21px,3vw,30px);margin:4px 0}
+#phasor p{max-width:80ch;margin:7px 0 14px}
+.zrow{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.zrow input:not([type=range]){display:block;width:94px;font-weight:bold}
+.zrow #height{width:155px}
+.zrow label{display:block;font-size:13px}
+.zgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;border-block:1px solid var(--rule);padding:16px 0}
+.zgrid>*{min-width:0}
+#zplot{display:block;width:100%;height:auto;background:#f5f8f6;border:1px solid #c9dcda}
+#phasor dl{margin:8px 0 14px}
+#phasor dd{margin:0;font:bold 14px/1.6 monospace;overflow-wrap:anywhere}
+#phasor dt{font-size:13px;color:#485968}
+#phasor .metric{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;border-bottom:1px solid #d9e3df;padding:6px 0}
+#phasor .metric:last-child{background:#e1eee9;padding:8px}
+#zperiod{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+#zperiod span{padding:5px;text-align:center;min-width:32px;background:#e5eeef;color:#185471;font:bold 14px monospace}
+#zperiod small{display:block;font:11px sans-serif;color:#52636b}
+#zperiod .minus{background:#f9e6df;color:#a63822}
+#zperiod .current{outline:2px solid #6640a2}
+#zframe{width:100%;height:86vh;border:1px solid var(--rule);background:white}
+#zfrac{overflow-wrap:anywhere;font:13px/1.7 monospace}
+@media(max-width:800px){.zgrid{grid-template-columns:1fr}#labs button{padding:8px 11px;font-size:13px}}
+</style>
+<nav id="labs" aria-label="Instrument views"><button data-lab="pens">Combined pens</button><button data-lab="phasor">ζ &amp; Ramanujan</button><button data-lab="original">Zeta viewer v0.6</button></nav>
+<section id="phasor" hidden>
+<div class="eyebrow">Dirichlet chains · Tool 50</div>
+<h2>Where do the arrows land?</h2>
+<p>Each step turns by −t log n from the real axis and has length n<sup>−σ</sup> before weighting. Choose a shell to change the steps. The η chain uses the opposite of shell 2.</p>
+<form class="zrow" id="zform">
+<label>Shell Q<input type="number" id="Q" min="1" max="64" value="12" required></label>
+<label>Terms N<input type="number" id="N" min="1" max="10000" value="120" required></label>
+<label>σ<input type="number" id="sigma" min=".05" max=".95" step="any" value=".5" required></label>
+<label>Height t<input type="number" id="height" min="0" max="199" step="any" value="14.134725" required></label>
+<button>Draw</button></form>
+<div class="zrow"><button id="zeta2">η vs Q = 2</button><button id="zeta12">12 · complementary pairs</button><button id="zfirst">First zero ≈</button><button id="zshare">Copy settings</button></div>
+<div class="zgrid">
+<div><canvas width="1080" height="840" id="zplot" aria-label="Complex partial sums. The circle marks the last step."></canvas>
+<div class="zrow"><button id="zplay">Play</button><button id="zback">−1</button><input id="zstep" aria-label="Terms drawn" type="range" min="1" max="120" value="120" style="flex:1;min-width:75px"><button id="znext">+1</button><b id="zcount"></b></div>
+<div id="zlegend"></div></div>
+<div><div class="eyebrow">Finite sums · floating point</div><dl id="zend"></dl>
+<h3>Complementary pairs modulo 12</h3><dl id="zenergy"></dl>
+<p>The second pair equals (−1)ⁿ times the first. Odd steps cancel and even steps double. The cross term measures what changes when we add the two chains before squaring.</p></div>
+</div>
+<h3 id="ztitle"></h3><div id="zperiod"></div>
+<p id="zexplain"></p><details><summary>Check the divisor calculation</summary><p>For w = σ + it, sum μ(Q/d) d<sup>1−w</sup> times the plain prefix through ⌊N/d⌋ over all divisors d of Q. The two routes agree exactly in arithmetic. The discrepancy displayed here measures rounding.</p><div id="zcheck"></div></details>
+<h3>Corrected endpoints · numerical estimates</h3><dl id="zcorr"></dl><p>Euler–Maclaurin estimates ζ. The two twins use a short sum and its reflected partner. The remainder is computed by subtraction.</p><p>The chains above use finitely many arrows. A small gap cannot certify a zero or a uniform cancellation bound. The plain ζ prefix diverges in this strip. Use Zeta viewer v0.6 for the corrected spiral, twins and full energy plots.</p>
+<hr><div id="coherent"><h3>Coherent energy · exact fractions</h3>
+<p>Here X is a cutoff and B filters by coprimality. The r = 1 contribution alone gives S<sub>B</sub>(X)² ≤ E<sub>B</sub>(X). This is a different energy from the two chains above.</p>
+<form id="zexact" class="zrow"><label>X<input type="number" id="X" min="1" max="1000" value="30" required></label><label>B<input type="number" id="B" min="1" max="100000" value="6" required></label><button>Calculate</button></form>
+<div id="zfrac"></div></div></section>
+<iframe id="zframe" hidden title="Complete Zeta Phasor Viewer v0.6"></iframe>
+<div id="penlab">
+
 
 <section class="controls" aria-label="Instrument controls">
  <label>fixture <select id="fixture"><option value="q8">N=40 · q=8 · χ₄</option><option value="q8positive">N=84 · q=8 · χ₄</option><option value="q21">N=84 · q=21 · pair (1,7)</option></select></label>
@@ -133,6 +192,7 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
   </div>
   <section id="energyProduct" aria-labelledby="productTitle">
    <h3 id="productTitle">Energy product</h3>
+   <p id="instrumentReplay" hidden role="status"></p>
    <div class="geometry-controls">
     <button id="productPlay">Play</button>
     <button id="halfBack" aria-label="Back half a clock unit">−½</button>
@@ -211,7 +271,7 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
   <span class="badge computed">self-checks</span><h2>Instrument integrity</h2><div id="selfChecks" class="checks"></div>
  </section>
  </div>
-</main>
+</main></div>
 </div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], TAU=2*Math.PI;
@@ -893,6 +953,396 @@ for(const id of ['penShell','penT1','penT2','penRadius','flatMode','penBranches'
  $('#'+id).addEventListener('change',()=>renderPens(true));
 }
 installCameraControls();fillControls();render();renderPens(true);
+// Replay pen geometry only. Never interpret URL data as arithmetic coefficients.
+function replayInstrument(){
+ const params=new URLSearchParams(location.search);
+ if(params.get('instrument')!=='50')return;
+ const note=$('#instrumentReplay');
+ note.hidden=false;
+ note.textContent='Invalid pen settings. The default example is still selected.';
+ const get=key=>params.getAll(key).length===1?params.get(key):null;
+ const number=key=>{
+  const raw=get(key);
+  return raw && raw.length<=32 && /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(raw)?Number(raw):NaN;
+ };
+ const [Q,t1,t2,rho,betaIndex,s]=['Q','t1','t2','rho','betaIndex','s'].map(number);
+ const pens=get('pens');
+ if(![Q,t1,t2,betaIndex].every(Number.isInteger)||Q<1||Q>64||Math.abs(t1)>8||
+    Math.abs(t2)>32||betaIndex<0||betaIndex>239||!(rho>=.2&&rho<=5)||
+    !['odd','both','-1','0','1'].includes(pens)||!(s>=0&&s<=2*Q/(gcd(Q*t1,t2)||1)))return;
+ for(const [id,v] of Object.entries({penShell:Q,penT1:t1,penT2:t2,penRadius:rho,
+    carrierBeta:betaIndex,penBranches:pens,flatMode:'paired'}))$('#'+id).value=v;
+ $('#snapTick').checked=Number.isInteger(s);
+ renderPens(true);
+ seekTick(s);
+ note.textContent='Opened tool 50 pen settings at s = '+s+'. The viewer uses unweighted pens. Arithmetic weights and row data stay in the tool result.';
+}
+replayInstrument();
 </script>
-</body>
+<script>
+// zeta-core.js v0.2 (2026-11-24; v0.1 2026-11-23): numerics for the zeta phasor viewer.
+// Plain floating point: this is a drawing instrument, not a certificate.
+(function (root) {
+  "use strict";
+  const LN_PI = Math.log(Math.PI);
+
+  // n^{-sigma - it} as [re, im]
+  function term(n, sigma, t) {
+    const a = Math.pow(n, -sigma), ph = -t * Math.log(n);
+    return [a * Math.cos(ph), a * Math.sin(ph)];
+  }
+
+  // partial sums S_0 = 0, ..., S_N of sum c_n n^{-s}; alternating: c_n = (-1)^{n-1} (eta), else c_n = 1 (zeta)
+  function chain(t, N, sigma, alternating) {
+    const xs = new Float64Array(N + 1), ys = new Float64Array(N + 1);
+    let x = 0, y = 0;
+    for (let n = 1; n <= N; n++) {
+      const [a, b] = term(n, sigma, t);
+      const c = alternating && n % 2 === 0 ? -1 : 1;
+      x += c * a; y += c * b; xs[n] = x; ys[n] = y;
+    }
+    return { xs, ys };
+  }
+
+  // eta(sigma + it) from the alternating partial sums, accelerated by iterated averaging of
+  // consecutive partial sums (an Euler-type transform on the tail).
+  function eta(t, sigma = 0.5) {
+    const N = Math.max(120, Math.ceil(1.6 * Math.abs(t)) + 80), m = 60;
+    const { xs, ys } = chain(t, N, sigma, true);
+    let ax = Array.from(xs.slice(N - m)), ay = Array.from(ys.slice(N - m));
+    for (let j = 0; j < m; j++) {
+      for (let k = 0; k < ax.length - 1; k++) { ax[k] = (ax[k] + ax[k + 1]) / 2; ay[k] = (ay[k] + ay[k + 1]) / 2; }
+      ax.pop(); ay.pop();
+    }
+    return [ax[0], ay[0]];
+  }
+
+  // complex log Gamma by recurrence shift + Stirling series
+  function lgamma(re, im) {
+    let sx = 0, sy = 0; // accumulates sum log(z+k), k < shift
+    let x = re, y = im;
+    while (x < 12) {
+      sx += 0.5 * Math.log(x * x + y * y); sy += Math.atan2(y, x); x += 1;
+    }
+    // Stirling: (z-1/2)log z - z + log(2pi)/2 + 1/(12z) - 1/(360z^3) + 1/(1260z^5) - 1/(1680z^7)
+    const lr = 0.5 * Math.log(x * x + y * y), li = Math.atan2(y, x);
+    let rx = (x - 0.5) * lr - y * li - x + 0.5 * Math.log(2 * Math.PI);
+    let ry = (x - 0.5) * li + y * lr - y;
+    const d = x * x + y * y, ix = x / d, iy = -y / d; // 1/z
+    const i2x = ix * ix - iy * iy, i2y = 2 * ix * iy;
+    const coef = [1 / 12, -1 / 360, 1 / 1260, -1 / 1680];
+    let px = ix, py = iy;
+    for (const c of coef) { rx += c * px; ry += c * py; const nx = px * i2x - py * i2y; py = px * i2y + py * i2x; px = nx; }
+    return [rx - sx, ry - sy];
+  }
+
+  // Riemann-Siegel theta
+  function theta(t) { return lgamma(0.25, t / 2)[1] - (t / 2) * LN_PI; }
+
+  // zeta(1/2 + it) = eta / (1 - 2^{1/2 - it})
+  function zetaHalf(t) {
+    const [ex, ey] = eta(t, 0.5);
+    const r = Math.SQRT2, ph = -t * Math.LN2;
+    const dx = 1 - r * Math.cos(ph), dy = -r * Math.sin(ph);
+    const d = dx * dx + dy * dy;
+    return [(ex * dx + ey * dy) / d, (ey * dx - ex * dy) / d];
+  }
+
+  // Hardy Z(t) = e^{i theta(t)} zeta(1/2+it): real in exact arithmetic; im part returned as a check
+  function hardyZ(t) {
+    const [zx, zy] = zetaHalf(t), th = theta(t);
+    const c = Math.cos(th), s = Math.sin(th);
+    return [zx * c - zy * s, zx * s + zy * c];
+  }
+
+  // zeros of Z on (0, tmax]: sign changes on a grid of step h, refined by bisection
+  function zeros(tmax, h = 0.02) {
+    const out = [];
+    let a = 0.5, fa = hardyZ(a)[0];
+    for (let b = a + h; b <= tmax + 1e-12; b += h) {
+      const fb = hardyZ(b)[0];
+      if (fa === 0 || fa * fb < 0) {
+        let lo = a, hi = b, flo = fa;
+        for (let i = 0; i < 50; i++) {
+          const mid = (lo + hi) / 2, fm = hardyZ(mid)[0];
+          if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; }
+        }
+        out.push((lo + hi) / 2);
+      }
+      a = b; fa = fb;
+    }
+    return out;
+  }
+
+  function factor(n) { const f = []; for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) f.push([p, e]); } if (n > 1) f.push([n, 1]); return f; }
+
+  // ---------- v0.2 (2026-11-24): actual zeta off and on the line ----------
+  const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const cexp = (a) => { const r = Math.exp(a[0]); return [r * Math.cos(a[1]), r * Math.sin(a[1])]; };
+  // n^w for real n > 0 and complex w
+  const npow = (n, w) => cexp([w[0] * Math.log(n), w[1] * Math.log(n)]);
+
+  // Euler-Maclaurin tail of sum n^{-s} from n = N on:
+  //   N^{1-s}/(s-1) + N^{-s}/2 + sum_k B_2k/(2k)! s(s+1)...(s+2k-2) N^{-s-2k+1}
+  const B2K = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510];
+  function emTail(sigma, t, N) {
+    const s = [sigma, t];
+    let r = cdiv(npow(N, [1 - sigma, -t]), [sigma - 1, t]);
+    const h = npow(N, [-sigma, -t]); r = [r[0] + h[0] / 2, r[1] + h[1] / 2];
+    let poch = s, fact = 2, Npow = npow(N, [-sigma - 1, -t]);   // s, (2k)!, N^{-s-2k+1}
+    const iN2 = 1 / (N * N);
+    for (let k = 1; k <= B2K.length; k++) {
+      const c = B2K[k - 1] / fact, term = cmul(poch, Npow);
+      r = [r[0] + c * term[0], r[1] + c * term[1]];
+      poch = cmul(cmul(poch, [sigma + 2 * k - 1, t]), [sigma + 2 * k, t]);
+      fact *= (2 * k + 1) * (2 * k + 2); Npow = [Npow[0] * iN2, Npow[1] * iN2];
+    }
+    return r;
+  }
+  // terms the Euler-Maclaurin cut needs at height t (error ~ (|s|/(2 pi N))^16)
+  const emN = (t) => Math.ceil(Math.abs(t)) + 20;
+  // zeta(sigma + it) by Euler-Maclaurin: partial sum to N-1 plus the tail
+  function zeta(sigma, t, N = emN(t)) {
+    let x = 0, y = 0;
+    for (let n = 1; n < N; n++) { const [a, b] = term(n, sigma, t); x += a; y += b; }
+    const r = emTail(sigma, t, N); return [x + r[0], y + r[1]];
+  }
+  // log sin(x + iy), stable for large |y|
+  function logSin(x, y) {
+    if (y < 0) { const [a, b] = logSin(x, -y); return [a, -b]; }
+    const e = Math.exp(-2 * y), qr = (e + 1) * Math.sin(x) / 2, qi = -(e - 1) * Math.cos(x) / 2;
+    return [y + 0.5 * Math.log(qr * qr + qi * qi), Math.atan2(qi, qr)];
+  }
+  // chi(s) = 2^s pi^{s-1} sin(pi s / 2) Gamma(1 - s), so that zeta(s) = chi(s) zeta(1 - s)
+  function chi(sigma, t) {
+    const ls = logSin(Math.PI * sigma / 2, Math.PI * t / 2), lg = lgamma(1 - sigma, -t);
+    return cexp([sigma * Math.LN2 + (sigma - 1) * LN_PI + ls[0] + lg[0], t * Math.LN2 + t * LN_PI + ls[1] + lg[1]]);
+  }
+  // Riemann-Siegel twins: zeta(s) = A + B + R with M = floor(sqrt(t / 2 pi)),
+  //   A = sum_{n <= M} n^{-s},  B = chi(s) sum_{n <= M} n^{s-1}  (the 1 - sigma series, turned by chi),  R the remainder.
+  // Returns the chain of A from 0, the chain of -B from 0, R and zeta.  The gap (A + R) - (-B) is zeta exactly.
+  function rsTwins(sigma, t) {
+    const M = Math.floor(Math.sqrt(Math.abs(t) / (2 * Math.PI))), c = chi(sigma, t);
+    const ax = [0], ay = [0], bx = [0], by = [0];
+    for (let n = 1; n <= M; n++) {
+      const a = term(n, sigma, t), b = cmul(c, npow(n, [sigma - 1, t]));
+      ax.push(ax[n - 1] + a[0]); ay.push(ay[n - 1] + a[1]); bx.push(bx[n - 1] - b[0]); by.push(by[n - 1] - b[1]);
+    }
+    const z = zeta(sigma, t), R = [z[0] - ax[M] + bx[M], z[1] - ay[M] + by[M]];
+    return { M, chi: c, A: { xs: ax, ys: ay }, mB: { xs: bx, ys: by }, R, zeta: z };
+  }
+  // Euler-Maclaurin spiral: partial sums S_1..S_{N-1} of n^{-s}, then one closing arrow (the tail) that lands on zeta(s)
+  function emSpiral(sigma, t, N) {
+    N = Math.max(N, emN(t));
+    const xs = new Float64Array(N + 1), ys = new Float64Array(N + 1);
+    let x = 0, y = 0;
+    for (let n = 1; n < N; n++) { const [a, b] = term(n, sigma, t); x += a; y += b; xs[n] = x; ys[n] = y; }
+    const r = emTail(sigma, t, N); xs[N] = x + r[0]; ys[N] = y + r[1];
+    return { xs, ys, N, tail: r };
+  }
+
+  const api = { term, chain, eta, lgamma, theta, zetaHalf, hardyZ, zeros, factor, emTail, emN, zeta, logSin, chi, rsTwins, emSpiral };
+  if (typeof module !== "undefined") module.exports = api; else root.ZetaCore = api;
+})(this);
+
+</script><script>
+// energy-core.js v0.1 (2026-11-23): the exact side of the paper, for the zeta phasor viewer.
+// M(n) Mertens, S_B(n) = sum_{k<=n, (k,B)=1} M(floor(n/k))/k, j(r) = prod_{p|r}(1 - p^-2),
+// E_B(X) = sum_{r<=X, (r,B)=1} j(r) S_B(floor(X/r))^2   (Proposition 2.5 of the paper).
+// Exact values use BigInt rationals; the curves use doubles and say so.
+(function (root) {
+  "use strict";
+  function gcdN(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+  function gcdBig(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { [a, b] = [b, a % b]; } return a; }
+
+  // smallest-prime-factor sieve, Möbius, Mertens up to X
+  function tables(X) {
+    const spf = new Int32Array(X + 1), mu = new Int8Array(X + 1), M = new Int32Array(X + 1);
+    mu[1] = 1;
+    for (let i = 2; i <= X; i++) if (!spf[i]) for (let j = i; j <= X; j += i) if (!spf[j]) spf[j] = i;
+    for (let n = 2; n <= X; n++) { const p = spf[n], m = n / p; mu[n] = m % p === 0 ? 0 : -mu[m]; }
+    for (let n = 1; n <= X; n++) M[n] = M[n - 1] + mu[n];
+    return { spf, mu, M };
+  }
+  function primeFactors(n, spf) { const ps = []; while (n > 1) { const p = spf[n]; ps.push(p); while (n % p === 0) n /= p; } return ps; }
+
+  // floating-point S_B(n) for all n <= X, via increments (g_B * mu)(n) = sum_{k|n,(k,B)=1} mu(n/k)/k
+  function sFloat(X, B, T) {
+    const inc = new Float64Array(X + 1);
+    for (let k = 1; k <= X; k++) {
+      if (gcdN(k, B) !== 1) continue;
+      for (let n = k, q = 1; n <= X; n += k, q++) if (T.mu[q]) inc[n] += T.mu[q] / k;
+    }
+    const S = new Float64Array(X + 1);
+    for (let n = 1; n <= X; n++) S[n] = S[n - 1] + inc[n];
+    return S;
+  }
+  function jFloat(X, T) {
+    const j = new Float64Array(X + 1); j[1] = 1;
+    for (let r = 2; r <= X; r++) { let v = 1; for (const p of primeFactors(r, T.spf)) v *= 1 - 1 / (p * p); j[r] = v; }
+    return j;
+  }
+  function energyFloat(x, B, S, j) {
+    let e = 0;
+    for (let r = 1; r <= x; r++) if (gcdN(r, B) === 1) { const s = S[Math.floor(x / r)]; e += j[r] * s * s; }
+    return e;
+  }
+
+  // exact: returns BigInt numerators/denominators, reduced
+  function exact(X, B) {
+    const T = tables(X);
+    let L = 1n, P = 1n;
+    for (let p = 2; p <= X; p++) if (T.spf[p] === p) {
+      P *= BigInt(p); let q = p; while (q * p <= X) q *= p; L *= BigInt(q);
+    }
+    const Lk = new Array(X + 1);
+    for (let k = 1; k <= X; k++) if (gcdN(k, B) === 1) Lk[k] = L / BigInt(k);
+    const inc = new Array(X + 1).fill(0n);
+    for (let k = 1; k <= X; k++) {
+      if (!Lk[k]) continue;
+      for (let n = k, q = 1; n <= X; n += k, q++) {
+        if (T.mu[q] === 1) inc[n] += Lk[k]; else if (T.mu[q] === -1) inc[n] -= Lk[k];
+      }
+    }
+    const SL = new Array(X + 1); SL[0] = 0n;                     // S_B(n) * L, integers
+    for (let n = 1; n <= X; n++) SL[n] = SL[n - 1] + inc[n];
+    // E_B(X) * L^2 * P^2 = sum_r SL[X/r]^2 * prod_{p|r}(p^2-1) * (P/rad r)^2
+    let num = 0n;
+    for (let r = 1; r <= X; r++) {
+      if (gcdN(r, B) !== 1) continue;
+      const s = SL[Math.floor(X / r)];
+      if (s === 0n) continue;
+      let a = 1n, rad = 1n;
+      for (const p of primeFactors(r, T.spf)) { const bp = BigInt(p); a *= bp * bp - 1n; rad *= bp; }
+      const c = P / rad;
+      num += s * s * a * c * c;
+    }
+    const den = L * L * P * P;
+    const g = gcdBig(num, den);
+    const gs = gcdBig(SL[X], L);
+    // squeeze S_B(X)^2 <= E_B(X): the r = 1 term is SL[X]^2 * P^2 on the same denominator
+    const squeeze = SL[X] * SL[X] * P * P <= num;
+    return { M: T.M[X], S: [SL[X] / gs, L / gs], E: [num / g, den / g], squeeze };
+  }
+
+  // decimal string of a BigInt fraction to `sig` significant digits (exact rounding toward zero)
+  function decimal(n, d, sig = 12) {
+    if (n === 0n) return "0";
+    const neg = (n < 0n) !== (d < 0n); if (n < 0n) n = -n; if (d < 0n) d = -d;
+    const ip = n / d;
+    let digits, exp;
+    if (ip > 0n) { const s = ip.toString(); exp = s.length - 1; const scale = 10n ** BigInt(Math.max(0, sig - s.length)); digits = ((n * scale) / d).toString().slice(0, sig); }
+    else { let k = 0; let m = n * 10n; while (m < d) { m *= 10n; k++; } exp = -(k + 1); digits = ((n * 10n ** BigInt(k + sig)) / d).toString().slice(0, sig); }
+    const mant = digits[0] + (digits.length > 1 ? "." + digits.slice(1) : "");
+    return (neg ? "−" : "") + (exp >= -4 && exp < sig ? Number(mant + "e" + exp).toPrecision(Math.min(sig, 15)).replace(/\.?0+$/, "") : mant + "e" + exp);
+  }
+
+  // D_{X,B} on the logarithmic slice z_p = p^{-it}: sum_{d<=X,(d,B)=1} M(floor(X/d)) d^{-it}
+  function Dslice(X, B, t, T) {
+    let x = 0, y = 0;
+    for (let d = 1; d <= X; d++) {
+      if (gcdN(d, B) !== 1) continue; const m = T.M[Math.floor(X / d)]; if (!m) continue;
+      const ph = -t * Math.log(d); x += m * Math.cos(ph); y += m * Math.sin(ph);
+    }
+    return [x, y];
+  }
+
+  const api = { tables, sFloat, jFloat, energyFloat, exact, decimal, Dslice, gcdN };
+  if (typeof module !== "undefined") module.exports = api; else root.EnergyCore = api;
+})(this);
+
+</script><script>(()=>{
+const el=id=>document.getElementById(id), form=el('zform'), step=el('zstep'), fields=['Q','N','sigma','height'];
+let timer, series, state, scale, C, prefixes;
+const val=k=>Number(el(k).value), fmt=x=>Number(x.toPrecision(7)).toString(), complex=([a,b])=>fmt(a)+(b<0?' − ':' + ')+fmt(Math.abs(b))+'i', sq=([a,b])=>a*a+b*b;
+const rows=arr=>arr.map(([label,v])=>'<div class="metric"><dt>'+label+'</dt><dd>'+v+'</dd></div>').join('');
+function pause(){clearInterval(timer);timer=null;el('zplay').textContent='Play'}
+function draw(){
+ const n=val('zstep'),q=state.Q,cv=el('zplot'),ctx=cv.getContext('2d');
+ ctx.setTransform(2,0,0,2,540,420);ctx.clearRect(-270,-210,540,420);
+ ctx.lineWidth=1;ctx.strokeStyle='#d4e0df';ctx.beginPath();
+ for(let i=-200;i<=200;i+=50){ctx.moveTo(-270,i);ctx.lineTo(270,i);ctx.moveTo(i,-210);ctx.lineTo(i,210)}ctx.stroke();
+ ctx.strokeStyle='#8baba9';ctx.beginPath();ctx.moveTo(-270,0);ctx.lineTo(270,0);ctx.moveTo(0,-210);ctx.lineTo(0,210);ctx.stroke();
+ ctx.fillStyle='#4d6667';ctx.font='15px sans-serif';ctx.fillText('Im',8,-185);ctx.fillText('Re',242,-9);ctx.fillText('grid '+fmt(50/scale),-259,197);
+ const [R,E,A,H]=series.map(line=>line[n]);
+ const colors=['#186b91','#ca563b','#1d795b','#8152a1'];
+ const keys=q===12?[2,3,0]:[1,0];
+ const names=['Shell '+q,'η','1 & 11','5 & 7'];
+ el('zlegend').innerHTML=keys.map(k=>'<b style="color:'+colors[k]+'">● '+names[k]+'</b>').join('　');
+ for(const k of keys){
+   const path=series[k];ctx.strokeStyle=colors[k];ctx.lineWidth=k===0?2:1.5;ctx.beginPath();ctx.moveTo(0,0);
+   for(let j=1;j<=n;j++)ctx.lineTo(path[j][0]*scale,-path[j][1]*scale);
+   ctx.stroke();ctx.beginPath();ctx.arc(path[n][0]*scale,-path[n][1]*scale,4,0,2*Math.PI);
+   ctx.fillStyle='white';ctx.fill();ctx.stroke()
+ }
+ el('zcount').textContent=n+' / '+state.N;
+ el('zend').innerHTML=rows([['η',complex(E)],['η tail from 2',complex([E[0]-1,E[1]])],['Plain prefix',complex(prefixes[n])],['Shell '+q,complex(R)]]);
+ const joint=[A[0]+H[0],A[1]+H[1]],cross=2*(A[0]*H[0]+A[1]*H[1]);
+ el('zenergy').innerHTML=rows([['1 & 11',complex(A)],['5 & 7',complex(H)],['Separate energies',fmt(sq(A)+sq(H))],['Cross term',fmt(cross)],['Joint energy',fmt(sq(joint))]]);
+ const idx=(n-1)%q;Array.from(el('zperiod').children).forEach((x,i)=>x.classList.toggle('current',i===idx));
+ el('zexplain').textContent='Step '+n+' has weight '+C[idx]+'. '+(q===2?'Every blue step reverses the η arrow.':q===12?'The combined shell skips every odd step. Its first arrow has weight zero, so the η tail rule does not apply.':'The first arrow has weight '+C[0]+'.');
+ let x=0,y=0;
+ for(const d of divisors(q)){
+   const [a,b]=prefixes[Math.floor(n/d)], [u,v]=ZetaCore.term(d,state.sigma,state.height),m=d*mobius(q/d);
+   x+=m*(u*a-v*b);y+=m*(u*b+v*a)
+ }
+ el('zcheck').textContent='Through '+n+' · '+complex([x,y])+' · discrepancy '+Math.hypot(x-R[0],y-R[1]).toExponential(3)
+}
+function build(){
+ pause();if(!form.reportValidity())return;
+ state=Object.fromEntries(fields.map(k=>[k,val(k)]));const {Q:q,N,sigma,height}=state;
+ C=Array.from({length:q},(_,i)=>divisors(gcd(q,i+1)).reduce((a,d)=>a+d*mobius(q/d),0));
+ el('ztitle').textContent='One period of c'+q+'(n) · exact integer weights';
+ el('zperiod').innerHTML=C.map((c,i)=>'<span class="'+(c<0?'minus':'')+'"><small>'+(i+1)+'</small>'+c+'</span>').join('');
+ series=Array.from({length:4},()=>[[0,0]]);prefixes=[[0,0]];let extent=.01;
+ for(let j=1;j<=N;j++){
+  const [x,y]=ZetaCore.term(j,sigma,height),a=2*Math.cos(Math.PI*(j%12)/6),e=j%2?1:-1;
+  prefixes.push([prefixes[j-1][0]+x,prefixes[j-1][1]+y]);
+  [C[(j-1)%q],e,a,-e*a].forEach((w,k)=>{
+    const [u,v]=series[k][j-1],p=[u+w*x,v+w*y];series[k].push(p);
+    if(k===0||(q===12?k>1:k===1))extent=Math.max(extent,Math.abs(p[0]),Math.abs(p[1]))
+  })
+ }
+ const twins=ZetaCore.rsTwins(sigma,height),[re,im]=twins.zeta;
+ function estimate(entries){
+   let a=0,b=0;
+   for(const [d,m] of entries){const [x,y]=ZetaCore.term(d,sigma,height);a+=m*d*x;b+=m*d*y}
+   return complex([a*re-b*im,a*im+b*re])
+ }
+ el('zcorr').innerHTML=rows([['ζ',complex([re,im])],['η',estimate([[1,1],[2,-1]])],['Shell '+q,q===1?'Divergent':estimate(divisors(q).map(d=>[d,mobius(q/d)]))],['Twin A',complex([twins.A.xs.at(-1),twins.A.ys.at(-1)])],['Twin −B',complex([twins.mB.xs.at(-1),twins.mB.ys.at(-1)])],['Remainder',complex(twins.R)]]);
+ scale=185/extent;step.max=N;step.value=N;draw()
+}
+function exact(){
+ if(!el('zexact').reportValidity())return;
+ const r=EnergyCore.exact(val('X'),val('B'));
+ el('zfrac').textContent='X = '+val('X')+' · B = '+val('B')+' · M = '+r.M+' · S = '+r.S.join('/')+' · E = '+r.E.join('/')+' · S² ≤ E '+(r.squeeze?'✓':'failed')
+}
+function show(name){
+ pause();el('penlab').hidden=name!=='pens';el('phasor').hidden=name!=='phasor';el('zframe').hidden=name!=='original';
+ if(name==='original'&&!el('zframe').srcdoc)el('zframe').srcdoc="\u003ctitle>Zeta Phasor Viewer v0.6\u003c/title>\n\u003cmeta name=\"claude:viewport-fit-sides\" content=\"cover\">\n\u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n\u003clink rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap\">\n\u003cstyle>\n/* Layout: the film's square (or 2:1 side-by-side) plate, drawn live; quiet controls and the exact energy plate beneath. */\n:root {\n  color-scheme: light;\n  --paper: #ffffff; --ink: #141820; --grey: #969ba5; --light: #e1e4ea; --red: #cd2832; --green: #148c50; --blue: #193c96;\n  --serif: Cambria, \"Source Serif 4\", Georgia, \"Times New Roman\", serif;\n}\nbody { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.5; }\n.wrap { max-width: 900px; margin: 0 auto; padding-block: 12px 40px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));\n  display: grid; gap: 18px; justify-items: center; }\n.wrap.wide { max-width: 1560px; }\ncanvas { display: block; touch-action: none; }\n#stage { width: min(100%, 86vh); aspect-ratio: 1 / 1; max-width: 100%; }\n#stage.side-by-side { width: min(100%, 172vh); aspect-ratio: 2 / 1; max-width: 100%; }\n#plate2 { width: min(100%, 86vh); aspect-ratio: 1080 / 560; max-width: 100%; }\n.controls { width: min(100%, 86vh); display: grid; gap: 10px; color: var(--grey); }\n.wrap.wide .controls, .wrap.wide .note { width: min(100%, 1120px); }\n.row { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }\nbutton, select, input[type=\"number\"] {\n  font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--light);\n  border-radius: 0; padding: 2px 2px; }\nbutton { cursor: pointer; color: var(--blue); }\nbutton:hover { border-bottom-color: var(--blue); }\ninput[type=\"number\"] { width: 6.5em; font-variant-numeric: tabular-nums; }\ninput[type=\"range\"] { width: 100%; accent-color: var(--blue); }\nlabel { color: var(--grey); }\nlabel.chk { display: inline-flex; gap: 6px; align-items: baseline; }\n:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }\n.small { font-size: 14px; color: var(--grey); }\n.ledger { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--grey); font-variant-numeric: tabular-nums; }\n.ledger td { padding: 2px 0; border-top: 1px solid var(--light); }\n.ledger td:last-child { text-align: right; color: var(--ink); }\ndetails summary { cursor: pointer; color: var(--grey); }\n.note { width: min(100%, 86vh); font-size: 15px; color: var(--grey); }\n.note p { margin: 0 0 10px; }\n.note strong { color: var(--ink); font-weight: 600; }\n\u003c/style>\n\n\u003cdiv class=\"wrap wide\">\n  \u003ccanvas id=\"stage\" class=\"side-by-side\" aria-label=\"Prime phasors walking to the zeta zeros: \u03b6 twins, \u03b6 spiral, off-line comparison, prime dials, and |\u03b6(\u03c3+it)| log arches\">\u003c/canvas>\n\n  \u003cdiv class=\"controls\">\n    \u003cdiv class=\"row\">\n      \u003cbutton id=\"play\">pause\u003c/button>\n      \u003cbutton id=\"prevZero\">\u25c0 previous zero\u003c/button>\n      \u003cbutton id=\"nextZero\">next zero \u25b6\u003c/button>\n      \u003clabel class=\"chk\" for=\"t\">t \u003cinput type=\"number\" id=\"t\" step=\"0.001\" min=\"0\">\u003c/label>\n    \u003c/div>\n    \u003cinput type=\"range\" id=\"tSlider\" min=\"0\" max=\"50\" step=\"0.0005\" aria-label=\"t\">\n    \u003cdiv class=\"row\">\n      \u003clabel class=\"chk\" for=\"series\">show\n        \u003cselect id=\"series\">\n          \u003coption value=\"both\" selected>\u03b6 twins + \u03b6 spiral (side by side)\u003c/option>\n          \u003coption value=\"rs\">\u03b6 twins (Riemann\u2013Siegel)\u003c/option>\n          \u003coption value=\"zeta\">\u03b6 spiral (Euler\u2013Maclaurin)\u003c/option>\n          \u003coption value=\"eta\">the \u03b7 chain\u003c/option>\n          \u003coption value=\"tail\">the tail landing on \u22121\u003c/option>\n        \u003c/select>\u003c/label>\n      \u003clabel class=\"chk\" for=\"strip\">bottom graph\n        \u003cselect id=\"strip\">\n          \u003coption value=\"log\" selected>log |\u03b6(\u03c3+it)| arches (video)\u003c/option>\n          \u003coption value=\"hardy\">Hardy Z(t) (linear)\u003c/option>\n        \u003c/select>\u003c/label>\n      \u003clabel class=\"chk\" for=\"sigma\">\u03c3 \u003cinput type=\"number\" id=\"sigma\" min=\"0.05\" max=\"0.95\" step=\"0.05\" value=\"0.5\">\u003c/label>\n      \u003clabel class=\"chk\" for=\"offSigma\">off-line \u03c3 \u003cinput type=\"number\" id=\"offSigma\" min=\"0.05\" max=\"0.95\" step=\"0.05\" value=\"0.3\">\u003c/label>\n      \u003clabel class=\"chk\" for=\"speed\">speed\n        \u003cselect id=\"speed\">\u003coption value=\"0.25\">\u00bc\u003c/option>\u003coption value=\"0.5\">\u00bd\u003c/option>\u003coption value=\"1\" selected>1\u003c/option>\u003coption value=\"2\">2\u003c/option>\u003coption value=\"5\">5\u003c/option>\u003c/select>\u003c/label>\n      \u003clabel class=\"chk\">\u003cinput type=\"checkbox\" id=\"slow\" checked> slow near zeros\u003c/label>\n      \u003clabel class=\"chk\">\u003cinput type=\"checkbox\" id=\"loop\" checked> loop\u003c/label>\n    \u003c/div>\n    \u003cdiv class=\"row\">\n      \u003clabel class=\"chk\" for=\"terms\">terms\n        \u003cselect id=\"terms\">\u003coption>100\u003c/option>\u003coption>300\u003c/option>\u003coption selected>600\u003c/option>\u003coption>1500\u003c/option>\u003coption>4000\u003c/option>\u003c/select>\u003c/label>\n      \u003clabel class=\"chk\" for=\"tmax\">range\n        \u003cselect id=\"tmax\">\u003coption value=\"50\" selected>0 \u2013 50\u003c/option>\u003coption value=\"100\">0 \u2013 100\u003c/option>\u003coption value=\"200\">0 \u2013 200\u003c/option>\u003c/select>\u003c/label>\n      \u003clabel class=\"chk\" for=\"primes\">dials\n        \u003cselect id=\"primes\">\u003coption value=\"6\" selected>p \u2264 13\u003c/option>\u003coption value=\"9\">p \u2264 23\u003c/option>\u003coption value=\"12\">p \u2264 37\u003c/option>\u003c/select>\u003c/label>\n      \u003clabel class=\"chk\" for=\"inspectN\">mark term n \u003cinput type=\"number\" id=\"inspectN\" min=\"0\" step=\"1\" value=\"0\">\u003c/label>\n    \u003c/div>\n    \u003cdiv class=\"row\">\n      \u003clabel class=\"chk\" for=\"view\">view\n        \u003cselect id=\"view\">\u003coption value=\"auto\" selected>fit this t (twins fixed)\u003c/option>\u003coption value=\"fixed\">fixed over the range\u003c/option>\u003coption value=\"zero\">centred on 0\u003c/option>\u003c/select>\u003c/label>\n      \u003cbutton id=\"zoomIn\">zoom in \u00d72\u003c/button>\n      \u003cbutton id=\"zoomOut\">zoom out \u00d72\u003c/button>\n      \u003cbutton id=\"zoomReset\">reset zoom\u003c/button>\n      \u003clabel class=\"chk\">\u003cinput type=\"checkbox\" id=\"showOff\" checked> off-line panel\u003c/label>\n      \u003clabel class=\"chk\">\u003cinput type=\"checkbox\" id=\"showTrail\" checked> path trail\u003c/label>\n      \u003clabel class=\"chk\">\u003cinput type=\"checkbox\" id=\"inset\"> inset round 0\u003c/label>\n    \u003c/div>\n    \u003cdiv class=\"small\">Zoom on either chain with the mouse wheel or two fingers; drag a chain to move it; drag on the bottom strip to set t.\u003c/div>\n    \u003cdiv class=\"small\" id=\"inspectOut\">\u003c/div>\n  \u003c/div>\n\n  \u003ccanvas id=\"plate2\" aria-label=\"Exact coherent energy E_B(X) of the paper\">\u003c/canvas>\n  \u003cdiv class=\"controls\">\n    \u003cdiv class=\"row\">\n      \u003clabel class=\"chk\" for=\"Bin\">B \u003cinput type=\"number\" id=\"Bin\" min=\"1\" max=\"100000\" step=\"1\" value=\"6\">\u003c/label>\n      \u003clabel class=\"chk\" for=\"Xin\">X \u003cinput type=\"number\" id=\"Xin\" min=\"1\" max=\"10000\" step=\"1\" value=\"1000\">\u003c/label>\n    \u003c/div>\n    \u003cinput type=\"range\" id=\"Xslider\" min=\"1\" max=\"10000\" step=\"1\" value=\"1000\" aria-label=\"X\">\n    \u003cdetails>\n      \u003csummary>dial ledger\u003c/summary>\n      \u003ctable class=\"ledger\" id=\"ledger\">\u003c/table>\n    \u003c/details>\n  \u003c/div>\n\n  \u003cdiv class=\"note\">\n    \u003cp>\u003cstrong>Side-by-side video view &amp; log |\u03b6(\u03c3+it)| arches, new in v0.6.\u003c/strong> By default the upper stage matches the side-by-side film (`\u03b6 twins` on the left, `\u03b6 spiral` on the right), with the simultaneous off-line comparison panel (`\u03c3 = 0.3` above the 6 prime dials) and the log-scale `|\u03b6(\u03c3+it)|` arches strip beneath. On the log strip, the critical-line curve falls into sharp cusps at each zero while the off-line curve dips at the same `t` values and stays strictly bounded away from zero on `[0, 50]`. Toggle \u003cem>bottom graph\u003c/em> back to linear Hardy \u003cem>Z(t)\u003c/em>, toggle \u003cem>off-line panel\u003c/em> or \u003cem>path trail\u003c/em>, or turn on the `0.25` \u003cem>inset round 0\u003c/em> at any time.\u003c/p>\n    \u003cp>\u003cstrong>\u03b6 twins (Riemann\u2013Siegel), v0.5\u2013v0.6.\u003c/strong> The functional equation \u03b6(s) = \u03c7(s) \u03b6(1\u2212s) gives \u03b6(s) = \u03a3\u003csub>n\u2264M\u003c/sub> n\u003csup>\u2212s\u003c/sup> + \u03c7(s) \u03a3\u003csub>n\u2264M\u003c/sub> n\u003csup>s\u22121\u003c/sup> + R with M = \u230a\u221a(t/2\u03c0)\u230b and a small remainder R. The blue chain is the first sum, drawn from 0. The purple chain is \u2212\u03c7(s) times the second sum, also from 0: it is the series at 1\u2212\u03c3, turned by \u03c7(s). The same prime phases z\u003csub>p\u003c/sub> = p\u003csup>\u2212it\u003c/sup> drive both. The orange arrow adds R to the blue end. The red segment between the two ends is \u03b6(s) exactly, so the twins meet exactly at a zero. On \u03c3 = 1/2, |\u03c7| = 1 and the purple chain is the mirror image of the blue one. R is computed as \u03b6 \u2212 (the two sums), with \u03b6 from the Euler\u2013Maclaurin formula; it is not the Riemann\u2013Siegel correction series.\u003c/p>\n    \u003cp>\u003cstrong>\u03b6 spiral (Euler\u2013Maclaurin), new in v0.5.\u003c/strong> The partial sums of n\u003csup>\u2212s\u003c/sup> up to N\u22121 spiral round \u03b6(s) without converging (\u03c3 &lt; 1). The single orange arrow at the end is the rest of the series in closed form, N\u003csup>1\u2212s\u003c/sup>/(s\u22121) + N\u003csup>\u2212s\u003c/sup>/2 + Bernoulli terms, and it lands on \u03b6(s). N is at least \u2308t\u2309 + 20, so the formula is accurate.\u003c/p>\n    \u003cp>\u003cstrong>Zoom.\u003c/strong> The view fits the current t by default (v0.4 fitted once over the whole range, and in \u03b6 mode the early partial sums near t = 0 are about 50 long, which shrank the spiral to a dot). The mouse wheel, two fingers, or the buttons zoom; dragging the chain moves it. The inset always shows a width of 0.25 round the end points, so a near closure stays visible.\u003c/p>\n    \u003cp>\u003cstrong>The chain.\u003c/strong> On the critical line s = 1/2 + it each term n\u003csup>\u2212s\u003c/sup> is a phasor of length n\u003csup>\u22121/2\u003c/sup> pointing in the direction Z\u003csub>t\u003c/sub>(n) = \u220f z\u003csub>p\u003c/sub>\u003csup>v\u003csub>p\u003c/sub>(n)\u003c/sup>, saphir's prime phasors with z\u003csub>p\u003c/sub> = p\u003csup>\u2212it\u003c/sup>. The arrows are laid head to tail. The plain \u03b6 series diverges on the line, so the chain is the alternating \u03b7(s) = \u03a3 (\u22121)\u003csup>n\u22121\u003c/sup> n\u003csup>\u2212s\u003c/sup> = (1 \u2212 2\u003csup>1\u2212s\u003c/sup>) \u03b6(s); the factor 1 \u2212 2\u003csup>1\u2212s\u003c/sup> is never 0 on the line, so the chain closes on 0 exactly at the zeros of \u03b6.\u003c/p>\n    \u003cp>\u003cstrong>The tail lands on \u22121.\u003c/strong> Arrow 1 is Z(1) = 1, the empty product, and never moves. So at a zero the arrows from 2 onward add to exactly \u22121, and their mirror lands on +1, the tip of arrow 1 (saphir's observation from the film).\u003c/p>\n    \u003cp>\u003cstrong>The exact side.\u003c/strong> The lower plate is the paper's coherent energy E\u003csub>B\u003c/sub>(X) = \u03a3\u003csub>r\u2264X,(r,B)=1\u003c/sub> j(r) S\u003csub>B\u003c/sub>(\u230aX/r\u230b)\u00b2, the mean of |D\u003csub>X,B\u003c/sub>|\u00b2 under the Poisson measure \u03bd. Its numbers at X are exact fractions; the curves are floating point. The theorem: RH holds exactly when E\u003csub>B\u003c/sub>(X) = O(X\u003csup>1+\u03b4\u003c/sup>) for every \u03b4 &gt; 0. A finite range cannot show growth at infinity, so the plate illustrates and tests nothing.\u003c/p>\n    \u003cp>\u003cstrong>Numerics.\u003c/strong> The upper plate is floating point, tested against mpmath at 30 digits: \u03b7, Z and \u03b8 agree to 2\u00b710\u003csup>\u221213\u003c/sup> for t \u2264 199, and all 79 zeros below 200 are found. In v0.5, \u03b6(\u03c3+it), \u03c7(\u03c3+it), the spiral's end and the twins' gap agree with mpmath to 3\u00b710\u003csup>\u221213\u003c/sup> at 50 points with \u03c3 from 0.05 to 0.95 and t up to 199. On the line the mirror identity holds to 6\u00b710\u003csup>\u221216\u003c/sup>. The exact values are tested against an independent Python Fraction computation.\u003c/p>\n  \u003c/div>\n\u003c/div>\n\n\u003cscript>\n// zeta-core.js v0.2 (2026-11-24; v0.1 2026-11-23): numerics for the zeta phasor viewer.\n// Plain floating point: this is a drawing instrument, not a certificate.\n(function (root) {\n  \"use strict\";\n  const LN_PI = Math.log(Math.PI);\n\n  // n^{-sigma - it} as [re, im]\n  function term(n, sigma, t) {\n    const a = Math.pow(n, -sigma), ph = -t * Math.log(n);\n    return [a * Math.cos(ph), a * Math.sin(ph)];\n  }\n\n  // partial sums S_0 = 0, ..., S_N of sum c_n n^{-s}; alternating: c_n = (-1)^{n-1} (eta), else c_n = 1 (zeta)\n  function chain(t, N, sigma, alternating) {\n    const xs = new Float64Array(N + 1), ys = new Float64Array(N + 1);\n    let x = 0, y = 0;\n    for (let n = 1; n \u003c= N; n++) {\n      const [a, b] = term(n, sigma, t);\n      const c = alternating && n % 2 === 0 ? -1 : 1;\n      x += c * a; y += c * b; xs[n] = x; ys[n] = y;\n    }\n    return { xs, ys };\n  }\n\n  // eta(sigma + it) from the alternating partial sums, accelerated by iterated averaging of\n  // consecutive partial sums (an Euler-type transform on the tail).\n  function eta(t, sigma = 0.5) {\n    const N = Math.max(120, Math.ceil(1.6 * Math.abs(t)) + 80), m = 60;\n    const { xs, ys } = chain(t, N, sigma, true);\n    let ax = Array.from(xs.slice(N - m)), ay = Array.from(ys.slice(N - m));\n    for (let j = 0; j \u003c m; j++) {\n      for (let k = 0; k \u003c ax.length - 1; k++) { ax[k] = (ax[k] + ax[k + 1]) / 2; ay[k] = (ay[k] + ay[k + 1]) / 2; }\n      ax.pop(); ay.pop();\n    }\n    return [ax[0], ay[0]];\n  }\n\n  // complex log Gamma by recurrence shift + Stirling series\n  function lgamma(re, im) {\n    let sx = 0, sy = 0; // accumulates sum log(z+k), k \u003c shift\n    let x = re, y = im;\n    while (x \u003c 12) {\n      sx += 0.5 * Math.log(x * x + y * y); sy += Math.atan2(y, x); x += 1;\n    }\n    // Stirling: (z-1/2)log z - z + log(2pi)/2 + 1/(12z) - 1/(360z^3) + 1/(1260z^5) - 1/(1680z^7)\n    const lr = 0.5 * Math.log(x * x + y * y), li = Math.atan2(y, x);\n    let rx = (x - 0.5) * lr - y * li - x + 0.5 * Math.log(2 * Math.PI);\n    let ry = (x - 0.5) * li + y * lr - y;\n    const d = x * x + y * y, ix = x / d, iy = -y / d; // 1/z\n    const i2x = ix * ix - iy * iy, i2y = 2 * ix * iy;\n    const coef = [1 / 12, -1 / 360, 1 / 1260, -1 / 1680];\n    let px = ix, py = iy;\n    for (const c of coef) { rx += c * px; ry += c * py; const nx = px * i2x - py * i2y; py = px * i2y + py * i2x; px = nx; }\n    return [rx - sx, ry - sy];\n  }\n\n  // Riemann-Siegel theta\n  function theta(t) { return lgamma(0.25, t / 2)[1] - (t / 2) * LN_PI; }\n\n  // zeta(1/2 + it) = eta / (1 - 2^{1/2 - it})\n  function zetaHalf(t) {\n    const [ex, ey] = eta(t, 0.5);\n    const r = Math.SQRT2, ph = -t * Math.LN2;\n    const dx = 1 - r * Math.cos(ph), dy = -r * Math.sin(ph);\n    const d = dx * dx + dy * dy;\n    return [(ex * dx + ey * dy) / d, (ey * dx - ex * dy) / d];\n  }\n\n  // Hardy Z(t) = e^{i theta(t)} zeta(1/2+it): real in exact arithmetic; im part returned as a check\n  function hardyZ(t) {\n    const [zx, zy] = zetaHalf(t), th = theta(t);\n    const c = Math.cos(th), s = Math.sin(th);\n    return [zx * c - zy * s, zx * s + zy * c];\n  }\n\n  // zeros of Z on (0, tmax]: sign changes on a grid of step h, refined by bisection\n  function zeros(tmax, h = 0.02) {\n    const out = [];\n    let a = 0.5, fa = hardyZ(a)[0];\n    for (let b = a + h; b \u003c= tmax + 1e-12; b += h) {\n      const fb = hardyZ(b)[0];\n      if (fa === 0 || fa * fb \u003c 0) {\n        let lo = a, hi = b, flo = fa;\n        for (let i = 0; i \u003c 50; i++) {\n          const mid = (lo + hi) / 2, fm = hardyZ(mid)[0];\n          if (flo * fm \u003c= 0) hi = mid; else { lo = mid; flo = fm; }\n        }\n        out.push((lo + hi) / 2);\n      }\n      a = b; fa = fb;\n    }\n    return out;\n  }\n\n  function factor(n) { const f = []; for (let p = 2; p * p \u003c= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) f.push([p, e]); } if (n > 1) f.push([n, 1]); return f; }\n\n  // ---------- v0.2 (2026-11-24): actual zeta off and on the line ----------\n  const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];\n  const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };\n  const cexp = (a) => { const r = Math.exp(a[0]); return [r * Math.cos(a[1]), r * Math.sin(a[1])]; };\n  // n^w for real n > 0 and complex w\n  const npow = (n, w) => cexp([w[0] * Math.log(n), w[1] * Math.log(n)]);\n\n  // Euler-Maclaurin tail of sum n^{-s} from n = N on:\n  //   N^{1-s}/(s-1) + N^{-s}/2 + sum_k B_2k/(2k)! s(s+1)...(s+2k-2) N^{-s-2k+1}\n  const B2K = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510];\n  function emTail(sigma, t, N) {\n    const s = [sigma, t];\n    let r = cdiv(npow(N, [1 - sigma, -t]), [sigma - 1, t]);\n    const h = npow(N, [-sigma, -t]); r = [r[0] + h[0] / 2, r[1] + h[1] / 2];\n    let poch = s, fact = 2, Npow = npow(N, [-sigma - 1, -t]);   // s, (2k)!, N^{-s-2k+1}\n    const iN2 = 1 / (N * N);\n    for (let k = 1; k \u003c= B2K.length; k++) {\n      const c = B2K[k - 1] / fact, term = cmul(poch, Npow);\n      r = [r[0] + c * term[0], r[1] + c * term[1]];\n      poch = cmul(cmul(poch, [sigma + 2 * k - 1, t]), [sigma + 2 * k, t]);\n      fact *= (2 * k + 1) * (2 * k + 2); Npow = [Npow[0] * iN2, Npow[1] * iN2];\n    }\n    return r;\n  }\n  // terms the Euler-Maclaurin cut needs at height t (error ~ (|s|/(2 pi N))^16)\n  const emN = (t) => Math.ceil(Math.abs(t)) + 20;\n  // zeta(sigma + it) by Euler-Maclaurin: partial sum to N-1 plus the tail\n  function zeta(sigma, t, N = emN(t)) {\n    let x = 0, y = 0;\n    for (let n = 1; n \u003c N; n++) { const [a, b] = term(n, sigma, t); x += a; y += b; }\n    const r = emTail(sigma, t, N); return [x + r[0], y + r[1]];\n  }\n  // log sin(x + iy), stable for large |y|\n  function logSin(x, y) {\n    if (y \u003c 0) { const [a, b] = logSin(x, -y); return [a, -b]; }\n    const e = Math.exp(-2 * y), qr = (e + 1) * Math.sin(x) / 2, qi = -(e - 1) * Math.cos(x) / 2;\n    return [y + 0.5 * Math.log(qr * qr + qi * qi), Math.atan2(qi, qr)];\n  }\n  // chi(s) = 2^s pi^{s-1} sin(pi s / 2) Gamma(1 - s), so that zeta(s) = chi(s) zeta(1 - s)\n  function chi(sigma, t) {\n    const ls = logSin(Math.PI * sigma / 2, Math.PI * t / 2), lg = lgamma(1 - sigma, -t);\n    return cexp([sigma * Math.LN2 + (sigma - 1) * LN_PI + ls[0] + lg[0], t * Math.LN2 + t * LN_PI + ls[1] + lg[1]]);\n  }\n  // Riemann-Siegel twins: zeta(s) = A + B + R with M = floor(sqrt(t / 2 pi)),\n  //   A = sum_{n \u003c= M} n^{-s},  B = chi(s) sum_{n \u003c= M} n^{s-1}  (the 1 - sigma series, turned by chi),  R the remainder.\n  // Returns the chain of A from 0, the chain of -B from 0, R and zeta.  The gap (A + R) - (-B) is zeta exactly.\n  function rsTwins(sigma, t) {\n    const M = Math.floor(Math.sqrt(Math.abs(t) / (2 * Math.PI))), c = chi(sigma, t);\n    const ax = [0], ay = [0], bx = [0], by = [0];\n    for (let n = 1; n \u003c= M; n++) {\n      const a = term(n, sigma, t), b = cmul(c, npow(n, [sigma - 1, t]));\n      ax.push(ax[n - 1] + a[0]); ay.push(ay[n - 1] + a[1]); bx.push(bx[n - 1] - b[0]); by.push(by[n - 1] - b[1]);\n    }\n    const z = zeta(sigma, t), R = [z[0] - ax[M] + bx[M], z[1] - ay[M] + by[M]];\n    return { M, chi: c, A: { xs: ax, ys: ay }, mB: { xs: bx, ys: by }, R, zeta: z };\n  }\n  // Euler-Maclaurin spiral: partial sums S_1..S_{N-1} of n^{-s}, then one closing arrow (the tail) that lands on zeta(s)\n  function emSpiral(sigma, t, N) {\n    N = Math.max(N, emN(t));\n    const xs = new Float64Array(N + 1), ys = new Float64Array(N + 1);\n    let x = 0, y = 0;\n    for (let n = 1; n \u003c N; n++) { const [a, b] = term(n, sigma, t); x += a; y += b; xs[n] = x; ys[n] = y; }\n    const r = emTail(sigma, t, N); xs[N] = x + r[0]; ys[N] = y + r[1];\n    return { xs, ys, N, tail: r };\n  }\n\n  const api = { term, chain, eta, lgamma, theta, zetaHalf, hardyZ, zeros, factor, emTail, emN, zeta, logSin, chi, rsTwins, emSpiral };\n  if (typeof module !== \"undefined\") module.exports = api; else root.ZetaCore = api;\n})(this);\n\n\u003c/script>\n\u003cscript>\n// energy-core.js v0.1 (2026-11-23): the exact side of the paper, for the zeta phasor viewer.\n// M(n) Mertens, S_B(n) = sum_{k\u003c=n, (k,B)=1} M(floor(n/k))/k, j(r) = prod_{p|r}(1 - p^-2),\n// E_B(X) = sum_{r\u003c=X, (r,B)=1} j(r) S_B(floor(X/r))^2   (Proposition 2.5 of the paper).\n// Exact values use BigInt rationals; the curves use doubles and say so.\n(function (root) {\n  \"use strict\";\n  function gcdN(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }\n  function gcdBig(a, b) { if (a \u003c 0n) a = -a; if (b \u003c 0n) b = -b; while (b) { [a, b] = [b, a % b]; } return a; }\n\n  // smallest-prime-factor sieve, M\u00f6bius, Mertens up to X\n  function tables(X) {\n    const spf = new Int32Array(X + 1), mu = new Int8Array(X + 1), M = new Int32Array(X + 1);\n    mu[1] = 1;\n    for (let i = 2; i \u003c= X; i++) if (!spf[i]) for (let j = i; j \u003c= X; j += i) if (!spf[j]) spf[j] = i;\n    for (let n = 2; n \u003c= X; n++) { const p = spf[n], m = n / p; mu[n] = m % p === 0 ? 0 : -mu[m]; }\n    for (let n = 1; n \u003c= X; n++) M[n] = M[n - 1] + mu[n];\n    return { spf, mu, M };\n  }\n  function primeFactors(n, spf) { const ps = []; while (n > 1) { const p = spf[n]; ps.push(p); while (n % p === 0) n /= p; } return ps; }\n\n  // floating-point S_B(n) for all n \u003c= X, via increments (g_B * mu)(n) = sum_{k|n,(k,B)=1} mu(n/k)/k\n  function sFloat(X, B, T) {\n    const inc = new Float64Array(X + 1);\n    for (let k = 1; k \u003c= X; k++) {\n      if (gcdN(k, B) !== 1) continue;\n      for (let n = k, q = 1; n \u003c= X; n += k, q++) if (T.mu[q]) inc[n] += T.mu[q] / k;\n    }\n    const S = new Float64Array(X + 1);\n    for (let n = 1; n \u003c= X; n++) S[n] = S[n - 1] + inc[n];\n    return S;\n  }\n  function jFloat(X, T) {\n    const j = new Float64Array(X + 1); j[1] = 1;\n    for (let r = 2; r \u003c= X; r++) { let v = 1; for (const p of primeFactors(r, T.spf)) v *= 1 - 1 / (p * p); j[r] = v; }\n    return j;\n  }\n  function energyFloat(x, B, S, j) {\n    let e = 0;\n    for (let r = 1; r \u003c= x; r++) if (gcdN(r, B) === 1) { const s = S[Math.floor(x / r)]; e += j[r] * s * s; }\n    return e;\n  }\n\n  // exact: returns BigInt numerators/denominators, reduced\n  function exact(X, B) {\n    const T = tables(X);\n    let L = 1n, P = 1n;\n    for (let p = 2; p \u003c= X; p++) if (T.spf[p] === p) {\n      P *= BigInt(p); let q = p; while (q * p \u003c= X) q *= p; L *= BigInt(q);\n    }\n    const Lk = new Array(X + 1);\n    for (let k = 1; k \u003c= X; k++) if (gcdN(k, B) === 1) Lk[k] = L / BigInt(k);\n    const inc = new Array(X + 1).fill(0n);\n    for (let k = 1; k \u003c= X; k++) {\n      if (!Lk[k]) continue;\n      for (let n = k, q = 1; n \u003c= X; n += k, q++) {\n        if (T.mu[q] === 1) inc[n] += Lk[k]; else if (T.mu[q] === -1) inc[n] -= Lk[k];\n      }\n    }\n    const SL = new Array(X + 1); SL[0] = 0n;                     // S_B(n) * L, integers\n    for (let n = 1; n \u003c= X; n++) SL[n] = SL[n - 1] + inc[n];\n    // E_B(X) * L^2 * P^2 = sum_r SL[X/r]^2 * prod_{p|r}(p^2-1) * (P/rad r)^2\n    let num = 0n;\n    for (let r = 1; r \u003c= X; r++) {\n      if (gcdN(r, B) !== 1) continue;\n      const s = SL[Math.floor(X / r)];\n      if (s === 0n) continue;\n      let a = 1n, rad = 1n;\n      for (const p of primeFactors(r, T.spf)) { const bp = BigInt(p); a *= bp * bp - 1n; rad *= bp; }\n      const c = P / rad;\n      num += s * s * a * c * c;\n    }\n    const den = L * L * P * P;\n    const g = gcdBig(num, den);\n    const gs = gcdBig(SL[X], L);\n    // squeeze S_B(X)^2 \u003c= E_B(X): the r = 1 term is SL[X]^2 * P^2 on the same denominator\n    const squeeze = SL[X] * SL[X] * P * P \u003c= num;\n    return { M: T.M[X], S: [SL[X] / gs, L / gs], E: [num / g, den / g], squeeze };\n  }\n\n  // decimal string of a BigInt fraction to `sig` significant digits (exact rounding toward zero)\n  function decimal(n, d, sig = 12) {\n    if (n === 0n) return \"0\";\n    const neg = (n \u003c 0n) !== (d \u003c 0n); if (n \u003c 0n) n = -n; if (d \u003c 0n) d = -d;\n    const ip = n / d;\n    let digits, exp;\n    if (ip > 0n) { const s = ip.toString(); exp = s.length - 1; const scale = 10n ** BigInt(Math.max(0, sig - s.length)); digits = ((n * scale) / d).toString().slice(0, sig); }\n    else { let k = 0; let m = n * 10n; while (m \u003c d) { m *= 10n; k++; } exp = -(k + 1); digits = ((n * 10n ** BigInt(k + sig)) / d).toString().slice(0, sig); }\n    const mant = digits[0] + (digits.length > 1 ? \".\" + digits.slice(1) : \"\");\n    return (neg ? \"\u2212\" : \"\") + (exp >= -4 && exp \u003c sig ? Number(mant + \"e\" + exp).toPrecision(Math.min(sig, 15)).replace(/\\.?0+$/, \"\") : mant + \"e\" + exp);\n  }\n\n  // D_{X,B} on the logarithmic slice z_p = p^{-it}: sum_{d\u003c=X,(d,B)=1} M(floor(X/d)) d^{-it}\n  function Dslice(X, B, t, T) {\n    let x = 0, y = 0;\n    for (let d = 1; d \u003c= X; d++) {\n      if (gcdN(d, B) !== 1) continue; const m = T.M[Math.floor(X / d)]; if (!m) continue;\n      const ph = -t * Math.log(d); x += m * Math.cos(ph); y += m * Math.sin(ph);\n    }\n    return [x, y];\n  }\n\n  const api = { tables, sFloat, jFloat, energyFloat, exact, decimal, Dslice, gcdN };\n  if (typeof module !== \"undefined\") module.exports = api; else root.EnergyCore = api;\n})(this);\n\n\u003c/script>\n\u003cscript>\n(function () {\n  \"use strict\";\n  const C = window.ZetaCore, EC = window.EnergyCore;\n  const $ = (id) => document.getElementById(id);\n  const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];\n  const SERIF = getComputedStyle(document.documentElement).getPropertyValue(\"--serif\").trim();\n  // the film's palette (make_video.py v0.1)\n  const INK = \"rgb(20,24,32)\", GREY = \"rgb(150,155,165)\", LIGHT = \"rgb(225,228,234)\", RED = \"rgb(205,40,50)\",\n        GREEN = \"rgb(20,140,80)\", TRAIL = \"rgb(250,215,170)\", ZFUT = \"rgb(200,205,215)\", PURPLE = \"rgb(110,60,190)\";\n  const grad = (c0, c1, k, N) => { const a = Math.min(1, Math.log(k) / Math.log(Math.max(3, N)));\n    return `rgb(${c0.map((v, i) => Math.round(v + (c1[i] - v) * a)).join(\",\")})`; };\n  const blue = (k, N) => grad([25, 60, 150], [170, 200, 235], k, N);\n  const lilac = (k, N) => grad([110, 60, 190], [215, 200, 238], k, N);\n  const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n  const st = { t: 12, playing: !reduced, speed: 1, slow: true, loop: true, series: \"both\", strip: \"log\", sigma: 0.5, offSigma: 0.3,\n               showOff: true, showTrail: true, N: 600, tmax: 50, nPrimes: 6, inspect: 0, view: \"auto\", inset: false };\n  const cam = { rs: { zoom: 1, pan: [0, 0] }, zeta: { zoom: 1, pan: [0, 0] }, eta: { zoom: 1, pan: [0, 0] }, tail: { zoom: 1, pan: [0, 0] } };\n  let zeros = [], zGrid, etaGrid, zPath, offGrid, zAbsMax = 1, boxes = {}, lastViews = {};\n\n  // ---------- precomputation ----------\n  const hasZMode = (m) => m === \"rs\" || m === \"zeta\";\n  const hasZ = () => st.series === \"both\" || hasZMode(st.series);\n  const activeModes = () => st.series === \"both\" ? [\"rs\", \"zeta\"] : [st.series];\n  const isTailMode = (m) => m === \"tail\", isAltMode = (m) => m === \"eta\" || m === \"tail\";\n  const onLineMode = (m, sig = st.sigma) => !hasZMode(m) || Math.abs(sig - 0.5) \u003c 1e-12;\n  function getChain(t, mode) { const c = C.chain(t, st.N, 0.5, isAltMode(mode)); if (isTailMode(mode)) for (let k = 0; k \u003c= st.N; k++) c.xs[k] -= 1; return c; }\n  function precompute() {\n    zeros = C.zeros(st.tmax);\n    const M = 3000; zGrid = { t: new Float64Array(M + 1), z: new Float64Array(M + 1) };\n    zAbsMax = 0;\n    for (let i = 0; i \u003c= M; i++) { const t = st.tmax * i / M, z = C.hardyZ(t)[0]; zGrid.t[i] = t; zGrid.z[i] = z; zAbsMax = Math.max(zAbsMax, Math.abs(z)); }\n    const K = Math.round(st.tmax * 80); etaGrid = { x: new Float64Array(K + 1), y: new Float64Array(K + 1) };\n    for (let i = 0; i \u003c= K; i++) { const e = C.eta(st.tmax * i / K); etaGrid.x[i] = e[0]; etaGrid.y[i] = e[1]; }\n    computeZPath(); computeOffGrid(); frame();\n  }\n  function computeZPath() {   // zeta(sigma + it) over the range, for the spiral's pale-orange path\n    const K = etaGrid.x.length - 1; zPath = { x: new Float64Array(K + 1), y: new Float64Array(K + 1) };\n    for (let i = 0; i \u003c= K; i++) { const z = C.zeta(st.sigma, st.tmax * i / K); zPath.x[i] = z[0]; zPath.y[i] = z[1]; }\n  }\n  function computeOffGrid() {   // |zeta(offSigma + it)| on [0, tmax] for the log arches comparison curve\n    const K = 1600; offGrid = { t: new Float64Array(K + 1), abs: new Float64Array(K + 1), min: Infinity, max: 0 };\n    for (let i = 0; i \u003c= K; i++) {\n      const t = st.tmax * i / K, a = Math.hypot(...C.zeta(st.offSigma, t));\n      offGrid.t[i] = t; offGrid.abs[i] = a;\n      if (a \u003c offGrid.min) offGrid.min = a;\n      if (a > offGrid.max) offGrid.max = a;\n    }\n  }\n  // the points a frame must show: the chains, the end points, and 0\n  function scenePoints(mode, sig, t) {\n    const pts = [[0, 0]];\n    if (mode === \"rs\") {\n      const w = C.rsTwins(sig, t), M = w.M;\n      for (let k = 0; k \u003c= M; k++) { pts.push([w.A.xs[k], w.A.ys[k]]); pts.push([w.mB.xs[k], w.mB.ys[k]]); }\n      pts.push([w.A.xs[M] + w.R[0], w.A.ys[M] + w.R[1]]);\n    } else if (mode === \"zeta\") {\n      const s = C.emSpiral(sig, t, st.N); for (let k = 1; k \u003c= s.N; k++) pts.push([s.xs[k], s.ys[k]]);\n    } else {\n      const { xs, ys } = getChain(t, mode); for (let k = isTailMode(mode) ? 1 : 0; k \u003c= st.N; k++) pts.push([xs[k], ys[k]]);\n      if (isTailMode(mode)) for (let k = 1; k \u003c= st.N; k++) pts.push([-xs[k], -ys[k]]);\n    }\n    return pts;\n  }\n  function fitPts(pts, symmetric) {\n    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;\n    for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }\n    if (symmetric) { const r = Math.max(1, -x0, x1, -y0, y1); [x0, x1, y0, y1] = [-r, r, -r, r]; }\n    const pad = 0.08 * Math.max(x1 - x0, y1 - y0, 1e-9);\n    return [x0 - pad, x1 + pad, y0 - pad, y1 + pad];\n  }\n  function sampleBox(mode, sig) {\n    let pts = [];\n    for (let i = 0; i \u003c= 160; i++) pts = pts.concat(scenePoints(mode, sig, st.tmax * i / 160));\n    return fitPts(pts, isTailMode(mode));\n  }\n  function frame() {   // fixed ranges matching the video (twins always steady over range; spiral/eta/tail available in fixed mode)\n    boxes = {\n      rs: sampleBox(\"rs\", st.sigma),\n      rsOff: sampleBox(\"rs\", st.offSigma),\n      zeta: sampleBox(\"zeta\", st.sigma),\n      eta: sampleBox(\"eta\", 0.5),\n      tail: sampleBox(\"tail\", 0.5),\n    };\n  }\n  function resetView() { for (const k of Object.keys(cam)) cam[k] = { zoom: 1, pan: [0, 0] }; }\n  // centre and width (math units) of a chain panel for this frame\n  function viewBox(mode, sig, isOff) {\n    let cx, cy, span;\n    if (st.view === \"zero\") { cx = 0; cy = 0; span = 1; }\n    else {\n      const fixedRS = mode === \"rs\" && st.view !== \"zero\";\n      const b = (st.view === \"fixed\" || fixedRS)\n        ? (isOff && mode === \"rs\" ? boxes.rsOff : (boxes[mode] || fitPts(scenePoints(mode, sig, st.t), isTailMode(mode))))\n        : fitPts(scenePoints(mode, sig, st.t), isTailMode(mode));\n      cx = (b[0] + b[1]) / 2; cy = (b[2] + b[3]) / 2; span = Math.max(b[1] - b[0], b[3] - b[2]);\n    }\n    if (isOff) return [cx, cy, span];\n    const c = cam[mode];\n    return [cx + c.pan[0], cy + c.pan[1], span / c.zoom];\n  }\n  function valueAt(i, mode) {   // the path of the ring over [0, t]\n    if (hasZMode(mode)) return [zPath.x[i], zPath.y[i]];\n    const ex = etaGrid.x[i], ey = etaGrid.y[i];\n    return isTailMode(mode) ? [ex - 1, ey] : [ex, ey];\n  }\n  function nearestZero(t) { let b = -1, d = Infinity; zeros.forEach((g, i) => { if (Math.abs(g - t) \u003c d) { d = Math.abs(g - t); b = i; } }); return [b, d]; }\n\n  // ---------- the plate: 1080 x 1080 per view (2160 x 1080 in side-by-side mode) ----------\n  function ctx(cv, LW, LH) {\n    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;\n    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));\n    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }\n    const g = cv.getContext(\"2d\"); g.setTransform(w / LW, 0, 0, h / LH, 0, 0);\n    g.fillStyle = \"#ffffff\"; g.fillRect(0, 0, LW, LH); g.lineCap = \"round\"; g.lineJoin = \"round\";\n    return g;\n  }\n  function text(g, s, x, y, px, col, align = \"left\", base = \"top\", weight = \"\") {\n    g.font = `${weight} ${px}px ${SERIF}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y);\n  }\n  function seg(g, a, b, col, w) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }\n  function ring(g, p, r, col, w) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(p[0], p[1], r, 0, 2 * Math.PI); g.stroke(); }\n  function dot(g, p, r, col) { g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], r, 0, 2 * Math.PI); g.fill(); }\n  function diamond(g, p, r, col) { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(p[0] - r, p[1]); g.lineTo(p[0], p[1] - r); g.lineTo(p[0] + r, p[1]); g.lineTo(p[0], p[1] + r); g.closePath(); g.stroke(); }\n\n  function arrow(g, a, b, col, w, head = 10) {\n    seg(g, a, b, col, w); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L \u003c 2) return;\n    const h = Math.min(head, 0.45 * L), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);\n    g.fillStyle = col; g.beginPath(); g.moveTo(b[0], b[1]);\n    g.lineTo(b[0] - h * Math.cos(ang - 0.42), b[1] - h * Math.sin(ang - 0.42)); g.lineTo(b[0] - h * Math.cos(ang + 0.42), b[1] - h * Math.sin(ang + 0.42)); g.closePath(); g.fill();\n  }\n  const fmtSig = (s) => Math.abs(s - 0.5) \u003c 1e-12 ? \"1/2\" : String(+s.toFixed(3));\n  const ORANGE = \"rgb(225,120,30)\";\n\n  // one picture of the chain(s) under the map P; drawn for the main panel (main = true), side off-line panel, and inset\n  function drawScene(g, P, lw, hit, mode, sig, main) {\n    const tail = isTailMode(mode), sg = fmtSig(sig), o = P(0, 0);\n    seg(g, [o[0] - 10, o[1]], [o[0] + 10, o[1]], GREY, 1); seg(g, [o[0], o[1] - 10], [o[0], o[1] + 10], GREY, 1);\n    const trail = () => { if (!st.showTrail || !main) return; const K = etaGrid.x.length - 1, kNow = Math.min(K, Math.floor(st.t / st.tmax * K)); if (kNow \u003c 1) return;\n      g.strokeStyle = TRAIL; g.lineWidth = 2; g.beginPath();\n      for (let i = 0; i \u003c= kNow; i++) { const [x, y] = valueAt(i, mode), q = P(x, y); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); };\n\n    if (mode === \"rs\") {\n      const w = C.rsTwins(sig, st.t), M = w.M;\n      for (let k = M; k >= 1; k--) {\n        const b0 = P(w.mB.xs[k - 1], w.mB.ys[k - 1]), b1 = P(w.mB.xs[k], w.mB.ys[k]);\n        const a0 = P(w.A.xs[k - 1], w.A.ys[k - 1]), a1 = P(w.A.xs[k], w.A.ys[k]);\n        arrow(g, b0, b1, lilac(k, Math.max(M, 4)), 3.4 * lw, 11 * lw);\n        arrow(g, a0, a1, blue(k, Math.max(M, 4)), 3.4 * lw, 11 * lw);\n        if (main && M \u003c= 12) for (const [a, b, col] of [[a0, a1, blue(k, Math.max(M, 4))], [b0, b1, lilac(k, Math.max(M, 4))]]) {\n          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;\n          text(g, String(k), mx - 13 * (b[1] - a[1]) / L, my + 13 * (b[0] - a[0]) / L, 14, col, \"center\", \"middle\");\n        }\n      }\n      const aEnd = [w.A.xs[M], w.A.ys[M]], ar = [aEnd[0] + w.R[0], aEnd[1] + w.R[1]], bEnd = [w.mB.xs[M], w.mB.ys[M]];\n      arrow(g, P(...aEnd), P(...ar), ORANGE, 2.6 * lw, 9 * lw);\n      seg(g, P(...bEnd), P(...ar), RED, 1.6 * lw);\n      ring(g, P(...ar), 7 * lw, RED, 2.5 * lw); ring(g, P(...bEnd), 7 * lw, PURPLE, 2.5 * lw);\n      const focus = [(ar[0] + bEnd[0]) / 2, (ar[1] + bEnd[1]) / 2];\n      if (hit) ring(g, P(...focus), 20 * lw, GREEN, 3);\n      const az = Math.hypot(...w.zeta), ac = Math.hypot(...w.chi);\n      return { focus, N: M, az, valueLine: `\u03c3 = ${sg}:   |\u03b6(\u03c3+it)| = the gap = ${az.toFixed(4)}`,\n        extraLine: M === 0 ? \"M = 0 for t \u003c 2\u03c0: both sums are empty and \u03b6(s) = R\"\n          : `M = ${M} arrows per twin;  |R| = ${Math.hypot(...w.R).toFixed(4)};  |\u03c7(s)| = ${ac.toFixed(3)}` + (onLineMode(mode, sig) ? \"  (= 1 on the line: purple is blue's mirror)\" : \"\") };\n    }\n    if (mode === \"zeta\") {\n      trail();\n      const s = C.emSpiral(sig, st.t, st.N), N = s.N, Q = (k) => P(s.xs[k], s.ys[k]);\n      for (let k = N - 1; k >= 1; k--) seg(g, Q(k - 1), Q(k), blue(k, N), (k \u003c= 12 ? 3 : 1.6) * lw);\n      for (let k = 1; k \u003c= Math.min(7, N - 1); k++) dot(g, Q(k), 3 * lw, blue(k, N));\n      arrow(g, Q(N - 1), Q(N), ORANGE, 3 * lw, 11 * lw);\n      const n = st.inspect;\n      if (main && n >= 1 && n \u003c N) arrow(g, Q(n - 1), Q(n), INK, 4.5);\n      ring(g, Q(N), 7 * lw, RED, 3 * lw);\n      if (hit) ring(g, o, 20 * lw, GREEN, 3);\n      const az = Math.hypot(s.xs[N], s.ys[N]);\n      return { focus: [s.xs[N], s.ys[N]], N, az, valueLine: `\u03c3 = ${sg}:   |\u03b6(\u03c3+it)| = ${az.toFixed(4)}`,\n        extraLine: `N = ${N} terms;  closing arrow |tail| = ${Math.hypot(...s.tail).toFixed(4)}` };\n    }\n    // the eta chain and the tail (sigma = 1/2), as in v0.4\n    trail();\n    const { xs, ys } = getChain(st.t, mode), k0 = tail ? 2 : 1;\n    for (let k = st.N; k >= k0; k--) {\n      const w = (k \u003c= 12 ? 3 : 1.6) * lw;\n      if (tail) seg(g, P(-xs[k - 1], -ys[k - 1]), P(-xs[k], -ys[k]), lilac(k, st.N), w);\n      seg(g, P(xs[k - 1], ys[k - 1]), P(xs[k], ys[k]), blue(k, st.N), w);\n    }\n    for (let k = k0; k \u003c= Math.min(7, st.N); k++) dot(g, P(xs[k], ys[k]), 3 * lw, blue(k, st.N));\n    if (tail) {\n      arrow(g, o, P(1, 0), INK, 4 * lw, 12 * lw);\n      for (const [x, lab] of [[-1, \"\u22121\"], [1, \"+1\"]]) { const p = P(x, 0); diamond(g, p, 8 * lw, GREEN); if (main) text(g, lab, p[0], p[1] + 14, 22, GREEN, \"center\"); }\n    }\n    const n = st.inspect;\n    if (main && n >= k0 && n \u003c= st.N) arrow(g, P(xs[n - 1], ys[n - 1]), P(xs[n], ys[n]), INK, 4.5);\n    const e = C.eta(st.t), v = tail ? [e[0] - 1, e[1]] : e, ae = Math.hypot(e[0], e[1]);\n    ring(g, P(v[0], v[1]), 7 * lw, RED, 3 * lw);\n    if (tail) ring(g, P(-v[0], -v[1]), 7 * lw, PURPLE, 3 * lw);\n    if (hit) for (const p of tail ? [P(-1, 0), P(1, 0)] : [o]) ring(g, p, (tail ? 22 : 20) * lw, GREEN, 3);\n    return { focus: v, N: st.N, az: ae, valueLine: tail ? `|T + 1| = |\u03b7(1/2+it)| = ${ae.toFixed(4)}` : `|\u03b7(1/2+it)| = ${ae.toFixed(4)}`, extraLine: \"\" };\n  }\n\n  const CH = [24, 120, 704, 780], SIDE = [724, 150, 1060, 486], DI_SPLIT = [724, 520, 1060, 780], DI_FULL = [724, 120, 1060, 780], ZS = [60, 830, 1050, 1040];\n  function drawPlateHalf(g, xOff, mode) {\n    g.save(); g.translate(xOff, 0);\n    const tail = isTailMode(mode), zs = mode === \"zeta\", rs = mode === \"rs\";\n    const sig = hasZMode(mode) ? st.sigma : 0.5, sg = fmtSig(sig), offSg = fmtSig(st.offSigma);\n    const offPanel = st.showOff && hasZMode(mode);\n    text(g, rs ? \"\u03b6 twins: \u03a3 n^(\u2212s) and its functional-equation twin\" : zs ? \"\u03b6 spiral: partial sums and the Euler\u2013Maclaurin tail\"\n            : tail ? \"The tail lands on \u22121, its mirror on +1\" : \"Prime phasors walking to the zeta zeros\", 540, 28, 34, INK, \"center\");\n    text(g, rs ? \"\u03b6(s) = \u03a3_(n\u2264M) n^(\u2212s) + \u03c7(s) \u03a3_(n\u2264M) n^(s\u22121) + R,   M = \u230a\u221a(t/2\u03c0)\u230b;   the gap between the twins' ends is \u03b6(s)\"\n            : zs ? \"\u03b6(s) = \u03a3_(n\u003cN) n^(\u2212s) + [ N^(1\u2212s)/(s\u22121) + N^(\u2212s)/2 + \u03a3_k B_2k/(2k)! s(s+1)\u2026(s+2k\u22122) N^(\u2212s\u22122k+1) ]\"\n            : tail ? \"T(t) = \u03a3_(n\u22652) (\u22121)^(n\u22121) n^(\u22121/2) Z_t(n);   \u03b6(1/2+it) = 0  \u21d4  T = \u22121  \u21d4  \u2212T = 1\"\n            : \"n^(\u22121/2\u2212it) = n^(\u22121/2) \u00b7 \u220f z_p^(v_p(n)),   z_p = p^(\u2212it)\", 540, 74, rs || zs ? 16 : 18, GREY, \"center\");\n\n    // main chain panel\n    const [cmx, cmy, span] = viewBox(mode, sig, false);\n    const pw = Math.min(CH[2] - CH[0], CH[3] - CH[1]), pcx = (CH[0] + CH[2]) / 2, pcy = (CH[1] + CH[3]) / 2;\n    lastViews[mode] = { cmx, cmy, span, pw, pcx, pcy };\n    const P = (x, y) => [pcx + (x - cmx) / span * pw, pcy - (y - cmy) / span * pw];\n    const [zi, zd] = nearestZero(st.t), hit = onLineMode(mode, sig) && zi >= 0 && zd \u003c 0.06;\n    g.save(); g.beginPath(); g.rect(CH[0], CH[1], CH[2] - CH[0], CH[3] - CH[1]); g.clip();\n    const sc = drawScene(g, P, 1, hit, mode, sig, true);\n    g.restore();\n\n    // inset: a fixed width of 0.25 round the end points, optional (off by default matching v0.4.1)\n    if (st.inset && sc.focus) {\n      const IN = [CH[2] - 214, CH[1] + 70, CH[2] - 4, CH[1] + 280], iw = 0.25;\n      const icx = (IN[0] + IN[2]) / 2, icy = (IN[1] + IN[3]) / 2, ipw = IN[2] - IN[0];\n      const IP = (x, y) => [icx + (x - sc.focus[0]) / iw * ipw, icy - (y - sc.focus[1]) / iw * ipw];\n      g.save(); g.fillStyle = \"#ffffff\"; g.fillRect(IN[0], IN[1], ipw, IN[3] - IN[1]);\n      g.beginPath(); g.rect(IN[0], IN[1], ipw, IN[3] - IN[1]); g.clip();\n      drawScene(g, IP, 0.8, hit, mode, sig, false); g.restore();\n      g.strokeStyle = LIGHT; g.lineWidth = 1.5; g.strokeRect(IN[0], IN[1], ipw, IN[3] - IN[1]);\n      text(g, `inset: width 0.25 round the ${rs ? \"twins' ends\" : \"end point\"}  (\u00d7${(span / iw).toFixed(span / iw \u003c 10 ? 1 : 0)})`, IN[2], IN[3] + 4, 13, GREY, \"right\");\n    }\n\n    if (hit) text(g, `${rs ? \"the twins meet\" : zs ? \"the spiral closes on 0\" : \"zero\"}:  \u03c1${zi + 1} = 1/2 + ${zeros[zi].toFixed(4)} i`, CH[0] + 10, CH[3] - 60, 22, GREEN);\n    text(g, `t = ${st.t.toFixed(3).padStart(7, \" \")}`, CH[0] + 10, CH[1] + 4, 22, INK);\n    text(g, sc.valueLine, CH[0] + 10, CH[1] + 34, 18, RED);\n    if (sc.extraLine) text(g, sc.extraLine, CH[0] + 10, CH[1] + 58, 15, GREY);\n    const camState = cam[mode];\n    const zoomNote = camState.zoom !== 1 || camState.pan[0] || camState.pan[1] ? `   \u00b7   zoom \u00d7${camState.zoom.toPrecision(3)}` : \"\";\n    text(g, (rs ? `blue: \u03a3 n^(\u2212s), n \u2264 M, from 0;  purple: \u2212\u03c7(s) \u03a3 n^(s\u22121), the 1\u2212\u03c3 series, from 0;  orange: remainder R;  red: the gap = \u03b6(s)`\n            : zs ? `blue: \u03a3 n^(\u2212s), n \u003c ${sc.N};  orange arrow: the rest of the series;  red ring: \u03b6(${sg}+it);  pale orange: its path`\n            : tail ? `black: arrow 1 = Z(1) = 1, fixed;  blue: tail T (arrows 2\u2026${st.N});  purple: mirror \u2212T;  orange: path of T's end`\n            : `chain: \u03a3 (\u22121)^(n\u22121) n^(\u22121/2) Z_t(n), n \u2264 ${st.N};  red ring: \u03b7(1/2+it);  orange: its path`) + zoomNote, CH[0] + 10, CH[3] - 28, 14, GREY);\n\n    // off-line panel above dials (rs / zeta when showOff is on)\n    if (offPanel) {\n      text(g, `off the line: \u03c3 = ${offSg}` + (rs ? ` (purple: the ${fmtSig(1 - st.offSigma)} series)` : \"\"), (SIDE[0] + SIDE[2]) / 2, 122, 18, INK, \"center\");\n      const [smx, smy, sspan] = viewBox(mode, st.offSigma, true);\n      const spw = Math.min(SIDE[2] - SIDE[0], SIDE[3] - SIDE[1]), scx = (SIDE[0] + SIDE[2]) / 2, scy = (SIDE[1] + SIDE[3]) / 2;\n      const PS = (x, y) => [scx + (x - smx) / sspan * spw, scy - (y - smy) / sspan * spw];\n      g.save(); g.beginPath(); g.rect(SIDE[0], SIDE[1], SIDE[2] - SIDE[0], SIDE[3] - SIDE[1]); g.clip();\n      const sOff = drawScene(g, PS, 0.75, false, mode, st.offSigma, false);\n      g.restore();\n      text(g, `|\u03b6(${offSg}+it)| = ${sOff.az.toFixed(3)}` + (rs ? \"  = the gap: the twins never meet here\" : \"\"), (SIDE[0] + SIDE[2]) / 2, SIDE[3] + 2, 14, RED, \"center\");\n    }\n\n    // prime dials\n    const DI = offPanel ? DI_SPLIT : DI_FULL, n = st.inspect;\n    if (!offPanel) text(g, \"prime phasors z_p = p^(\u2212it)\", (DI[0] + DI[2]) / 2, DI[1] + 4, 18, INK, \"center\");\n    const ps = PRIMES.slice(0, st.nPrimes);\n    const cols = offPanel ? (ps.length \u003c= 9 ? 3 : 4) : (ps.length \u003c= 6 ? 2 : 3), rows = Math.ceil(ps.length / cols);\n    const topPad = offPanel ? 0 : 40, botPad = offPanel ? 20 : 0;\n    const cw = (DI[2] - DI[0]) / cols, rh = (DI[3] - DI[1] - topPad - botPad) / rows;\n    const R = Math.min(cw, rh) * (offPanel ? 0.30 : cols === 2 ? 0.34 : 0.30);\n    const fac = new Map(n >= 2 ? C.factor(n) : []);\n    ps.forEach((p, i) => {\n      const gx = DI[0] + cw * (i % cols + 0.5), gy = DI[1] + topPad + rh * (Math.floor(i / cols) + (offPanel ? 0.42 : 0.47)), on = fac.has(p);\n      ring(g, [gx, gy], R, on ? INK : LIGHT, 2); seg(g, [gx - R, gy], [gx + R, gy], LIGHT, 1);\n      const a = -st.t * Math.log(p), h = [gx + R * Math.cos(a), gy - R * Math.sin(a)], col = on ? INK : blue(p, 600);\n      seg(g, [gx, gy], h, col, offPanel ? 3.2 : 4); dot(g, h, offPanel ? 3.5 : 4, col);\n      text(g, on ? `p = ${p}  (^${fac.get(p)})` : (!offPanel && cols === 2 ? `p = ${p}   speed log ${p}` : offPanel ? `z_${p}` : `p = ${p}`),\n           gx, gy + R + (offPanel ? 5 : 8), offPanel ? 14 : 15, on ? INK : GREY, \"center\");\n    });\n    if (offPanel) text(g, \"the same prime phases z_p = p^(\u2212it) drive every chain\", (DI[0] + DI[2]) / 2, DI[3] - 6, 14, GREY, \"center\");\n\n    // bottom strip: either log |zeta(sigma+it)| arches (video) or linear Hardy Z(t)\n    const M = zGrid.t.length - 1, iNow = Math.min(M, Math.floor(st.t / st.tmax * M));\n    if (st.strip === \"log\") {\n      text(g, `|\u03b6(\u03c3+it)| on a log scale:  \u03c3 = 1/2 falls to 0 at each zero;  \u03c3 = ${offSg} dips at the same t but stays above`, ZS[0], ZS[1] - 32, 17, GREY);\n      const LO = -2.0, HI = Math.log10(1.16 * Math.max(offGrid.max, zAbsMax, 1.5));\n      const lp = (t, y) => { const ly = Math.max(LO, Math.log10(Math.max(y, 1e-12)));\n        return [ZS[0] + t / st.tmax * (ZS[2] - ZS[0]), ZS[3] - 18 - (ly - LO) / (HI - LO) * (ZS[3] - 18 - ZS[1])]; };\n      for (const [v, lab] of [[0.01, \"0.01\"], [0.1, \"0.1\"], [1, \"1\"]]) {\n        const a = lp(0, v), b = lp(st.tmax, v); seg(g, a, b, LIGHT, 1); text(g, lab, ZS[0] - 8, b[1], 14, GREY, \"right\", \"middle\");\n      }\n      const Koff = offGrid.t.length - 1, jNow = Math.min(Koff, Math.floor(st.t / st.tmax * Koff));\n      const logCurve = (ts, ys, to, col, w, isAbs) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath();\n        for (let i = 0; i \u003c= to; i++) { const q = lp(ts[i], isAbs ? Math.abs(ys[i]) : ys[i]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); };\n      logCurve(offGrid.t, offGrid.abs, Koff, \"rgb(240,205,205)\", 1.6, false);\n      logCurve(zGrid.t, zGrid.z, M, \"rgb(200,205,215)\", 1.6, true);\n      if (jNow >= 1) logCurve(offGrid.t, offGrid.abs, jNow, RED, 1.6, false);\n      if (iNow >= 1) logCurve(zGrid.t, zGrid.z, iNow, INK, 2.4, true);\n      let lastLab = -1e9;\n      zeros.forEach((gm) => {\n        const q = lp(gm, 0), past = gm \u003c= st.t; dot(g, q, past ? 5 : 3, past ? GREEN : GREY);\n        if (past && q[0] - lastLab > 52) { text(g, gm.toFixed(2), q[0], ZS[3], 13, GREEN, \"center\", \"bottom\"); lastLab = q[0]; }\n      });\n      text(g, `smallest on this range at \u03c3 = ${offSg}: ${offGrid.min.toFixed(3)}`, ZS[2], ZS[1] - 4, 14, GREY, \"right\");\n      const cx = lp(st.t, 1)[0]; seg(g, [cx, ZS[1]], [cx, ZS[3] - 18], RED, 1.5);\n    } else {\n      text(g, \"Hardy Z(t): real, |Z(t)| = |\u03b6(1/2+it)|, sign change at each zero\", ZS[0], ZS[1] - 26, 18, GREY);\n      const zmax = Math.max(1e-9, zAbsMax) * 1.05;\n      const zp = (t, z) => [ZS[0] + t / st.tmax * (ZS[2] - ZS[0]), (ZS[1] + ZS[3]) / 2 - z / zmax * (ZS[3] - ZS[1]) / 2];\n      seg(g, zp(0, 0), zp(st.tmax, 0), LIGHT, 1);\n      const curve = (to, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath();\n        for (let i = 0; i \u003c= to; i++) { const q = zp(zGrid.t[i], zGrid.z[i]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); };\n      curve(M, ZFUT, 2); curve(iNow, INK, 2.5);\n      let lastLab = -1e9;\n      zeros.forEach((gm) => {\n        const q = zp(gm, 0), past = gm \u003c= st.t; dot(g, q, past ? 5 : 3, past ? GREEN : GREY);\n        if (past && q[0] - lastLab > 52) { text(g, gm.toFixed(2), q[0], ZS[3] - 2, 15, GREEN, \"center\", \"bottom\"); lastLab = q[0]; }\n      });\n      const cx = zp(st.t, 0)[0]; seg(g, [cx, ZS[1]], [cx, ZS[3] - 18], RED, 1.5);\n    }\n    text(g, hasZMode(mode)\n      ? \"zeros off the line would make the off-line picture close \u00b7 numerical drawing (mpmath-checked), not a certificate \u00b7 saphir's prime phasors\"\n      : \"numerical drawing (double precision, tested against mpmath), not a certificate \u00b7 saphir's prime phasors\", 1066, 1074, 14, GREY, \"right\", \"bottom\");\n    g.restore();\n  }\n  function drawStage() {\n    const sideBySide = st.series === \"both\";\n    const g = ctx($(\"stage\"), sideBySide ? 2160 : 1080, 1080);\n    lastViews = {};\n    if (sideBySide) {\n      drawPlateHalf(g, 0, \"rs\");\n      drawPlateHalf(g, 1080, \"zeta\");\n      seg(g, [1080, 16], [1080, 1064], LIGHT, 1.5);\n    } else {\n      drawPlateHalf(g, 0, st.series);\n    }\n  }\n\n  // ---------- the exact plate: 1080 x 560 ----------\n  const en = { B: 6, X: 1000, T: null, curve: null, ex: null, Ef: 0, sumM2: 0, lines: null };\n  function recomputeEnergy() {\n    const X = en.X, B = en.B;\n    en.T = EC.tables(X); const S = EC.sFloat(X, B, en.T), j = EC.jFloat(X, en.T);\n    const xs = []; const K = Math.min(X, 400); for (let i = 1; i \u003c= K; i++) xs.push(Math.max(1, Math.round(X * i / K)));\n    en.curve = [...new Set(xs)].map((x) => [x, EC.energyFloat(x, B, S, j) / x, S[x] * S[x] / x, en.T.M[x] * en.T.M[x] / x]);\n    en.ex = EC.exact(X, B); en.Ef = EC.energyFloat(X, B, S, j);\n    let s2 = 0; for (let d = 1; d \u003c= X; d++) if (EC.gcdN(d, B) === 1) { const m = en.T.M[Math.floor(X / d)]; s2 += m * m; } en.sumM2 = s2;\n    const ex = en.ex, fr = (n, d) => { const a = n.toString(), b = d.toString(); return b === \"1\" ? a : a.length + b.length \u003c= 40 ? `${a}/${b}` : `\u2248 ${EC.decimal(n, d)}   (exact fraction, denominator ${b.length} digits)`; };\n    const Ex = Number(EC.decimal(ex.E[0], ex.E[1], 15));\n    en.lines = [\n      [`M(X) = ${ex.M}`, INK], [`S_B(X) = ${fr(ex.S[0], ex.S[1])}`, INK], [`E_B(X) = ${fr(ex.E[0], ex.E[1])}`, INK],\n      [`E_B(X) / X \u2248 ${EC.decimal(ex.E[0], ex.E[1] * BigInt(X), 10)}`, INK],\n      [ex.squeeze ? \"S_B(X)\u00b2 \u2264 E_B(X): holds, checked exactly\" : \"S_B(X)\u00b2 \u2264 E_B(X): FAILS\", ex.squeeze ? GREEN : RED],\n      [`mean of |D|\u00b2 over uniform phases = \u03a3 M(\u230aX/d\u230b)\u00b2 = ${en.sumM2}`, GREY],\n      [`float curve at X differs from the exact value by ${(Math.abs(en.Ef - Ex) / Math.abs(Ex)).toExponential(1)}`, GREY],\n    ];\n    drawPlate2();\n  }\n  function drawPlate2() {\n    if (!en.curve) return;\n    const g = ctx($(\"plate2\"), 1080, 560);\n    text(g, \"The exact side: coherent energy\", 540, 14, 30, INK, \"center\");\n    text(g, \"E_B(X) = \u03a3_(r\u2264X, (r,B)=1) j(r) S_B(\u230aX/r\u230b)\u00b2,   j(r) = \u220f_(p|r) (1 \u2212 p^(\u22122)),   S_B(n) = \u03a3_(k\u2264n, (k,B)=1) M(\u230an/k\u230b)/k\", 540, 56, 16, GREY, \"center\");\n    const A = [70, 100, 600, 470];\n    let ymax = 0; for (const c of en.curve) ymax = Math.max(ymax, c[1], c[2], c[3]); ymax = ymax * 1.08 || 1;\n    const X = (x) => A[0] + (x - 1) / Math.max(1, en.X - 1) * (A[2] - A[0]), Y = (y) => A[3] - y / ymax * (A[3] - A[1]);\n    seg(g, [A[0], A[3]], [A[2], A[3]], LIGHT, 1); seg(g, [A[0], A[1]], [A[0], A[3]], LIGHT, 1);\n    text(g, ymax.toPrecision(3), A[0] - 8, A[1], 14, GREY, \"right\"); text(g, \"0\", A[0] - 8, A[3], 14, GREY, \"right\", \"middle\");\n    text(g, \"1\", A[0], A[3] + 6, 14, GREY, \"center\"); text(g, `x = ${en.X}`, A[2], A[3] + 6, 14, GREY, \"right\");\n    const line = (i, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath();\n      en.curve.forEach((c, k) => { const p = [X(c[0]), Y(c[i])]; k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke(); };\n    line(3, \"rgb(240,185,120)\", 1.4); line(2, \"rgb(150,180,225)\", 1.6); line(1, \"rgb(25,60,150)\", 2.2);\n    const leg = [[\"E_B(x) / x\", \"rgb(25,60,150)\"], [\"S_B(x)\u00b2 / x, the r = 1 term\", \"rgb(150,180,225)\"], [\"M(x)\u00b2 / x\", \"rgb(240,185,120)\"]];\n    leg.forEach(([s, c], i) => { seg(g, [A[0] + 10 + i * 175, A[3] + 44], [A[0] + 34 + i * 175, A[3] + 44], c, 3); text(g, s, A[0] + 40 + i * 175, A[3] + 44, 14, GREY, \"left\", \"middle\"); });\n    text(g, `B = ${en.B},  X = ${en.X}`, 640, A[1], 22, INK);\n    en.lines.forEach(([s, c], i) => wrapText(g, s, 640, A[1] + 40 + i * 44, 410, 16, c));\n    text(g, \"values at X: exact rational arithmetic \u00b7 curves: double precision \u00b7 a finite range tests nothing about RH\", 1066, 554, 14, GREY, \"right\", \"bottom\");\n  }\n  function wrapText(g, s, x, y, maxW, px, col) {\n    g.font = `${px}px ${SERIF}`; const words = s.split(\" \"); let line = \"\", yy = y;\n    for (const w of words) { const t = line ? line + \" \" + w : w; if (g.measureText(t).width > maxW && line) { text(g, line, x, yy, px, col); line = w; yy += px * 1.3; } else line = t; }\n    text(g, line, x, yy, px, col);\n  }\n\n  // ---------- text outside the plates ----------\n  function syncLayoutClass() {\n    const sideBySide = st.series === \"both\";\n    document.querySelector(\".wrap\").classList.toggle(\"wide\", sideBySide);\n    $(\"stage\").classList.toggle(\"side-by-side\", sideBySide);\n  }\n  function updateText() {\n    $(\"t\").value = st.t.toFixed(3); $(\"tSlider\").value = st.t; $(\"play\").textContent = st.playing ? \"pause\" : \"play\";\n    const n = st.inspect;\n    if (n \u003c 1) $(\"inspectOut\").textContent = \"\";\n    else if (n === 1) $(\"inspectOut\").textContent = \"term 1: Z(1) = 1, the empty product; it never moves\" + (st.series === \"tail\" ? \", which is why the tail's target is \u22121.\" : \".\");\n    else if (n > st.N) $(\"inspectOut\").textContent = `n = ${n} is beyond the ${st.N} drawn terms.`;\n    else { const f = C.factor(n); $(\"inspectOut\").textContent = `term ${n} = ${isAltMode(st.series) && n % 2 === 0 ? \"\u2212\" : \"+\"} ${n}^(\u22121/2) \u00b7 ${f.map(([p, k]) => \"z_\" + p + (k > 1 ? \"^\" + k : \"\")).join(\" \u00b7 \")}, length ${(1 / Math.sqrt(n)).toFixed(4)}`; }\n    const shown = { both: \"\u03b6 twins + \u03b6 spiral (side by side)\", rs: \"\u03b6 twins (Riemann\u2013Siegel)\", zeta: \"\u03b6 spiral (Euler\u2013Maclaurin)\", eta: \"\u03b7 chain\", tail: \"tail and mirror\" }[st.series];\n    const zInfo = activeModes().map((m) => `${m}: \u00d7${cam[m].zoom.toPrecision(3)}`).join(\", \");\n    const pInfo = activeModes().map((m) => `${m}: ${cam[m].pan[0].toPrecision(3)},${cam[m].pan[1].toPrecision(3)}`).join(\" | \");\n    const L = [[\"t\", st.t.toFixed(4)], [\"\u03c3, main panel\", hasZ() ? fmtSig(st.sigma) : \"1/2 (fixed for \u03b7)\"],\n      [\"off-line \u03c3\", st.showOff && hasZ() ? fmtSig(st.offSigma) : \"hidden\"], [\"bottom graph\", st.strip === \"log\" ? \"log |\u03b6(\u03c3+it)| arches\" : \"Hardy Z(t) (linear)\"],\n      [\"playing\", st.playing ? \"yes\" : \"no\"], [\"speed (t per second)\", String(st.speed)],\n      [\"slow near zeros\", st.slow ? \"on\" : \"off\"], [\"loop\", st.loop ? \"on\" : \"off\"],\n      [\"shown\", shown], [\"terms drawn\", st.series === \"rs\" ? \"M = \u230a\u221a(t/2\u03c0)\u230b per twin\" : (st.series === \"zeta\" || st.series === \"both\") ? `M twin / max(${st.N}, \u2308t\u2309 + 20) spiral` : String(st.N)],\n      [\"view\", { auto: \"fit this t (twins fixed)\", fixed: \"fixed over the range\", zero: \"centred on 0, width 1\" }[st.view]],\n      [\"zoom\", zInfo], [\"pan (\u03c3-plane units)\", pInfo],\n      [\"path trail\", st.showTrail ? \"on\" : \"off\"], [\"inset\", st.inset ? \"on, width 0.25\" : \"off\"],\n      [\"\u03b6 evaluation\", \"Euler\u2013Maclaurin, N = \u2308t\u2309 + 20, B\u2082 \u2026 B\u2081\u2086\"],\n      [\"\u03c7(s)\", \"2^s \u03c0^(s\u22121) sin(\u03c0s/2) \u0393(1\u2212s), log form\"],\n      [\"t range\", `0 \u2013 ${st.tmax}`], [\"prime dials\", `p \u2264 ${PRIMES[st.nPrimes - 1]}`], [\"marked term n\", n ? String(n) : \"none\"],\n      [\"energy modulus B\", String(en.B)], [\"energy cut-off X\", String(en.X)],\n      [\"\u03b7 evaluation\", \"partial sums + 60 averaging rounds\"], [\"zero search\", \"grid 0.02, bisection\"]];\n    $(\"ledger\").innerHTML = L.map(([k, v]) => `\u003ctr>\u003ctd>${k}\u003c/td>\u003ctd>${v}\u003c/td>\u003c/tr>`).join(\"\");\n  }\n  function render() { drawStage(); updateText(); }\n\n  // ---------- animation and controls ----------\n  let last = null;\n  function tick(ts) {\n    if (st.playing) {\n      if (last !== null) {\n        let v = st.speed; if (st.slow) { const [, d] = nearestZero(st.t); v *= 0.18 + 0.82 * Math.min(1, (d / 0.9) ** 2); }\n        st.t += v * Math.min(0.1, (ts - last) / 1000);\n        if (st.t >= st.tmax) { if (st.loop) st.t = 0; else { st.t = st.tmax; st.playing = false; } }\n      }\n      last = ts; render();\n    } else last = null;\n    requestAnimationFrame(tick);\n  }\n  const setT = (t) => { st.t = Math.max(0, Math.min(st.tmax, t)); render(); };\n  $(\"play\").onclick = () => { st.playing = !st.playing; render(); };\n  $(\"t\").onchange = (e) => { const v = parseFloat(e.target.value); if (isFinite(v)) setT(v); };\n  $(\"tSlider\").oninput = (e) => { st.playing = false; setT(parseFloat(e.target.value)); };\n  $(\"speed\").onchange = (e) => { st.speed = parseFloat(e.target.value); render(); };\n  $(\"slow\").onchange = (e) => { st.slow = e.target.checked; render(); };\n  $(\"loop\").onchange = (e) => { st.loop = e.target.checked; render(); };\n  $(\"series\").onchange = (e) => { st.series = e.target.value; $(\"sigma\").disabled = !hasZ(); $(\"offSigma\").disabled = !hasZ(); syncLayoutClass(); resetView(); frame(); render(); };\n  $(\"strip\").onchange = (e) => { st.strip = e.target.value; render(); };\n  $(\"sigma\").onchange = (e) => { const v = parseFloat(e.target.value);\n    if (isFinite(v)) { st.sigma = Math.max(0.05, Math.min(0.95, v)); e.target.value = st.sigma; computeZPath(); resetView(); frame(); render(); } };\n  $(\"offSigma\").onchange = (e) => { const v = parseFloat(e.target.value);\n    if (isFinite(v)) { st.offSigma = Math.max(0.05, Math.min(0.95, v)); e.target.value = st.offSigma; computeOffGrid(); frame(); render(); } };\n  $(\"view\").onchange = (e) => { st.view = e.target.value; resetView(); render(); };\n  $(\"showOff\").onchange = (e) => { st.showOff = e.target.checked; render(); };\n  $(\"showTrail\").onchange = (e) => { st.showTrail = e.target.checked; render(); };\n  $(\"inset\").onchange = (e) => { st.inset = e.target.checked; render(); };\n  // zoom by f about the panel point (localX, ly) in 1080-plate pixels: the sigma-plane point under it stays put\n  function zoomAbout(f, mode, localX, ly) {\n    const v = lastViews[mode], c = cam[mode]; if (!v || !c) return;\n    const qx = v.cmx + (localX - v.pcx) / v.pw * v.span, qy = v.cmy - (ly - v.pcy) / v.pw * v.span;\n    const z = Math.max(1 / 64, Math.min(1e6, c.zoom * f)); f = z / c.zoom; c.zoom = z;\n    c.pan[0] += (qx - v.cmx) * (1 - 1 / f); c.pan[1] += (qy - v.cmy) * (1 - 1 / f);\n  }\n  const centre = () => [(CH[0] + CH[2]) / 2, (CH[1] + CH[3]) / 2];\n  $(\"zoomIn\").onclick = () => { for (const m of activeModes()) zoomAbout(2, m, ...centre()); render(); };\n  $(\"zoomOut\").onclick = () => { for (const m of activeModes()) zoomAbout(0.5, m, ...centre()); render(); };\n  $(\"zoomReset\").onclick = () => { resetView(); render(); };\n  $(\"terms\").onchange = (e) => { st.N = parseInt(e.target.value, 10); frame(); render(); };\n  $(\"tmax\").onchange = (e) => { st.tmax = parseFloat(e.target.value); $(\"tSlider\").max = st.tmax; st.t = Math.min(st.t, st.tmax); precompute(); render(); };\n  $(\"primes\").onchange = (e) => { st.nPrimes = parseInt(e.target.value, 10); render(); };\n  $(\"inspectN\").onchange = (e) => { const v = parseInt(e.target.value, 10); st.inspect = v >= 0 ? v : 0; render(); };\n  $(\"prevZero\").onclick = () => { st.playing = false; const z = zeros.filter((g) => g \u003c st.t - 1e-6); if (z.length) setT(z[z.length - 1]); };\n  $(\"nextZero\").onclick = () => { st.playing = false; const z = zeros.find((g) => g > st.t + 1e-6); if (z !== undefined) setT(z); };\n  let eTimer = null; const schedule = () => { clearTimeout(eTimer); eTimer = setTimeout(recomputeEnergy, 120); updateText(); };\n  const clampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));\n  $(\"Bin\").onchange = (e) => { const v = parseInt(e.target.value, 10); if (v >= 1) { en.B = clampInt(v, 1, 100000); e.target.value = en.B; schedule(); } };\n  $(\"Xin\").onchange = (e) => { const v = parseInt(e.target.value, 10); if (v >= 1) { en.X = clampInt(v, 1, 10000); e.target.value = en.X; $(\"Xslider\").value = en.X; schedule(); } };\n  $(\"Xslider\").oninput = (e) => { en.X = parseInt(e.target.value, 10); $(\"Xin\").value = en.X; schedule(); };\n  // click or drag on either bottom strip sets t; pointer pan/zoom acts on the hovered half's chain panel\n  const stage = $(\"stage\"); let drag = false, dragHalf = 0, dragMode = null;\n  const plateXY = (ev) => { const r = stage.getBoundingClientRect(), LW = st.series === \"both\" ? 2160 : 1080;\n    return [(ev.clientX - r.left) / r.width * LW, (ev.clientY - r.top) / r.height * 1080]; };\n  const stripHit = ([lx, ly]) => {\n    if (ly \u003c ZS[1] - 30 || ly > ZS[3]) return null;\n    const h = st.series === \"both\" && lx >= 1080 ? 1080 : 0;\n    return [h, (lx - h - ZS[0]) / (ZS[2] - ZS[0]) * st.tmax];\n  };\n  const chainModeAt = ([lx, ly]) => {\n    const h = st.series === \"both\" && lx >= 1080 ? 1080 : 0, x = lx - h;\n    if (x \u003c CH[0] || x > CH[2] || ly \u003c CH[1] || ly > CH[3]) return null;\n    return st.series === \"both\" ? (h ? \"zeta\" : \"rs\") : st.series;\n  };\n  const ptrs = new Map(); let pinch0 = null;\n  stage.addEventListener(\"pointerdown\", (ev) => {\n    const p = plateXY(ev), sh = stripHit(p);\n    if (sh !== null) { drag = true; dragHalf = sh[0]; stage.setPointerCapture(ev.pointerId); st.playing = false; setT(sh[1]); return; }\n    const cm = chainModeAt(p); if (!cm) return;\n    if (!ptrs.size) dragMode = cm;\n    stage.setPointerCapture(ev.pointerId); ptrs.set(ev.pointerId, p);\n    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }\n  });\n  stage.addEventListener(\"pointermove\", (ev) => {\n    if (drag) { const p = plateXY(ev); setT((p[0] - dragHalf - ZS[0]) / (ZS[2] - ZS[0]) * st.tmax); return; }\n    if (!ptrs.has(ev.pointerId) || !dragMode || !lastViews[dragMode]) return;\n    const p = plateXY(ev), q = ptrs.get(ev.pointerId), lv = lastViews[dragMode], c = cam[dragMode];\n    ptrs.set(ev.pointerId, p);\n    if (ptrs.size === 1) { const k = lv.span / lv.pw; c.pan[0] -= (p[0] - q[0]) * k; c.pan[1] += (p[1] - q[1]) * k; render(); }\n    else if (ptrs.size === 2 && pinch0) {\n      const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);\n      const hOff = st.series === \"both\" && dragMode === \"zeta\" ? 1080 : 0;\n      if (d > 0) { zoomAbout(d / pinch0, dragMode, (a[0] + b[0]) / 2 - hOff, (a[1] + b[1]) / 2); pinch0 = d; render(); }\n    }\n  });\n  const up = (ev) => { drag = false; ptrs.delete(ev.pointerId); if (ptrs.size \u003c 2) pinch0 = null; if (!ptrs.size) dragMode = null; };\n  stage.addEventListener(\"pointerup\", up); stage.addEventListener(\"pointercancel\", up);\n  stage.addEventListener(\"wheel\", (ev) => {\n    const p = plateXY(ev), cm = chainModeAt(p); if (!cm) return;\n    ev.preventDefault();\n    const hOff = st.series === \"both\" && cm === \"zeta\" ? 1080 : 0;\n    zoomAbout(Math.exp(-ev.deltaY * (ev.deltaMode === 1 ? 0.05 : 0.0015)), cm, p[0] - hOff, p[1]); render();\n  }, { passive: false });\n  document.addEventListener(\"keydown\", (ev) => {\n    if (ev.target.tagName === \"INPUT\" || ev.target.tagName === \"SELECT\") return;\n    if (ev.code === \"Space\") { ev.preventDefault(); st.playing = !st.playing; render(); }\n    if (ev.code === \"ArrowRight\") { st.playing = false; setT(st.t + (ev.shiftKey ? 0.1 : 0.01)); }\n    if (ev.code === \"ArrowLeft\") { st.playing = false; setT(st.t - (ev.shiftKey ? 0.1 : 0.01)); }\n  });\n  new ResizeObserver(() => { render(); drawPlate2(); }).observe(document.querySelector(\".wrap\"));\n  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { render(); drawPlate2(); });\n\n  $(\"tSlider\").max = st.tmax; syncLayoutClass();\n  precompute(); recomputeEnergy(); render();\n  requestAnimationFrame(tick);\n})();\n\u003c/script>\n";
+ document.querySelectorAll('[data-lab]').forEach(b=>{b.classList.toggle('active',b.dataset.lab===name);b.setAttribute('aria-pressed',b.dataset.lab===name)});
+ if(name==='pens')window.dispatchEvent(new Event('resize'))
+}
+document.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>show(b.dataset.lab));
+form.onsubmit=e=>{e.preventDefault();build()};el('zexact').onsubmit=e=>{e.preventDefault();exact()};
+step.oninput=()=>{pause();draw()};
+el('znext').onclick=()=>{pause();step.stepUp();draw()};el('zback').onclick=()=>{pause();step.stepDown();draw()};
+el('zplay').onclick=()=>{
+ if(timer)return pause();
+ if(val('zstep')===state.N)step.value=1;draw();el('zplay').textContent='Pause';
+ timer=setInterval(()=>{step.stepUp(Math.ceil(state.N/500));draw();if(val('zstep')===state.N)pause()},45)
+};
+for(const q of [2,12])el('zeta'+q).onclick=()=>{el('Q').value=q;build()};
+el('zfirst').onclick=()=>{el('height').value=14.134725141735;el('sigma').value=.5;build()};
+el('zshare').onclick=async()=>{const u=new URL(location.href);u.search=new URLSearchParams({...state,N:val('zstep')});u.hash='phasor';try{await navigator.clipboard.writeText(u.href);el('zshare').textContent='Copied';setTimeout(()=>el('zshare').textContent='Copy settings',1400)}catch{prompt('Copy this address',u.href)}};
+const hash=location.hash,params=new URLSearchParams(location.search);
+if(hash==='#phasor'||hash==='#coherent'){
+ for(const k of hash==='#phasor'?fields:['X','B']){
+  if(params.has(k)){const x=el(k);x.value=params.get(k);if(!x.validity.valid)x.value=x.defaultValue}
+ }
+}
+build();exact();show(['#phasor','#coherent'].includes(hash)?'phasor':'pens');
+})();
+</script></body>
 </html>
