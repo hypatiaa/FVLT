@@ -111,3 +111,7 @@ For a unit-step walk in magnitudes, a paired traversal of the edge i to i+1 cont
 ## Grid18 — shared prefix choices and ordered row capacity
 
 Unit-step prefix walks agree at a chosen grid and therefore lie within two endpoint bounds between grid points. Differences bound the possible packet magnitudes. Certain base clocks and possible demand clocks give a sufficient ordered-pair certificate, retaining mixed clock pairs within each row. For adjacent layers 4 and 5 the row credit inequality improves the pessimistic bound when extra supply or excluded demand is known. A shared binary choice pays at least the smaller total for its two alternatives. These are finite lemmas. Applying the grid and identifying valid credits require separate arithmetic and incidence checks. The uniform base-charge inequality and signed estimate remain open.
+
+## Dual19 — two uncertain cuts
+
+A packet whose two prefix cuts each have two possible values gives a four-entry table of credits. A shift depending on one endpoint can be added to its unary value and subtracted from each corresponding table entry. The integer split preserves the total for every fixed choice, keeps the residual entries nonnegative and preserves a lower floor on the unary values. The sum of minima provides a lower bound even with shared endpoints. Further lemmas locate threshold crossings and give quadratic lower estimates for the smaller of two credits. The arithmetic construction of the tables, their total at all heights and the uniform layer comparison remain separate obligations.
