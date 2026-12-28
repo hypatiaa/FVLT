@@ -17,7 +17,7 @@
 .formula{padding:14px 18px;border-left:4px solid var(--blue);background:#edf4f4;margin-bottom:12px;overflow:auto}.formula .math{font:600 clamp(15px,2vw,20px)/1.7 Georgia,serif;white-space:nowrap}.formula small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{grid-column:span 4;background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);padding:14px;min-width:0}.card.wide{grid-column:span 8}.card.full{grid-column:1/-1}.card h2{font:700 18px/1.2 Georgia,serif;margin:3px 0}.sub{font-size:12px;color:var(--muted);margin:0 0 10px}.badge{display:inline-flex;padding:2px 6px;border-radius:20px;border:1px solid currentColor;font:700 9px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}.proved{color:var(--green)}.computed{color:var(--blue)}.open{color:var(--coral)}
 canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid var(--rule)}.readout{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1eee7;padding:9px;overflow:auto}.address{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.datum{border-bottom:1px solid var(--rule);padding:5px 0}.datum span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.datum b{font:700 14px ui-monospace,monospace}.track{width:100%;accent-color:var(--coral)}
-.energy{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.meter{padding:9px;border-top:4px solid var(--blue);background:#f2f4f2}.meter:nth-child(2){border-color:var(--gold)}.meter:nth-child(3){border-color:var(--coral)}.meter span{display:block;color:var(--muted);font-size:10px}.meter b{font:700 clamp(18px,3vw,28px) Georgia,serif}.identity{margin-top:9px;padding:8px;border:1px dashed #b8b0a4;font:12px ui-monospace,monospace}.neg{color:var(--coral)}.pos{color:var(--green)}
+.energy{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.meter{padding:9px;border-top:4px solid var(--blue);background:#f2f4f2}.meter:nth-child(2){border-color:var(--gold)}.meter:nth-child(3){border-color:var(--muted)}.meter:has(#cross.neg){border-color:var(--coral)}.meter:has(#cross.pos){border-color:var(--green)}.neutral,.check.skip{color:var(--muted)}.meter span{display:block;color:var(--muted);font-size:10px}.meter b{font:700 clamp(18px,3vw,28px) Georgia,serif}.identity{margin-top:9px;padding:8px;border:1px dashed #b8b0a4;font:12px ui-monospace,monospace}.neg{color:var(--coral)}.pos{color:var(--green)}
 .bars{display:flex;align-items:stretch;gap:7px;min-height:195px;padding:10px 5px 0;border-bottom:1px solid var(--rule);overflow-x:auto}.barcol{min-width:50px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.bar{min-height:2px;background:linear-gradient(var(--cyan),var(--blue));position:relative}.bar.ghost{opacity:.18}.barcol small{font:10px ui-monospace,monospace;color:var(--muted);padding:4px 0}.barcol b{font:10px ui-monospace,monospace;white-space:nowrap}.toggles{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.toggles button[aria-pressed=true]{background:#1f6e5a;color:white;border-color:#1f6e5a}
 .pipeline{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:6px;overflow:auto}.step{position:relative;min-height:112px;padding:10px;border:1px solid var(--rule);background:#fbfaf6}.step:not(:last-child):after{content:"→";position:absolute;right:-10px;top:42%;z-index:2;background:var(--card);color:var(--coral);font-weight:900}.step em{font:700 10px ui-monospace,monospace;color:var(--blue)}.step strong{display:block;margin:5px 0;font:700 15px Georgia,serif}.step p{margin:0;color:var(--muted);font-size:11px}
 .matrix{overflow:auto;max-height:335px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border-bottom:1px solid var(--rule);padding:5px 7px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{position:sticky;top:0;background:var(--card)}tr.hot{background:#f8e9de}.fiber{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fiberbox{padding:9px;background:#f1eee7;font:12px ui-monospace,monospace}.fiberbox b{display:block;font-size:18px;color:var(--violet)}
@@ -127,7 +127,7 @@ canvas{display:block;width:100%;height:auto;background:#fbfaf6;border:1px solid 
   <span class="badge open">open analytical step</span><h2>What the instrument does—and does not—settle</h2>
   <div class="checks">
    <div class="check">PROVED<br><b>character inversion, Parseval, gcd-sector factorization, conductor support</b></div>
-   <div class="check">PROVED<br><b>q=21, sectors (1,7) cancel for every cutoff N</b></div>
+   <div class="check">PROVED<br><b>q=21, the odd-character cross term for sectors (1,7) vanishes for every cutoff N</b></div>
    <div class="check fail">OPEN<br><b>uniform aggregate FAR-25 cancellation bound with the prescribed growing q-range</b></div>
   </div>
   <details open><summary>Source declarations</summary><div class="provenance"><p><code>CompositeTransform.inversion / parseval / rankError_eq_mertens_rows</code>; <code>CompositeEnergy.coefficient_eq_sector_sum</code>; <code>ConductorSupport.coefficient_eq_supported</code>; <code>SectorInterference.crossEnergy_eq</code>; <code>Level21.cross21_vanishes</code>.</p><p>The N=40, q=8 witness is also replayed as <code>FVLT.CompositeFarey.sol_N40_q8_chi4_fixture</code>. The superclass/exact-conductor bridge proves the separate additive projection and its phase-loss dimension; this page does not identify that additive Hilbert space with the multiplicative character space.</p></div></details>
@@ -154,16 +154,17 @@ const factor=n=>{let a=[],x=n;for(let p=2;p*p<=x;p++)if(x%p===0){let e=0;while(x
 const mobius=n=>{let f=factor(n);return f.some(x=>x[1]>1)?0:(f.length%2?-1:1)};
 const muPrefix=N=>{let m=[0],s=0;for(let n=1;n<=N;n++){s+=mobius(n);m[n]=s}return m};
 const cadd=(z,w)=>[z[0]+w[0],z[1]+w[1]], cmul=(z,w)=>[z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0]], cconj=z=>[z[0],-z[1]], cscale=(z,a)=>[z[0]*a,z[1]*a], cabs2=z=>z[0]*z[0]+z[1]*z[1];
-const fmt=x=>Math.abs(x)<5e-12?'0':(Math.abs(x-Math.round(x))<1e-10?String(Math.round(x)):x.toFixed(6).replace(/0+$/,'').replace(/\.$/,''));
-const cfmt=z=>Math.abs(z[1])<1e-10?fmt(z[0]):`${fmt(z[0])}${z[1]>=0?'+':'−'}${fmt(Math.abs(z[1]))}i`;
+const fmt=x=>Math.abs(x)<5e-12?'0':(Math.abs(x-Math.round(x))<1e-10?String(Math.round(x)):x.toFixed(6).replace(/0+$/,'').replace(/\.$/,'').replace(/^-0$/,'0'));
+const cfmt=z=>fmt(z[1])==='0'?fmt(z[0]):`${fmt(z[0])}${z[1]>=0?'+':'−'}${fmt(Math.abs(z[1]))}i`;
+const residue=(a,q)=>((a%q)+q)%q;
 function chars8(){
  return [[1,1],[-1,1],[1,-1],[-1,-1]].map(([at3,at5],i)=>{
   const values={1:1,3:at3,5:at5,7:at3*at5};
-  return {name:['principal','χ₄','χ₋₈','χ₈'][i],conductor:[1,4,8,8][i],value:a=>[values[a]??0,0]};
+  return {name:['principal','χ₄','χ₋₈','χ₈'][i],conductor:[1,4,8,8][i],value:a=>[values[residue(a,8)]??0,0]};
  });
 }
 function logMod(a,p,g){let x=1;for(let k=0;k<p-1;k++){if(x===a%p)return k;x=x*g%p}return 0}
-function chars21(){let out=[];for(let j=0;j<2;j++)for(let k=0;k<6;k++)out.push({id:`χ${j},${k}`,name:j===0&&k===0?'principal':`χ(${j},${k})`,conductor:(j?3:1)*(k?7:1),value:a=>{let e3=logMod(a%3,3,2),e7=logMod(a%7,7,3),t=(j*e3/2+k*e7/6)*TAU;return[Math.cos(t),Math.sin(t)]}});return out}
+function chars21(){let out=[];for(let j=0;j<2;j++)for(let k=0;k<6;k++)out.push({id:`χ${j},${k}`,name:j===0&&k===0?'principal':`χ(${j},${k})`,conductor:(j?3:1)*(k?7:1),value:a=>{a=residue(a,21);if(gcd(a,21)!==1)return [0,0];let e3=logMod(a%3,3,2),e7=logMod(a%7,7,3),t=(j*e3/2+k*e7/6)*TAU;return[Math.cos(t),Math.sin(t)]}});return out}
 const state={fixture:'q8',N:40,q:8,k:1,a:1,char:1,proj:'all'};
 function config(){return state.q===8?{chars:chars8(),units:units(8),pair:[1,2]}:{chars:chars21(),units:units(21),pair:[1,7]}}
 function compute(){let {chars,units:U}=config(), M=muPrefix(state.N), ds=divisors(state.q), numerators=Object.fromEntries(ds.map(g=>[g,Object.fromEntries(U.map(a=>[a,0]))]));
@@ -263,7 +264,9 @@ function renderEnergy(C,d){
  $('#combined').textContent=format(combined);
  $('#separate').textContent=format(separate);
  $('#cross').textContent=format(cross);
- $('#cross').className=cross<0?'neg':'pos';
+ const shown=state.q===8?cross:Number(fmt(cross));
+ $('#cross').className=shown===0?'neutral':shown<0?'neg':'pos';
+ $('#cross').dataset.raw=String(state.q===8?cross/(state.q*d.U.length)**2:cross);
  $('#energyIdentity').textContent=`${format(combined)} = ${format(separate)} + (${format(cross)}). Pair terms: `+
   pairs.map(([g,h])=>`(${g},${h}): ${fmt(2*cmul(C.by[g],cconj(C.by[h]))[0])}`).join(' · ');
 }
@@ -304,7 +307,41 @@ function renderFibers(d){
  $('#fiberResult').textContent=`Exact cross term summed over odd characters at N=${state.N}: ${oddPairCross(d,g,h)}.`+
   (symmetric?' Opposite fibre moments certify zero for every N.':' These moments do not certify all-cutoff cancellation.');
 }
-function selfChecks(d){let C=d.coeffs[state.char],sectorSum=d.ds.reduce((z,g)=>cadd(z,C.by[g]),[0,0]),parse=d.U.reduce((s,a)=>s+d.errors[a]**2,0)/d.U.length-d.coeffs.reduce((s,x)=>s+cabs2(x.total),0),tests=[['sector sum',Math.hypot(sectorSum[0]-C.total[0],sectorSum[1]-C.total[1])<1e-9],['Parseval',Math.abs(parse)<1e-8],['q8 fixture',state.q!==8||state.N!==40||Math.abs(cabs2(d.coeffs[1].total)-9/16)<1e-9],['q21 fibre',state.q!==21||units(21).filter(a=>a%3===1).reduce((s,a)=>s+a,0)===63]];$('#selfChecks').innerHTML=tests.map(([n,ok])=>`<div class="check ${ok?'':'fail'}">${ok?'PASS':'FAIL'}<br><b>${n}</b></div>`).join('');document.body.dataset.tests=tests.every(x=>x[1])?'pass':'fail';document.body.dataset.fixture=state.fixture}
+// Independent integer reference for the discrepancy of reduced fractions in (0, a/q].
+const fareyCache=new Map();
+function directFarey(q,N){
+ const U=units(q);
+ if(!fareyCache.has(q))fareyCache.set(q,[Array(q).fill(0)]);
+ const rows=fareyCache.get(q);
+ for(let n=rows.length;n<=N;n++){
+  const row=rows[n-1].slice();
+  for(let m=1;m<=n;m++)if(gcd(m,n)===1){
+   for(const a of U)row[a]+=(m*q<=a*n?q:0)-a;
+  }
+  rows.push(row);
+ }
+ return rows[N];
+}
+function selfChecks(d){
+ const {q,N}=state,ref=directFarey(q,N);
+ const farey=units(q).every(a=>d.ds.reduce((s,g)=>s+d.numerators[g][a],0)===ref[a] &&
+   Math.abs(d.errors[a]-ref[a]/q)<1e-9);
+ const parse=d.U.reduce((s,a)=>s+d.errors[a]**2,0)/d.U.length-d.coeffs.reduce((s,x)=>s+cabs2(x.total),0);
+ let odd=null;
+ if(q===21){
+  const fibres=[1,2].every(r=>d.U.filter(a=>a%3===r).reduce((s,a)=>s+a,0)===63);
+  const terms=d.coeffs.filter(c=>parity(c.ch,q)==='odd');
+  const cross=terms.reduce((s,{by})=>s+2*(by[1][0]*by[7][0]+by[1][1]*by[7][1]),0);
+  odd=fibres && terms.length===6 && oddPairCross(d,1,7)==='0' && Math.abs(cross)<1e-9;
+ }
+ const tests=[['Farey counts',farey],['Parseval',Math.abs(parse)<1e-8],
+  ['q8 at N=40',q===8&&N===40?Math.abs(cabs2(d.coeffs[1].total)-9/16)<1e-9:null],
+  ['q21 odd (1,7)',odd]];
+ $('#selfChecks').innerHTML=tests.map(([name,ok])=>
+  '<div class="check '+(ok===null?'skip':ok?'':'fail')+'">'+(ok===null?'N/A':ok?'PASS':'FAIL')+'<br><b>'+name+'</b></div>').join('');
+ document.body.dataset.tests=tests.every(x=>x[1]!==false)?'pass':'fail';
+ document.body.dataset.fixture=state.fixture;
+}
 $('#fixture').addEventListener('change',e=>setFixture(e.target.value));
 $('#order').addEventListener('change',e=>{
  state.N=Math.max(0,Math.min(512,Math.trunc(+e.target.value)||0));
