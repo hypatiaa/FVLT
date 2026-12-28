@@ -71,3 +71,9 @@ Comb10 gives an exact correlation threshold for the difference energy. A pair of
 Axis11 proves a packing bound for endpoints congruent to 1 or 5 modulo 6. More than 2k such endpoints span at least 6k. In a positive quotient cell n this forces 6k n(n+1)d < X. Two distinct clocks with the same reflected axis require a larger clock of at least 36, so axes are distinct when X ≤ 6k · 36 · 37 · d. The squared count in a nonempty row is less than X/(6kd) for positive k and d.
 
 For the signed packet application set X = 6x and 2k = 2^j. Each contributing term has magnitude one, so exceeding the threshold implies the cardinality premise. The module takes these support conditions as hypotheses. The width bound alone gives inverse first power of the threshold and supplies no lower bound on layer 4 stock. Uniform charge remains open.
+
+## Dyadic children and reserve slots
+
+Branch12 separates three issues. Exchanging an endpoint with its smaller positive quotient exits the original strict region. Doubling the numerator labels a fixed endpoint by one of two consecutive child clocks. A large parent forces one child above the half threshold, but a child can overshoot the band. Squaring an injective assignment on one coordinate preserves distinct ordered pairs.
+
+For a single comparison classify ordered pairs by whether both, one or neither of their clocks are in 2–4. Let L, M, H be the three base capacities and A, B, C the corresponding scaled demands. A sufficient condition is H ≥ C + (A−L)₊ + (B−M)₊. The explicit assignment in reserve_injection gives the last class its own block and sends overflows from the first two classes to disjoint blocks in the remaining reserve. This permits different rows between demand and supply. The example checks finite cardinalities only. Neither the arithmetic counts nor uniform sufficiency of the reserve are proved here. The construction treats each layer separately.
