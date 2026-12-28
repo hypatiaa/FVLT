@@ -81,3 +81,9 @@ For a single comparison classify ordered pairs by whether both, one or neither o
 ## Bounding a whole interval of cutoffs
 
 Cover13 bounds a signed packet by differences of prefix extrema over the two endpoint ranges. A packet wholly inside the base band supplies a guaranteed clock. Every active higher packet must lie among the possible clocks for that layer. Squaring row counts before summing preserves ordered pairs. A lower supply bound and an upper demand bound can therefore certify a cutoff interval, and adjacent certificates can be joined. The module proves these implications. Arithmetic tables and a cover of all positive cutoffs are outside its scope.
+
+## Clock changes at successive cutoffs
+
+Jump14 locates each increase of the quotient with denominator D greater than six. The new quotient times D falls at one of the six positions after 6x. If D is coprime to six, the quotient residue is determined up to sign by the position. All six positions must be considered. At an exit where the new quotient equals the endpoint, coprimality of the endpoint restricts the position to one or five. At a height boundary an old product at most the new height cannot remain slow. New endpoints require independent accounting.
+
+The row change identity and loss bound use the net count change after simultaneous transfers. The signed transfer identity instead concerns two packet values. Neither supplies a uniform estimate for total loss.
