@@ -1,0 +1,25 @@
+import WheelRefine51
+#print axioms WheelRefine51.non_squarefree_core_not_coprime
+#print axioms WheelRefine51.intermediate_wheel_ne_factorial
+#print axioms WheelRefine51.fibreW_empty_of_not_mem_coreSet
+#print axioms WheelRefine51.H_W_eq_mu_mul_S_W
+#print axioms WheelRefine51.V_band_eq_sum_H_W
+#print axioms WheelRefine51.abs_V_band_le_A_mass
+#print axioms WheelRefine51.fibreW_mul_prime_disjoint
+#print axioms WheelRefine51.fibreW_mul_prime_union
+#print axioms WheelRefine51.H_W_mul_prime_add
+#print axioms WheelRefine51.pairGain_eq_two_min
+#print axioms WheelRefine51.pairGain_nonneg
+#print axioms WheelRefine51.mergeGain_nonneg
+#print axioms WheelRefine51.sum_coreSet_split
+#print axioms WheelRefine51.A_mass_step_eq
+#print axioms WheelRefine51.A_mass_step_le
+#print axioms WheelRefine51.A_mass_telescope
+#print axioms WheelRefine51.A_mass_comm
+#print axioms WheelRefine51.two_step_gain_comm
+#print axioms WheelRefine51.prime_fibreW_eq_neg_one
+#print axioms WheelRefine51.A_mass_ge_prime_floor
+#print axioms WheelRefine51.sign_test_indep_of_mu
+#print axioms WheelRefine51.subfamily_A_pairGain_eq_two
+#print axioms WheelRefine51.mergeGain_35_29_ge_two_subfamA
+#print axioms WheelRefine51.step_gain_order_dependent_57

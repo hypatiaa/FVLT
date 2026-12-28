@@ -1,0 +1,11 @@
+import D54Sectors
+#print axioms D54Sectors.sum_wheelFibreSum_eq_V
+#print axioms D54Sectors.unique_large_prime_divisor
+#print axioms D54Sectors.large_prime_cofactor_iff
+#print axioms D54Sectors.large_prime_cofactor_moebius
+#print axioms D54Sectors.V_eq_Vsmooth_add_Vlarge
+#print axioms D54Sectors.V_large_eq_neg_sum_primes
+#print axioms D54Sectors.V_eq_Vsmooth_sub_sum_primes
+#print axioms D54Sectors.sum_primes_eq_order_grouped
+#print axioms D54Sectors.M6_eq_V_add_M6_half
+#print axioms D54Sectors.abs_M6_le_sum_dyadic_V

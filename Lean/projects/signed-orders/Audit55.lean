@@ -1,0 +1,10 @@
+import D55Dynamics
+#print axioms D55Dynamics.V_eq_S_add_L_at
+#print axioms D55Dynamics.centering_sum_eq_V
+#print axioms D55Dynamics.centering_abs_lower_bound
+#print axioms D55Dynamics.V_step_exact
+#print axioms D55Dynamics.V_interval_telescoping
+#print axioms D55Dynamics.threshold_shift_exact_opposite
+#print axioms D55Dynamics.composite_threshold_zero_migration
+#print axioms D55Dynamics.prime_square_migration_exact
+#print axioms D55Dynamics.prime_square_migration_cancels

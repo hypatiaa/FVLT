@@ -1,0 +1,14 @@
+import D52Combined
+#print axioms D52Combined.prime_singleton_floor_wheel_le_half
+#print axioms D52Combined.A_mass_ge_P_band_of_le_half
+#print axioms D52Combined.V_band_split_rough_comp
+#print axioms D52Combined.A_mass_split_rough_comp
+#print axioms D52Combined.roughCore_fibre_eq_singleton
+#print axioms D52Combined.within_core_vacuous_on_rough
+#print axioms D52Combined.roughCore_H_W_eq_moebius
+#print axioms D52Combined.A_rough_eq_card
+#print axioms D52Combined.roughCore_is_prime_at_sqrt
+#print axioms D52Combined.roughCore_eq_neg_one_at_sqrt
+#print axioms D52Combined.comp_only_pairing_leaves_rough_floor
+#print axioms D52Combined.posPart_cs_lower_bound
+#print axioms D52Combined.net_sum_neg_despite_B_ge_two_A

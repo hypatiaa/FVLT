@@ -1,0 +1,920 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+45dd7fa3896d118e80f9ed04f9dd4459f8672e2cfcc63e0d68dc7905a4633990  Refs71.lean
+SurvivorBridge.commonLabel <- SurvivorBridge.wheel
+SurvivorBridge.sameFibre <- SurvivorBridge.wheel
+SurvivorBridge.sameFibre <- SurvivorBridge.commonLabel
+CommonFibre50.fibreSum_eq_wheel <- CommonFibre50.fibreSum
+CommonFibre50.fibreSum_eq_wheel <- CommonFibre50.wheelFibreSum
+CommonFibre50.fibreSum_eq_wheel <- CommonFibre50.band
+CommonFibre50.fibreSum_eq_wheel <- SurvivorBridge.wheel
+CommonFibre50.fibreSum_eq_wheel <- CommonFibre50.fibreSum_eq_wheel._simp_1_1
+CommonFibre50.fibreSum_eq_wheel <- SurvivorBridge.commonLabel
+CommonFibre50.wheel_pos <- SurvivorBridge.wheel
+CommonFibre50.wheel_squarefree <- SurvivorBridge.wheel
+CommonFibre50.mem_wheelFibre_props <- SurvivorBridge.wheel
+CommonFibre50.mem_wheelFibre_props <- CommonFibre50.band
+CommonFibre50.mem_wheelFibre_props <- CommonFibre50.mul_div_eq_self
+CommonFibre50.fibre_zero_of_not_squarefree <- CommonFibre50.fibreSum
+CommonFibre50.fibre_zero_of_not_squarefree <- CommonFibre50.wheelFibreSum
+CommonFibre50.fibre_zero_of_not_squarefree <- CommonFibre50.fibreSum_eq_wheel
+CommonFibre50.fibre_zero_of_not_squarefree <- SurvivorBridge.wheel
+CommonFibre50.fibre_zero_of_not_squarefree <- CommonFibre50.band
+CommonFibre50.fibre_zero_of_not_squarefree <- CommonFibre50.fibre_zero_of_not_squarefree._simp_1_1
+CommonFibre50.fibre_zero_of_not_squarefree <- CommonFibre50.mem_wheelFibre_props
+CommonFibre50.fibre_zero_of_not_coprime <- SurvivorBridge.wheel
+CommonFibre50.fibre_zero_of_not_coprime <- CommonFibre50.fibreSum
+CommonFibre50.fibre_zero_of_not_coprime <- CommonFibre50.wheelFibreSum
+CommonFibre50.fibre_zero_of_not_coprime <- CommonFibre50.fibreSum_eq_wheel
+CommonFibre50.fibre_zero_of_not_coprime <- CommonFibre50.band
+CommonFibre50.fibre_zero_of_not_coprime <- CommonFibre50.fibre_zero_of_not_coprime._simp_1_1
+CommonFibre50.fibre_zero_of_not_coprime <- CommonFibre50.mem_wheelFibre_props
+CommonFibre50.fibreSum_eq_Hm <- SurvivorBridge.wheel
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.fibreSum
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.Hm
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.wheelFibreSum
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.fibreSum_eq_wheel
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.band
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.mul_div_eq_self
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.wheel_pos
+CommonFibre50.fibreSum_eq_Hm <- CommonFibre50.wheel_squarefree
+CommonFibre50.prime_fibre_eq_neg_one <- SurvivorBridge.wheel
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.prime_fibre_eq_neg_one._proof_1_1
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.fibreSum
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.Hm
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.fibreSum_eq_Hm
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.prime_fibre_eq_neg_one._simp_1_2
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.prime_fibre_eq_neg_one._simp_1_3
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.wheel_pos
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.prime_fibre_eq_neg_one._proof_1_4
+CommonFibre50.prime_fibre_eq_neg_one <- CommonFibre50.prime_fibre_eq_neg_one._proof_1_5
+CommonFibre50.cross_fibre_q_bound <- CommonFibre50.cross_fibre_q_bound._simp_1_1
+CommonFibre50.cross_fibre_q_bound <- CommonFibre50.cross_fibre_q_bound._simp_1_2
+CommonFibre50.cross_fibre_q_bound <- CommonFibre50.mul_div_eq_self
+WheelRefine51.intermediate_wheel_ne_factorial <- WheelRefine51.intermediate_wheel_ne_factorial._proof_1_1
+WheelRefine51.intermediate_wheel_ne_factorial <- WheelRefine51.intermediate_wheel_ne_factorial._proof_1_2
+WheelRefine51.intermediate_wheel_ne_factorial <- WheelRefine51.intermediate_wheel_ne_factorial._proof_1_3
+WheelRefine51.mem_fibreW_props <- WheelRefine51.fibreW
+WheelRefine51.mem_fibreW_props <- CommonFibre50.band
+WheelRefine51.mem_fibreW_props <- WheelRefine51.mem_fibreW_props._proof_1_1
+WheelRefine51.mem_fibreW_props <- CommonFibre50.mul_div_eq_self
+WheelRefine51.fibreW_empty_of_not_mem_coreSet <- WheelRefine51.coreSet
+WheelRefine51.fibreW_empty_of_not_mem_coreSet <- WheelRefine51.fibreW
+WheelRefine51.fibreW_empty_of_not_mem_coreSet <- WheelRefine51.fibreW_empty_of_not_mem_coreSet._simp_1_1
+WheelRefine51.fibreW_empty_of_not_mem_coreSet <- WheelRefine51.mem_fibreW_props
+WheelRefine51.H_W_eq_zero_of_not_mem_coreSet <- WheelRefine51.coreSet
+WheelRefine51.H_W_eq_zero_of_not_mem_coreSet <- WheelRefine51.H_W
+WheelRefine51.H_W_eq_zero_of_not_mem_coreSet <- WheelRefine51.fibreW
+WheelRefine51.H_W_eq_zero_of_not_mem_coreSet <- WheelRefine51.fibreW_empty_of_not_mem_coreSet
+WheelRefine51.H_W_eq_mu_mul_S_W <- WheelRefine51.H_W
+WheelRefine51.H_W_eq_mu_mul_S_W <- WheelRefine51.S_W
+WheelRefine51.H_W_eq_mu_mul_S_W <- WheelRefine51.fibreW
+WheelRefine51.H_W_eq_mu_mul_S_W <- CommonFibre50.band
+WheelRefine51.H_W_eq_mu_mul_S_W <- CommonFibre50.mul_div_eq_self
+WheelRefine51.V_band_eq_sum_H_W <- WheelRefine51.V_band
+WheelRefine51.V_band_eq_sum_H_W <- WheelRefine51.coreSet
+WheelRefine51.V_band_eq_sum_H_W <- WheelRefine51.H_W
+WheelRefine51.V_band_eq_sum_H_W <- CommonFibre50.band
+WheelRefine51.V_band_eq_sum_H_W <- WheelRefine51.fibreW
+WheelRefine51.V_band_eq_sum_H_W <- WheelRefine51.mem_fibreW_props
+WheelRefine51.abs_V_band_le_A_mass <- WheelRefine51.V_band
+WheelRefine51.abs_V_band_le_A_mass <- WheelRefine51.A_mass
+WheelRefine51.abs_V_band_le_A_mass <- WheelRefine51.coreSet
+WheelRefine51.abs_V_band_le_A_mass <- WheelRefine51.H_W
+WheelRefine51.abs_V_band_le_A_mass <- WheelRefine51.V_band_eq_sum_H_W
+WheelRefine51.fibreW_mul_prime_disjoint <- WheelRefine51.fibreW
+WheelRefine51.fibreW_mul_prime_disjoint <- CommonFibre50.band
+WheelRefine51.fibreW_mul_prime_union <- WheelRefine51.fibreW
+WheelRefine51.fibreW_mul_prime_union <- CommonFibre50.band
+WheelRefine51.fibreW_mul_prime_union <- WheelRefine51.fibreW_mul_prime_union._simp_1_3
+WheelRefine51.fibreW_mul_prime_union <- WheelRefine51.fibreW_mul_prime_union._simp_1_2
+WheelRefine51.fibreW_mul_prime_union <- WheelRefine51.gcd_mul_prime_of_dvd
+WheelRefine51.fibreW_mul_prime_union <- CommonFibre50.mul_div_eq_self
+WheelRefine51.fibreW_mul_prime_union <- WheelRefine51.gcd_mul_prime_of_not_dvd
+WheelRefine51.H_W_mul_prime_add <- WheelRefine51.H_W
+WheelRefine51.H_W_mul_prime_add <- WheelRefine51.fibreW
+WheelRefine51.H_W_mul_prime_add <- WheelRefine51.fibreW_mul_prime_union
+WheelRefine51.H_W_mul_prime_add <- WheelRefine51.fibreW_mul_prime_disjoint
+WheelRefine51.pairGain_eq_two_min <- WheelRefine51.pairGain
+WheelRefine51.pairGain_nonneg <- WheelRefine51.pairGain
+WheelRefine51.mergeGain_nonneg <- WheelRefine51.mergeGain
+WheelRefine51.mergeGain_nonneg <- WheelRefine51.pairGain
+WheelRefine51.mergeGain_nonneg <- WheelRefine51.H_W
+WheelRefine51.mergeGain_nonneg <- WheelRefine51.coreSet
+WheelRefine51.mergeGain_nonneg <- WheelRefine51.pairGain_nonneg
+WheelRefine51.sum_coreSet_split <- WheelRefine51.coreSet
+WheelRefine51.sum_coreSet_split <- WheelRefine51.sum_coreSet_split._simp_1_1
+WheelRefine51.sum_coreSet_split <- WheelRefine51.sum_coreSet_split._simp_1_2
+WheelRefine51.sum_coreSet_split <- WheelRefine51.sum_coreSet_split._simp_1_4
+WheelRefine51.sum_coreSet_split <- CommonFibre50.mul_div_eq_self
+WheelRefine51.A_mass_step_eq <- WheelRefine51.A_mass
+WheelRefine51.A_mass_step_eq <- WheelRefine51.mergeGain
+WheelRefine51.A_mass_step_eq <- WheelRefine51.coreSet
+WheelRefine51.A_mass_step_eq <- WheelRefine51.H_W
+WheelRefine51.A_mass_step_eq <- WheelRefine51.pairGain
+WheelRefine51.A_mass_step_eq <- WheelRefine51.sum_coreSet_split
+WheelRefine51.A_mass_step_eq <- WheelRefine51.H_W_eq_zero_of_not_mem_coreSet
+WheelRefine51.A_mass_step_eq <- WheelRefine51.H_W_mul_prime_add
+WheelRefine51.A_mass_step_le <- WheelRefine51.A_mass
+WheelRefine51.A_mass_step_le <- WheelRefine51.mergeGain
+WheelRefine51.A_mass_step_le <- WheelRefine51.A_mass_step_eq
+WheelRefine51.A_mass_step_le <- WheelRefine51.mergeGain_nonneg
+WheelRefine51.A_mass_telescope <- WheelRefine51.A_mass
+WheelRefine51.A_mass_telescope <- WheelRefine51.chainGain
+WheelRefine51.A_mass_telescope <- WheelRefine51.A_mass_telescope._f
+WheelRefine51.A_mass_comm <- WheelRefine51.A_mass
+WheelRefine51.two_step_gain_comm <- WheelRefine51.A_mass
+WheelRefine51.two_step_gain_comm <- WheelRefine51.mergeGain
+WheelRefine51.two_step_gain_comm <- WheelRefine51.A_mass_step_eq
+WheelRefine51.two_step_gain_comm <- WheelRefine51.A_mass_comm
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.H_W
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.S_W
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.H_W_eq_mu_mul_S_W
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.prime_fibreW_eq_neg_one._simp_1_1
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.prime_fibreW_eq_neg_one._simp_1_2
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.prime_fibreW_eq_neg_one._proof_1_3
+WheelRefine51.prime_fibreW_eq_neg_one <- WheelRefine51.prime_fibreW_eq_neg_one._proof_1_4
+WheelRefine51.A_mass_ge_prime_floor <- WheelRefine51.P_out
+WheelRefine51.A_mass_ge_prime_floor <- WheelRefine51.A_mass
+WheelRefine51.A_mass_ge_prime_floor <- WheelRefine51.coreSet
+WheelRefine51.A_mass_ge_prime_floor <- WheelRefine51.H_W
+WheelRefine51.A_mass_ge_prime_floor <- WheelRefine51.prime_fibreW_eq_neg_one
+WheelRefine51.sign_test_indep_of_mu <- WheelRefine51.H_W
+WheelRefine51.sign_test_indep_of_mu <- WheelRefine51.S_W
+WheelRefine51.sign_test_indep_of_mu <- WheelRefine51.H_W_eq_mu_mul_S_W
+WheelRefine51.sign_test_indep_of_mu <- WheelRefine51.moebius_mul_self_of_squarefree
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamA
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.pairGain
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.H_W
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.S_W
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.divisors_35
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._simp_1_1
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._simp_1_2
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._simp_1_3
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_4
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_5
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_6
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_7
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_8
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_9
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.moebius_35
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_10
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_11
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_12
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_13
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.subfamily_A_pairGain_eq_two._proof_1_14
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.H_W_eq_mu_mul_S_W
+WheelRefine51.subfamily_A_pairGain_eq_two <- WheelRefine51.abs_moebius_of_squarefree
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.subfamA
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.mergeGain
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.coreSet
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.mergeGain_35_29_ge_two_subfamA._proof_1_1
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.mergeGain_35_29_ge_two_subfamA._proof_1_2
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.pairGain
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.H_W
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.subfamily_A_pairGain_eq_two
+WheelRefine51.mergeGain_35_29_ge_two_subfamA <- WheelRefine51.pairGain_nonneg
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.mergeGain
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.coreSet
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.pairGain
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.H_W
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.S_W
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.H_W_eq_mu_mul_S_W
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.divisors_35
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._simp_1_1
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._simp_1_2
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._simp_1_3
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_4
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_5
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_6
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_7
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_8
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_9
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.moebius_35
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_10
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_11
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_12
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_13
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_14
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_15
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_16
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_17
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_18
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.H_W_eq_zero_of_not_mem_coreSet
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.subfamA
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_19
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_20
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.mergeGain_35_29_ge_two_subfamA
+WheelRefine51.step_gain_order_dependent_57 <- WheelRefine51.step_gain_order_dependent_57._proof_1_21
+D52Combined.prime_coprime_wheel_of_gt <- SurvivorBridge.wheel
+D52Combined.prime_coprime_wheel_of_gt <- D52Combined.prime_coprime_wheel_of_gt._proof_1_1
+D52Combined.prime_singleton_floor_wheel_le_half <- D52Combined.P_band
+D52Combined.prime_singleton_floor_wheel_le_half <- WheelRefine51.H_W
+D52Combined.prime_singleton_floor_wheel_le_half <- SurvivorBridge.wheel
+D52Combined.prime_singleton_floor_wheel_le_half <- D52Combined.prime_singleton_floor_wheel_le_half._proof_1_1
+D52Combined.prime_singleton_floor_wheel_le_half <- D52Combined.prime_coprime_wheel_of_gt
+D52Combined.prime_singleton_floor_wheel_le_half <- WheelRefine51.prime_fibreW_eq_neg_one
+D52Combined.prime_singleton_floor_wheel_le_half <- CommonFibre50.wheel_squarefree
+D52Combined.A_mass_ge_P_band_of_le_half <- D52Combined.P_band
+D52Combined.A_mass_ge_P_band_of_le_half <- WheelRefine51.P_out
+D52Combined.A_mass_ge_P_band_of_le_half <- SurvivorBridge.wheel
+D52Combined.A_mass_ge_P_band_of_le_half <- D52Combined.prime_coprime_wheel_of_gt
+D52Combined.A_mass_ge_P_band_of_le_half <- D52Combined.A_mass_ge_P_band_of_le_half._proof_1_1
+D52Combined.A_mass_ge_P_band_of_le_half <- WheelRefine51.A_mass
+D52Combined.A_mass_ge_P_band_of_le_half <- WheelRefine51.A_mass_ge_prime_floor
+D52Combined.A_mass_ge_P_band_of_le_half <- CommonFibre50.wheel_squarefree
+D52Combined.V_band_split_rough_comp <- WheelRefine51.V_band
+D52Combined.V_band_split_rough_comp <- D52Combined.roughCores
+D52Combined.V_band_split_rough_comp <- WheelRefine51.H_W
+D52Combined.V_band_split_rough_comp <- D52Combined.compCores
+D52Combined.V_band_split_rough_comp <- WheelRefine51.coreSet
+D52Combined.V_band_split_rough_comp <- WheelRefine51.V_band_eq_sum_H_W
+D52Combined.V_band_split_rough_comp <- D52Combined.V_band_split_rough_comp._proof_1_1
+D52Combined.V_band_split_rough_comp <- D52Combined.V_band_split_rough_comp._simp_1_4
+D52Combined.V_band_split_rough_comp <- D52Combined.V_band_split_rough_comp._simp_1_5
+D52Combined.A_mass_split_rough_comp <- WheelRefine51.A_mass
+D52Combined.A_mass_split_rough_comp <- D52Combined.roughCores
+D52Combined.A_mass_split_rough_comp <- WheelRefine51.H_W
+D52Combined.A_mass_split_rough_comp <- D52Combined.compCores
+D52Combined.A_mass_split_rough_comp <- WheelRefine51.coreSet
+D52Combined.A_mass_split_rough_comp <- D52Combined.A_mass_split_rough_comp._proof_1_1
+D52Combined.A_mass_split_rough_comp <- D52Combined.A_mass_split_rough_comp._simp_1_4
+D52Combined.A_mass_split_rough_comp <- D52Combined.A_mass_split_rough_comp._simp_1_5
+D52Combined.roughCore_fibre_eq_singleton <- D52Combined.roughCores
+D52Combined.roughCore_fibre_eq_singleton <- WheelRefine51.coreSet
+D52Combined.roughCore_fibre_eq_singleton <- WheelRefine51.fibreW
+D52Combined.roughCore_fibre_eq_singleton <- CommonFibre50.band
+D52Combined.roughCore_fibre_eq_singleton <- D52Combined.roughCore_fibre_eq_singleton._simp_1_1
+D52Combined.roughCore_fibre_eq_singleton <- D52Combined.roughCore_fibre_eq_singleton._simp_1_2
+D52Combined.roughCore_fibre_eq_singleton <- CommonFibre50.mul_div_eq_self
+D52Combined.roughCore_fibre_eq_singleton <- D52Combined.roughCore_fibre_eq_singleton._proof_1_3
+D52Combined.roughCore_fibre_eq_singleton <- D52Combined.roughCore_fibre_eq_singleton._proof_1_4
+D52Combined.within_core_vacuous_on_rough <- D52Combined.roughCores
+D52Combined.within_core_vacuous_on_rough <- WheelRefine51.fibreW
+D52Combined.within_core_vacuous_on_rough <- D52Combined.roughCore_fibre_eq_singleton
+D52Combined.roughCore_H_W_eq_moebius <- D52Combined.roughCores
+D52Combined.roughCore_H_W_eq_moebius <- WheelRefine51.H_W
+D52Combined.roughCore_H_W_eq_moebius <- WheelRefine51.fibreW
+D52Combined.roughCore_H_W_eq_moebius <- D52Combined.roughCore_fibre_eq_singleton
+D52Combined.A_rough_eq_card <- D52Combined.roughCores
+D52Combined.A_rough_eq_card <- WheelRefine51.H_W
+D52Combined.A_rough_eq_card <- WheelRefine51.coreSet
+D52Combined.A_rough_eq_card <- D52Combined.roughCore_H_W_eq_moebius
+D52Combined.A_rough_eq_card <- WheelRefine51.abs_moebius_of_squarefree
+D52Combined.roughCore_is_prime_at_sqrt <- D52Combined.roughCores
+D52Combined.roughCore_is_prime_at_sqrt <- SurvivorBridge.wheel
+D52Combined.roughCore_is_prime_at_sqrt <- WheelRefine51.coreSet
+D52Combined.roughCore_is_prime_at_sqrt <- D52Combined.roughCore_is_prime_at_sqrt._proof_1_1
+D52Combined.roughCore_eq_neg_one_at_sqrt <- D52Combined.roughCores
+D52Combined.roughCore_eq_neg_one_at_sqrt <- SurvivorBridge.wheel
+D52Combined.roughCore_eq_neg_one_at_sqrt <- WheelRefine51.H_W
+D52Combined.roughCore_eq_neg_one_at_sqrt <- D52Combined.roughCore_H_W_eq_moebius
+D52Combined.roughCore_eq_neg_one_at_sqrt <- D52Combined.roughCore_is_prime_at_sqrt
+D52Combined.comp_only_pairing_leaves_rough_floor <- D52Combined.compCores
+D52Combined.comp_only_pairing_leaves_rough_floor <- WheelRefine51.H_W
+D52Combined.comp_only_pairing_leaves_rough_floor <- D52Combined.roughCores
+D52Combined.comp_only_pairing_leaves_rough_floor <- WheelRefine51.A_mass
+D52Combined.comp_only_pairing_leaves_rough_floor <- D52Combined.A_mass_split_rough_comp
+D52Combined.comp_only_pairing_leaves_rough_floor <- D52Combined.A_rough_eq_card
+D52Combined.posPart_cs_lower_bound <- D52Combined.sq_sum_le_card_mul_sum_sq
+D52Combined.posPart_cs_lower_bound <- D52Combined.posPart_sq_le_max_bb2a
+PrimeExit52.coprime_exit <- CommonFibre50.band
+PrimeExit52.coprime_exit <- PrimeExit52.coprime_exit._proof_1_1
+PrimeExit52.coprime_exit <- PrimeExit52.coprime_exit._proof_1_2
+PrimeExit52.coprime_exit <- PrimeExit52.coprime_exit._proof_1_3
+PrimeExit52.required_exits <- CommonFibre50.band
+PrimeExit52.required_exits <- PrimeExit52.coprime_exit
+PrimeExit52.prime_isolated <- PrimeExit52.adjacent
+PrimeExit52.prime_isolated <- PrimeExit52.prime_isolated._proof_1_1
+PrimeExit52.prime_isolated <- PrimeExit52.prime_isolated._proof_1_2
+PrimeExit52.survivor_floor <- CommonFibre50.band
+PrimeExit52.survivor_floor <- PrimeExit52.adjacent
+PrimeExit52.survivor_floor <- PrimeExit52.prime_isolated
+PrimeExit52.rough_exact <- CommonFibre50.band
+PrimeExit52.rough_exact <- PrimeExit52.rough_exact._proof_1_1
+PrimeExit52.rough_exact <- PrimeExit52.rough_exact._proof_1_2
+PrimeExit52.rough_exact <- PrimeExit52.rough_exact._proof_1_3
+PrimeExit52.rough_exact <- PrimeExit52.rough_exact._proof_1_4
+PrimeExit52.unique_supply <- PrimeExit52.unique_supply._proof_1_1
+PrimeExit52.cover_primes <- CommonFibre50.band
+PrimeExit52.cover_primes <- PrimeExit52.coprime_exit
+D53Combined.DisjointMatching.matched_subset <- D53Combined.DisjointMatching
+D53Combined.DisjointMatching.matched_subset <- D53Combined.DisjointMatching.matched
+D53Combined.DisjointMatching.matched_subset <- D53Combined.DisjointMatching.A
+D53Combined.DisjointMatching.matched_subset <- D53Combined.DisjointMatching.f
+D53Combined.DisjointMatching.matched_subset <- D53Combined.DisjointMatching.hA
+D53Combined.DisjointMatching.matched_subset <- D53Combined.DisjointMatching.hf_mem
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.matched
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.matched_subset
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.A
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.f
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.matched.eq_1
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.hdisj
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.hf_inj
+D53Combined.matching_exact_partition <- D53Combined.matching_exact_partition._proof_1_2
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.unmatched
+D53Combined.matching_exact_partition <- D53Combined.DisjointMatching.unmatched.eq_1
+D53Combined.matching_exact_partition <- D53Combined.matching_exact_partition._proof_1_4
+D53Combined.matching_exact_partition <- D53Combined.matching_exact_partition._proof_1_5
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.matched
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.matched_subset
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.A
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.f
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.matched.eq_1
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.hdisj
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.hf_inj
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.hsign
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.unmatched
+D53Combined.matching_preserves_signed_sum <- D53Combined.DisjointMatching.unmatched.eq_1
+D53Combined.matching_preserves_signed_sum <- D53Combined.matching_preserves_signed_sum._proof_1_3
+D53Combined.unmatched_card_ge_abs_signed_sum <- D53Combined.DisjointMatching
+D53Combined.unmatched_card_ge_abs_signed_sum <- D53Combined.DisjointMatching.unmatched
+D53Combined.unmatched_card_ge_abs_signed_sum <- D53Combined.matching_preserves_signed_sum
+D53Combined.unmatched_card_ge_abs_signed_sum <- D53Combined.abs_sum_le_card_of_abs_le_one
+D53Combined.unmatched_card_ge_abs_signed_sum <- D53Combined.DisjointMatching.matched
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.f
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.A
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.unmatched
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.matched
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.matched_subset
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.combined_wheel_cross_lower_bound._simp_1_1
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.combined_wheel_cross_lower_bound._simp_1_2
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.combined_wheel_cross_lower_bound._simp_1_4
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.matched.eq_1
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.hdisj
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.combined_wheel_cross_lower_bound._simp_1_6
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.hf_inj
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.hsign
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.combined_wheel_cross_lower_bound._proof_1_7
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.abs_sum_le_card_of_abs_le_one
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.hA
+D53Combined.combined_wheel_cross_lower_bound <- D53Combined.DisjointMatching.hf_mem
+D53Combined.combined_wheel_ps_lower_bound <- D53Combined.DisjointMatching
+D53Combined.combined_wheel_ps_lower_bound <- D53Combined.DisjointMatching.A
+D53Combined.combined_wheel_ps_lower_bound <- D53Combined.DisjointMatching.f
+D53Combined.combined_wheel_ps_lower_bound <- D53Combined.DisjointMatching.unmatched
+D53Combined.combined_wheel_ps_lower_bound <- D53Combined.combined_wheel_cross_lower_bound
+D53Combined.combined_wheel_ps_lower_bound <- D53Combined.DisjointMatching.hA
+D53Combined.band_divisor_moves_empty <- CommonFibre50.band
+D53Combined.band_divisor_moves_empty <- D53Combined.band_divisor_moves_empty._proof_1_1
+D53Combined.prefix_divisor_edge_small_endpoint <- D53Combined.prefix_divisor_edge_small_endpoint._proof_1_1
+D53Combined.prefix_divisor_edge_small_endpoint <- D53Combined.prefix_divisor_edge_small_endpoint._proof_1_2
+D53Combined.prefix_divisor_edge_small_endpoint <- D53Combined.prefix_divisor_edge_small_endpoint._proof_1_3
+D53Combined.prefix_divisor_edge_small_endpoint <- D53Combined.prefix_divisor_edge_small_endpoint._proof_1_4
+D53Combined.prefix_divisor_edge_small_endpoint <- D53Combined.prefix_divisor_edge_small_endpoint._proof_1_5
+D53Combined.bipartite_hall_cut_bound <- D53Combined.bipartite_hall_cut_bound._proof_1_1
+D53Combined.bipartite_signed_sum_lower_bound <- D53Combined.bipartite_signed_sum_lower_bound._proof_1_1
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.A
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.f
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.unmatched
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.prefix_divisor_matching_residual_floor._proof_1_1
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.prefix_divisor_edge_small_endpoint
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.hf_mem
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.hA
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.prefix_divisor_matching_residual_floor._proof_1_2
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.hdisj
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.DisjointMatching.hf_inj
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.matching_exact_partition
+D53Combined.prefix_divisor_matching_residual_floor <- D53Combined.prefix_divisor_matching_residual_floor._proof_1_3
+Count53.plus <- Count53.plus._proof_1_1
+Count53.minus <- Count53.minus._proof_1_1
+Lock53.inside <- Lock53.large
+Lock53.inside <- Lock53.inside._proof_1_1
+Lock53.inside <- Lock53.inside._proof_1_2
+Lock53.inside <- Lock53.inside._proof_1_3
+Lock53.inside <- Lock53.inside._proof_1_4
+Lock53.inside <- Lock53.inside._proof_1_5
+Lock53.lift_sign <- Lock53.large
+Lock53.lift_sign <- Lock53.lift_sign._proof_1_1
+Lock53.preserves <- Lock53.core
+Lock53.survivor <- Lock53.Schedule
+Lock53.survivor <- Lock53.large
+Lock53.survivor <- Count53.pool
+Lock53.survivor <- CommonFibre50.band
+Lock53.survivor <- Lock53.lift_sign
+Lock53.survivor <- Lock53.survivor._proof_1_1
+Lock53.survivor <- Lock53.inside
+Lock53.survivor <- Lock53.survivor._proof_1_2
+Lock53.survivor <- Lock53.core
+Lock53.survivor <- SurvivorBridge.wheel
+Lock53.survivor <- Lock53.Schedule.edge
+Lock53.survivor <- Lock53.preserves
+Lock53.survivor <- Lock53.survivor._proof_1_3
+Lock53.survivor <- Lock53.Schedule.inj
+Lock53.survivor <- Lock53.survivor._proof_1_4
+Lock53.survivor <- Count53.minus
+Lock53.survivor <- Count53.plus
+Lock53.floor_bound <- Lock53.Schedule
+Lock53.floor_bound <- Lock53.large
+Lock53.floor_bound <- Count53.pool
+Lock53.floor_bound <- Lock53.survivor
+Lock53.floor_bound <- Lock53.floor_bound._proof_1_1
+Lock53.growing_wheel <- Lock53.Schedule
+Lock53.growing_wheel <- Lock53.floor_bound
+Lock53.growing_wheel <- Lock53.large
+Lock53.growing_wheel <- Lock53.growing_wheel._proof_1_1
+Lock53.growing_wheel <- Lock53.growing_wheel._proof_1_2
+Lock53.growing_wheel <- Lock53.growing_wheel._proof_1_3
+Lock53.growing_wheel <- Lock53.growing_wheel._proof_1_4
+Lock53.growing_wheel <- Lock53.growing_wheel._proof_1_5
+Triple53.locked <- Triple53.Covered
+Triple53.locked <- CommonFibre50.band
+Triple53.locked <- Triple53.core
+Triple53.locked <- Triple53.locked._proof_1_1
+Triple53.locked <- D52Combined.roughCores
+Triple53.locked <- WheelRefine51.coreSet
+Triple53.locked <- Triple53.locked._proof_1_2
+Triple53.locked <- WheelRefine51.fibreW
+Triple53.locked <- D52Combined.roughCore_fibre_eq_singleton
+Triple53.triple <- Triple53.Covered
+Triple53.triple <- Triple53.locked
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching
+Bridge53.combined_obstruction <- CommonFibre50.band
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.A
+Bridge53.combined_obstruction <- Lock53.core
+Bridge53.combined_obstruction <- SurvivorBridge.wheel
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.f
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.unmatched
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.matched
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.hsign
+Bridge53.combined_obstruction <- Bridge53.combined_obstruction._proof_1_1
+Bridge53.combined_obstruction <- Lock53.growing_wheel
+Bridge53.combined_obstruction <- Lock53.Schedule.mk
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.hf_inj
+Bridge53.combined_obstruction <- D53Combined.DisjointMatching.hf_mem
+Bridge53.combined_obstruction <- Bridge53.combined_obstruction._proof_1_2
+D54Sectors.sum_wheelFibreSum_eq_V <- SurvivorBridge.wheel
+D54Sectors.sum_wheelFibreSum_eq_V <- CommonFibre50.band
+D54Sectors.sum_wheelFibreSum_eq_V <- CommonFibre50.wheelFibreSum
+D54Sectors.sum_wheelFibreSum_eq_V <- D54Sectors.V
+D54Sectors.unique_large_prime_divisor <- D54Sectors.unique_large_prime_divisor._proof_1_1
+D54Sectors.unique_large_prime_divisor <- D54Sectors.unique_large_prime_divisor._proof_1_2
+D54Sectors.unique_large_prime_divisor <- D54Sectors.unique_large_prime_divisor._proof_1_3
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_1
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_2
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_3
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_4
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_5
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_6
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_7
+D54Sectors.large_prime_cofactor_iff <- CommonFibre50.band
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_8
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_9
+D54Sectors.large_prime_cofactor_iff <- D54Sectors.large_prime_cofactor_iff._proof_1_10
+D54Sectors.large_prime_cofactor_moebius <- CommonFibre50.band
+D54Sectors.large_prime_cofactor_moebius <- D54Sectors.large_prime_cofactor_moebius._proof_1_1
+D54Sectors.large_prime_cofactor_moebius <- D54Sectors.large_prime_cofactor_moebius._proof_1_2
+D54Sectors.large_prime_cofactor_moebius <- D54Sectors.large_prime_cofactor_moebius._proof_1_3
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.V
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.V_smooth
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.V_large
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- CommonFibre50.band
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.smoothBand
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.largeBand
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.V_eq_Vsmooth_add_Vlarge._simp_1_1
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.V_eq_Vsmooth_add_Vlarge._simp_1_2
+D54Sectors.V_eq_Vsmooth_add_Vlarge <- D54Sectors.V_eq_Vsmooth_add_Vlarge._proof_1_3
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.largePrimes
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.largeBand
+D54Sectors.V_large_eq_neg_sum_primes <- CommonFibre50.band
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes._simp_1_3
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes._simp_1_4
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes._simp_1_6
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes._simp_1_5
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes._proof_1_7
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.large_prime_cofactor_iff
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes._proof_1_8
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.unique_large_prime_divisor
+D54Sectors.V_large_eq_neg_sum_primes <- D54Sectors.large_prime_cofactor_moebius
+D54Sectors.V_eq_Vsmooth_sub_sum_primes <- D54Sectors.V
+D54Sectors.V_eq_Vsmooth_sub_sum_primes <- D54Sectors.V_smooth
+D54Sectors.V_eq_Vsmooth_sub_sum_primes <- D54Sectors.largePrimes
+D54Sectors.V_eq_Vsmooth_sub_sum_primes <- D54Sectors.V_large
+D54Sectors.V_eq_Vsmooth_sub_sum_primes <- D54Sectors.V_eq_Vsmooth_add_Vlarge
+D54Sectors.V_eq_Vsmooth_sub_sum_primes <- D54Sectors.V_large_eq_neg_sum_primes
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.largePrimes
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_1
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_2
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_3
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_4
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.V
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._simp_1_6
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._simp_1_7
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._simp_1_8
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_9
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_10
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_11
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_12
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_13
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_14
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_15
+D54Sectors.sum_primes_eq_order_grouped <- D54Sectors.sum_primes_eq_order_grouped._proof_1_16
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.V
+D54Sectors.M6_eq_V_add_M6_half <- CommonFibre50.band
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._simp_1_2
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._simp_1_3
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._simp_1_1
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._proof_1_4
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._proof_1_5
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._proof_1_6
+D54Sectors.M6_eq_V_add_M6_half <- D54Sectors.M6_eq_V_add_M6_half._proof_1_7
+D54Sectors.abs_M6_le_sum_dyadic_V <- D54Sectors.M6
+D54Sectors.abs_M6_le_sum_dyadic_V <- D54Sectors.V
+D54Sectors.abs_M6_le_sum_dyadic_V <- CommonFibre50.band
+D54Sectors.abs_M6_le_sum_dyadic_V <- D54Sectors.abs_M6_le_sum_dyadic_V._proof_1_4
+D54Sectors.abs_M6_le_sum_dyadic_V <- D54Sectors.M6_eq_V_add_M6_half
+D54Sectors.abs_M6_le_sum_dyadic_V <- D54Sectors.abs_M6_le_sum_dyadic_V._proof_1_5
+Fixed54.witness <- Fixed54.witness._proof_1_1
+Fixed54.witness <- Fixed54.witness._proof_1_2
+Fixed54.witness <- Fixed54.witness._proof_1_3
+Fixed54.witness <- Fixed54.witness._proof_1_4
+Fixed54.witness <- Fixed54.witness._proof_1_5
+Fixed54.witness <- Fixed54.witness._proof_1_6
+Fixed54.nonzero <- Fixed54.numerator
+Fixed54.nonzero <- Fixed54.witness
+Fixed54.nonzero <- Fixed54.grid
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_1
+Fixed54.nonzero <- Fixed54.other
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_2
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_3
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_4
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_5
+Fixed54.nonzero <- Fixed54.width
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_6
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_7
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_8
+Fixed54.nonzero <- Fixed54.nonzero._proof_1_9
+Fixed54.nonzero <- Fixed54.term
+Fixed54.nonzero <- Fixed54.mass
+Fixed54.nonzero <- Fixed54.term.eq_1
+Fixed54.nonzero <- Fixed54.mass.eq_1
+Fixed54.coeff_nonzero <- Fixed54.numerator
+Fixed54.coeff_nonzero <- Fixed54.grid
+Fixed54.coeff_nonzero <- Fixed54.coeff
+Fixed54.coeff_nonzero <- Fixed54.term
+Fixed54.coeff_nonzero <- Fixed54.mass
+Fixed54.coeff_nonzero <- Fixed54.width
+Fixed54.coeff_nonzero <- Fixed54.coeff_nonzero._proof_1_1
+Fixed54.coeff_nonzero <- Fixed54.other
+Fixed54.coeff_nonzero <- Fixed54.nonzero
+Blocks54.telesc <- Blocks54.delta
+Blocks54.single <- Fixed54.grid
+Blocks54.single <- Blocks54.delta
+Blocks54.single <- Fixed54.width
+Blocks54.single <- Blocks54.single._simp_1_4
+Blocks54.single <- Blocks54.single._simp_1_1
+Blocks54.single <- Blocks54.single._simp_1_3
+Blocks54.single <- Blocks54.single._simp_1_5
+Blocks54.single <- Blocks54.single._proof_1_6
+Blocks54.single <- Blocks54.telesc
+Blocks54.single <- Blocks54.single._proof_1_7
+Blocks54.single <- Blocks54.single._proof_1_8
+Blocks54.single <- Blocks54.single._proof_1_9
+Blocks54.single <- Blocks54.single._proof_1_10
+Blocks54.single <- Blocks54.single._proof_1_11
+Blocks54.single <- Blocks54.single._proof_1_12
+Blocks54.exact_coeff <- Fixed54.grid
+Blocks54.exact_coeff <- Blocks54.slice
+Blocks54.exact_coeff <- Blocks54.delta
+Blocks54.exact_coeff <- Fixed54.mass
+Blocks54.exact_coeff <- Blocks54.exact_coeff._simp_1_4
+Blocks54.exact_coeff <- Blocks54.exact_coeff._simp_1_1
+Blocks54.exact_coeff <- Blocks54.exact_coeff._simp_1_3
+Blocks54.exact_coeff <- Blocks54.exact_coeff._proof_1_5
+Blocks54.exact_coeff <- Blocks54.exact_coeff._simp_1_6
+Blocks54.exact_coeff <- Fixed54.coeff
+Blocks54.exact_coeff <- Fixed54.width
+Blocks54.exact_coeff <- Blocks54.single
+Blocks54.no_fixed_balance <- Fixed54.grid
+Blocks54.no_fixed_balance <- Blocks54.slice
+Blocks54.no_fixed_balance <- Blocks54.delta
+Blocks54.no_fixed_balance <- Fixed54.coeff
+Blocks54.no_fixed_balance <- Blocks54.exact_coeff
+Blocks54.no_fixed_balance <- Fixed54.coeff_nonzero
+Joint54.same <- Blocks54.slice
+Joint54.same <- D54Sectors.V
+Joint54.same <- Fixed54.mass
+Joint54.same <- CommonFibre50.band
+Joint54.first_groups <- D54Sectors.V
+Joint54.first_groups <- Blocks54.slice
+Joint54.first_groups <- Joint54.first_groups._simp_1_1
+Joint54.first_groups <- Fixed54.grid
+Joint54.first_groups <- Blocks54.delta
+Joint54.first_groups <- Blocks54.no_fixed_balance
+Joint54.first_groups <- Joint54.first_groups._proof_1_2
+Joint54.first_groups <- Joint54.first_groups._proof_1_6
+Joint54.first_groups <- Joint54.first_groups._proof_1_5
+Joint54.first_groups <- Joint54.first_groups._proof_1_4
+Joint54.first_groups <- Joint54.first_groups._proof_1_3
+Joint54.kernel_error <- Joint54.kernel_expansion
+Drift55.c_pos <- Drift55.c
+Drift55.c_pos <- Drift55.c._proof_1
+Drift55.c_pos <- Drift55.c._proof_2
+Drift55.reg_at <- Drift55.reg
+Drift55.reg_deriv <- Drift55.reg
+Drift55.reg_deriv <- Drift55.reg_at
+Drift55.reg_deriv <- Drift55.reg.eq_1
+Drift55.e_one <- Drift55.e
+Drift55.e_one <- Drift55.c._proof_1
+Drift55.den_one <- Drift55.den
+Drift55.den_one <- Drift55.e
+Drift55.den_one <- Drift55.reg
+Drift55.den_one <- Drift55.e_one
+Drift55.den_one <- Drift55.reg_at
+Drift55.inv_deriv <- Drift55.e
+Drift55.inv_deriv <- Drift55.c._proof_1
+Drift55.inv_deriv <- Drift55.reg
+Drift55.inv_deriv <- Drift55.reg_deriv
+Drift55.inv_deriv <- Drift55.den
+Drift55.inv_deriv <- Drift55.den_one
+Drift55.inv_deriv <- Drift55.c
+Drift55.inv_deriv <- Drift55.e_one
+Drift55.inv_deriv <- Drift55.reg_at
+Drift55.inv_deriv <- Drift55.c._proof_2
+Drift55.second_coeff <- Drift55.den
+Drift55.second_coeff <- Drift55.mellin
+Drift55.second_coeff <- Drift55.c
+Drift55.second_coeff <- Drift55.inv_deriv
+Drift55.second_coeff <- Drift55.den_one
+Drift55.second_coeff <- Drift55.e
+Drift55.second_coeff <- Drift55.reg
+Drift55.second_coeff <- Drift55.den.eq_1
+Drift55.second_coeff <- Drift55.reg.eq_1
+Drift55.second_coeff <- Drift55.mellin.eq_1
+Jump55.pred_div <- Jump55.pred_div._proof_1_1
+Jump55.pred_div <- Jump55.pred_div._proof_1_2
+Jump55.pred_div <- Jump55.pred_div._proof_1_3
+Jump55.large_jump <- Jump55.large_jump._proof_1_1
+Jump55.large_jump <- Jump55.large_jump._proof_1_2
+Jump55.large_jump <- Jump55.large_jump._proof_1_3
+Jump55.large_jump <- Jump55.large_jump._proof_1_4
+Jump55.large_jump <- Jump55.large_jump._proof_1_5
+Jump55.large_jump <- Jump55.large_jump._proof_1_6
+Jump55.large_jump <- Jump55.large_jump._proof_1_7
+Jump55.large_jump <- D54Sectors.largePrimes
+Jump55.large_jump <- Jump55.large_jump._simp_1_8
+Jump55.large_jump <- Jump55.large_jump._simp_1_9
+Jump55.large_jump <- Jump55.large_jump._simp_1_10
+Jump55.large_jump <- Jump55.large_jump._proof_1_11
+Jump55.large_jump <- D54Sectors.V_large
+Jump55.large_jump <- D54Sectors.V
+Jump55.large_jump <- D54Sectors.V_large_eq_neg_sum_primes
+Jump55.large_jump <- Jump55.large_jump._proof_1_12
+Jump55.large_jump <- Jump55.pred_div
+Jump55.large_jump <- Jump55.large_jump._proof_1_13
+Jump55.smooth_jump <- CommonFibre50.band
+Jump55.smooth_jump <- Jump55.smooth_jump._proof_1_1
+Jump55.smooth_jump <- Jump55.pred_div
+Jump55.smooth_jump <- Jump55.smooth_jump._proof_1_2
+Jump55.smooth_jump <- Jump55.smooth_jump._simp_1_3
+Jump55.smooth_jump <- Jump55.smooth_jump._simp_1_4
+Jump55.smooth_jump <- Jump55.smooth_jump._proof_1_5
+Jump55.smooth_jump <- D54Sectors.V
+Jump55.smooth_jump <- D54Sectors.V_large
+Jump55.smooth_jump <- Jump55.large_jump
+Jump55.smooth_jump <- D54Sectors.V_smooth
+Jump55.smooth_jump <- Jump55.smooth_jump._proof_1_6
+Jump55.smooth_jump <- D54Sectors.V_eq_Vsmooth_add_Vlarge
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.V
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.S_at
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.L_at
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.band
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.smoothAt
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.largeAt
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.V_eq_S_add_L_at._simp_1_1
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.V_eq_S_add_L_at._simp_1_2
+D55Dynamics.V_eq_S_add_L_at <- D55Dynamics.V_eq_S_add_L_at._proof_1_3
+D55Dynamics.centering_sum_eq_V <- D55Dynamics.V
+D55Dynamics.centering_sum_eq_V <- D55Dynamics.S_at
+D55Dynamics.centering_sum_eq_V <- D55Dynamics.L_at
+D55Dynamics.centering_sum_eq_V <- D55Dynamics.V_eq_S_add_L_at
+D55Dynamics.centering_abs_lower_bound <- D55Dynamics.V
+D55Dynamics.centering_abs_lower_bound <- D55Dynamics.L_at
+D55Dynamics.centering_abs_lower_bound <- D55Dynamics.S_at
+D55Dynamics.centering_abs_lower_bound <- D55Dynamics.centering_sum_eq_V
+D55Dynamics.V_eq_sum_bandWeight <- D55Dynamics.V
+D55Dynamics.V_eq_sum_bandWeight <- D55Dynamics.bandWeight
+D55Dynamics.V_eq_sum_bandWeight <- D55Dynamics.band
+D55Dynamics.V_step_exact <- D55Dynamics.V
+D55Dynamics.V_step_exact <- D55Dynamics.bandWeight
+D55Dynamics.V_step_exact <- D55Dynamics.V_eq_sum_bandWeight
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_1
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_2
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_3
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._simp_1_4
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._simp_1_5
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_6
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_7
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_8
+D55Dynamics.V_step_exact <- D55Dynamics.V_step_exact._proof_1_9
+D55Dynamics.V_interval_telescoping <- D55Dynamics.V
+D55Dynamics.V_interval_telescoping <- D55Dynamics.bandWeight
+D55Dynamics.V_interval_telescoping <- D55Dynamics.V_step_exact
+D55Dynamics.V_interval_telescoping <- D55Dynamics.V_interval_telescoping._proof_1_1
+D55Dynamics.threshold_shift_exact_opposite <- D55Dynamics.V
+D55Dynamics.threshold_shift_exact_opposite <- D55Dynamics.S_at
+D55Dynamics.threshold_shift_exact_opposite <- D55Dynamics.L_at
+D55Dynamics.threshold_shift_exact_opposite <- D55Dynamics.V_eq_S_add_L_at
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.smoothAt
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.band
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.composite_threshold_zero_migration._simp_1_2
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.composite_threshold_zero_migration._proof_1_3
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.S_at
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.L_at
+D55Dynamics.composite_threshold_zero_migration <- D55Dynamics.threshold_shift_exact_opposite
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.L_at
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.V
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.S_at
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_1
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.smoothAt
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.band
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._simp_1_2
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._simp_1_4
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._simp_1_7
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._simp_1_5
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_8
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_9
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_10
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_11
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_12
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_13
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_14
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_15
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_16
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_17
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_18
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_19
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_20
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_21
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_22
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_23
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.threshold_shift_exact_opposite
+D55Dynamics.prime_square_migration_exact <- D55Dynamics.prime_square_migration_exact._proof_1_24
+D55Dynamics.prime_square_migration_cancels <- D55Dynamics.prime_square_migration_cancels.match_1_1
+D55Dynamics.prime_square_migration_cancels <- D55Dynamics.L_at
+D55Dynamics.prime_square_migration_cancels <- D55Dynamics.V
+D55Dynamics.prime_square_migration_cancels <- D55Dynamics.S_at
+D55Dynamics.prime_square_migration_cancels <- D55Dynamics.prime_square_migration_exact
+Restrict55.prime_factor <- Restrict55.cut
+Restrict55.weight <- D55Dynamics.bandWeight
+Restrict55.weight <- Restrict55.cut
+Restrict55.step <- D55Dynamics.V
+Restrict55.step <- Restrict55.cut
+Restrict55.step <- D55Dynamics.bandWeight
+Restrict55.step <- D55Dynamics.V_step_exact
+Restrict55.step <- Restrict55.weight
+Restrict55.step <- Restrict55.step._simp_1_1
+Restrict55.step <- Restrict55.prime_factor
+Restrict55.bridge <- Restrict55.M
+Restrict55.bridge <- D55Dynamics.V
+Restrict55.bridge <- Restrict55.cut
+Restrict55.bridge <- Restrict55.step
+Restrict55.bridge <- Restrict55.bridge._proof_1_2
+Restrict55.bridge <- Restrict55.bridge._proof_1_3
+Restrict55.bridge <- Restrict55.prime_factor
+Restrict55.bridge <- Restrict55.bridge._proof_1_5
+Restrict55.bridge <- Restrict55.bridge._proof_1_6
+Restrict55.bridge <- Restrict55.bridge._proof_1_7
+'SurvivorBridge.commonLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurvivorBridge.sameFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.fibreSum_eq_wheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.wheel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.wheel_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.mul_div_eq_self' depends on axioms: [propext]
+'CommonFibre50.mem_wheelFibre_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.fibre_zero_of_not_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.fibre_zero_of_not_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.fibreSum_eq_Hm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.prime_fibre_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.within_fibre_cancel_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonFibre50.cross_fibre_q_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.non_squarefree_core_not_coprime' does not depend on any axioms
+'WheelRefine51.intermediate_wheel_ne_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.mem_fibreW_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.fibreW_empty_of_not_mem_coreSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.H_W_eq_zero_of_not_mem_coreSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.H_W_eq_mu_mul_S_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.V_band_eq_sum_H_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.abs_V_band_le_A_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.gcd_mul_prime_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.gcd_mul_prime_of_dvd' depends on axioms: [propext, Quot.sound]
+'WheelRefine51.fibreW_mul_prime_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.fibreW_mul_prime_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.H_W_mul_prime_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.pairGain_eq_two_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.pairGain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.mergeGain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.sum_coreSet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.A_mass_step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.A_mass_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.A_mass_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.A_mass_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.two_step_gain_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.prime_fibreW_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.A_mass_ge_prime_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.moebius_mul_self_of_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.abs_moebius_of_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.sign_test_indep_of_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.divisors_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.moebius_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.subfamily_A_pairGain_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.mergeGain_35_29_ge_two_subfamA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelRefine51.step_gain_order_dependent_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.prime_coprime_wheel_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.prime_singleton_floor_wheel_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.A_mass_ge_P_band_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.V_band_split_rough_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.A_mass_split_rough_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.roughCore_fibre_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.within_core_vacuous_on_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.roughCore_H_W_eq_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.A_rough_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.roughCore_is_prime_at_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.roughCore_eq_neg_one_at_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.comp_only_pairing_leaves_rough_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.sq_sum_le_card_mul_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.posPart_sq_le_max_bb2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.posPart_cs_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D52Combined.net_sum_neg_despite_B_ge_two_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeExit52.coprime_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeExit52.required_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeExit52.prime_isolated' depends on axioms: [propext, Quot.sound]
+'PrimeExit52.survivor_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeExit52.rough_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeExit52.unique_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeExit52.cover_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.DisjointMatching.matched_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.matching_exact_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.matching_preserves_signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.abs_sum_le_card_of_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.unmatched_card_ge_abs_signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.combined_wheel_cross_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.combined_wheel_ps_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.band_divisor_moves_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.prefix_divisor_edge_small_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.bipartite_hall_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.bipartite_signed_sum_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D53Combined.prefix_divisor_matching_residual_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count53.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count53.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lock53.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lock53.lift_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lock53.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lock53.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lock53.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lock53.growing_wheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple53.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple53.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge53.combined_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.sum_wheelFibreSum_eq_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.unique_large_prime_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.large_prime_cofactor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.large_prime_cofactor_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.V_eq_Vsmooth_add_Vlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.V_large_eq_neg_sum_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.V_eq_Vsmooth_sub_sum_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.sum_primes_eq_order_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.M6_eq_V_add_M6_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D54Sectors.abs_M6_le_sum_dyadic_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed54.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed54.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed54.coeff_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks54.telesc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks54.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks54.exact_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks54.no_fixed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint54.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint54.first_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint54.kernel_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint54.kernel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.c_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.reg_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.reg_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.e_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.den_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.inv_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift55.second_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump55.pred_div' depends on axioms: [propext, Quot.sound]
+'Jump55.large_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump55.smooth_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.V_eq_S_add_L_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.centering_sum_eq_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.centering_abs_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.V_eq_sum_bandWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.V_step_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.V_interval_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.threshold_shift_exact_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.composite_threshold_zero_migration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.prime_square_migration_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D55Dynamics.prime_square_migration_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restrict55.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restrict55.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restrict55.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restrict55.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Refs71
