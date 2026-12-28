@@ -107,3 +107,7 @@ For an integer packet p the quadratic (z−256)(1089−z) at z=p² is positive e
 ## Edge17 — connected edge loads
 
 For a unit-step walk in magnitudes, a paired traversal of the edge i to i+1 contributes the powers of its two endpoints. Relative to the edge 15 to 16 the fourth-power deficit factors as the second-power deficit times 242+i(i+1). Nonnegative integer loads on edges 0 through 14 with upward-closed positive support cannot realize deficits 1512 and 491712 simultaneously. This is a finite obstruction. Deriving the edge loads from any specific packet sequence and extending to moving endpoints are separate obligations.
+
+## Grid18 — shared prefix choices and ordered row capacity
+
+Unit-step prefix walks agree at a chosen grid and therefore lie within two endpoint bounds between grid points. Differences bound the possible packet magnitudes. Certain base clocks and possible demand clocks give a sufficient ordered-pair certificate, retaining mixed clock pairs within each row. For adjacent layers 4 and 5 the row credit inequality improves the pessimistic bound when extra supply or excluded demand is known. A shared binary choice pays at least the smaller total for its two alternatives. These are finite lemmas. Applying the grid and identifying valid credits require separate arithmetic and incidence checks. The uniform base-charge inequality and signed estimate remain open.
