@@ -78,4 +78,6 @@ At factorial cutoff y, group the terms of V(x) by the reduced denominator m = n/
 
 Here R is σ(B)/B times the sum of normalized restricted-prefix squares over divisors of B. At y = ⌊√x⌋ this forces R to grow at least on the scale x/(log x)² as x grows. The last asymptotic interpretation is by hand. The lower bound can vanish for larger y and only concerns the cost of this majorant. The signed square-root estimate remains open.
 
-To replay D58–59 with their two earlier prerequisites, run `bash replay73.sh` with the same Lean 4.35.0 and Mathlib setup. [Refs73.log](Refs73.log) records the direct references and axiom checks for 44 named declarations.
+[Paper59](Paper59.lean) restates the Section 3 definitions locally with integer quotients in the floor sum. For prime p the eligible indices through p for the wheel (p − 1)! are 1 and p. The scalar equals M(p) + 1/p, and the weighted energy equals M(p)² + 2M(p)/p + 1. This checks the specialization of those definitions only. It imports no older paper project and gives no new bound on M(p).
+
+To replay D58–59 with their two earlier prerequisites, run `bash replay73.sh` with the same Lean 4.35.0 and Mathlib setup. [Refs73.log](Refs73.log) records the direct references and axiom checks for 49 named declarations.

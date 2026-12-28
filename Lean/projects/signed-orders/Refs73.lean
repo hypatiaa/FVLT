@@ -10,15 +10,16 @@ import Wilson59
 import Floor59
 import D59Energy
 import Track59
+import Paper59
 
 open Lean
 run_cmd do
   let env ← getEnv
-  for k in [``Order58.single, ``Order58.delta, ``Order58.resolution, ``Order58.select, ``Order58.fibre, ``Order58.band, ``Mean58.local_sum, ``Mean58.rough_total, ``Mean58.shifted, ``Mean58.opposite, ``Band58.decompose, ``Band58.original, ``Band58.aggregate, ``Same58.strip, ``Same58.small, ``Same58.table, ``Same58.same, ``Threshold58.through16, ``Threshold58.at17, ``Family58.coordinates, ``Family58.exactOrder, ``Family58.family, ``Robin58.mass, ``Robin58.budget, ``D58Residue.euler_prod_eq_sum_powerset, ``D58Residue.divisor_center_zero_saving, ``D58Residue.fluctuation_bound_implies_M_bound, ``D58Residue.zero_freq_eq_sum_indexed_orders, ``D58Residue.indexed_centering_invariance, ``Wilson59.address, ``Wilson59.collision, ``Wilson59.pair41, ``Floor59.unit_term, ``Floor59.small_count, ``Floor59.cost_floor, ``D59Energy.zero_energy_eq_diag_add_cross, ``D59Energy.diag_energy_ge_L1, ``D59Energy.diag_energy_ge_singletons, ``D59Energy.diag_energy_ge_single_order_sq, ``D59Energy.order_cauchy_schwarz_ceiling, ``D59Energy.robin_cauchy_schwarz_deficit, ``Track59.shared, ``Track59.same_position, ``Track59.first_position] do
+  for k in [``Order58.single, ``Order58.delta, ``Order58.resolution, ``Order58.select, ``Order58.fibre, ``Order58.band, ``Mean58.local_sum, ``Mean58.rough_total, ``Mean58.shifted, ``Mean58.opposite, ``Band58.decompose, ``Band58.original, ``Band58.aggregate, ``Same58.strip, ``Same58.small, ``Same58.table, ``Same58.same, ``Threshold58.through16, ``Threshold58.at17, ``Family58.coordinates, ``Family58.exactOrder, ``Family58.family, ``Robin58.mass, ``Robin58.budget, ``D58Residue.euler_prod_eq_sum_powerset, ``D58Residue.divisor_center_zero_saving, ``D58Residue.fluctuation_bound_implies_M_bound, ``D58Residue.zero_freq_eq_sum_indexed_orders, ``D58Residue.indexed_centering_invariance, ``Wilson59.address, ``Wilson59.collision, ``Wilson59.pair41, ``Floor59.unit_term, ``Floor59.small_count, ``Floor59.cost_floor, ``D59Energy.zero_energy_eq_diag_add_cross, ``D59Energy.diag_energy_ge_L1, ``D59Energy.diag_energy_ge_singletons, ``D59Energy.diag_energy_ge_single_order_sq, ``D59Energy.order_cauchy_schwarz_ceiling, ``D59Energy.robin_cauchy_schwarz_deficit, ``Track59.shared, ``Track59.same_position, ``Track59.first_position, ``Paper59.indices, ``Paper59.m_one, ``Paper59.s_one, ``Paper59.scalar, ``Paper59.first_prime] do
     let some ci := env.find? k | throwError "missing declaration"
     let some body := ci.value? (allowOpaque := true) | throwError "missing proof"
     for ref in body.getUsedConstants do
-      if ["Band58", "D58Residue", "D59Energy", "Family58", "Floor59", "Mean58", "Order58", "Robin58", "Rough57", "Same58", "Threshold58", "Track59", "Wheel57", "Wilson59"].contains ref.getRoot.toString then
+      if ["Band58", "D58Residue", "D59Energy", "Family58", "Floor59", "Mean58", "Order58", "Paper59", "Robin58", "Rough57", "Same58", "Threshold58", "Track59", "Wheel57", "Wilson59"].contains ref.getRoot.toString then
         IO.println s!"{k} <- {ref}"
 #print axioms Order58.single
 #print axioms Order58.delta
@@ -64,3 +65,8 @@ run_cmd do
 #print axioms Track59.shared
 #print axioms Track59.same_position
 #print axioms Track59.first_position
+#print axioms Paper59.indices
+#print axioms Paper59.m_one
+#print axioms Paper59.s_one
+#print axioms Paper59.scalar
+#print axioms Paper59.first_prime
