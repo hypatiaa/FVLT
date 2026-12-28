@@ -57,3 +57,7 @@ To reproduce the external counts, take H = floor √(3x), prefix P of Möbius re
     R = min(H, floor(6x/(dn)))
 
 When R > L count the clock once in layer j if 2^j < |P(R)−P(L)| ≤ 2^(j+1). Sum the square of each row count. An interval of length under 17 cannot matter. The two implementations used quotient grouping with a sieve and direct clock enumeration with trial division. Lean checks the numerical conclusions conditional on these counts. It does not verify the enumeration.
+
+## Reflection and signed row energy
+
+Fold09 proves finite real identities and bounds. Split each axis into nonnegative totals a and b with opposite signs. If each contributing magnitude is at most M, its net square is bounded by M² times the larger sign count squared. Summing these bounds retains orthogonality. The sum and difference channels share a conserved total. Any kernel invariant under a permutation misses the entire difference against that permutation. This explains why a coherent reading can vanish while the full vector has positive energy. Applying these estimates uniformly to the arithmetic population remains open. They leave the ordered pair count unchanged.
