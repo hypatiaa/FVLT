@@ -1,5 +1,7 @@
 # FVLT Lean source index
 
+[Rule 30 dependency pins and replay guide](rule30-lock/README.md) · [Ruliology module hashes and imports](rule30-lock/dependencies.json)
+
 [Clock survivors, gcd layers and exceptional gaps](projects/clock-gaps/README.md) · [Rule 30 and same-residue cubes](projects/rule30-cube/README.md)
 
 [Arithmetic Atlas graphs and divisor products](projects/atlas-graphs/README.md)

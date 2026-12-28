@@ -1,0 +1,2132 @@
+{
+  "groups": {
+    "garden-of-mathematics": {
+      "kit": null,
+      "modules": {
+        "Certificate": {
+          "imports": [
+            "Walker"
+          ],
+          "path": "projects/garden-of-mathematics/Certificate.lean",
+          "provider": "FVLT",
+          "sha256": "52ef93c7af3a875425545f71ec052e31d1c15528a8ee7f15dfa0c1bc268f2011"
+        },
+        "Returns": {
+          "imports": [
+            "Certificate"
+          ],
+          "path": "projects/garden-of-mathematics/Returns.lean",
+          "provider": "FVLT",
+          "sha256": "a79f27ecb6eb6b25e826209674d5d7511f1185c5f728621724ef251bfae20a39"
+        },
+        "Rule30Encoding": {
+          "imports": [
+            "Std"
+          ],
+          "path": "projects/garden-of-mathematics/Rule30Encoding.lean",
+          "provider": "FVLT",
+          "sha256": "b17840361fd52ee8cf1a8a9df370025c08b46def08ecf4b16f2ac75199a8b8a4"
+        },
+        "Rule30Generate": {
+          "imports": [
+            "Returns",
+            "Rule30Encoding"
+          ],
+          "path": "projects/garden-of-mathematics/Rule30Generate.lean",
+          "provider": "FVLT",
+          "sha256": "a28362d83f66cb068732168567687bfa76dcb4e9c9c429e5dc7379f7302901a6"
+        },
+        "Rule30Regression": {
+          "imports": [
+            "Rule30Generate"
+          ],
+          "path": "projects/garden-of-mathematics/Rule30Regression.lean",
+          "provider": "FVLT",
+          "sha256": "9f9246f17d9f4cf73d5957b83006cee3f870d0189b0cfa38d540da3297bf0496"
+        },
+        "Walker": {
+          "imports": [
+            "Std"
+          ],
+          "path": "projects/garden-of-mathematics/Walker.lean",
+          "provider": "FVLT",
+          "sha256": "e4d7a8a7879eb42005c9d89c2ba1d621afa2d85a1d38af73d9442e6c53d1d84d"
+        }
+      }
+    },
+    "kernel-port": {
+      "kit": "7d665044b904117af9e82328aeb90a30692b2b85",
+      "modules": {
+        "AxiomAudit": {
+          "imports": [
+            "FVLTArithmeticMovesV1",
+            "FVLTArithmeticPartialMovesV1",
+            "FVLTArtanhRemainderV1",
+            "FVLTAtlasLatticeV1",
+            "FVLTAtomLatticeV1",
+            "FVLTColoredMovesV1",
+            "FVLTCoordinateEquivalenceV1",
+            "FVLTCoprimeHasseV1",
+            "FVLTCoprimeProductV1",
+            "FVLTDFTPeriodMaskV1",
+            "FVLTDivisorAtlasV1",
+            "FVLTDivisorCombV1",
+            "FVLTDivisorCrossPrimeSpinV1",
+            "FVLTDivisorLadderEmbeddingV1",
+            "FVLTDivisorSl2TripleV1",
+            "FVLTFinitePrimeProductV1",
+            "FVLTHasseGraphV1",
+            "FVLTHassePrimeOperatorsV1",
+            "FVLTHasseSharpNilpotenceV1",
+            "FVLTHasseWeightOperatorV1",
+            "FVLTInstrumentClockV1",
+            "FVLTLocalCombV1",
+            "FVLTOmegaV1",
+            "FVLTPairwiseHasseDistanceV1",
+            "FVLTPartialMovesV1",
+            "FVLTPrimeCoordinateMovesV1",
+            "FVLTPrimeTensorRealizationV1",
+            "FVLTRule30WindowBridgeV1",
+            "FVLTVernierAsymptoticV1",
+            "FVLTVernierErrorV1",
+            "FVLTVernierLowerErrorV1",
+            "FVLTVernierOrderV1",
+            "FVLTVernierZetaV1"
+          ],
+          "path": "projects/kernel-port/AxiomAudit.lean",
+          "provider": "FVLT",
+          "sha256": "221af807295444996489007d7bb34d0982633d9dfb3c66514cb0141639fa2aaf"
+        },
+        "FVLTAlphaAmplitudeV1": {
+          "imports": [
+            "FVLTRosetteTrailV1",
+            "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+          ],
+          "path": "theorems/FVLTAlphaAmplitudeV1.lean",
+          "provider": "FVLT",
+          "sha256": "efa5ec7e578512a3790d1089ac86c9f9ef79afe971b7335529004a3333100b7d"
+        },
+        "FVLTArithmeticMovesV1": {
+          "imports": [
+            "FVLTSignedSheetV1",
+            "FVLTColoredMovesV1"
+          ],
+          "path": "projects/kernel-port/FVLTArithmeticMovesV1.lean",
+          "provider": "FVLT",
+          "sha256": "d71de4a9ff0a4c9d9ead07db8d24c9ffa80a4fa9b5935ea33967f8637c50cb60"
+        },
+        "FVLTArithmeticPartialMovesV1": {
+          "imports": [
+            "FVLTPartialMovesV1"
+          ],
+          "path": "projects/kernel-port/FVLTArithmeticPartialMovesV1.lean",
+          "provider": "FVLT",
+          "sha256": "2f260836364bc35d2c086d4cb5a4059ec563bc4bfa5c3851bceff8d519f35fe4"
+        },
+        "FVLTArtanhRemainderV1": {
+          "imports": [
+            "FVLTVernierZetaV1",
+            "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+            "Mathlib.Analysis.Calculus.Deriv.Pow",
+            "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+          ],
+          "path": "projects/kernel-port/FVLTArtanhRemainderV1.lean",
+          "provider": "FVLT",
+          "sha256": "90e2f7daf45b31efc97c0a68323deac2687e8393f28415b3da6e440ef8939cbd"
+        },
+        "FVLTAtlasLatticeV1": {
+          "imports": [
+            "FVLTAtomLatticeV1"
+          ],
+          "path": "projects/kernel-port/FVLTAtlasLatticeV1.lean",
+          "provider": "FVLT",
+          "sha256": "172f2fe4b59b62cad04d410db0231ba7a659b3cdb967ee9827dda1321aca231a"
+        },
+        "FVLTAtomLatticeV1": {
+          "imports": [
+            "FVLTDivisorAtlasV1"
+          ],
+          "path": "projects/kernel-port/FVLTAtomLatticeV1.lean",
+          "provider": "FVLT",
+          "sha256": "cf2b61a00001385cece992d476f7e4355c3f6aaa588161bb4e14e6a6edcfe2fb"
+        },
+        "FVLTColoredMovesV1": {
+          "imports": [
+            "Std"
+          ],
+          "path": "projects/kernel-port/FVLTColoredMovesV1.lean",
+          "provider": "FVLT",
+          "sha256": "55c423913d4de675af7b297fd4472e1a613c908fad84368271ae4ca91b881322"
+        },
+        "FVLTConductorProjectorsV1": {
+          "imports": [
+            "FVLTPeriodProjectorsV1",
+            "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+            "Mathlib.NumberTheory.Divisors"
+          ],
+          "path": "theorems/FVLTConductorProjectorsV1.lean",
+          "provider": "FVLT",
+          "sha256": "f1cb7f303e91ffcb28829fd7754ac7fbfef4ed3c8388cb1a770140a1c4499805"
+        },
+        "FVLTCoordinateDistanceV1": {
+          "imports": [
+            "FVLTArithmeticPartialMovesV1"
+          ],
+          "path": "projects/kernel-port/FVLTCoordinateDistanceV1.lean",
+          "provider": "FVLT",
+          "sha256": "461fe06d94cc52b2fbc85829723669e5bb4c0a48d0fa08060963867f26c0dc7a"
+        },
+        "FVLTCoordinateEquivalenceV1": {
+          "imports": [
+            "FVLTFinitePrimeProductV1"
+          ],
+          "path": "projects/kernel-port/FVLTCoordinateEquivalenceV1.lean",
+          "provider": "FVLT",
+          "sha256": "cc1df79632e5440fae1be96c13ea42143b4e1e8636ae4887f0efaece1c4c9ca2"
+        },
+        "FVLTCoprimeHasseV1": {
+          "imports": [
+            "FVLTCoprimeProductV1",
+            "Mathlib.Combinatorics.SimpleGraph.Prod"
+          ],
+          "path": "projects/kernel-port/FVLTCoprimeHasseV1.lean",
+          "provider": "FVLT",
+          "sha256": "cb40aa923fea8efbe071e6a8ae218db22933b8851e965f9831b8e4da92987f0b"
+        },
+        "FVLTCoprimeProductV1": {
+          "imports": [
+            "FVLTHasseDistanceV1",
+            "Mathlib.Order.Cover"
+          ],
+          "path": "projects/kernel-port/FVLTCoprimeProductV1.lean",
+          "provider": "FVLT",
+          "sha256": "c694c15afe6b2934a3e3954a2fb7538ec35f2fcec39bb9487b5ba16e996c0d57"
+        },
+        "FVLTCoupledPointV1": {
+          "imports": [
+            "FVLTGearboxV1",
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+            "Mathlib.Tactic.FieldSimp"
+          ],
+          "path": "theorems/FVLTCoupledPointV1.lean",
+          "provider": "FVLT",
+          "sha256": "1ae9ccbea2baff562f7cb937b6a214090374c7a67b81182b832d4e461520c585"
+        },
+        "FVLTDFTPeriodAverageV1": {
+          "imports": [
+            "FVLTFiniteMeasurementV1",
+            "Mathlib.Analysis.Fourier.ZMod"
+          ],
+          "path": "projects/kernel-port/FVLTDFTPeriodAverageV1.lean",
+          "provider": "FVLT",
+          "sha256": "023691dcfc4841625a712cbfade9a7d6815f1792028b79d015c321a469c1a153"
+        },
+        "FVLTDFTPeriodMaskV1": {
+          "imports": [
+            "FVLTDFTPeriodAverageV1",
+            "Mathlib.Algebra.Field.GeomSum"
+          ],
+          "path": "projects/kernel-port/FVLTDFTPeriodMaskV1.lean",
+          "provider": "FVLT",
+          "sha256": "1d3e8d0610f289d0ee12961ef28d3cec0be2a31aa87bece822ea6be25f168d64"
+        },
+        "FVLTDivisorAtlasV1": {
+          "imports": [
+            "Mathlib.Data.Nat.Factorization.Divisors",
+            "Mathlib.Data.Nat.Factorization.Basic"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorAtlasV1.lean",
+          "provider": "FVLT",
+          "sha256": "49574fd62c91dc78cc9b40017758b52d37c311a9af2f11a39a7dd1a91f4251ca"
+        },
+        "FVLTDivisorCombV1": {
+          "imports": [
+            "FVLTLocalCombV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorCombV1.lean",
+          "provider": "FVLT",
+          "sha256": "16694fe0e07fe8f777bcece3789d12c54fc8e8f8d241699fed3544f383aa6e33"
+        },
+        "FVLTDivisorCrossPrimeSpinV1": {
+          "imports": [
+            "FVLTDivisorNormalizedAdjointV1",
+            "FVLTHasseMixedCommutationV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorCrossPrimeSpinV1.lean",
+          "provider": "FVLT",
+          "sha256": "ddbd21f9c12bc365415f70137d4d6cf39edb8146feece3319cc02e662ffcc56b"
+        },
+        "FVLTDivisorHighestLadderV1": {
+          "imports": [
+            "FVLTDivisorSl2TripleV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorHighestLadderV1.lean",
+          "provider": "FVLT",
+          "sha256": "363ba04de4f45edad526af3fd7f874f0a9837ba75c7d67866a2e2e3419b7b81b"
+        },
+        "FVLTDivisorIntegralSpinV1": {
+          "imports": [
+            "FVLTHasseWeightOperatorV1",
+            "FVLTIntegralSpinStringV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorIntegralSpinV1.lean",
+          "provider": "FVLT",
+          "sha256": "b211d3d1aba6a105474dcd355fceb1ef4c080210ed3a4a4d974764d616f75bf4"
+        },
+        "FVLTDivisorLadderAddressV1": {
+          "imports": [
+            "FVLTDivisorHighestLadderV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorLadderAddressV1.lean",
+          "provider": "FVLT",
+          "sha256": "814ff0624938d034f2e49f5267844dc6c39e0d1470d60a7b3a1e8b154073e120"
+        },
+        "FVLTDivisorLadderEmbeddingV1": {
+          "imports": [
+            "FVLTDivisorLadderAddressV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorLadderEmbeddingV1.lean",
+          "provider": "FVLT",
+          "sha256": "5eeef592d7b19a434e8a174a47a342700114323748bd6177ab82c0fa008b4318"
+        },
+        "FVLTDivisorNormalizedAdjointV1": {
+          "imports": [
+            "FVLTDivisorSpinNormalizationV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorNormalizedAdjointV1.lean",
+          "provider": "FVLT",
+          "sha256": "4a5d4802baa43f6fc1e65126f3c30515a6572a8b0d331b82c831c96098670d9f"
+        },
+        "FVLTDivisorSl2TripleV1": {
+          "imports": [
+            "FVLTDivisorCrossPrimeSpinV1",
+            "Mathlib.Algebra.Lie.Sl2",
+            "Mathlib.Algebra.Lie.OfAssociative"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorSl2TripleV1.lean",
+          "provider": "FVLT",
+          "sha256": "5af80571a3eb0d1fe54158ca9dfac0f7251a000e098a9b0329bc46604b8b76e2"
+        },
+        "FVLTDivisorSpinNormalizationV1": {
+          "imports": [
+            "FVLTDivisorIntegralSpinV1",
+            "FVLTSpinSqrtNormalizationV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorSpinNormalizationV1.lean",
+          "provider": "FVLT",
+          "sha256": "eb1d3ecd607bff9f6fc88e4acdd2cbbfacb66e3c2ef19ccc80dd5d2901a7e1d8"
+        },
+        "FVLTDivisorStringIntertwinersV1": {
+          "imports": [
+            "FVLTDivisorLadderEmbeddingV1"
+          ],
+          "path": "projects/kernel-port/FVLTDivisorStringIntertwinersV1.lean",
+          "provider": "FVLT",
+          "sha256": "d8b29c3d8caaa198f386b60fea261882febed85421a4a1396e72a53fd73be84b"
+        },
+        "FVLTFiniteMatrixAdjointV1": {
+          "imports": [
+            "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+            "Mathlib.Tactic"
+          ],
+          "path": "projects/kernel-port/FVLTFiniteMatrixAdjointV1.lean",
+          "provider": "FVLT",
+          "sha256": "2f5b7a98fc485410c29963551292e152668c0a198ad6da4c5975116b4f4e6ebc"
+        },
+        "FVLTFiniteMeasurementV1": {
+          "imports": [
+            "FVLTPeriodicTailBridgeV1",
+            "Mathlib.Analysis.Complex.Basic",
+            "Mathlib.LinearAlgebra.Pi"
+          ],
+          "path": "projects/kernel-port/FVLTFiniteMeasurementV1.lean",
+          "provider": "FVLT",
+          "sha256": "0621bca00a3faf673626e3df09744690dd616d362f8715b33f30f08c06cef0c2"
+        },
+        "FVLTFinitePrimeProductV1": {
+          "imports": [
+            "FVLTArithmeticMovesV1"
+          ],
+          "path": "projects/kernel-port/FVLTFinitePrimeProductV1.lean",
+          "provider": "FVLT",
+          "sha256": "89c570ac1bd9836cb01ef5420dd1f51a093e31ecc6250c6779f2ff19b88d8edd"
+        },
+        "FVLTFullPrimeCoordinateStatesV1": {
+          "imports": [
+            "FVLTDivisorStringIntertwinersV1",
+            "FVLTFinitePrimeProductV1"
+          ],
+          "path": "projects/kernel-port/FVLTFullPrimeCoordinateStatesV1.lean",
+          "provider": "FVLT",
+          "sha256": "46fab58b974eace3dc5bd35b51492a8e2e40b59769ffc944401161eba89fcf26"
+        },
+        "FVLTGearboxV1": {
+          "imports": [
+            "Mathlib.Data.Int.GCD",
+            "Mathlib.Tactic.Ring"
+          ],
+          "path": "theorems/FVLTGearboxV1.lean",
+          "provider": "FVLT",
+          "sha256": "79534baecbc379f61bcc0e28617f041ea39d53960ea640d1b763b3d65ed2f137"
+        },
+        "FVLTHasseBoundaryProjectorsV1": {
+          "imports": [
+            "FVLTHasseSharpNilpotenceV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseBoundaryProjectorsV1.lean",
+          "provider": "FVLT",
+          "sha256": "90082dfd82ad622ce887d135139e3030bb9f577688de304a26754f79444e2e10"
+        },
+        "FVLTHasseDistanceV1": {
+          "imports": [
+            "FVLTHasseGraphV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseDistanceV1.lean",
+          "provider": "FVLT",
+          "sha256": "041bca8d458cb1cd64ac34edafa443cd691ce77d8abb286c70dbf316362cc780"
+        },
+        "FVLTHasseGraphV1": {
+          "imports": [
+            "FVLTOmegaV1",
+            "Mathlib.Combinatorics.SimpleGraph.Metric"
+          ],
+          "path": "projects/kernel-port/FVLTHasseGraphV1.lean",
+          "provider": "FVLT",
+          "sha256": "c5ffd140daa4d8b9319ade1148bc3fbafc0629a9c2a86e7c84589650963197a3"
+        },
+        "FVLTHasseLadderNilpotenceV1": {
+          "imports": [
+            "FVLTHasseOperatorAlgebraV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseLadderNilpotenceV1.lean",
+          "provider": "FVLT",
+          "sha256": "63ee4205eac246f550e30f7f2d3e6ef7aead724fa35cb6c0c22a35b25dbf2040"
+        },
+        "FVLTHasseMixedCommutationV1": {
+          "imports": [
+            "FVLTHasseLadderNilpotenceV1",
+            "FVLTArithmeticPartialMovesV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseMixedCommutationV1.lean",
+          "provider": "FVLT",
+          "sha256": "92573170b94fe4cbee5f5e6e494faf9d7fac95a770011c786033a0f5f73eb6d3"
+        },
+        "FVLTHasseOperatorAlgebraV1": {
+          "imports": [
+            "FVLTHassePrimeOperatorsV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseOperatorAlgebraV1.lean",
+          "provider": "FVLT",
+          "sha256": "f12a962a5e8c5ba9e9d5ed5cc49176d55c5439bf11d7e4792a8b3211b0004b5d"
+        },
+        "FVLTHassePrimeOperatorsV1": {
+          "imports": [
+            "FVLTFiniteMatrixAdjointV1",
+            "FVLTFinitePrimeProductV1"
+          ],
+          "path": "projects/kernel-port/FVLTHassePrimeOperatorsV1.lean",
+          "provider": "FVLT",
+          "sha256": "56e8750a67a3f9def3b2557f60e64c8de05d38f7a7813998ec56ea6b8dd452d1"
+        },
+        "FVLTHasseSharpNilpotenceV1": {
+          "imports": [
+            "FVLTHasseLadderNilpotenceV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseSharpNilpotenceV1.lean",
+          "provider": "FVLT",
+          "sha256": "420f787171dd3bcce985e7ef6c6fa3222b3678ae8fe0da7f1e36a34e2565b939"
+        },
+        "FVLTHasseWeightOperatorV1": {
+          "imports": [
+            "FVLTHasseBoundaryProjectorsV1"
+          ],
+          "path": "projects/kernel-port/FVLTHasseWeightOperatorV1.lean",
+          "provider": "FVLT",
+          "sha256": "7718df3352bdb430323e9fe5725aec458c4fa0a7f6d3132b8c977d0f57d9a616"
+        },
+        "FVLTInstrumentClockV1": {
+          "imports": [
+            "FVLTPhaseAddressV1",
+            "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar"
+          ],
+          "path": "projects/kernel-port/FVLTInstrumentClockV1.lean",
+          "provider": "FVLT",
+          "sha256": "5305ca4ef336b7bc19b35dc45efa6f2a0de68d596635279a682a18d59af62d73"
+        },
+        "FVLTIntegralSpinStringV1": {
+          "imports": [
+            "Mathlib.Tactic"
+          ],
+          "path": "projects/kernel-port/FVLTIntegralSpinStringV1.lean",
+          "provider": "FVLT",
+          "sha256": "5e3e4f0f78d24cdb7389dc4a0e5537a308ce1555cce727b20e65d4c963d84ea0"
+        },
+        "FVLTLocalCombV1": {
+          "imports": [
+            "FVLTCoordinateEquivalenceV1"
+          ],
+          "path": "projects/kernel-port/FVLTLocalCombV1.lean",
+          "provider": "FVLT",
+          "sha256": "c7d8a69775286fb81c53ae295018494c3e008a76b106c6adcd3d4e854f27915e"
+        },
+        "FVLTOmegaV1": {
+          "imports": [
+            "FVLTAtomLatticeV1"
+          ],
+          "path": "projects/kernel-port/FVLTOmegaV1.lean",
+          "provider": "FVLT",
+          "sha256": "efe5001552b0bbba1efbf1b8b41ffc5907712a887865008ec054fd4641a1d978"
+        },
+        "FVLTPairwiseHasseDistanceV1": {
+          "imports": [
+            "FVLTCoordinateDistanceV1"
+          ],
+          "path": "projects/kernel-port/FVLTPairwiseHasseDistanceV1.lean",
+          "provider": "FVLT",
+          "sha256": "81cfcdd8b5e75c17041d3b4e7fa50d7aeacbdeb8c93016b4dd64c10719e785dd"
+        },
+        "FVLTPartialMovesV1": {
+          "imports": [
+            "FVLTCoordinateEquivalenceV1"
+          ],
+          "path": "projects/kernel-port/FVLTPartialMovesV1.lean",
+          "provider": "FVLT",
+          "sha256": "cc92288f6665eda7b2195269bb33f9a85d4e6f652875fab514e8e943122e7ebe"
+        },
+        "FVLTPeriodProjectorsV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+            "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+            "Mathlib.Algebra.BigOperators.Ring.Finset",
+            "Mathlib.Data.Finset.Card",
+            "Mathlib.Data.Rat.Defs",
+            "Mathlib.Tactic.Common",
+            "Mathlib.Tactic.Ring",
+            "Mathlib.Tactic.Linarith"
+          ],
+          "path": "theorems/FVLTPeriodProjectorsV1.lean",
+          "provider": "FVLT",
+          "sha256": "1d55945131ef2f5052b0006ff1aed07e63df3bb37a4deb248a2c66b90055965f"
+        },
+        "FVLTPeriodicTailBridgeV1": {
+          "imports": [
+            "FVLTRule30WindowBridgeV1"
+          ],
+          "path": "projects/kernel-port/FVLTPeriodicTailBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "e2829e568ecb13ea9875f030826cf989ec190a6cd99129c8fbecc88f50bad280"
+        },
+        "FVLTPhaseAddressV1": {
+          "imports": [
+            "FVLTAlphaAmplitudeV1",
+            "FVLTWalkTiltV1",
+            "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+            "Mathlib.Analysis.SpecificLimits.Basic"
+          ],
+          "path": "theorems/FVLTPhaseAddressV1.lean",
+          "provider": "FVLT",
+          "sha256": "7c484d1e582d42ffa51b2ba9ac6c1564ebab1e4fbf2a653f49959121551dabe8"
+        },
+        "FVLTPrimeCoordinateMovesV1": {
+          "imports": [
+            "FVLTFullPrimeCoordinateStatesV1"
+          ],
+          "path": "projects/kernel-port/FVLTPrimeCoordinateMovesV1.lean",
+          "provider": "FVLT",
+          "sha256": "05f89775204c26339ea703a96134d6079c20358b3a5f81d718be59db1dbd4fa0"
+        },
+        "FVLTPrimeTensorRealizationV1": {
+          "imports": [
+            "FVLTPrimeCoordinateMovesV1",
+            "Mathlib.LinearAlgebra.PiTensorProduct.Basis"
+          ],
+          "path": "projects/kernel-port/FVLTPrimeTensorRealizationV1.lean",
+          "provider": "FVLT",
+          "sha256": "50af5d78c894b96a987b5a5707fb0e8f1cf9ed25a48fa39c9529b0ef83f758c9"
+        },
+        "FVLTRosetteTrailV1": {
+          "imports": [
+            "FVLTCoupledPointV1",
+            "Mathlib.NumberTheory.Divisors"
+          ],
+          "path": "theorems/FVLTRosetteTrailV1.lean",
+          "provider": "FVLT",
+          "sha256": "6ade148047628414b9706cd100a4c4fa5b141f4d9f4f2599c124322f951d87de"
+        },
+        "FVLTRule30WindowBridgeV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Ruliology.CellularAutomata.Rule30Jen",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs",
+            "Ruliology.CellularAutomata.Rule30Coupled",
+            "FVLTConductorProjectorsV1",
+            "Mathlib.Data.Nat.Totient",
+            "Mathlib.Data.Int.ModEq"
+          ],
+          "path": "projects/kernel-port/FVLTRule30WindowBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "80eac7e7be179cad0ba02a46fffa1cbb5753de809fad734583c49524e52af85d"
+        },
+        "FVLTSignedSheetV1": {
+          "imports": [
+            "FVLTCoprimeHasseV1"
+          ],
+          "path": "projects/kernel-port/FVLTSignedSheetV1.lean",
+          "provider": "FVLT",
+          "sha256": "4ba0b78455fcdcc84792763542a5b8f93d5145dddbdc7e72f15e9d4d837093c9"
+        },
+        "FVLTSpinBinomialWeightsV1": {
+          "imports": [
+            "FVLTSpinProductWeightsV1",
+            "Mathlib.Data.Nat.Choose.Basic"
+          ],
+          "path": "projects/kernel-port/FVLTSpinBinomialWeightsV1.lean",
+          "provider": "FVLT",
+          "sha256": "4e4ed98e9e0161d0f537423d89010a444e73a26154238a0a6bff5a122dc82aa4"
+        },
+        "FVLTSpinProductWeightsV1": {
+          "imports": [
+            "FVLTIntegralSpinStringV1"
+          ],
+          "path": "projects/kernel-port/FVLTSpinProductWeightsV1.lean",
+          "provider": "FVLT",
+          "sha256": "0e43c21b4da4950ff8753e344c18515daf26865524c2231d4778b4623cd370ed"
+        },
+        "FVLTSpinSqrtNormalizationV1": {
+          "imports": [
+            "FVLTSpinBinomialWeightsV1",
+            "Mathlib.Analysis.SpecialFunctions.Sqrt"
+          ],
+          "path": "projects/kernel-port/FVLTSpinSqrtNormalizationV1.lean",
+          "provider": "FVLT",
+          "sha256": "2bc268f4867745532873367a82fd999c31f2f9f19b79d29aa65eb2596de91742"
+        },
+        "FVLTVernierAsymptoticV1": {
+          "imports": [
+            "FVLTVernierErrorV1",
+            "Mathlib.Analysis.SpecificLimits.Basic"
+          ],
+          "path": "projects/kernel-port/FVLTVernierAsymptoticV1.lean",
+          "provider": "FVLT",
+          "sha256": "fdd5c27a2b699f991af3f2f453a526b71cb1509309425ff6028a62eed8aad2ac"
+        },
+        "FVLTVernierErrorV1": {
+          "imports": [
+            "FVLTArtanhRemainderV1"
+          ],
+          "path": "projects/kernel-port/FVLTVernierErrorV1.lean",
+          "provider": "FVLT",
+          "sha256": "596efa75754c0f592f2b642cc57282747519c0cf038c954c1df3d0ae79c6fb15"
+        },
+        "FVLTVernierLowerErrorV1": {
+          "imports": [
+            "FVLTVernierErrorV1"
+          ],
+          "path": "projects/kernel-port/FVLTVernierLowerErrorV1.lean",
+          "provider": "FVLT",
+          "sha256": "a53bb52ac674335572a7cffaac8a408473b0e955780c5ca2b6cab4605e8fa3ef"
+        },
+        "FVLTVernierOrderV1": {
+          "imports": [
+            "FVLTVernierZetaV1"
+          ],
+          "path": "projects/kernel-port/FVLTVernierOrderV1.lean",
+          "provider": "FVLT",
+          "sha256": "10441f0dd3a537dcf0926d1cd5821eabbe53960497dc24b6c4edb65153f5a76b"
+        },
+        "FVLTVernierZetaV1": {
+          "imports": [
+            "Mathlib.Analysis.SpecialFunctions.Artanh",
+            "Mathlib.Tactic"
+          ],
+          "path": "projects/kernel-port/FVLTVernierZetaV1.lean",
+          "provider": "FVLT",
+          "sha256": "33df9e1c0a7f3970d7269e1963af9f86c3d42f15157fec9742269e1da08d7bca"
+        },
+        "FVLTWalkTiltV1": {
+          "imports": [
+            "FVLTAlphaAmplitudeV1"
+          ],
+          "path": "theorems/FVLTWalkTiltV1.lean",
+          "provider": "FVLT",
+          "sha256": "fae05fafed52118646426512a1e1b4d9eab9d42da902fa0f3e2e8a7eeafc77c2"
+        },
+        "Ruliology.CellularAutomata.Rule30BlackRuns": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Diagonals",
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "8a830f14ee171641dd1a6c9da229e6308f34b05867d4a8a37843185491e609ee"
+        },
+        "Ruliology.CellularAutomata.Rule30Coupled": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Coupled.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "a168bae5fc887fd0a54ba0433f1219b019571ea368315249695df5af2edc7884"
+        },
+        "Ruliology.CellularAutomata.Rule30Diagonals": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Diagonals.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "4bbdd2e9fbe0ba2cd47479c5054b01f37be9df7724b5cd8758917f1ecc500791"
+        },
+        "Ruliology.CellularAutomata.Rule30DrivenLeft": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "1f46101a2b6041f9b4bcade0b32da60b1c6ac779b49d0237fbfd72faff4d2053"
+        },
+        "Ruliology.CellularAutomata.Rule30Ether": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30StripCertificates",
+            "Ruliology.CellularAutomata.Rule30Diagonals"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Ether.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "dc3d84cd13e0f091c400d60a0594e45dba59d9bc86aa224a328b2af66f06d756"
+        },
+        "Ruliology.CellularAutomata.Rule30FiniteConfigs": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoSideways"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "11a2d601078947f7bbb863cf67cbbb9757a0cc2e78a3b2a45f82f79f3162b84a"
+        },
+        "Ruliology.CellularAutomata.Rule30Jen": {
+          "imports": [],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Jen.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "0700944834df40a026191a7fe4c1ab22114c6509a319afc1d71877e30a22c6bc"
+        },
+        "Ruliology.CellularAutomata.Rule30MaskedJen": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "44fe75c8865d6edd4a6cddeeec9430d32fed7e06e47803c35b267024192dbfb5"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwo": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30BlackRuns",
+            "Ruliology.CellularAutomata.Rule30DrivenLeft"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "00dd86544ed7763a08271f8a8d3327d4f3cda7f60c5fc5c92ad467b43dd85769"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers",
+            "Ruliology.CellularAutomata.Rule30Ether"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoCoupled.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "caa2f8ba78d0a48dc8c7db6f8adf65375b1d1442b85021eb5a676c1e185f3d22"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwoSideways": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoSideways.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d08b1d0d0ea35051855323fbf1e8a88f01ab39a89ad0361b76f161437c206b54"
+        },
+        "Ruliology.CellularAutomata.Rule30Prize": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Prize.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9d6bc9deff317ec056d9d321c1fb0373fdaba808d91112da3c7870e7562f283c"
+        },
+        "Ruliology.CellularAutomata.Rule30Realization": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Realization.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "da6444504fc3d9789ccdae0f042f63e980b6f0de1ce23958d5387e6d4999eac5"
+        },
+        "Ruliology.CellularAutomata.Rule30StripCertificates": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificates.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9a359c0afc4151b62bcb7a05f240a56c37f3c93d3233bb1f0a0af4d54b72fb94"
+        },
+        "Ruliology.CellularAutomata.Rule30ZeroBoundary": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwo"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "95279579b7a51d750a87db786ade44cf55627bd805e6a4d369126adc91d1004d"
+        },
+        "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary",
+            "Ruliology.CellularAutomata.Rule30Realization"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryBarriers.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d16659ead7a294ff46d1ee37019d720fed76d4d35aa8be310a7ea65757289765"
+        }
+      }
+    },
+    "rule30-cube": {
+      "kit": "abd14eaf1d4ed7f76f40f3b4df3d4e99aa1969ca",
+      "modules": {
+        "Audit": {
+          "imports": [
+            "OneEdge"
+          ],
+          "path": "projects/rule30-cube/Audit.lean",
+          "provider": "FVLT",
+          "sha256": "b38354096e51cd8e771141e37e7aea245b5c34eefa817a9eea6fac142fe6ac3b"
+        },
+        "CubeLane": {
+          "imports": [
+            "PhaseCone",
+            "Ruliology.CellularAutomata.Rule30ConeWesternInfluence"
+          ],
+          "path": "projects/rule30-cube/CubeLane.lean",
+          "provider": "FVLT",
+          "sha256": "a179642809c6cd497419abf2bf822d650023dcfde8d3182c298d900e7a638784"
+        },
+        "OneEdge": {
+          "imports": [
+            "CubeLane"
+          ],
+          "path": "projects/rule30-cube/OneEdge.lean",
+          "provider": "FVLT",
+          "sha256": "f648b566b4ec6d58022876f6c624dcd206304537491c4f922addf514c65b4c90"
+        },
+        "PhaseCone": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30LightCone",
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "projects/rule30-cube/PhaseCone.lean",
+          "provider": "FVLT",
+          "sha256": "efd8a21bb5bbd9d9a427eec2f9ca6aa9f2a0acf9a76eb7b7d93dc8583436d5d9"
+        },
+        "Ruliology.CellularAutomata.Rule30AlgebraicDegree": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30TopCoefficient",
+            "Ruliology.CellularAutomata.Rule30LinearComplexity"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30AlgebraicDegree.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d5aa696d0b2fdf316b8582dd92c65134343d7c208d23e24d1c112b877fb957d8"
+        },
+        "Ruliology.CellularAutomata.Rule30ApexTransducer": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30LinearComplexity",
+            "Ruliology.CellularAutomata.Rule30MahlerLucasEastAlgebra",
+            "Ruliology.CellularAutomata.Rule30ConeNoiseStability",
+            "Ruliology.CellularAutomata.Rule30EvasivenessCertificate"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ApexTransducer.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "4d5503e28d89b7eeef7a15e1a96b6a9f193dc191281276785dd0dac0997efe93"
+        },
+        "Ruliology.CellularAutomata.Rule30BiasContraction": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Ruliology.CellularAutomata.Rule30Jen",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30LightCone",
+            "Ruliology.CellularAutomata.Rule30MahlerLucasEastAlgebra"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30BiasContraction.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "036f5c66b33915b9d910d605b47764ae710863746b644832cb3f129eab448eda"
+        },
+        "Ruliology.CellularAutomata.Rule30BlackRuns": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Diagonals",
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "0cb0257282b6695cbe9f42c4ac6930ce3df743f397557debd2e768150f8e5dda"
+        },
+        "Ruliology.CellularAutomata.Rule30ConeCertificates": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ConeNoiseStability"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ConeCertificates.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "bb920eba73d440901216792c4326676b1be9e67b9efcbed79e17de3221d0d5f0"
+        },
+        "Ruliology.CellularAutomata.Rule30ConeNoiseStability": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ConeNoiseStability.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "db57ab428ea0186779ffd1b1e0fec5016a6fc582dce6e1142631419643895f1a"
+        },
+        "Ruliology.CellularAutomata.Rule30ConePacking": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Ruliology.CellularAutomata.Rule30RightPeriods",
+            "Ruliology.CellularAutomata.Rule30Realization"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ConePacking.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "3b947c6742f36411740b9a8fc841f76ac9708d6c12d8c0da2c38d3616fd36dca"
+        },
+        "Ruliology.CellularAutomata.Rule30ConeWesternInfluence": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ConeNoiseStability",
+            "Ruliology.CellularAutomata.Rule30ConeCertificates",
+            "Ruliology.CellularAutomata.Rule30ConePacking",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30LightCone",
+            "Ruliology.CellularAutomata.Rule30TwoColumnEntropy",
+            "Ruliology.CellularAutomata.Rule30MahlerLucasEastAlgebra",
+            "Ruliology.CellularAutomata.Rule30BiasContraction",
+            "Ruliology.CellularAutomata.Rule30ApexTransducer"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ConeWesternInfluence.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "4717976031b7119209358205d795c5ebdc73c8bfe22a9007265bd64f243cbd0c"
+        },
+        "Ruliology.CellularAutomata.Rule30Diagonals": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Diagonals.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "4bbdd2e9fbe0ba2cd47479c5054b01f37be9df7724b5cd8758917f1ecc500791"
+        },
+        "Ruliology.CellularAutomata.Rule30DifferenceOrder": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30RecordCharge"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30DifferenceOrder.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "2dc26edd53e1a17d0dff8dc41d76ec3651a2dd5c2e2e721791c7d8ded33e4996"
+        },
+        "Ruliology.CellularAutomata.Rule30DrivenLeft": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "99bb95e75d1ebaecfd930b0c884b1e136f6a6f44ed919f6ae389f72270504e69"
+        },
+        "Ruliology.CellularAutomata.Rule30Ether": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30StripCertificates",
+            "Ruliology.CellularAutomata.Rule30Diagonals"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Ether.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9413bfbf7b8d53f8320160d28b1c8ec7644a12369bcc224be9405415c27e282d"
+        },
+        "Ruliology.CellularAutomata.Rule30EvasivenessCertificate": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30AlgebraicDegree"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30EvasivenessCertificate.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "24e2120bcc0d7c6a92bea4aa770237471975fdb36124ed163e65b4f00d1157b6"
+        },
+        "Ruliology.CellularAutomata.Rule30FiniteConfigs": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoSideways"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "55f91c0dd0997085c6c5cf9efe4b05fcd850cb12aa33b3749a5e30f44400787c"
+        },
+        "Ruliology.CellularAutomata.Rule30FiniteDiagonals": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Diagonals",
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30FiniteDiagonals.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "b5627d331823b8906fb3f0ecd0ca7ed3f8af6003676164146b8090fa9161043a"
+        },
+        "Ruliology.CellularAutomata.Rule30Jen": {
+          "imports": [],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Jen.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "0700944834df40a026191a7fe4c1ab22114c6509a319afc1d71877e30a22c6bc"
+        },
+        "Ruliology.CellularAutomata.Rule30LateObservation": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30LateObservation.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "b52bd1e74132cec3a50a82ea85d360405421dab78625ed19995f651416aa3dcb"
+        },
+        "Ruliology.CellularAutomata.Rule30LeftRichness": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedForkRate",
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Ruliology.CellularAutomata.Rule30Jen",
+            "Ruliology.CellularAutomata.Rule30MaskedJen",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30LeftRichness.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d6b4950a83e2912e1c9e919425dccfd041e855a06cd4142998a6f5b9dfa90719"
+        },
+        "Ruliology.CellularAutomata.Rule30LightCone": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30LightCone.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "c5a7b1864fcdb3069f281e77a6d3db0b03949976894f9fb1db9d50918765afa2"
+        },
+        "Ruliology.CellularAutomata.Rule30LinearComplexity": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30LinearComplexity.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "26f2fbe2671ae1ed17e5b221df787dbbdb1dd8ce9acf568dc2756bff1844598e"
+        },
+        "Ruliology.CellularAutomata.Rule30MahlerLucasEastAlgebra": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30FiniteDiagonals",
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30MahlerLucasEastAlgebra.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "40f9a9b487c156ae53935aee76dd4d0f4078e6fa86879f4e151d9676a6475f9b"
+        },
+        "Ruliology.CellularAutomata.Rule30MaskedForkRate": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers",
+            "Ruliology.CellularAutomata.Rule30LateObservation",
+            "Ruliology.CellularAutomata.Rule30Window"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30MaskedForkRate.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "7ab183fd3a1aaf93ff8eecde96ac9d5f8ee07806b1783bcca134fadfcb3dca22"
+        },
+        "Ruliology.CellularAutomata.Rule30MaskedJen": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "44fe75c8865d6edd4a6cddeeec9430d32fed7e06e47803c35b267024192dbfb5"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwo": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30BlackRuns",
+            "Ruliology.CellularAutomata.Rule30DrivenLeft"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "00dd86544ed7763a08271f8a8d3327d4f3cda7f60c5fc5c92ad467b43dd85769"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers",
+            "Ruliology.CellularAutomata.Rule30Ether"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoCoupled.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "90114755393034b0626ce4d4c276d5cc25df4013d27db265be1791621cc93c98"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwoSideways": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoSideways.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "256bb27da9d6c2397fb785edc13cb2d318912ff11e704b613fac576ee297564d"
+        },
+        "Ruliology.CellularAutomata.Rule30Prize": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Prize.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9d6bc9deff317ec056d9d321c1fb0373fdaba808d91112da3c7870e7562f283c"
+        },
+        "Ruliology.CellularAutomata.Rule30Realization": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Realization.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "da6444504fc3d9789ccdae0f042f63e980b6f0de1ce23958d5387e6d4999eac5"
+        },
+        "Ruliology.CellularAutomata.Rule30RecordCharge": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30RecordCharge.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "ad47e9ec38f583edb540db13548402c245cc2e314f566dd41b33eeb9c0eaab30"
+        },
+        "Ruliology.CellularAutomata.Rule30RightPeriods": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Diagonals",
+            "Ruliology.CellularAutomata.Rule30Window",
+            "Ruliology.CellularAutomata.Rule30DifferenceOrder"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30RightPeriods.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "b48c697c7077badaba66c6aee806856760436441a06f0a2d93c7c59a664114a7"
+        },
+        "Ruliology.CellularAutomata.Rule30StripCertificates": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificates.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "e9526bcf10a02da80f7f750aa98ee1afbbe15130288f97385bc8fbf074f6b7db"
+        },
+        "Ruliology.CellularAutomata.Rule30TopCoefficient": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30WedgeParity"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30TopCoefficient.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "0f917eec5e0f74be79b09e9c03111e25f1ad6744e21d5a4062717aeae0bbec62"
+        },
+        "Ruliology.CellularAutomata.Rule30TwoColumnEntropy": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Ruliology.CellularAutomata.Rule30LeftRichness"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30TwoColumnEntropy.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "c7dede4638605056df3244c629b61de61de0d46e5feb0c1376369fcc74a4f029"
+        },
+        "Ruliology.CellularAutomata.Rule30WedgeParity": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30WedgeParity.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d9c331615b14928d27ee2256737a292993da27a3510fda316f98f5e04aad0b1d"
+        },
+        "Ruliology.CellularAutomata.Rule30Window": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Window.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9561eb0493f6ef94b6e4c5b44a95aa4fc509d2f16c6d8a498af08f8b1440bb90"
+        },
+        "Ruliology.CellularAutomata.Rule30ZeroBoundary": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwo"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "fbc567ec6c0e40ce9cf2a904694fd2f3188f63fe4f3c827b11e5b10f3bc63595"
+        },
+        "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary",
+            "Ruliology.CellularAutomata.Rule30Realization"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryBarriers.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d16659ead7a294ff46d1ee37019d720fed76d4d35aa8be310a7ea65757289765"
+        }
+      }
+    },
+    "theorems": {
+      "kit": "5fb591588cfa869bfdc47946799b5ddd70a903d1",
+      "modules": {
+        "FVLTActualSpinSpectrumV1": {
+          "imports": [
+            "FVLTRule30SpinV1",
+            "FVLTNonlinearSpectralV1"
+          ],
+          "path": "theorems/FVLTActualSpinSpectrumV1.lean",
+          "provider": "FVLT",
+          "sha256": "17ce0a23f823fe4f275cc0942e575ca37b04d68e7ed2c66573d56548dcd48762"
+        },
+        "FVLTBeatPeriodV1": {
+          "imports": [
+            "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+            "Mathlib.Data.Int.NatAbs",
+            "Mathlib.Data.Nat.GCD.Basic",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTBeatPeriodV1.lean",
+          "provider": "FVLT",
+          "sha256": "bd757634249d41bfee806e8dcda59f32acd1cae33a3bc4737c182dc04b9fd956"
+        },
+        "FVLTCliffordGeometryV1": {
+          "imports": [
+            "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+            "Mathlib.Analysis.InnerProductSpace.PiL2",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTCliffordGeometryV1.lean",
+          "provider": "FVLT",
+          "sha256": "a91246cf000be292049827dcbe792c8b2b9e8b7185fb44f091eccd3ef14d15b7"
+        },
+        "FVLTConductorProjectorsV1": {
+          "imports": [
+            "FVLTPeriodProjectorsV1",
+            "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+            "Mathlib.NumberTheory.Divisors"
+          ],
+          "path": "theorems/FVLTConductorProjectorsV1.lean",
+          "provider": "FVLT",
+          "sha256": "f1cb7f303e91ffcb28829fd7754ac7fbfef4ed3c8388cb1a770140a1c4499805"
+        },
+        "FVLTDiceExactV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTDiceExactV1.lean",
+          "provider": "FVLT",
+          "sha256": "ef06d35d30141a7c1395976136358607ee919ca7bea96c4ab9e5523e37addd73"
+        },
+        "FVLTDivisorBoltzmannV1": {
+          "imports": [
+            "Mathlib.Algebra.BigOperators.Ring.Finset",
+            "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+            "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+            "Mathlib.Data.Nat.Factorization.Defs",
+            "Mathlib.Data.Nat.Squarefree",
+            "Mathlib.NumberTheory.Divisors",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTDivisorBoltzmannV1.lean",
+          "provider": "FVLT",
+          "sha256": "7114cab281ab9df35ebf82b628703bed87d06ea305d782fe595545905bab15e8"
+        },
+        "FVLTFiniteStateObstructionV1": {
+          "imports": [
+            "Mathlib.Data.Fintype.Pigeonhole",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTFiniteStateObstructionV1.lean",
+          "provider": "FVLT",
+          "sha256": "7bd041fc2d375b4401f0468b262c9cc60dab1d37bd2dc7130f5653d907f11c7e"
+        },
+        "FVLTGearboxV1": {
+          "imports": [
+            "Mathlib.Data.Int.GCD",
+            "Mathlib.Tactic.Ring"
+          ],
+          "path": "theorems/FVLTGearboxV1.lean",
+          "provider": "FVLT",
+          "sha256": "79534baecbc379f61bcc0e28617f041ea39d53960ea640d1b763b3d65ed2f137"
+        },
+        "FVLTHelixFrameV1": {
+          "imports": [
+            "FVLTCliffordGeometryV1"
+          ],
+          "path": "theorems/FVLTHelixFrameV1.lean",
+          "provider": "FVLT",
+          "sha256": "e40958c38e429baaf23f311e24f55d7d749fd1eea5ee9c9299747343f6e7f53b"
+        },
+        "FVLTHelixGearboxV1": {
+          "imports": [
+            "FVLTHelixFrameV1",
+            "FVLTGearboxV1",
+            "FVLTHopfClockBridgeV1"
+          ],
+          "path": "theorems/FVLTHelixGearboxV1.lean",
+          "provider": "FVLT",
+          "sha256": "18aac2aa35b26ada1929f69a7ed0edcc88f572d9dcd02793bbce72fb90b8951c"
+        },
+        "FVLTHopfClockBridgeV1": {
+          "imports": [
+            "FVLTCliffordGeometryV1",
+            "FVLTTwoClockV1",
+            "FVLTBeatPeriodV1"
+          ],
+          "path": "theorems/FVLTHopfClockBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "0194a6df0f68d87874471cfd02a59d60cd3b933ab133af1d3f4d78f1bb4ebeca"
+        },
+        "FVLTNaturalFanV1": {
+          "imports": [
+            "Mathlib.Data.ZMod.Basic",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTNaturalFanV1.lean",
+          "provider": "FVLT",
+          "sha256": "1f9afbbb1c44f019b2925d214e0089a88d989228d33227a50bf1db886c2485dc"
+        },
+        "FVLTNoWrapPaddingV1": {
+          "imports": [
+            "FVLTWovenFiniteHorizonV1",
+            "FVLTRingSemanticsV1"
+          ],
+          "path": "theorems/FVLTNoWrapPaddingV1.lean",
+          "provider": "FVLT",
+          "sha256": "b6b38254496bd03f77b83c4e51e1a3e745918beeb670d8c1d0945b5d7dd7c95e"
+        },
+        "FVLTNonlinearSpectralV1": {
+          "imports": [
+            "FVLTProductConvolutionV1"
+          ],
+          "path": "theorems/FVLTNonlinearSpectralV1.lean",
+          "provider": "FVLT",
+          "sha256": "23fadf4f572abd3aeb139e1147b87d50af9d583092639d3b36bd026a06cd559c"
+        },
+        "FVLTPeriodProjectorsV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize",
+            "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+            "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+            "Mathlib.Algebra.BigOperators.Ring.Finset",
+            "Mathlib.Data.Finset.Card",
+            "Mathlib.Data.Rat.Defs",
+            "Mathlib.Tactic.Common",
+            "Mathlib.Tactic.Ring",
+            "Mathlib.Tactic.Linarith"
+          ],
+          "path": "theorems/FVLTPeriodProjectorsV1.lean",
+          "provider": "FVLT",
+          "sha256": "1d55945131ef2f5052b0006ff1aed07e63df3bb37a4deb248a2c66b90055965f"
+        },
+        "FVLTProductConvolutionV1": {
+          "imports": [
+            "FVLTTurnFourierV1"
+          ],
+          "path": "theorems/FVLTProductConvolutionV1.lean",
+          "provider": "FVLT",
+          "sha256": "1c92487f7f0e4329e5df7658d3e9b547bbe23384a7267a9f7da24448b03a4c14"
+        },
+        "FVLTRingSemanticsV1": {
+          "imports": [
+            "FVLTWovenEvolutionV1",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "path": "theorems/FVLTRingSemanticsV1.lean",
+          "provider": "FVLT",
+          "sha256": "133f6ffd66346a9652d2c5bf9fcb60a2287def3be2d471331f658910323fb139"
+        },
+        "FVLTRosetteEntropyV1": {
+          "imports": [
+            "Mathlib.Analysis.Convex.Jensen",
+            "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+            "Mathlib.NumberTheory.Divisors",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTRosetteEntropyV1.lean",
+          "provider": "FVLT",
+          "sha256": "22a14cf314345b86ad13984e6a42c3f5de5a57758cb459aa51191eefcc2c4bac"
+        },
+        "FVLTRosetteFairBridgeV1": {
+          "imports": [
+            "FVLTRosetteEntropyV1",
+            "FVLTDiceExactV1"
+          ],
+          "path": "theorems/FVLTRosetteFairBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "a88ef66f1dbaea7777a367f37a331988ce3596af66c28ee29c6f6d66ee5c01a8"
+        },
+        "FVLTRosetteLogLossV1": {
+          "imports": [
+            "FVLTDivisorBoltzmannV1",
+            "FVLTRosetteEntropyV1",
+            "FVLTRosetteFairBridgeV1"
+          ],
+          "path": "theorems/FVLTRosetteLogLossV1.lean",
+          "provider": "FVLT",
+          "sha256": "755b67652866904b03120c4ca4ed0f35c829e2b0c8cc0a35cf6f429d6dc89031"
+        },
+        "FVLTRule30FiniteCertificateV1": {
+          "imports": [
+            "FVLTRule30RightStripV1",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers"
+          ],
+          "path": "theorems/FVLTRule30FiniteCertificateV1.lean",
+          "provider": "FVLT",
+          "sha256": "37321b182e6a04571c216272071f6d20340c02df4c83787346db27fdc8874880"
+        },
+        "FVLTRule30FiniteReconstructionV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTRule30FiniteReconstructionV1.lean",
+          "provider": "FVLT",
+          "sha256": "b89bc9607bf71367759a6e86086ec39b4b873b1dedc4121a9a7a01990d78300c"
+        },
+        "FVLTRule30GateReturnFrequencyLimitsV1": {
+          "imports": [
+            "FVLTRule30GateReturnFrequencyV1",
+            "Mathlib.Analysis.SpecificLimits.Basic",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTRule30GateReturnFrequencyLimitsV1.lean",
+          "provider": "FVLT",
+          "sha256": "01f4d2a7350c59a6945eafb74c6707be08ba02e6d98f7bf4fc645db49bfcce5d"
+        },
+        "FVLTRule30GateReturnFrequencyV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30GateTrap",
+            "Mathlib.Order.Interval.Finset.Nat",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTRule30GateReturnFrequencyV1.lean",
+          "provider": "FVLT",
+          "sha256": "dea8d4cbc630f0b7446b882144962b9936504961359eac59825e59c231d51f7d"
+        },
+        "FVLTRule30GateTrapWords33CertV1": {
+          "imports": [
+            "FVLTRule30GateTrapWords3553CertV1"
+          ],
+          "path": "theorems/FVLTRule30GateTrapWords33CertV1.lean",
+          "provider": "FVLT",
+          "sha256": "b387e0809688234fc6b212e46c6ac6e1388039c9315cb87994775cd5d16258a7"
+        },
+        "FVLTRule30GateTrapWords3553CertV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30GateTrap"
+          ],
+          "path": "theorems/FVLTRule30GateTrapWords3553CertV1.lean",
+          "provider": "FVLT",
+          "sha256": "f48ee28f3959f6fe0e81153ddb81c7a2b2d8e367b9eea085ea50a1c1f9e02d6a"
+        },
+        "FVLTRule30GateTrapWordsV1": {
+          "imports": [
+            "FVLTRule30GateTrapWords33CertV1",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTRule30GateTrapWordsV1.lean",
+          "provider": "FVLT",
+          "sha256": "2c8690093127e83a82c42fc69eb98e86bdb5442a546e3ab8b7067a7b86a04b43"
+        },
+        "FVLTRule30K2DepthCollisionV1": {
+          "imports": [
+            "FVLTRule30RightStripV1"
+          ],
+          "path": "theorems/FVLTRule30K2DepthCollisionV1.lean",
+          "provider": "FVLT",
+          "sha256": "d7e552e839aa2f5c4b6fe1efd78e7be1c2440a3b34c6c2aad7e6d9f74881dab8"
+        },
+        "FVLTRule30K2LiftedClosureWitnessV1": {
+          "imports": [
+            "FVLTRule30LiftedBaselineV1",
+            "FVLTRule30RightStripV1"
+          ],
+          "path": "theorems/FVLTRule30K2LiftedClosureWitnessV1.lean",
+          "provider": "FVLT",
+          "sha256": "3c5d0a74a0af91beb56ac22e92cd04af448e8168261c80c45d39a0c996561677"
+        },
+        "FVLTRule30LeftTemporalEnergyV1": {
+          "imports": [
+            "FVLTTemporalMismatchEnergyV1",
+            "FVLTS4fMaskedLeakV1",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs"
+          ],
+          "path": "theorems/FVLTRule30LeftTemporalEnergyV1.lean",
+          "provider": "FVLT",
+          "sha256": "9484a9cd2850a26671d9825a48464abe7e3afb8f03068651f4441e77f2544638"
+        },
+        "FVLTRule30LiftedBaselineV1": {
+          "imports": [
+            "FVLTRule30RightStripV1"
+          ],
+          "path": "theorems/FVLTRule30LiftedBaselineV1.lean",
+          "provider": "FVLT",
+          "sha256": "51baf2d594506b0e0f817d96edf075a91c6ad74ffdb69df88396ac919fb0fed2"
+        },
+        "FVLTRule30LiftedDepthFeedbackV1": {
+          "imports": [
+            "FVLTRule30LiftedBaselineV1"
+          ],
+          "path": "theorems/FVLTRule30LiftedDepthFeedbackV1.lean",
+          "provider": "FVLT",
+          "sha256": "338746ce6a852c55a2850f6d3733c950815340d057ed088a24345457c5de98ae"
+        },
+        "FVLTRule30PeriodicSeedControlV1": {
+          "imports": [
+            "FVLTTemporalMismatchEnergyV1",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers"
+          ],
+          "path": "theorems/FVLTRule30PeriodicSeedControlV1.lean",
+          "provider": "FVLT",
+          "sha256": "50c9c68f5cf871b95201163615b114ef82f411c639e527044fa0cecda51c9802"
+        },
+        "FVLTRule30PsiSupportBridgeV1": {
+          "imports": [
+            "FVLTRule30LiftedBaselineV1"
+          ],
+          "path": "theorems/FVLTRule30PsiSupportBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "355076d92f103d794af761e588f4f584a3395472bbc5c17c07e8658d5486d8a2"
+        },
+        "FVLTRule30RightStripV1": {
+          "imports": [
+            "FVLTRule30FiniteReconstructionV1",
+            "Mathlib.Data.Fintype.Pi",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTRule30RightStripV1.lean",
+          "provider": "FVLT",
+          "sha256": "53caad20339203c2bd2ec7efaaf4c56d589d69d38a44e6d794f61d1dbc95511d"
+        },
+        "FVLTRule30SecondLeftMismatchV1": {
+          "imports": [
+            "FVLTRule30LeftTemporalEnergyV1"
+          ],
+          "path": "theorems/FVLTRule30SecondLeftMismatchV1.lean",
+          "provider": "FVLT",
+          "sha256": "5b061591d063faed3e8fe2e703b4460dbbdfc0432e56cb1a52b94be709703291"
+        },
+        "FVLTRule30SpinV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30LeftConductorTransferV1",
+            "FVLTWovenKitBridgeV1",
+            "FVLTNoWrapPaddingV1"
+          ],
+          "path": "theorems/FVLTRule30SpinV1.lean",
+          "provider": "FVLT",
+          "sha256": "18bc0e668195b2a68b7dce3a69457b578b79470d8fe4cb6b9d67506be657780d"
+        },
+        "FVLTRule30TemporalLeakEnergyV1": {
+          "imports": [
+            "FVLTTemporalMismatchEnergyV1",
+            "FVLTS4fMaskedLeakV1",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "theorems/FVLTRule30TemporalLeakEnergyV1.lean",
+          "provider": "FVLT",
+          "sha256": "8ad5cfe7e4b8a489bf2e1f4eb4e7b282daedc3a4b9c1e28565ca300ace645624"
+        },
+        "FVLTS4dScannerV1": {
+          "imports": [
+            "FVLTS4dSpanReductionV1",
+            "Mathlib.Tactic.ByContra"
+          ],
+          "path": "theorems/FVLTS4dScannerV1.lean",
+          "provider": "FVLT",
+          "sha256": "f16e0c09ba11d34ec38e537741480739c112ff5b1637bca4dcfd37c8c07f9438"
+        },
+        "FVLTS4dSpanReductionV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30FiniteConfigs",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers"
+          ],
+          "path": "theorems/FVLTS4dSpanReductionV1.lean",
+          "provider": "FVLT",
+          "sha256": "5b399feaa69e0d5acdf124b38bff4c83f95b7b5ae6c78a74a52df855e93f82f5"
+        },
+        "FVLTS4eUniformPeriodV1": {
+          "imports": [
+            "FVLTS4dSpanReductionV1"
+          ],
+          "path": "theorems/FVLTS4eUniformPeriodV1.lean",
+          "provider": "FVLT",
+          "sha256": "310765b63404c127352a956fcec506926a6c9aca922a0930e1c0adb884c43800"
+        },
+        "FVLTS4fMaskedLeakV1": {
+          "imports": [
+            "FVLTS4eUniformPeriodV1"
+          ],
+          "path": "theorems/FVLTS4fMaskedLeakV1.lean",
+          "provider": "FVLT",
+          "sha256": "759cdb32f73d9f8cf26df637b1188af618d9dbc9cee052ab6c4bd50ff88fe69b"
+        },
+        "FVLTS4fSpanTimeV1": {
+          "imports": [
+            "FVLTS4dSpanReductionV1",
+            "FVLTS4dScannerV1"
+          ],
+          "path": "theorems/FVLTS4fSpanTimeV1.lean",
+          "provider": "FVLT",
+          "sha256": "16eb2cd4e794a0fd13f230746aff510692e9eb7240f86bf03de22337b7a125a1"
+        },
+        "FVLTS4gForcedBitCountV1": {
+          "imports": [
+            "FVLTS4gLeftScreenV1",
+            "Mathlib.Data.Fintype.Card",
+            "Mathlib.Data.Fintype.BigOperators"
+          ],
+          "path": "theorems/FVLTS4gForcedBitCountV1.lean",
+          "provider": "FVLT",
+          "sha256": "8927e1070a8e31e1d2874e178a8d4c80d778e691c5b0e2849ba7e9fed3ccf88a"
+        },
+        "FVLTS4gLBEImplicationV1": {
+          "imports": [
+            "FVLTS4gLeftScreenV1",
+            "FVLTS4eUniformPeriodV1",
+            "Mathlib.Data.Nat.Find"
+          ],
+          "path": "theorems/FVLTS4gLBEImplicationV1.lean",
+          "provider": "FVLT",
+          "sha256": "5a1cd3cbb3a64df67d1c2a3142932608b455b16ad88d3c617edad290eace7288"
+        },
+        "FVLTS4gLeftScreenV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30DrivenLeft",
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Mathlib.Data.Fintype.Card"
+          ],
+          "path": "theorems/FVLTS4gLeftScreenV1.lean",
+          "provider": "FVLT",
+          "sha256": "609fda4d02d178dcbe4cadad58b3e4f588757b369e32e3c2ee9126a326e369ad"
+        },
+        "FVLTS4hAlternatingZeroV1": {
+          "imports": [
+            "FVLTS4hInfinitePinsV1"
+          ],
+          "path": "theorems/FVLTS4hAlternatingZeroV1.lean",
+          "provider": "FVLT",
+          "sha256": "fc2c89f6c3f4fdf047605babbde34e9f9d47de35f80e71bad3cd5f3a31a2d9e1"
+        },
+        "FVLTS4hFiniteTailV1": {
+          "imports": [
+            "FVLTS4hInfinitePinsV1"
+          ],
+          "path": "theorems/FVLTS4hFiniteTailV1.lean",
+          "provider": "FVLT",
+          "sha256": "273c0b17d08b5f1168c29b8bbf755413de26310b1ba7a29a6760e7ccd93120be"
+        },
+        "FVLTS4hInfinitePinsV1": {
+          "imports": [
+            "FVLTS4gForcedBitCountV1",
+            "FVLTS4gLBEImplicationV1"
+          ],
+          "path": "theorems/FVLTS4hInfinitePinsV1.lean",
+          "provider": "FVLT",
+          "sha256": "dcd01220cef1ae8383eb33ded42d0da88b02adf2e666d983cb095a2dcb1a9a14"
+        },
+        "FVLTS4iResidualV1": {
+          "imports": [
+            "FVLTS4hFiniteTailV1",
+            "FVLTS4hAlternatingZeroV1"
+          ],
+          "path": "theorems/FVLTS4iResidualV1.lean",
+          "provider": "FVLT",
+          "sha256": "c2d3ef003597ee9ef1b0cf1db5cb5f58d717e922856e3691806031c9c31a3632"
+        },
+        "FVLTS4iUniformPaddingV1": {
+          "imports": [
+            "FVLTS4hInfinitePinsV1"
+          ],
+          "path": "theorems/FVLTS4iUniformPaddingV1.lean",
+          "provider": "FVLT",
+          "sha256": "ad64c13497082abd7c6dde1befe75cc63ac966ba2f1730678d5a187f2b0bd1ff"
+        },
+        "FVLTS4jBoundedDeathV1": {
+          "imports": [
+            "FVLTS4iUniformPaddingV1",
+            "FVLTS4hFiniteTailV1"
+          ],
+          "path": "theorems/FVLTS4jBoundedDeathV1.lean",
+          "provider": "FVLT",
+          "sha256": "06fc4197a9e87419e6e22a6a3efd1571cb878b0d7e99961a936050e0a257dbf6"
+        },
+        "FVLTS4kCollapseV1": {
+          "imports": [
+            "FVLTS4kCoreV1"
+          ],
+          "path": "theorems/FVLTS4kCollapseV1.lean",
+          "provider": "FVLT",
+          "sha256": "a20cdb051549a2b980375c894d244ad25958cc878c841e00bf6e9fc108f2e905"
+        },
+        "FVLTS4kCoreV1": {
+          "imports": [
+            "FVLTS4jBoundedDeathV1"
+          ],
+          "path": "theorems/FVLTS4kCoreV1.lean",
+          "provider": "FVLT",
+          "sha256": "10e7def56cb690ab99518c8a0f7bcd23825766d21e45667b06e5139523aa1297"
+        },
+        "FVLTS4kDomReductionV1": {
+          "imports": [
+            "FVLTS4kCoreV1"
+          ],
+          "path": "theorems/FVLTS4kDomReductionV1.lean",
+          "provider": "FVLT",
+          "sha256": "c4cbc6a429d2b5707913672373a3a659aa4a3fbfcf0d915040f1604dedfdd736"
+        },
+        "FVLTS4lZeroBoundaryV1": {
+          "imports": [
+            "FVLTS4kCoreV1",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary"
+          ],
+          "path": "theorems/FVLTS4lZeroBoundaryV1.lean",
+          "provider": "FVLT",
+          "sha256": "8f296d544790858094d7e2580154f6085bf75788df49776a87808a87f87463fe"
+        },
+        "FVLTS4mCoordinatesV1": {
+          "imports": [
+            "FVLTS4hInfinitePinsV1",
+            "FVLTS4hFiniteTailV1",
+            "FVLTS4lZeroBoundaryV1",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary"
+          ],
+          "path": "theorems/FVLTS4mCoordinatesV1.lean",
+          "provider": "FVLT",
+          "sha256": "5196d915054aa4f6c533dbec21fa3acd490121be0e73766d7e4648d513359032"
+        },
+        "FVLTS4mMachineBridgeV1": {
+          "imports": [
+            "FVLTS4mResidualV1",
+            "FVLTS4mCoordinatesV1"
+          ],
+          "path": "theorems/FVLTS4mMachineBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "5d250bd4a4f62304698cd5921da5129fafe2e55abb40b4381df2940d857fd644"
+        },
+        "FVLTS4mOddPhaseThetaV1": {
+          "imports": [
+            "FVLTS4mCoordinatesV1",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary"
+          ],
+          "path": "theorems/FVLTS4mOddPhaseThetaV1.lean",
+          "provider": "FVLT",
+          "sha256": "d72bbca61534002cec7c6015e3453183c405183d14cf977eb51b57f0a1bda7f0"
+        },
+        "FVLTS4mResidualV1": {
+          "imports": [
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTS4mResidualV1.lean",
+          "provider": "FVLT",
+          "sha256": "d4fddc2e936201f7fe8cac5afe3688d7d2792adee9e566899b1c567d68649aa2"
+        },
+        "FVLTS4nHarmonicTransportV1": {
+          "imports": [
+            "FVLTS4nShellTransportV1",
+            "FVLTConductorProjectorsV1"
+          ],
+          "path": "theorems/FVLTS4nHarmonicTransportV1.lean",
+          "provider": "FVLT",
+          "sha256": "a6306ef4748761c30d7913e00a65a9fb6fcfb489e5d4263bd905b5252413290f"
+        },
+        "FVLTS4nPaddingWalkV1": {
+          "imports": [
+            "FVLTWovenCanonicalV1",
+            "Mathlib.Data.Nat.Prime.Basic",
+            "Mathlib.Algebra.Ring.Parity"
+          ],
+          "path": "theorems/FVLTS4nPaddingWalkV1.lean",
+          "provider": "FVLT",
+          "sha256": "c91d67ae728305dc9893f9a503abea63887158ee0d26a16e2c55e26011af3917"
+        },
+        "FVLTS4nPrimeReadoutV1": {
+          "imports": [
+            "FVLTConductorProjectorsV1",
+            "Mathlib.Data.Nat.Prime.Basic",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTS4nPrimeReadoutV1.lean",
+          "provider": "FVLT",
+          "sha256": "7f4289660cb04df52f25cfc76868a5a8b79aac19aaf420a4086a7b53c6c874b5"
+        },
+        "FVLTS4nShellTransportV1": {
+          "imports": [
+            "FVLTWovenEvolutionV1"
+          ],
+          "path": "theorems/FVLTS4nShellTransportV1.lean",
+          "provider": "FVLT",
+          "sha256": "3707e37f2d0310fcecef23fdce28ec4688fe46de4fd6fb69043ebbc59861f56f"
+        },
+        "FVLTS4qGatePhaseV1": {
+          "imports": [
+            "FVLTS4qSpinGateV1",
+            "FVLTHelixGearboxV1"
+          ],
+          "path": "theorems/FVLTS4qGatePhaseV1.lean",
+          "provider": "FVLT",
+          "sha256": "5edac3c93e7ce702cbf71a813bbc7e00a8851cbf06b62ae2ff204dbf384199c4"
+        },
+        "FVLTS4qSpinGateV1": {
+          "imports": [
+            "S4n_G_PeriodTwoTargetIV1",
+            "FVLTWovenEvolutionV1"
+          ],
+          "path": "theorems/FVLTS4qSpinGateV1.lean",
+          "provider": "FVLT",
+          "sha256": "fbfd5567125f0ec31e939a5fa32179ac3c32d52114712c4014babb32ce6b2f79"
+        },
+        "FVLTS4sRule150PenV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Realization",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTS4sRule150PenV1.lean",
+          "provider": "FVLT",
+          "sha256": "89c0410f3e34f1e6d8341a094cddf25be040476e8716c45b4991dc5d2813f0df"
+        },
+        "FVLTS4sSqueezeCornersV1": {
+          "imports": [
+            "FVLTS4qSpinGateV1"
+          ],
+          "path": "theorems/FVLTS4sSqueezeCornersV1.lean",
+          "provider": "FVLT",
+          "sha256": "ecafdae13a5dd400ab19d9307ec1542ed5de493236902a8099123a98c43bfd57"
+        },
+        "FVLTTemporalMismatchEnergyV1": {
+          "imports": [
+            "FVLTConductorProjectorsV1",
+            "FVLTS4nPrimeReadoutV1"
+          ],
+          "path": "theorems/FVLTTemporalMismatchEnergyV1.lean",
+          "provider": "FVLT",
+          "sha256": "c894cdb019a663472f3b6acb171bb7a78239570241b1ee85eb0e26e72438b6dc"
+        },
+        "FVLTTurnFourierV1": {
+          "imports": [
+            "FVLTNaturalFanV1",
+            "Mathlib.Analysis.Fourier.ZMod"
+          ],
+          "path": "theorems/FVLTTurnFourierV1.lean",
+          "provider": "FVLT",
+          "sha256": "4b61e9805e100107bf8e1124dedd3b724b3abc7bb23622ec1c64acaf07ffe1c6"
+        },
+        "FVLTTwoClockV1": {
+          "imports": [
+            "FVLTNaturalFanV1",
+            "Mathlib.Data.ZMod.Basic",
+            "Mathlib.Data.Nat.ModEq",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTTwoClockV1.lean",
+          "provider": "FVLT",
+          "sha256": "78fa069e7ebb93504d7f8189459d6e0f31793a529feea169fd5e3780451b4fbf"
+        },
+        "FVLTWovenCanonicalV1": {
+          "imports": [
+            "Mathlib.Data.Int.ModEq",
+            "Mathlib.Tactic"
+          ],
+          "path": "theorems/FVLTWovenCanonicalV1.lean",
+          "provider": "FVLT",
+          "sha256": "12d9e212eacd9e0b69e6a93cf96354623eaf93c8da2bbb9530267e7938b2db7a"
+        },
+        "FVLTWovenCertificateV1": {
+          "imports": [
+            "FVLTWovenEvolutionV1"
+          ],
+          "path": "theorems/FVLTWovenCertificateV1.lean",
+          "provider": "FVLT",
+          "sha256": "4b3fe2991403ab2a3dbf5e02810b17aa38f282718662a9234452c824a025ecf0"
+        },
+        "FVLTWovenCylinderV1": {
+          "imports": [
+            "FVLTFiniteStateObstructionV1",
+            "FVLTRingSemanticsV1",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "path": "theorems/FVLTWovenCylinderV1.lean",
+          "provider": "FVLT",
+          "sha256": "47a30f1ddbd80503b6a13a7a94022f3ceb8b07fa429f9a4c5927c053224bfbf3"
+        },
+        "FVLTWovenEvolutionV1": {
+          "imports": [
+            "FVLTWovenCanonicalV1"
+          ],
+          "path": "theorems/FVLTWovenEvolutionV1.lean",
+          "provider": "FVLT",
+          "sha256": "7f7d7a0c7c39b022210d76df639f16ef34366097a6d9f9d2562f2903a99fd88f"
+        },
+        "FVLTWovenFiniteHorizonV1": {
+          "imports": [
+            "FVLTWovenCertificateV1"
+          ],
+          "path": "theorems/FVLTWovenFiniteHorizonV1.lean",
+          "provider": "FVLT",
+          "sha256": "5af661d102ceda9e4ddb6aa8422e422d2b7fdb72b7c7ed12e671a762ac5c9150"
+        },
+        "FVLTWovenKitBridgeV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen",
+            "FVLTWovenEvolutionV1",
+            "FVLTFiniteStateObstructionV1",
+            "FVLTWovenCylinderV1"
+          ],
+          "path": "theorems/FVLTWovenKitBridgeV1.lean",
+          "provider": "FVLT",
+          "sha256": "5108ba11a9e30cbb0bf93908995839214745786d4f5ba1479d2492605525936e"
+        },
+        "Ruliology.CellularAutomata.Rule30BlackRuns": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Diagonals",
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "0cb0257282b6695cbe9f42c4ac6930ce3df743f397557debd2e768150f8e5dda"
+        },
+        "Ruliology.CellularAutomata.Rule30Certificates.GateTrap": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30StripCertificates",
+            "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/GateTrap.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "8f752c62210aa7db78a90ec35520302da5a7f11ee282d2c11de4d947a87c163f"
+        },
+        "Ruliology.CellularAutomata.Rule30Diagonals": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Diagonals.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "4bbdd2e9fbe0ba2cd47479c5054b01f37be9df7724b5cd8758917f1ecc500791"
+        },
+        "Ruliology.CellularAutomata.Rule30DrivenLeft": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "ef84f762e3a434cba07ff90affce9a5b6ba04828ebc78ab704e9b6c3c754b0e1"
+        },
+        "Ruliology.CellularAutomata.Rule30DrivenPrefix": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoSideways",
+            "Ruliology.CellularAutomata.Rule30SpacingRenormalization"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30DrivenPrefix.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "7be112c4105a8f94196eb8fe08335238df415d53176146ffcd847e6cd3b988dc"
+        },
+        "Ruliology.CellularAutomata.Rule30Ether": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30StripCertificates",
+            "Ruliology.CellularAutomata.Rule30Diagonals"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Ether.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9413bfbf7b8d53f8320160d28b1c8ec7644a12369bcc224be9405415c27e282d"
+        },
+        "Ruliology.CellularAutomata.Rule30FiniteConfigs": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoSideways"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "11a2d601078947f7bbb863cf67cbbb9757a0cc2e78a3b2a45f82f79f3162b84a"
+        },
+        "Ruliology.CellularAutomata.Rule30GateTrap": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Certificates.GateTrap",
+            "Ruliology.CellularAutomata.Rule30PeriodTwoSideways",
+            "Ruliology.CellularAutomata.Rule30DrivenPrefix",
+            "Ruliology.CellularAutomata.Rule30SpacingRenormalization",
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30GateTrap.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "20e8c3284bb0393bf8ca5b26d459b0aad82409c589a7f66f7de428a91982b8c2"
+        },
+        "Ruliology.CellularAutomata.Rule30Jen": {
+          "imports": [],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Jen.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "0700944834df40a026191a7fe4c1ab22114c6509a319afc1d71877e30a22c6bc"
+        },
+        "Ruliology.CellularAutomata.Rule30LeftConductorTransferV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "theorems/Ruliology/CellularAutomata/Rule30LeftConductorTransferV1.lean",
+          "provider": "FVLT",
+          "sha256": "23668e9bb27f8345df9d1b21064033de3406da5234adb453c6d0246a261aa54d"
+        },
+        "Ruliology.CellularAutomata.Rule30MaskedJen": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "44fe75c8865d6edd4a6cddeeec9430d32fed7e06e47803c35b267024192dbfb5"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwo": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30BlackRuns",
+            "Ruliology.CellularAutomata.Rule30DrivenLeft"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "00dd86544ed7763a08271f8a8d3327d4f3cda7f60c5fc5c92ad467b43dd85769"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers",
+            "Ruliology.CellularAutomata.Rule30Ether"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoCoupled.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "90114755393034b0626ce4d4c276d5cc25df4013d27db265be1791621cc93c98"
+        },
+        "Ruliology.CellularAutomata.Rule30PeriodTwoSideways": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwoCoupled"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoSideways.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d08b1d0d0ea35051855323fbf1e8a88f01ab39a89ad0361b76f161437c206b54"
+        },
+        "Ruliology.CellularAutomata.Rule30Prize": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Prize.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9d6bc9deff317ec056d9d321c1fb0373fdaba808d91112da3c7870e7562f283c"
+        },
+        "Ruliology.CellularAutomata.Rule30Realization": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30Jen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30Realization.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "da6444504fc3d9789ccdae0f042f63e980b6f0de1ce23958d5387e6d4999eac5"
+        },
+        "Ruliology.CellularAutomata.Rule30SpacingRenormalization": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary",
+            "Ruliology.CellularAutomata.Rule30Prize"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30SpacingRenormalization.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "81599e80c7b8befeb0f33dfd917c40107fc0034b9958a1db90fb440799eb9579"
+        },
+        "Ruliology.CellularAutomata.Rule30StripCertificates": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30MaskedJen"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificates.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "9a359c0afc4151b62bcb7a05f240a56c37f3c93d3233bb1f0a0af4d54b72fb94"
+        },
+        "Ruliology.CellularAutomata.Rule30ZeroBoundary": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30PeriodTwo"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "4b68df588d1748903fa407bedaad87a74e2815a17f9cac81c3997b1768db1551"
+        },
+        "Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary",
+            "Ruliology.CellularAutomata.Rule30Realization"
+          ],
+          "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryBarriers.lean",
+          "provider": "Rule30PrizeKit",
+          "sha256": "d16659ead7a294ff46d1ee37019d720fed76d4d35aa8be310a7ea65757289765"
+        },
+        "S4g": {
+          "imports": [
+            "FVLTS4gLeftScreenV1",
+            "FVLTS4gForcedBitCountV1",
+            "FVLTS4gLBEImplicationV1"
+          ],
+          "path": "theorems/S4g.lean",
+          "provider": "FVLT",
+          "sha256": "02dde2b1e15d9643d62f523ed92886c57691fa08049f01b94e542507cf43b5a7"
+        },
+        "S4h": {
+          "imports": [
+            "FVLTS4hInfinitePinsV1",
+            "FVLTS4hFiniteTailV1",
+            "FVLTS4hAlternatingZeroV1"
+          ],
+          "path": "theorems/S4h.lean",
+          "provider": "FVLT",
+          "sha256": "9d30ac350a811ab3bebdeeda185db5ff5cb19fe3ef5dc4904de929e9616bb551"
+        },
+        "S4h_G_CantorShiftV1": {
+          "imports": [
+            "S4g"
+          ],
+          "path": "theorems/S4h_G_CantorShiftV1.lean",
+          "provider": "FVLT",
+          "sha256": "656a5818c5b26cca8b31c3b72a78134c0a6dcca0dcad0cab2c3a59749ad82878"
+        },
+        "S4i_G_UniformLatchV1": {
+          "imports": [
+            "S4h",
+            "S4h_G_CantorShiftV1"
+          ],
+          "path": "theorems/S4i_G_UniformLatchV1.lean",
+          "provider": "FVLT",
+          "sha256": "95e829080af22113200b154123ef1fc027dbf2a85af9e1dd08baa9382cbefd51"
+        },
+        "S4j_G_UniformCascadeV1": {
+          "imports": [
+            "S4i_G_UniformLatchV1"
+          ],
+          "path": "theorems/S4j_G_UniformCascadeV1.lean",
+          "provider": "FVLT",
+          "sha256": "3b0aad2ef0af0ad80fc2a5e3ef0ab598d812107d1059f407618ad81df87d56b1"
+        },
+        "S4k_G_DecreasingMeasureV1": {
+          "imports": [
+            "S4j_G_UniformCascadeV1"
+          ],
+          "path": "theorems/S4k_G_DecreasingMeasureV1.lean",
+          "provider": "FVLT",
+          "sha256": "cb5b6f9bc11e2d3df191ab2f654f0f035083e80b901097ebb92553d277b652c4"
+        },
+        "S4l_G_ZeroBoundaryPotentialsV1": {
+          "imports": [
+            "S4k_G_DecreasingMeasureV1"
+          ],
+          "path": "theorems/S4l_G_ZeroBoundaryPotentialsV1.lean",
+          "provider": "FVLT",
+          "sha256": "b8cf4f6b624b50854a0c45f01ede33e55be457d50da7d14dafbea0a4f43f70b5"
+        },
+        "S4m_G_PeriodTwoResidualsV1": {
+          "imports": [
+            "Ruliology.CellularAutomata.Rule30ZeroBoundary",
+            "FVLTS4iResidualV1",
+            "S4l_G_ZeroBoundaryPotentialsV1"
+          ],
+          "path": "theorems/S4m_G_PeriodTwoResidualsV1.lean",
+          "provider": "FVLT",
+          "sha256": "5b2989dc915afcecf5b352238c4f807434db7f4f6cfc6cc42af6005a1fe20b25"
+        },
+        "S4n_G_PeriodTwoTargetIV1": {
+          "imports": [
+            "S4m_G_PeriodTwoResidualsV1"
+          ],
+          "path": "theorems/S4n_G_PeriodTwoTargetIV1.lean",
+          "provider": "FVLT",
+          "sha256": "e71fc43652f33f684014b33c0885440671f11425d9fbf1faa91985a3932e86d5"
+        }
+      }
+    }
+  },
+  "lean": "v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+}
