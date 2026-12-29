@@ -155,3 +155,29 @@ In a fixed row let a and b count earlier completed packets in the absolute signe
 ## Strip27 — products that finish at the same endpoint
 
 Let N be the numerator and h the next eligible endpoint after e. If the quotient at e is n, it drops by h precisely when the product dn lies in (floor(N/h), floor(N/e)]. A strip of width at most one admits at most one product. Inside any finite group of signed differences, combining them before taking absolute values saves twice the smaller of the positive and negative masses. Apply this first within each product and then across products ending together. The fringe inequality constrains the extra signed sum needed for two nested prefixes to reach different magnitudes. These identities give no uniform lower bound on either mass and leave the signed remainder open.
+
+## Vernier interference across removal depths
+
+**Open question.** Can the true Möbius signs on integers coprime to six provide uniformly bounded capacity for the signed interactions without using an endpoint twice? None of the five modules assumes the principal window, RH or GRH. The arguments concern a specified upper interval. Independent cancellation for the full population remains open.
+
+Read [VernierBridge](VernierBridge.lean) for the finite energy comparison and conditional slot argument. In [UpperRegion](UpperRegion.lean) at x = 48n² the triangle 7n < d < e ≤ 8n already has a constant kernel. Giving that triangle its own uniform linear upper budget would imply square-root control of all partial sums of bounded coefficients for which the budget holds. The neighboring region can still interfere with it.
+
+[SurvivorBand](SurvivorBand.lean) takes integer x ≥ 3 and the interval √x < d ≤ √(3x). The pair weight is 1 plus the indicator of 3x/2 < de ≤ 2x. Under the stated balance, prefix and disjointness conditions the absolute internal cost across the removal passes is at most twice the interval size. The terminal triangle plus its ledger of signed interactions remains to be bounded. [ReciprocalCuts](ReciprocalCuts.lean) proves a factor-three estimate for the squared readings using a supplied envelope at the distinct raw cuts for eligible support and x ≥ 289. This does not bound the envelope.
+
+[Rectangles](Rectangles.lean) proves that disjoint sets of endpoints covering absolute charges at rate C suffice to bound the total magnitude by C√(3x). With constructed signs at x = 10000n² the total n(n−3)/2 rules out a geometry-only argument. This family is not asserted to have Möbius signs. The numerical examples at 1296 and 1440 verify the stated arithmetic on literal inputs. Neither the derivation of those inputs from a sieve nor an all-cutoff capacity assertion is certified by these examples.
+
+### Replay
+
+With Lean 4.35.0 and Mathlib available, run from this directory in a clean build environment.
+
+```sh
+set -eu
+export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+for m in VernierBridge UpperRegion SurvivorBand ReciprocalCuts Rectangles
+do
+  lean -j2 -DautoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
+  leanchecker -v "$m"
+done
+```
+
+The five adjacent logs include source hashes, reports for all 52 theorems and kernel replay results. SurvivorBand imports UpperRegion. ReciprocalCuts and Rectangles each import SurvivorBand.
