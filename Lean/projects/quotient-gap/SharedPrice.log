@@ -1,0 +1,16 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+1e020557839a47caadc24d0dc740bf0e1e27e4689a48f2dfe00d36bdd028cad0  GlobalSlope.lean
+e23a91f7c0f8b3f9c9f33084ea98fdde77b5011279763e9a7a5828013ebe9b82  SharedPrice.lean
+'SharedPrice.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrice.heron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrice.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrice.orientation' depends on axioms: [propext]
+'SharedPrice.combine' depends on axioms: [propext]
+'SharedPrice.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrice.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrice.swapFour' depends on axioms: [propext, Quot.sound]
+'SharedPrice.charge' depends on axioms: [propext, Quot.sound]
+'SharedPrice.four' depends on axioms: [propext, Quot.sound]
+'SharedPrice.floorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SharedPrice
+PASS

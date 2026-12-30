@@ -779,3 +779,9 @@ Each width has a linear budget across all refreshes. A selected-subset construct
 [Report](GlobalSlope.md) · [Lean](GlobalSlope.lean) · [Nucleus replay](GlobalSlope.log) · [Cases](slope.csv) · [Reproduction](slope_check.py) · [Sage](slope_sage.py)
 
 Finite secants, signed area and the trace obstruction for common positive envelopes. The uniform arithmetic estimate remains open.
+
+### Shared diversity and equal-span alternatives
+
+[Report](SharedPrice.md) · [Lean](SharedPrice.lean) · [Nucleus replay](SharedPrice.log) · [Cases](price.csv) · [Reproduction](price_check.py)
+
+A sharp triangle cost and an obstruction for arbitrary disjoint opposite-pair removals from the full Möbius population. The prescribed sweep and the undeleted form remain open.
