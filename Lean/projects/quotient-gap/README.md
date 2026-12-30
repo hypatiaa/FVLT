@@ -881,3 +881,9 @@ The removed square costs at most 96n on every translated strip and 192n on any c
 [Report](MixedShift.md) · [Lean](MixedShift.lean) · [Nucleus replay](MixedShift.log) · [Cases](shift79.csv) · [Reproduction](shift79_check.py)
 
 For the full Möbius input the hand proof uses Matomäki–Radziwiłł to save a power of the logarithm in the cost of changing to refreshed survivors. Lean verifies finite estimates. The linear bound and the full form remain open.
+
+### Ranked short intervals
+
+[Report](RankTail.md) · [Lean](RankTail.lean) · [Nucleus replay](RankTail.log) · [Cases](rank80.csv) · [Reproduction](rank80_check.py)
+
+The hand argument bounds the refresh change by O(n (log n)^(99/100)). Lean verifies the conditional rank and summation steps. The full form and uniform linear bound remain open.
