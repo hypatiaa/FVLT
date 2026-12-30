@@ -923,3 +923,9 @@ Below n^(2/3−ε), the absolute weighted change in the complex squares saves ev
 [Hand argument](DensityBand.md) · [Lean](DensityBand.lean) · [Nucleus replay](DensityBand.log) · [Cases](density86.csv) · [Reproduction](density86_check.py)
 
 The proposed Mellin argument extends stability of the weighted change to each fixed exponent below 13/15. Lean verifies the finite budget steps under their hypotheses. Uniform cancellation of the original signed modes and constant remains open.
+
+### A crossing test for the conductor estimates
+
+[Report](CrossProbe.md) · [Lean](CrossProbe.lean) · [Nucleus replay](CrossProbe.log) · [Cases](probe87.csv) · [Reproduction](probe87_check.py)
+
+Balanced changes preserve the initial residue totals but can force a large refreshed reading on the full support. The genuine Möbius question remains open. Lean verifies the algebra. The analytic transfer and the control construction are hand arguments.
