@@ -55,7 +55,7 @@ def run(n):
 
 if __name__=='__main__':
     import sys
-    ns=[41,145,193,1065,12397,16069,50000,250000,1000000,2000000]
+    ns=[40,41,145,193,1065,12397,16069,50000,250000,1000000,2000000]
     m=sieve(isqrt(3*max(ns)**2));U=m.cumsum()
     if '--search' in sys.argv:
         for n in range(2,30001):
