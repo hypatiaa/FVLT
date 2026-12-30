@@ -444,3 +444,37 @@ As h varies, each g reaches every address exactly once. Lean verifies the ordere
 At n = 145, bin 5 has four primes 191,193,197,199 at levels −10,−10,−12,−12. All share the zero address. Each nonzero shift gives Z(h) = 336, so the local Z is 5,040 against a requirement of 5,112. Despite a trivial stabilizer, E_bin = 168 exceeds 3D_bin = 132. Globally E = 560 and 3D = 1,104. Thus a binwise argument fails. The open issue is a quantitative estimate across bins.
 
 Run budget_check.py with NumPy alongside overlap_check.py. The CSV gives unsigned histogram period counts, signed shift minima and defects, and the sum and maximum of positive local excesses. Shift bit zero corresponds to 5. The finite data, incidence checks and matching counts are computational. The Lean theorem overdraw verifies the supplied local pattern numerically.
+
+### Golay tetrads and the missing signed product
+
+[Lean](GolayShift.lean) · [Nucleus replay](GolayShift.log) · [Reproduction](golay_check.py) · [Measurements](golay.csv)
+
+Unsigned code geometry alone cannot force Z ≥ 32Q − 6D. The uniform inequality for the actual Möbius population remains open. No principal window, RH or GRH enters the test.
+
+#### One explicit lift
+
+Use the four divisibility bits on 5, 7, 11 and 13. In the six-column Miracle Octad Generator, fill the corresponding tetrads, use the first column for their parity and leave the second empty. These guards are a choice of encoding. The two original divisibility bits are fixed by coprimality. Every selected column contains all four field elements with sum zero. Thus the hexacode label is the zero word, every column has even parity, and the top row has even parity. This tests the full-tetrad subcode only. It does not certify a unique lift or use nonzero hexacode labels.
+
+The map is injective and XOR-linear. Ten nonzero shifts have weight 8 and five have weight 16. Summing the two shift shells gives the original Z because every shift is still included exactly once. Changing the metric without proving a comparison would change the test.
+
+#### A separating control
+
+Keep every endpoint, bin, address and response level fixed. Multiply the outer Möbius sign by the parity character of the four active bits. This changes the sign on odd addresses, leaving D and Q unchanged. It is a control with frozen responses, not another evaluation of the original Möbius sum. For squarefree d the new sign equals μ(d / gcd(d,5005)), since the omitted prime factors are precisely the active bits.
+
+At n = 145, all 32 endpoints are distinct and the parity twist aligns every sign at −1. D = 368, Q = 690, 3D = 1104 and the required shift sum is 19872.
+
+| Sign rule | E | Z | Z less threshold |
+| --- | ---: | ---: | ---: |
+| Original Möbius | 560 | 20960 | +1088 |
+| Parity twist | 1108 | 19864 | −8 |
+
+The Lean file checks the column arithmetic, population and exclusion lists, actual Möbius signs, explicit responses, energies and comparison. The interpretation via the MOG parity rules and the preceding shift identity is given here. The two sign rules are separate evaluations. Neither supplies endpoints to the other. The original ordered matching is unchanged.
+
+#### What arithmetic still has to supply
+
+Let A and B be the signed cut totals on even and odd addresses, respectively. Sum over all bins and cuts. Write C = Σ AB and Eₚ = Σ(A−B)². Then
+
+    E = Eₚ + 4C
+    Z ≥ 32Q − 6D  iff  4C ≤ 3D − Eₚ.
+
+At 145 the product C is −137. At 2,000,000 it is −147,305,036. Run golay_check.py alongside overlap_check.py. The script aggregates the original signed cut vectors into a Gram matrix and compares all 16 Walsh characters and all 32,768 global address sign choices modulo simultaneous negation. It replays the original matching and checks the two shell totals. The parity twist attains the maximum, allowing ties, at all ten previously selected cutoffs. This exploratory finding provides no uniform bound on C. Even a maximum theorem alone would give no required numerical margin.
