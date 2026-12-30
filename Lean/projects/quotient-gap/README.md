@@ -311,3 +311,13 @@ Within a class of signed unit weights, the constant part of the conductor-six pa
 The supplied readings 5, 13, −33 and −13 give a zero joint response with a nonzero joint bill of 18. The link to the n = 430 experiment is computational. Synthetic equal bins can hide arbitrarily large costs from the three nonconstant responses. This construction does not assert realizability with Möbius weights. The uniform estimate for the early refinements remains open.
 
 Run the Lean 4.35.0 replay commands above with m=EisensteinSix.
+
+### Exceptional pentad and hidden mass
+
+[Lean](ExceptionalPentad.lean) · [Nucleus kernel replay](ExceptionalPentad.log) · [finite arithmetic check](pentad_check.py)
+
+The five exceptional matchings of six seats each give three two-label outer cells on the ten distinct X(5) triangle products. The fifteen cells include two disjoint five-cycles on the labels. Alternating adjacent sums around either cycle recovers twice the starting value. This recovers information while reading each endpoint twice. For a disjoint charge use just one of six perfect matchings, each taking one cell per exceptional matching.
+
+For n = 40,000,000 and q = 2 the script relabels the six seats by primes 337,349,373,397,409,421. Each selected triple product e is paired with its own smaller squarefree d with three prime factors. All twenty endpoints are distinct, coprime to six and in (n,√3 n]. For ζ = exp(πi/3) use the coefficient of ζ in μ(d)μ(e)(1+b)ζ^((e−d)/2), where b indicates 3n² < 2de ≤ 4n². All ten coefficients are positive, eight ones and two twos. Every allowed matching preserves +12 with no internal cancellation. This constructed packet tests a local sign implication only. It is neither a canonical partition nor a full cutoff counterexample.
+
+Lean proves the two named cycle implications, sign and regrouping identities, and the bound n for weights of magnitude at most two with an injective assignment of both ends into n slots. The script independently checks incidence and arithmetic. Neither the full population nor the variation over successive refinements has such an assignment here. The uniform estimate remains open. No principal window, RH or GRH input is used.
