@@ -343,6 +343,21 @@
           <input id="cursor-s" type="number" min="1" step="1" value="720" style="flex: 1; min-width: 0; font-size: 12px; padding: 3px; text-align: center; font-family: var(--font-mono);"/>
           <button id="cursor-next" title="successor s+1" style="flex: 0 0 auto; font-size: 12px; padding: 2px 8px; cursor: pointer;">+</button>
         </div>
+        <section id="atom-export" style="margin:8px 0;padding:8px;border:1px solid var(--color-border-tertiary,#bbb);border-radius:6px;font-size:11px;line-height:1.4;overflow-wrap:anywhere">
+          <label for="atom-table" style="font-size:12px;font-weight:600">Atom permutations Â· <span id="atom-source"></span></label>
+          <select id="atom-table" style="display:block;width:100%;margin:5px 0;padding:5px;font-size:12px">
+            <option value="seats">All labelled seat permutations</option>
+            <option value="unique">Distinct exponent assignments</option>
+            <option value="family">Same profile in scanned range</option>
+          </select>
+          <div id="atom-info"></div>
+          <div id="atom-pages" hidden style="margin-top:5px">
+            <label>Part <input id="atom-part" inputmode="numeric" type="text" value="1" size="6"></label> of <span id="atom-total"></span>
+            <button type="button" id="atom-next">Next part</button>
+          </div>
+          <button type="button" id="atom-save" style="display:block;width:100%;margin-top:6px;padding:7px;font-size:12px;cursor:pointer">Download CSV</button>
+          <div role="status" id="atom-status"></div>
+        </section>
         <div id="lattice-info" style="font-size: 10px; color: var(--color-text-tertiary); margin-top: 6px; font-family: var(--font-mono);"></div>
       </div>
 
@@ -2384,7 +2399,125 @@
   // Reflects the current state.latticeN position within the scanned atom list.
   // Out-of-range (e.g. when viewing a kernel highlight not covered by the
   // scan) disables prev/next.
+  // CSV for the current integer or large atom. All arithmetic in generated
+  // products and permutation ranks is exact, including above 2^53.
+  const atomCSV = (() => {
+    const el = id => document.getElementById('atom-' + id);
+    const mode = el('table'), part = el('part'), save = el('save');
+    let current;
+    function fact(n) {
+      let r = 1n;
+      for (let k = 2; k <= n; ++k) r *= BigInt(k);
+      return r;
+    }
+    const numberOf = f => f.reduce((v,t) => v * BigInt(t.p)**BigInt(t.a), 1n);
+    const factors = f => f.map(t => t.p + '^' + t.a).join(' * ') || '1';
+    const list = a => '[' + a.join(' ') + ']';
+    function refresh(force = false) {
+      const id = state.largeFac || state.latticeN;
+      if (!force && current && current.id === id && current.groups === atlasState.groups) return;
+      const f = state.largeFac || factorize(state.latticeN);
+      const N = numberOf(f), profile = profileKey(multiplicityProfile(f));
+      const group = atlasState.groups.find(g => g.key === profile);
+      const family = group ? group.atoms : [];
+      const seats = f.map((t,i) => i);
+      const counts = new Map();
+      for (const t of f) counts.set(t.a,(counts.get(t.a)||0)+1);
+      const all = fact(f.length);
+      const multiplicity = [...counts.values()].reduce((v,x) => v * fact(x), 1n);
+      const distinct = all / multiplicity;
+      const view = mode.value;
+      const total = view === 'family' ? BigInt(family.length) : view === 'unique' ? distinct : all;
+      const size = N.toString().length;
+      const limit = size > 100 || f.length > 12 ? 1000n : 40320n;
+      const pages = (total + limit - 1n) / limit;
+      current = {id,groups:atlasState.groups,f,N,profile,family,seats,multiplicity,total,view,limit,pages};
+      el('source').textContent = size < 30 ? 'Div(' + N + ')' : 'Div(N) Â· ' + size + ' digits';
+      el('source').title = String(N);
+      el('info').textContent = view === 'family'
+        ? profile + ' Â· ' + total.toLocaleString() + ' atoms in ' + atlasState.Nmin + 'â€“' + atlasState.Nmax +
+          (total ? '. Includes different prime bases.' : '. Scan a wider range to include this profile.')
+        : all.toLocaleString() + ' seat orders Â· ' + distinct.toLocaleString() + ' distinct values. ' +
+          'Each row reorders prime powers and also assigns their exponents to the original primes.';
+      part.value = '1';
+      el('pages').hidden = pages <= 1n;
+      el('total').textContent = pages.toString();
+      el('status').textContent = '';
+      label();
+    }
+    function label() {
+      const {total,pages,limit} = current;
+      const page = /^[1-9][0-9]{0,99}$/.test(part.value) ? BigInt(part.value) : 0n;
+      const valid = page > 0n && page <= pages;
+      save.disabled = !valid;
+      el('next').disabled = !valid || page >= pages;
+      const count = page === pages ? total - (page-1n)*limit : limit;
+      save.textContent = !total ? 'No matching atoms' : !valid ? 'Enter a valid part number' :
+        'Download CSV Â· ' + count.toLocaleString() + (count === 1n ? ' row' : ' rows');
+      return page;
+    }
+    // Skip whole lexicographic subtrees for direct access to any part.
+    function* orders(f, unique, rest, total, start, end, prefix = []) {
+      if (!rest.length) { yield prefix; return; }
+      const seen = new Set();
+      for (const i of rest) {
+        const a = f[i].a;
+        if (unique && seen.has(a)) continue;
+        seen.add(a);
+        const repeats = unique ? rest.filter(j => f[j].a === a).length : 1;
+        const block = total * BigInt(repeats) / BigInt(rest.length);
+        if (start < block) yield* orders(f,unique,rest.filter(j => j !== i),block,
+          start,end < block ? end : block,prefix.concat(i));
+        if (end <= block) return;
+        end -= block;
+        start = start > block ? start-block : 0n;
+      }
+    }
+    function download() {
+      refresh();
+      const page = label();
+      if (save.disabled) return;
+      const {f,N,profile,family,seats,multiplicity,total,view,limit,pages} = current;
+      const lo = (page-1n)*limit, hi = lo+limit < total ? lo+limit : total;
+      const rows = [];
+      const push = fields => rows.push(fields.map(s => '"' + String(s).replace(/"/g,'""') + '"').join(','));
+      let rank = lo;
+      const row = (ordered,assigned,ix) => {
+        const v = numberOf(assigned);
+        push([N,profile,++rank,list(ix.map(i => i+1)),list(ordered.map(t => t.p)),factors(ordered),
+          list(assigned.map(t => t.p)),list(assigned.map(t => t.a)),v,factors(assigned),
+          assigned.reduce((x,t) => x*BigInt(t.a+1),1n),assigned.some(t => t.a>1) ? 0 : (-1)**assigned.length,
+          list(assigned.map(t => t.a+1)),v===N,view==='unique' ? multiplicity : 1n]);
+      };
+      push(['selected_N','sorted_profile','row','source_seats_1_based','ordered_primes','ordered_factorization',
+        'target_primes','assigned_exponents','assigned_N','assigned_factorization','divisor_count','mobius',
+        'cyclic_orders','same_N','represented_orders']);
+      if (view === 'family') {
+        for (const a of family.slice(Number(lo),Number(hi))) row(a.fac,a.fac,[]);
+      } else {
+        for (const ix of orders(f,view==='unique',seats,total,lo,hi)) {
+          const ordered = ix.map(i => f[i]);
+          row(ordered,f.map((t,i) => ({p:t.p,a:ordered[i].a})),ix);
+        }
+      }
+      if (rank !== hi) throw new Error('Incomplete permutation range');
+      const url = URL.createObjectURL(new Blob(['\ufeff',rows.join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Div-' + (String(N).length <= 48 ? N : 'large') + '-' + view +
+        (pages>1n ? '-part-'+page : '') + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      el('status').textContent = 'CSV prepared Â· rows ' + (lo+1n) + 'â€“' + hi + ' of ' + total + '.';
+    }
+    mode.addEventListener('change',() => refresh(true));
+    part.addEventListener('input',label);
+    el('next').addEventListener('click',() => { part.value = String(label()+1n); label(); });
+    save.addEventListener('click',download);
+    return {refresh};
+  })();
   function updateAtlasPosition() {
+    atomCSV.refresh();
     const currentN = state.latticeN;
     const cs = document.getElementById('cursor-s');
     if (cs && String(currentN) !== cs.value) cs.value = String(currentN);
@@ -3981,6 +4114,7 @@
 
   function rebuild() {
     clearGroup();
+    atomCSV.refresh();
     if (state.largeFac) { LA.buildScene(); return; }   // v2-6: large-atom route
     LA.ensureExited();                                 // v2-6: restore UI on exit
     if (state.mode === 'lattice') buildLatticeScene();
