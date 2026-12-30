@@ -773,3 +773,9 @@ One sweep with frozen nearest distances has linear boundary energy and linear co
 [Report](GapRefresh.md) · [Lean](GapRefresh.lean) · [Nucleus replay](GapRefresh.log) · [Cases](gap.csv) · [Reproduction](gap_check.py)
 
 Each width has a linear budget across all refreshes. A selected-subset construction rules out a geometry-only linear bound on total span or signed change. The full band and the actual ratio survivors remain open.
+
+### Global signed autocorrelation
+
+[Report](GlobalSlope.md) · [Lean](GlobalSlope.lean) · [Nucleus replay](GlobalSlope.log) · [Cases](slope.csv) · [Reproduction](slope_check.py) · [Sage](slope_sage.py)
+
+Finite secants, signed area and the trace obstruction for common positive envelopes. The uniform arithmetic estimate remains open.
