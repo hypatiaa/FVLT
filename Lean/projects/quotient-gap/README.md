@@ -408,3 +408,39 @@ At n = 41 the pair 59 and 61 has signs −1 and responses −7. It contributes +
 Two sufficient inequalities selected after inspection are X_cut ≤ 2D and T D ≤ 6n². Together they imply L ≤ sqrt(18)n ≤ 5n. Both hold in the CSV. Running the script without arguments reproduces the CSV. The separate --short scan tests only E ≤ 3D through n = 30,000. Its largest ratio for D positive is 119050/47804 at n = 12,397, with L = 4,862. These constants are provisional. Neither inequality is necessary for linear cost.
 
 Lean checks the finite pulse and energy algebra, explicit small witness calculations and conditional budgets. The arithmetic scans and matching replay are separate computational evidence. A uniform arithmetic proof of the budget or direct control of L is still needed.
+
+### Conductor-six Vernier channels and signed divisor shifts
+
+[Lean](VernierBudget.lean) · [Nucleus replay](VernierBudget.log) · [Reproduction](budget_check.py) · [Ten cutoffs](budget.csv)
+
+Use the preceding threshold definitions. The global question X_cut ≤ 2D, equivalently E ≤ 3D, remains open independently of the principal window, RH and GRH.
+
+On each bin and cut split Δ into A and B from residues 1 and 5 modulo 6. For ζ = exp(πi/3), set V = Σ |ζA + ζ⁻¹B|² = Σ(A² − AB + B²), S = Σ(A−B)², I = Σ(A²+B²) and C = 2ΣAB. Then
+
+    E = I + C = 4V − 3S
+    E ≤ 3D  iff  4V ≤ 3(D+S).
+
+At n = 16,069, I exceeds 2D by 424 while C = −25,070. Requiring separate caps on the channels can discard useful interference. At n = 41 the only nonzero aggregate positive-lag overlap contribution is +14 at shift 2, ruling out exact off-peak cancellation for this family of cut signals.
+
+#### What the address retains
+
+The complete squarefree support gives μ(d)μ(e) by parity of its Hamming distance. Any encoding whose distances are all even loses that readout if only encoded distance parity is retained. Other decoders remain possible.
+
+At n = 193, endpoints 317 and 323 agree in bin 10, residue 5 and all six divisibility bits through 13. They have opposite signs. Their levels agree because the extra strip (230,235] has only 233 and 235 coprime to six, with opposite signs. Lean proves cancellation for every common function of the level, using the actual prefix. The script also checks the level is −4. Any function of the projected key alone misses the sign on at least one endpoint.
+
+Match opposite signs within each identical bin and level first. Remove the minimum of the two multiplicities from each side, leaving disjoint unpaired lists for the ordered matching. This preserves all Δ. If P sums absolute heights once per removed pair and R is the remaining absolute mass, then D = R + 2P. The exact test becomes E − 3R ≤ 6P. At n = 2,000,000 this removes 207,434 disjoint pairs with P = 53,008,809. No phase or shift computation creates extra matching credits.
+
+#### A quantitative translation test
+
+Inspired by the trivial-stabilizer condition in [GLn Code.Faithful](https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/Defs/Code.lean), consider the four variable bits for 5,7,11,13. Coprimality fixes the other two. For each bin and cut, let f(g) sum the signed pulses at address g in the binary four-cube. Include all empty addresses with value zero. Sum over bins and cuts in each formula.
+
+    Q = Σ Σ_g f(g)²
+    Z(h) = Σ Σ_g (f(g XOR h) − f(g))²
+    Z = Σ_h Z(h) = 32Q − 2E
+    E ≤ 3D  iff  Z ≥ 32Q − 6D.
+
+As h varies, each g reaches every address exactly once. Lean verifies the ordered-pair identity on sixteen values and the algebraic test. The finite translation experiment makes no claim to instantiate the GLn flow or its analytic hypotheses.
+
+At n = 145, bin 5 has four primes 191,193,197,199 at levels −10,−10,−12,−12. All share the zero address. Each nonzero shift gives Z(h) = 336, so the local Z is 5,040 against a requirement of 5,112. Despite a trivial stabilizer, E_bin = 168 exceeds 3D_bin = 132. Globally E = 560 and 3D = 1,104. Thus a binwise argument fails. The open issue is a quantitative estimate across bins.
+
+Run budget_check.py with NumPy alongside overlap_check.py. The CSV gives unsigned histogram period counts, signed shift minima and defects, and the sum and maximum of positive local excesses. Shift bit zero corresponds to 5. The finite data, incidence checks and matching counts are computational. The Lean theorem overdraw verifies the supplied local pattern numerically.
