@@ -863,3 +863,9 @@ Each leading conductor has an exact product test on a sufficiently refined clock
 [Report](BoundaryPath.md) · [Lean](BoundaryPath.lean) · [Nucleus replay](BoundaryPath.log) · [Cases](path76.csv) · [Reproduction](path76_check.py)
 
 Averaging every digit on one common grid leaves a single joint error. Aligning one boundary puts that error on disjoint pairs and singletons. The signed interior estimate remains open.
+
+### Six boundary cells and surviving partner signs
+
+[Report](WideCollar.md) · [Lean](WideCollar.lean) · [Nucleus replay](WideCollar.log) · [Cases](wide77.csv) · [Reproduction](wide77_check.py)
+
+Enlarging the two boundary cells destroys the matching property. The widened region still costs at most three times the occupied population. The constant and interior remain open.
