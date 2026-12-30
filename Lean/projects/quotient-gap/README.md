@@ -229,3 +229,19 @@ To interpret the scalar comparisons, let B denote the full extra band, I its wit
 The generic squareReduction theorem assumes a motion estimate and a bound at every positive square. It does not establish the bound at squares. The ownerIff equivalence is for an unrestricted pool of signed integer payments against one net balance. It does not require prefix availability or incidence with a charged interaction. The uniform cancellation problem remains open.
 
 Run the Lean 4.35.0 replay commands above with m=DepthImbalance.
+
+## The correction at square cutoffs
+
+[SquareOffset](SquareOffset.lean) · [Kernel replay](SquareOffset.log)
+
+At x = n², let B be the signed sum over distinct unordered pairs with 3n²/2 < de ≤ 2n². Classify each site by whether its square is below or at the lower edge, inside this band, or above it. Every middle pair contributes. Pairs wholly in either outer interval contribute nothing. Write X for the signed contribution across the three intervals and u for the signed sum in the middle.
+
+For integer coefficients of magnitude at most one, k is the sum of the middle squares, equivalently the number of nonzero middle coefficients. Write m for the magnitude of the total signed sum. When opposite unit signs have been exhausted in pairs, m counts the remaining signs. With C = m(m−1)/2 and W = 2X + m² + u² the exact identity is
+
+    2(B+C) = W − (k+m).
+
+The correction is bounded by twice the size of the support set. The sameOwners lemma transfers an unrestricted signed payment assignment between the two balances in either direction. It keeps one entry per site with up to two extra units of capacity per site. It assumes a funded balance and imposes no prefix or incidence restrictions.
+
+If |B+C| ≤ A and m²+u² > 2A+k+m, then X must be negative. A uniform bound at squares is still open. The example at n = 66 checks a band sum of 14 and a signed total of −8 on literal signed inputs. Their arithmetic provenance is a separate sieve calculation.
+
+Run the Lean 4.35.0 replay commands above with m=SquareOffset.
