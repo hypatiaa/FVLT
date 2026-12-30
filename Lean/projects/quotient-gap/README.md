@@ -929,3 +929,9 @@ The proposed Mellin argument extends stability of the weighted change to each fi
 [Report](CrossProbe.md) · [Lean](CrossProbe.lean) · [Nucleus replay](CrossProbe.log) · [Cases](probe87.csv) · [Reproduction](probe87_check.py)
 
 Balanced changes preserve the initial residue totals but can force a large refreshed reading on the full support. The genuine Möbius question remains open. Lean verifies the algebra. The analytic transfer and the control construction are hand arguments.
+
+### Multiplicative twists at the upper crossing
+
+[Report](PrimeTwist.md) · [Lean](PrimeTwist.lean) · [Nucleus replay](PrimeTwist.log) · [Cases](twist88.csv) · [Reproduction](twist88_check.py)
+
+The prime and five-times-prime sites expose compensation in a genuine tile. Multiplicative controls can still have large refreshed sums when prime signs can change with the cutoff. The genuine global bound remains open.
