@@ -755,3 +755,9 @@ On the sharp product strip, synchronized lower and upper steps have boundary ene
 [Report](WindowGate.md) · [Lean](WindowGate.lean) · [Nucleus replay](WindowGate.log) · [Cases](gate.csv) · [Reproduction](gate_check.py) · [Independent test](gate_direct.py)
 
 Only a narrow row interval sees deletions. Total slot and row incidences bound the change in W. Disjoint endpoints can still yield cubic boundary energy. The uniform signed residual estimate is open.
+
+### Complementary ratios and five-layer allocation
+
+[Report](RatioCycle.md) · [Lean](RatioCycle.lean) · [Nucleus replay](RatioCycle.log) · [Cases](ratio.csv) · [Reproduction](ratio_check.py)
+
+Two substrip ratios permit disjoint allocation throughout the band. The hand proof uses short interval estimates to reach any fixed coverage tolerance. Every fixed width leaves linearly many isolated sites. Uniform signed cancellation remains open.
