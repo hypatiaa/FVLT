@@ -893,3 +893,9 @@ The hand argument bounds the refresh change by O(n (log n)^(99/100)). Lean verif
 [Report](CutFlow.md) · [Lean](CutFlow.lean) · [Nucleus replay](CutFlow.log) · [Cases](cut81.csv) · [Reproduction](cut81_check.py)
 
 Sorted opposite endpoints realize the minimum total span D. The refresh change is bounded by 96n + 4D, uniformly over physical translations. Linear growth of D for the full input and the bound on the initial form remain open.
+
+### Mean square over physical translations
+
+[Report](ShiftMean.md) · [Lean](ShiftMean.lean) · [Nucleus replay](ShiftMean.log) · [Cases](mean82.csv) · [Reproduction](mean82_check.py)
+
+For fixed disjoint refreshes, the mixed reading and its maximal dyadic fold have RMS bounded by n times any inverse power of log n by a hand argument. Shift zero and the full form remain open. Lean verifies conditional finite energy steps.
