@@ -287,3 +287,15 @@ When every floor is at most n, existence of admissible routes with peak O(n) is 
 The final certificate assumes a funded continuation from 2, terminal vanishing of mass and potential, the identity W = D + 2A(2), and a pool of at most n owners. Then |W| ≤ 6n. The uniform arithmetic bound for actual Möbius weights remains open.
 
 Run the Lean 4.35.0 replay commands above with m=CarryForward.
+
+## Total variation of phase refinements
+
+[PhaseVariation](PhaseVariation.lean) · [Kernel replay](PhaseVariation.log)
+
+Each step charges the signed change in live mass between q and its refinement. The variation V sums the magnitudes of these changes. For a path from two ending at zero mass, V is |A(2)| plus twice the smaller of the positive and negative totals. With W = D + 2A(2), this gives 2V = |W − D| plus four times that smaller total. Even when A(2) vanishes, the four supplied readings in forced900 require variation at least 100 for any completing path starting with 2, 3 or 6. The provenance of those readings is computational.
+
+Separate blocks allocate three undoubled units per owner. Rounding adds at most two such units per bill beyond the variation. A bound of six times n on |W| follows under the stated decomposition, budget and size hypotheses.
+
+There is a uniform late estimate. On any subset of the integers in (n, floor(√(3n²))], once six times q reaches the interval width, at most five larger partners per endpoint have gap divisible by q. If the pair weights have magnitude at most two, all further refinements together have variation at most 10n. This controls the late contribution independently of the number of further steps. The bound concerns variation before rounding. The earlier part of the route and the full uniform funding estimate remain open.
+
+Run the Lean 4.35.0 replay commands above with m=PhaseVariation.
