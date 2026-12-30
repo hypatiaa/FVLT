@@ -203,3 +203,15 @@ For squarefree endpoints in two pairs with products su and tv, the product of th
 An exact match requires both su and tu to lie in (3x/2, 2x]. This forces 3t < 4s and 3s < 4t. Shell 385 admits no such split. For 1085 only 31 and 35 are possible up to reversal. These restrictions do not guarantee that the required pairs occur in the population or that enough can be assigned without endpoint reuse. Independent cancellation remains open.
 
 The nine results use Mathlib with Lean 4.35.0. Run the replay commands above with m=ComplementPhase.
+
+## Recovering the residual Liouville sign
+
+[ResidualPhase](ResidualPhase.lean) · [Kernel replay](ResidualPhase.log)
+
+Take positive squarefree endpoints d and e, and a shell Q made of three distinct primes. Let s = gcd(de,Q), u = de/s, a = gcd(d,Q), b = gcd(e,Q), h = gcd(a,b), r = d/a and t = e/b. Because Q is squarefree, s is the least common multiple of a and b. Thus ab = sh and u = hrt. The algebra in retained takes the product equations as hypotheses. It keeps the shared factor h, whose Liouville sign would otherwise be lost.
+
+The three prime membership bits of s together with the sign of λ(u) determine μ(d)μ(e) = λ(s)λ(u). Changing one membership bit while keeping the others fixed reverses the sign, as does changing the residual sign alone. These rules do not guarantee that the required opposite term occurs.
+
+In classHall, each interaction term belongs to a class with a common set of possible partners. Testing all sets of classes suffices for the injective assignment of terms. The deficit variant gives one global pool of k auxiliary slots. Each miss on the smaller side contributes two unmatched terms beyond the original imbalance. Different terms may still involve the same arithmetic endpoint. Distinct endpoint retirement requires a separate argument, and the uniform cancellation estimate remains open.
+
+Run the Lean 4.35.0 replay commands above with m=ResidualPhase.
