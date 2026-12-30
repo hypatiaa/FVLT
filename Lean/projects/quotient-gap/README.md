@@ -839,3 +839,9 @@ An adaptive construction keeps at most two weighted sites per cell and preserves
 [Report](FoldLedger.md) · [Lean](FoldLedger.lean) · [Nucleus replay](FoldLedger.log) · [Cases](fold72.csv) · [Reproduction](fold72_check.py)
 
 Two integer weighted lists reproduce every signed conductor total on the original clock. For polynomial clock size each needs only O(log² n) distinct sites. The mixed signed estimate remains open.
+
+### Disjoint rounds and successive conductors
+
+[Report](MatchingArc.md) · [Lean](MatchingArc.lean) · [Nucleus replay](MatchingArc.log) · [Cases](arc73.csv) · [Reproduction](arc73_check.py)
+
+A distribution of actual matchings keeps every score within twelve of the uniform matching mean. Its expected nonconstant conductor readings have total absolute error at most four in matching units. The construction uses the mean. Its independent arithmetic bound remains open.
