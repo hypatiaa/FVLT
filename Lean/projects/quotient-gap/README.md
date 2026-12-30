@@ -851,3 +851,9 @@ A distribution of actual matchings keeps every score within twelve of the unifor
 [Report](LocalRound.md) · [Lean](LocalRound.lean) · [Nucleus replay](LocalRound.log) · [Cases](local74.csv) · [Reproduction](local74_check.py)
 
 A tournament of disjoint rounds uses relative score changes and rounded errors. Its final matching is within five of the mean. The higher bands can increase or decrease the constant term. The uniform arithmetic estimate remains open.
+
+### Physical log phases and twisted doubling
+
+[Report](PhysicalFold.md) · [Lean](PhysicalFold.lean) · [Nucleus replay](PhysicalFold.log) · [Cases](phase75.csv) · [Reproduction](phase75_check.py)
+
+Each leading conductor has an exact product test on a sufficiently refined clock. The highest conductor agrees across order-preserving clocks. The next one can change. The constant and the leading signed tests still need a joint bound.
