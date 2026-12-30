@@ -767,3 +767,9 @@ Two substrip ratios permit disjoint allocation throughout the band. The hand pro
 [Analysis](FirstContact.md) · [Lean](FirstContact.lean) · [Nucleus replay](FirstContact.log) · [Cases](contact.csv) · [Reproduction](contact_check.py)
 
 One sweep with frozen nearest distances has linear boundary energy and linear cost across all widths. Recomputing distances incurs a new budget. The terminal signed estimate is open.
+
+### Inherited gaps across refreshes
+
+[Report](GapRefresh.md) · [Lean](GapRefresh.lean) · [Nucleus replay](GapRefresh.log) · [Cases](gap.csv) · [Reproduction](gap_check.py)
+
+Each width has a linear budget across all refreshes. A selected-subset construction rules out a geometry-only linear bound on total span or signed change. The full band and the actual ratio survivors remain open.
