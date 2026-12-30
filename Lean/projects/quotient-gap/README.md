@@ -797,3 +797,9 @@ Directed displacements leave an obstruction under arbitrary moves. The ranked cl
 [Proof and worked example](SuccessiveClock.md) · [Lean](SuccessiveClock.lean) · [Kernel replay](SuccessiveClock.log) · [Exact table](successive.csv) · [Reproduction](successive_check.py)
 
 The half-turn differences can reinforce or oppose each other. An aggregate gain test retains the signs and the total square. Its uniform arithmetic bound is open.
+
+### Balanced rank blocks on a six-sector clock
+
+[Argument and example](GainBand.md) · [Lean](GainBand.lean) · [Kernel replay](GainBand.log) · [Exact calculations](gainband.csv) · [Reproduction](gainband_check.py)
+
+An order-preserving choice of ticks controls a growing band simultaneously for the full and refreshed populations. The complement with the total square remains open.

@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+8f062b44c4af1468c8648676a48eb5312a317522d87e246c4f4d6db132e43b21  SuccessiveClock.lean
+62f889b78ac3513470515c949ca05f719cc7882f57dfe14094237e2f6d045db0  GainBand.lean
+'GainBand.spacing' depends on axioms: [propext, Quot.sound]
+'GainBand.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.zeroMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.selectShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.gainCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainBand.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GainBand
+PASS
