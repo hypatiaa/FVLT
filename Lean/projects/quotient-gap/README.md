@@ -707,3 +707,9 @@ The original FourierHelix and ThreeToothVernierBridge modules feed a common meas
 [Transfer audit](GaussShift.md) · [Lean](GaussShift.lean) · [Nucleus replay](GaussShift.log) · [Reproduction](gauss_check.py) · [Cases](gauss.csv)
 
 The even character average gives the diagonal. Each signed ratio class contributes at most 2D in magnitude. The nonprincipal even sum cannot vanish for the chosen moduli. Its discrepancy from the diagonal main term remains open at linear scale.
+
+### Ramanujan conductor fold
+
+[Analysis](ConductorFold.md) · [Lean](ConductorFold.lean) · [Nucleus replay](ConductorFold.log) · [Reproduction](fold_check.py) · [Cases](fold.csv)
+
+Each off-diagonal response sums to −1 over the complementary shells. The late reflections form a matching with linear cost after summation. The earlier signed sum remains open.
