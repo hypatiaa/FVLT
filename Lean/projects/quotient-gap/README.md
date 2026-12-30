@@ -827,3 +827,9 @@ For sufficiently large n the common primes from n divided by floor(log₂ n) up 
 [Report](ProbeRank.md) · [Lean](ProbeRank.lean) · [Nucleus replay](ProbeRank.log) · [Cases](rank70.csv) · [Reproduction](rank70_check.py)
 
 For unrestricted real signals on the full arithmetic support, removing sublinearly many linear measurements leaves unbounded strip Rayleigh quotients of both signs. Fixed-width bin sums give a matching linear-order upper construction. Actual Möbius cancellation remains open.
+
+### Adaptive compression of the signed strip
+
+[Report](SparseStrip.md) · [Lean](SparseStrip.lean) · [Nucleus replay](SparseStrip.log) · [Cases](sparse71.csv) · [Reproduction](sparse71_check.py)
+
+An adaptive construction keeps at most two weighted sites per cell and preserves the total signed mass exactly. With square-root cell width the form changes by at most 12n over the entire sweep. Cancellation on the weighted representatives remains open.
