@@ -743,3 +743,9 @@ Eight disjoint multiplier ranges produce opposite arithmetic squares. The equal-
 [Analysis](EdgeFilter.md) · [Lean](EdgeFilter.lean) · [Nucleus replay](EdgeFilter.log) · [Reproduction](edge_check.py) · [Cases](edge.csv)
 
 Disjoint opposite pairs with signed prefix height h change the full grid form by at most 4hD. Clipping minimizes the number of remaining sites at that height. The uniform signed residual estimate stays open.
+
+### Growing height with synchronized cuts
+
+[Analysis](TwinRise.md) · [Lean](TwinRise.lean) · [Nucleus replay](TwinRise.log) · [Reproduction](twin_check.py) · [Cases](twin.csv)
+
+On the sharp product strip, synchronized lower and upper steps have boundary energy at most D even with unbounded height. Lower steps alone can cost at least c n h² at the same height. The signed remainder estimate stays open.
