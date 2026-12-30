@@ -480,3 +480,19 @@ Let A and B be the signed cut totals on even and odd addresses, respectively. Su
 At 145 the product C is −137. At 2,000,000 it is −147,305,036. Run golay_check.py alongside overlap_check.py. The script aggregates the original signed cut vectors into a Gram matrix and compares all 16 Walsh characters and all 32,768 global address sign choices modulo simultaneous negation. It replays the original matching and checks the two shell totals. The parity twist attains the maximum, allowing ties, at all ten previously selected cutoffs. This exploratory finding provides no uniform bound on C. Even a maximum theorem alone would give no required numerical margin.
 
 **Follow-up counterexample to universal maximality.** At n = 40 the only bin with two rows contains 65 and 67 at height 8 with opposite signs. Both addresses have even parity. Flipping just the 5 bit makes them reinforce, raising energy from 51 to 83. The parity twist leaves it at 51. Thus the parity choice need not maximize energy. Both values satisfy the budget of 201. This extra row is a computational control, outside the original ten and outside the Lean witness at 145.
+
+### Opposite parity forces separated rough cofactors
+
+[Lean](RoughParity.lean) · [Nucleus replay](RoughParity.log) · [Reproduction](rough_check.py) · [Eleven cutoffs](rough.csv)
+
+For each surviving squarefree endpoint d coprime to six write d = ar with a = gcd(d,5005). The residual r has no prime factor through 13. Split the signed threshold totals into A and B by even and odd support size of a. Put C = Σ AB. The target 4C ≤ 3D − E_parity, equivalently E ≤ 3D, remains open. No principal window, RH or GRH is used.
+
+For opposite parities, take the smaller active divisor a and larger b. Enumerating the divisors gives b/a ≥ 35/13. Two endpoints ar and bs in the full band differ by a ratio less than √3, so r/s > 3/2. In the same bin, bs/ar < 17/16 and therefore r/s > 560/221 > 5/2. Lean proves the stated 3/2 and 5/2 bounds. Even without a parity condition, distinct active divisors are too widely spaced to share both a bin and a cofactor. A complete packet of 16 lifts cannot supply the desired cancellation. Every mixed term in one bin comes from separated cofactors. Because μ(ar)μ(bs) = −μ(r)μ(s), it is agreement of those residual signs on overlapping pulses that helps.
+
+At each cut let x,y count the positive and negative unit contributions and h = |x−y|. Then
+
+    3D − E = 6 Σ min(x,y) + Σ h(3−h).
+
+Only h ≥ 4 costs budget. The smaller counts are cut statistics, never extra endpoint credits. The script repeats the original disjoint sorted matching in overlap_check.py and verifies D − 2Σ min(x,y) = L. The matching uses one list entry per actual endpoint. Pair products and cut statistics do not allocate endpoints.
+
+At n = 12,397 one bin has positive mixed product, eleven have negative product and the total C is −90,674. The margin is 6 × 21,471 + 110 − 104,574 = 24,362. At n = 2,000,000 the margin is 276,614,198. All eleven selected cutoffs pass. The measurements are numerical checks. A uniform estimate for the aggregate deficit from distinct rough cofactors is still missing.
