@@ -905,3 +905,9 @@ For fixed disjoint refreshes, the mixed reading and its maximal dyadic fold have
 [Report](LateFold.md) · [Lean](LateFold.lean) · [Nucleus replay](LateFold.log) · [Cases](late83.csv) · [Reproduction](late83_check.py)
 
 For fold sizes at least n exp(−c (log n / log log n)^(1/3)), a hand argument controls every consecutive centered survivor band by O(n) at every translation. This saves a growing number of depths. The constant and earlier digits remain open.
+
+### A sharp cutoff for all physical folds
+
+[Report](SharpPhase.md) · [Lean](SharpPhase.lean) · [Nucleus replay](SharpPhase.log) · [Cases](sharp84.csv) · [Reproduction](sharp84_check.py)
+
+A hand estimate truncates to frequencies through n with error at most 3D per normalized fold, where D counts active sites. A consecutive band costs at most 6D in truncation error. The residual target is a signed sum of complex squares together with the constant.
