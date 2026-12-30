@@ -496,3 +496,49 @@ At each cut let x,y count the positive and negative unit contributions and h = |
 Only h ≥ 4 costs budget. The smaller counts are cut statistics, never extra endpoint credits. The script repeats the original disjoint sorted matching in overlap_check.py and verifies D − 2Σ min(x,y) = L. The matching uses one list entry per actual endpoint. Pair products and cut statistics do not allocate endpoints.
 
 At n = 12,397 one bin has positive mixed product, eleven have negative product and the total C is −90,674. The margin is 6 × 21,471 + 110 − 104,574 = 24,362. At n = 2,000,000 the margin is 276,614,198. All eleven selected cutoffs pass. The measurements are numerical checks. A uniform estimate for the aggregate deficit from distinct rough cofactors is still missing.
+
+### Mixed25 recovers the row margin and loses the signed total
+
+[Lean](MixedProbe.lean) · [Nucleus replay](MixedProbe.log) · [Reproduction](mixed_check.py) · [Rows](mixed.csv)
+
+For a packet word in clock order count absolute values in (16,32] by A, in (32,64] by B and above 32 by M. These are local threshold counts. The positive forward reading F adds 2A + 8B + 5 at each high event using earlier counts. R uses the reversed list. The signed middle term uses the negative of this convention.
+
+The Mixed25 identity gives F + R = 2AM + 10M + 8(M−1)B. Put D = F(word followed by 65) − F(word). The extra event is virtual and consumes no arithmetic endpoint. Then 8B = M(D+5) − F − R and 2A = D − 8B − 5. This gives the exact margin A² − 4B² even for M = 0. Before probing, rows 165329 and 166255 give (2,18,10) with opposite margins. D separates them as 9 and 13.
+
+At x = 27916488675 and H = floor(sqrt(3x)) = 289395, the reproduction enumerates squarefree d coprime to six in (H/2,H] with nonempty clocks exactly 3 through 6. At clock k sum the restricted Möbius weights over max(d, floor(H/d), k, floor(6x/(d(k+1)))) < e ≤ min(H, floor(6x/(dk))). Multiply by μ(d) for signed packets. Zero padding does not affect the readings. The CSV contains the 117 matches to the initial triple plus two further rows. It records raw differences before the row sign.
+
+| d | μ(d) | raw differences | classes | M,F,R,D | signed sum |
+|---|---|---|---|---|---|
+|156593|−1|16,9,−54,78|0023|2,18,10,13|−49|
+|166255|−1|64,−68,−14,12|2300|2,18,10,13|6|
+|165413|1|40,−30,−72,63|2132|3,35,33,23|1|
+|165419|1|41,−32,−69,59|2132|3,35,33,23|−1|
+
+The last two rows agree even on their entire class word and row weight. Each row is evaluated separately. Half-open intervals partition its eligible pairs without reusing (d,e), with d < e. Distinct rows may share e. No disjoint matching of individual vertices is asserted. Python checks the arithmetic origin. Lean checks the list calculations and general identities.
+
+For n disjoint blocks of two fresh packets, (65,65) and (65,−65) both yield (2n,10n,10n,5), with totals 130n and zero. This excludes a square-root bound from these readings and disjointness alone for arbitrary signed lifts. It does not show that the coherent family occurs in divisor arithmetic.
+
+A separate signed measurement gives (S+t)² − (S−t)² = 4tS. The CSV evaluates both energies at t = 1 on the same stored sum. They are two evaluations of one datum and carry no extra matching credit. Opposite unit totals give energies (4,0) and (0,4). A uniform estimate still requires arithmetic control of the signed contributions across distinct owners. No principal-window estimate, RH or GRH enters these results. Independent cancellation remains open.
+
+### Mixed25 recovers the row margin and loses the signed total
+
+[Lean](MixedProbe.lean) · [Nucleus replay](MixedProbe.log) · [Reproduction](mixed_check.py) · [Rows](mixed.csv)
+
+For a packet word in clock order count absolute values in (16,32] by A, in (32,64] by B and above 32 by M. These are local threshold counts. The positive forward reading F adds 2A + 8B + 5 at each high event using earlier counts. R uses the reversed list. The signed middle term uses the negative of this convention.
+
+The Mixed25 identity gives F + R = 2AM + 10M + 8(M−1)B. Put D = F(word followed by 65) − F(word). The extra event is virtual and consumes no arithmetic endpoint. Then 8B = M(D+5) − F − R and 2A = D − 8B − 5. This gives the exact margin A² − 4B² even for M = 0. Before probing, rows 165329 and 166255 give (2,18,10) with opposite margins. D separates them as 9 and 13.
+
+At x = 27916488675 and H = floor(sqrt(3x)) = 289395, the reproduction enumerates squarefree d coprime to six in (H/2,H] with nonempty clocks exactly 3 through 6. At clock k sum the restricted Möbius weights over max(d, floor(H/d), k, floor(6x/(d(k+1)))) < e ≤ min(H, floor(6x/(dk))). Multiply by μ(d) for signed packets. Zero padding does not affect the readings. The CSV contains the 117 matches to the initial triple plus two further rows. It records raw differences before the row sign.
+
+| d | μ(d) | raw differences | classes | M,F,R,D | signed sum |
+|---|---|---|---|---|---|
+|156593|−1|16,9,−54,78|0023|2,18,10,13|−49|
+|166255|−1|64,−68,−14,12|2300|2,18,10,13|6|
+|165413|1|40,−30,−72,63|2132|3,35,33,23|1|
+|165419|1|41,−32,−69,59|2132|3,35,33,23|−1|
+
+The last two rows agree even on their entire class word and row weight. Each row is evaluated separately. Half-open intervals partition its eligible pairs without reusing (d,e), with d < e. Distinct rows may share e. No disjoint matching of individual vertices is asserted. Python checks the arithmetic origin. Lean checks the list calculations and general identities.
+
+For n disjoint blocks of two fresh packets, (65,65) and (65,−65) both yield (2n,10n,10n,5), with totals 130n and zero. This excludes a square-root bound from these readings and disjointness alone for arbitrary signed lifts. It does not show that the coherent family occurs in divisor arithmetic.
+
+A separate signed measurement gives (S+t)² − (S−t)² = 4tS. The CSV evaluates both energies at t = 1 on the same stored sum. They are two evaluations of one datum and carry no extra matching credit. Opposite unit totals give energies (4,0) and (0,4). A uniform estimate still requires arithmetic control of the signed contributions across distinct owners. No principal-window estimate, RH or GRH enters these results. Independent cancellation remains open.

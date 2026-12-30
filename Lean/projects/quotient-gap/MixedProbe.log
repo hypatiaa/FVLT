@@ -1,0 +1,16 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+1a04a1c9b9030a0e938914efbabc9b7c19536619103f85e36f5412d314b29e6e  MixedProbe.lean
+'MixedProbe.join' depends on axioms: [propext]
+'MixedProbe.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedProbe.probe' depends on axioms: [propext]
+'MixedProbe.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedProbe.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedProbe.initial_collision' depends on axioms: [propext]
+'MixedProbe.same_weight' depends on axioms: [propext]
+'MixedProbe.same_triple_after' depends on axioms: [propext]
+'MixedProbe.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedProbe.constant_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedProbe.unbounded_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedProbe.polarity' depends on axioms: [propext, Quot.sound]
+replaying MixedProbe
+PASS
