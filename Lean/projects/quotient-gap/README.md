@@ -653,3 +653,9 @@ The common radical separates the seven level-three channels of 900. It gives φ(
 [Argument and scope](GcdRay.md) · [Lean](GcdRay.lean) · [Nucleus replay](GcdRay.log) · [Integer reproduction](ray_check.py) · [Cases](ray.csv)
 
 For D active sites with upper endpoint H, off-diagonal pairs with gcd greater than H/35 contribute positively and at most 40D in total. This uses one bounded charge per row. At n = 900 their contribution is 200. The remaining shared terms give 224 and the coprime terms give −424. The uniform signed comparison for smaller gcds is open.
+
+### The first cofactor transition at 35
+
+[Argument and limits](Level35.md) · [Lean](Level35.lean) · [Nucleus replay](Level35.log) · [Integer checks](level_check.py) · [Results](level.csv)
+
+The first mixed Ω slice has a signed contribution of order n with positive asymptotic bias, despite some negative blocks. At 900 it contributes only +2 of the smaller shared +224. Its sites are disjoint across multipliers within the slice. Site 899 at cutoff 640 obstructs unrestricted iteration into the next slice. The uniform combined estimate remains open.
