@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miracle Octad Generator · FVLT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c20;color:#eef5ed;font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px clamp(13px,4vw,48px)}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #355257;padding-bottom:15px}small,header,.cap{color:#a2c6c4;letter-spacing:.09em;font:12px/1.5 ui-monospace,monospace;text-transform:uppercase}header b,a,.mint{color:#a5efd2}h1,h2{font:normal clamp(32px,5vw,57px)/1.08 Georgia,serif;margin:29px 0 12px}h2{font-size:25px;margin:0 0 12px}p{margin:8px 0 18px;color:#bfd1d0}button,select,input{font:inherit;color:inherit;background:#152e33;border:1px solid #466268;border-radius:6px;padding:9px 13px;cursor:pointer;min-height:42px}button:hover,button:focus-visible,select:hover{border-color:#a5efd2}button:focus-visible,a:focus-visible{outline:3px solid #ffa770}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],.primary{background:#a5efd2;color:#092124;border-color:transparent;font-weight:650}nav{margin:26px 0 18px}nav button{flex:1;font-size:15px}.panel{background:#10282d;border:1px solid #2e4b50;border-radius:14px;padding:clamp(13px,2.3vw,25px)}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.board{display:grid;grid-template-columns:25px repeat(6,1fr);align-items:center;gap:clamp(4px,1vw,10px);margin:20px auto;max-width:570px;text-align:center}.board button{aspect-ratio:1;width:100%;min-width:0;min-height:0;padding:0;border-radius:50%;background:#1a363d;font:clamp(12px,1.5vw,16px) monospace;color:#bad0d4}.board button.pick{background:#a5efd2;color:#0b2829;font-weight:bold}.board button.extra{border:2px dashed #f6b565;color:#ffd19a;background:#4c3629}.board button:disabled{opacity:1}.board b{color:#bed7da;font:14px monospace}.board .check{color:#ffc389}.key{font-size:14px;color:#bacfd0}.gold{color:#ffc17e}.metric{font:38px Georgia;margin:4px 0 15px}.line{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #335257;padding:9px 0}.line b{font-family:monospace}.row{margin:12px 0}.row button{font-size:14px}.note{margin:17px 0 0;color:#bed2d2;font-size:14px}details,footer{margin-top:18px;border-top:1px solid #315055;padding:16px 0;color:#b6cece}summary{cursor:pointer;color:#e1ece9}footer{font-size:14px}.scroll{overflow:auto;max-height:350px}table{width:100%;text-align:right;font:14px/1.6 monospace;border-collapse:collapse}td,th{padding:6px 10px;border-bottom:1px solid #305056;white-space:nowrap}th{color:#a5efd2;background:#10282d;position:sticky;top:0}tr.active{background:#28474c}input{width:115px}.bar{display:flex;gap:3px;align-items:end;height:72px}.bar i{flex:1;background:#8cdec1;border-radius:3px 3px 0 0}.bar i.pos{background:#ffc17e} [hidden]{display:none!important}@media(max-width:750px){.layout{grid-template-columns:1fr}nav button{padding:8px 6px;font-size:14px}main{padding-top:17px}.board{max-width:430px}.board b{font-size:12px}}
+</style><main>
+<header><b>FVLT &nbsp; / &nbsp; DIVISOR LAB</b><span>G₂₄ &nbsp; · &nbsp; 04 × 06 &nbsp; / &nbsp; v1.0</span></header>
+<h1>Miracle Octad Generator</h1><p>Explore the 759 octads of the extended binary Golay code. Then trace a divisor through six columns and compare its two sign readings.</p>
+<nav><button id="find">Find an octad</button><button id="lift">Divisor lift</button><button id="learn">Practice</button></nav>
+<div class="layout"><section class="panel">
+<div class="cap" id="label"></div><div id="grid" class="board"></div>
+<div id="legend" class="key"></div><div class="row" id="tools"></div></section>
+<section class="panel" id="info" aria-live="polite"></section></div>
+<section class="panel" style="margin-top:16px" id="data" hidden>
+<h2>Signed threshold experiment</h2>
+<form id="run" class="row"><label>Cutoff n <input id="n" type="number" required min="2" max="30000" value="145"></label><button class="primary">Compute</button><button type="button" id="example">n = 12,397</button><button id="save" type="button">Export rows CSV</button></form>
+<div id="numbers"></div><div id="bars" class="bar"></div><p class="note">Mixed product by bin · mint negative, amber positive. Height shows absolute size on the same scale.</p>
+<div class="row"><label>Inspect bin <select id="bin"></select></label></div><div class="scroll"><table><thead><tr><th>Row d</th><th>Factor a</th><th>Rest r</th><th>μ(d)</th><th>F(d)</th><th>Channel</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<details><summary>How the board works</summary><p>Each cell has a column and a field label 0, 1, ω or ω², with ω² = ω + 1. A codeword has the same parity in each column as in its top row. Sum the selected labels in each column over the four-element field. For first three sums a, b, c the last three must be a+b+c, ω²a+ωb+c, ωa+ω²b+c. This is the Curtis column convention used here.</p>
+<p id="distribution"></p><button id="export">Download 759 octads CSV</button></details>
+<details><summary>Arithmetic and scope</summary><p>With H = ⌊√(3n²)⌋, U(t) sums μ up to t on integers coprime to six. Take squarefree d in (n,H] coprime to six. Put F(d) = U(H) − U(n) + U(min(H,⌊2n²/d⌋)) − U(max(n,⌊3n²/(2d)⌋)). Bin by ⌊16(d−n)/n⌋. Each endpoint has one row. The two energies compare the same population.</p>
+<p>For each bin and integer cut t, sum μ(d)([F(d)≤t]−[0≤t]) in A for even and B for odd active parity. E = Σ(A+B)², Eₚ = Σ(A−B)², D = Σ|F(d)| and C = ΣAB. The test 4C ≤ 3D−Eₚ is equivalent to E ≤ 3D. A finite pass leaves the uniform question open. The phase products are observations, never additional matching credits.</p></details>
+<footer><a href="https://github.com/hypatiaa/FVLT/tree/main/Lean/projects/quotient-gap">Lean results and measurements</a> &nbsp; · &nbsp; <a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/">Proof Atlas</a></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),count=x=>{let s=0;while(x){x&=x-1;s++}return s}, cells=x=>range(24).filter(i=>x>>i&1).map(i=>i+1);
+const word=[],oct=[],dist=Array(25).fill(0),w=[0,2,3,1],sq=[0,3,1,2];
+for(let i=0;i<64;i++){
+ let a=i&3,b=i>>2&3,c=i>>4;
+ for(let p=0;p<2;p++)for(let j=0;j<32;j++){
+ let mask=0,z=0;
+ [a,b,c,a^b^c,sq[a]^w[b]^c,w[a]^sq[b]^c].forEach((v,k)=>{
+ let t=v?1<<v:0;if((count(t)&1)!==p)t^=1;
+ if(k<5?(j>>k&1):(z^(t&1))!==p)t^=15;
+ z^=t&1;mask|=t<<(4*k)});
+ word.push(mask);dist[count(mask)]++;if(count(mask)===8)oct.push(mask)
+ }}
+oct.sort((a,b)=>a-b);
+if(new Set(word).size!==4096||oct.length!==759||dist[12]!==2576||dist[16]!==759)throw Error('Code check failed');
+$('distribution').textContent='Generated locally · '+dist.map((v,i)=>v?v+' of weight '+i:'').filter(Boolean).join(' · ');
+function download(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('export').onclick=()=>download('octads.csv','octad,cell1,cell2,cell3,cell4,cell5,cell6,cell7,cell8\n'+oct.map((o,i)=>[i+1,...cells(o)].join(',')).join('\n'));
+let mode='find',chosen=0,at=0,key=3,question=0,show=false,level=5,seq=0;
+const primes=[5,7,11,13],fmt=n=>n.toLocaleString('en-US'),line=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>';
+function draw(mask,extra,labels,interactive){
+ let html='<i></i>'+labels.map(l=>'<b>'+l+'</b>').join('');
+ for(let r=0;r<4;r++){html+='<b>'+['0','1','ω','ω²'][r]+'</b>';
+ for(let j=0;j<6;j++){
+ let i=j*4+r,sel=mask>>i&1,other=extra>>i&1;
+ html+='<button data-i="'+i+'" aria-label="Cell '+(i+1)+(other?', completion':'')+'" aria-pressed="'+!!sel+'" class="'+(sel?'pick':other?'extra':'')+'" '+(interactive?'':'disabled')+'>'+(i+1)+'</button>'}}
+ $('grid').innerHTML=html
+}
+function set(m){mode=m;['find','lift','learn'].forEach(i=>$(i).setAttribute('aria-pressed',i===m));$('data').hidden=m!=='lift';render()}
+function action(label,fn,disabled=false){let b=document.createElement('button');b.textContent=label;b.onclick=fn;b.disabled=disabled;$('tools').append(b)}
+function newTask(){seq++;show=false;let pool=cells(oct[Math.floor(Math.random()*759)]);question=0;for(let i=0;i<level;i++)question|=1<<(pool.splice(Math.floor(Math.random()*pool.length),1)[0]-1);render()}
+function render(){
+ $('tools').replaceChildren();
+ if(mode==='lift'){
+ let bits=key*4+(count(key)&1),mask=range(6).reduce((m,j)=>m|((bits>>j&1)*15<<(4*j)),0);
+ draw(mask,0,['P','0',5,7,11,13],false);
+ $('label').textContent='Divisor lift  /  '+(key+1)+' of 16';
+ $('legend').textContent='P is the parity check. Column two stays empty. Toggle prime factors below.';
+ primes.forEach((p,i)=>{action('×'+p,()=>{key^=1<<i;render()});$('tools').lastChild.setAttribute('aria-pressed',!!(key>>i&1))});
+ let a=primes.reduce((v,p,i)=>key>>i&1?v*p:v,1);
+ $('info').innerHTML='<h2>Active factor '+a+'</h2>'+line('Channel',count(key)%2?'B · odd':'A · even')+line('μ(a)',count(key)%2?'−1':'+1')+line('Weight',count(mask))+line('Octad number',oct.indexOf(mask)+1||'—')+'<p class="note">This lift uses full columns only. The sixteen addresses give one empty word, ten octads and five words of weight sixteen.</p><p class="note">For row d = ar, the true sign is μ(a)μ(r). The board shows a. The cofactor r can change the sign.</p>';
+ return}
+ let practice=mode==='learn',q=practice?question:chosen,list=oct.filter(x=>(x&q)===q),reveal=!practice||show;
+ let hit=list[practice?0:at]||0;
+ draw(q,reveal?hit&~q:0,[1,2,3,4,5,6],!practice);
+ $('label').textContent=practice?'Practice / task '+seq:'Golay code / 24 positions';
+ $('legend').innerHTML='<span class="mint">● Marked</span> &nbsp; '+(reveal?'<span class="gold">◌ Completion</span>':'Answer hidden');
+ if(practice){
+ action('4 marks',()=>{level=4;newTask()});action('5 marks',()=>{level=5;newTask()});action('New task',newTask);action(show?'Hide':'Reveal',()=>{show=!show;render()});
+ let payload={numbering:'column-major, 1 to 24',rows:['0','1','ω','ω²'],marked:cells(q),question:'How many octads contain the marks? Give the complete octad only if unique.'};
+ action('Question JSON',()=>download('question-'+seq+'.json',JSON.stringify(payload,null,2)));
+ if(show)action('Answer JSON',()=>download('answer-'+seq+'.json',JSON.stringify({marked:cells(q),count:list.length,octads:list.map(cells)},null,2)));
+ $('info').innerHTML='<h2>Can you decide?</h2><p>'+payload.question+'</p>'+line('Marked',cells(q).join(' · '))+(show?line('Possible octads',list.length)+'<p class="note">'+(list.length===1?'Unique completion.':'One of several completions is shown.')+'</p>':'<p class="note">The question file omits the answer. Keep the answer file separate for grading. Random practice can repeat.</p>');return}
+ action('← Previous',()=>{at=(at+list.length-1)%list.length;render()},list.length<2);action('Next →',()=>{at=(at+1)%list.length;render()},list.length<2);action('Clear',()=>{chosen=at=0;render()});action('Five marks',()=>{chosen=0;for(let i of cells(oct[358]).slice(0,5))chosen|=1<<(i-1);at=0;render()});
+ $('info').innerHTML='<h2>Octad finder</h2><p>Mark any five cells to find the unique octad containing them. Add a sixth to test compatibility.</p><div class="metric">'+list.length+' <small>matches</small></div>'+line('Marked',count(q))+(hit?line('Showing',(at+1)+' / '+list.length)+line('Octad','#'+(1+oct.indexOf(hit)))+'<p class="note">'+cells(hit).join(' · ')+'</p>':'<p class="gold">No match. Remove a marked cell.</p>')
+}
+$('grid').onclick=e=>{if(mode!=='find'||!e.target.matches('button'))return;let i=+e.target.dataset.i;chosen^=1<<i;at=0;render();$('grid').querySelector('[data-i="'+i+'"]').focus()};
+$('find').onclick=()=>set('find');$('lift').onclick=()=>set('lift');$('learn').onclick=()=>{if(!question)newTask();set('learn')};
+let dataset=[],cutoff;
+function compute(n){
+ cutoff=n;let h=Math.floor(Math.sqrt(3*n*n)),mu=Array(h+1).fill(1),u=[0],p=Array(h+1).fill(true);
+ for(let i=2;i<=h;i++)if(p[i]){
+ for(let j=i;j<=h;j+=i){mu[j]*=-1;p[j]=false}
+ for(let j=i*i;j<=h;j+=i*i)mu[j]=0}
+ for(let i=1;i<=h;i++){if(i%2===0||i%3===0)mu[i]=0;u.push(u[i-1]+mu[i])}
+ dataset=[];let bins=range(12).map(()=>new Map()),D=0,E=0,P=0,C=0;
+ for(let d=n+1;d<=h;d++)if(mu[d]){
+ let f=u[h]-u[n]+u[Math.min(h,Math.floor(2*n*n/d))]-u[Math.max(n,Math.floor(3*n*n/(2*d)))],b=Math.floor(16*(d-n)/n);
+ let k=0,a=1;primes.forEach((q,j)=>{if(d%q===0){k|=1<<j;a*=q}});
+ let g=count(k)%2;dataset.push([b,d,a,d/a,mu[d],f,g?'B':'A',k]);D+=Math.abs(f);
+ let add=(t,v)=>{let pair=bins[b].get(t)||[0,0];pair[g]+=v;bins[b].set(t,pair)};add(f,mu[d]);add(0,-mu[d])
+ }
+ let mixed=bins.map(bin=>{let a=0,b=0,last=0,m=0;for(let t of [...bin.keys()].sort((x,y)=>x-y)){
+ let len=t-last;E+=len*(a+b)**2;P+=len*(a-b)**2;m+=len*a*b;
+ let [x,y]=bin.get(t);a+=x;b+=y;last=t}C+=m;return m});
+ if(E!==P+4*C)throw Error('Energy mismatch');
+ $('numbers').innerHTML='<b>n = '+fmt(n)+' · '+fmt(dataset.length)+' endpoints</b>'+line('Eₚ + 4C',fmt(P)+' '+(C<0?'−':'+')+' '+fmt(Math.abs(4*C)))+line('E / budget 3D',fmt(E)+' / '+fmt(3*D))+line('Margin 3D − E',fmt(3*D-E))+'<p class="note">Σ AB = '+fmt(C)+' · '+(E<=3*D?'Within budget':'Over budget')+' at this cutoff.</p>';
+ let max=Math.max(1,...mixed.map(Math.abs));$('bars').innerHTML=mixed.map((v,i)=>'<i title="Bin '+i+' · '+v+'" class="'+(v>0?'pos':'')+'" style="height:'+Math.max(2,70*Math.abs(v)/max)+'px"></i>').join('');
+ $('bin').innerHTML=mixed.map((v,i)=>'<option value="'+i+'">'+i+' · AB = '+v+'</option>').join('');
+ $('bin').value=n===145?'5':String(mixed.findIndex((_,i)=>dataset.some(r=>r[0]===i))<0?0:mixed.findIndex((_,i)=>dataset.some(r=>r[0]===i)));table()
+}
+function table(){let rows=dataset.filter(r=>r[0]===+$('bin').value);$('rows').innerHTML=rows.map(r=>'<tr><td><button data-key="'+r[7]+'">'+r[1]+'</button></td>'+r.slice(2,7).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6">No rows in this bin</td></tr>'}
+$('bin').onchange=table;$('rows').onclick=e=>{if(e.target.matches('button')){key=+e.target.dataset.key;render();$('grid').scrollIntoView({block:'center'})}};
+$('run').onsubmit=e=>{e.preventDefault();compute(+$('n').value)};
+$('example').onclick=()=>{ $('n').value=12397;compute(12397)};
+$('save').onclick=()=>download('mog-'+cutoff+'.csv','bin,d,a,r,mu,F,channel,address\n'+dataset.map(r=>r.join(',')).join('\n'));
+at=358;compute(145);set('find');
+</script></html>
