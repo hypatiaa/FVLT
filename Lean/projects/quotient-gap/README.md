@@ -731,3 +731,9 @@ On each complete active rectangle the full response vanishes and the complementa
 [Analysis](OddJoint.md) · [Lean](OddJoint.lean) · [Nucleus replay](OddJoint.log) · [Reproduction](odd_check.py) · [Cases](odd.csv)
 
 The two local odd projectors restore relative residue orientation. Two nonnegative energies share a main term. A uniform bound on their excess remains open.
+
+### Exact Möbius compensation on four crossing rectangles
+
+[Analysis](CrossSquare.md) · [Lean](CrossSquare.lean) · [Nucleus replay](CrossSquare.log) · [Reproduction](cross_check.py) · [Cases](cross.csv)
+
+Eight disjoint multiplier ranges produce opposite arithmetic squares. The equal-cofactor slice is a matching. A separate finite Fourier reduction retains the complex square and the main term. The full estimate remains open.
