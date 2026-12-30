@@ -299,3 +299,15 @@ Separate blocks allocate three undoubled units per owner. Rounding adds at most 
 There is a uniform late estimate. On any subset of the integers in (n, floor(√(3n²))], once six times q reaches the interval width, at most five larger partners per endpoint have gap divisible by q. If the pair weights have magnitude at most two, all further refinements together have variation at most 10n. This controls the late contribution independently of the number of further steps. The bound concerns variation before rounding. The earlier part of the route and the full uniform funding estimate remain open.
 
 Run the Lean 4.35.0 replay commands above with m=PhaseVariation.
+
+## Eisenstein coordinates at conductor six
+
+[EisensteinSix](EisensteinSix.lean) · [Kernel replay](EisensteinSix.log)
+
+For ζ² = ζ − 1 the norm of x + yζ is x² + xy + y². Rotation and reflection preserve this norm. Any relabeling of the six residues that preserves every pair response is a rotation or a reflection. Fixing zero leaves identity and negation.
+
+Within a class of signed unit weights, the constant part of the conductor-six pair response is the norm of the vector sum minus the class size. Let E sum these norms, r count the sites and T record the extra Vernier band response. Writing A, B, C and D for live mass at q, 2q, 3q and 6q, the budget identity assumes 6D − 3C − 2B + A = E − r + T. Under that hypothesis it gives an exact condition for bounding |A − D|.
+
+The supplied readings 5, 13, −33 and −13 give a zero joint response with a nonzero joint bill of 18. The link to the n = 430 experiment is computational. Synthetic equal bins can hide arbitrarily large costs from the three nonconstant responses. This construction does not assert realizability with Möbius weights. The uniform estimate for the early refinements remains open.
+
+Run the Lean 4.35.0 replay commands above with m=EisensteinSix.
