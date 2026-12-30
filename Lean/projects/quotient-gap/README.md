@@ -791,3 +791,9 @@ A sharp triangle cost and an obstruction for arbitrary disjoint opposite-pair re
 [Construction and proof](OrientedClock.md) · [Lean](OrientedClock.lean) · [Nucleus replay](OrientedClock.log) · [Cases](clock.csv) · [Reproduction](clock_check.py)
 
 Directed displacements leave an obstruction under arbitrary moves. The ranked clock preserves both product cuts. High modes have a linear bound. The signed low-frequency estimate remains open.
+
+### Successive signed clock conductors
+
+[Proof and worked example](SuccessiveClock.md) · [Lean](SuccessiveClock.lean) · [Kernel replay](SuccessiveClock.log) · [Exact table](successive.csv) · [Reproduction](successive_check.py)
+
+The half-turn differences can reinforce or oppose each other. An aggregate gain test retains the signs and the total square. Its uniform arithmetic bound is open.
