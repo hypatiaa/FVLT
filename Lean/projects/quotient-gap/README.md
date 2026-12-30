@@ -899,3 +899,9 @@ Sorted opposite endpoints realize the minimum total span D. The refresh change i
 [Report](ShiftMean.md) · [Lean](ShiftMean.lean) · [Nucleus replay](ShiftMean.log) · [Cases](mean82.csv) · [Reproduction](mean82_check.py)
 
 For fixed disjoint refreshes, the mixed reading and its maximal dyadic fold have RMS bounded by n times any inverse power of log n by a hand argument. Shift zero and the full form remain open. Lean verifies conditional finite energy steps.
+
+### Uniform late folds at physical shift zero
+
+[Report](LateFold.md) · [Lean](LateFold.lean) · [Nucleus replay](LateFold.log) · [Cases](late83.csv) · [Reproduction](late83_check.py)
+
+For fold sizes at least n exp(−c (log n / log log n)^(1/3)), a hand argument controls every consecutive centered survivor band by O(n) at every translation. This saves a growing number of depths. The constant and earlier digits remain open.
