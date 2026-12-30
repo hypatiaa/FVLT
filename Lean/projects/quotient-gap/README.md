@@ -659,3 +659,9 @@ For D active sites with upper endpoint H, off-diagonal pairs with gcd greater th
 [Argument and limits](Level35.md) · [Lean](Level35.lean) · [Nucleus replay](Level35.log) · [Integer checks](level_check.py) · [Results](level.csv)
 
 The first mixed Ω slice has a signed contribution of order n with positive asymptotic bias, despite some negative blocks. At 900 it contributes only +2 of the smaller shared +224. Its sites are disjoint across multipliers within the slice. Site 899 at cutoff 640 obstructs unrestricted iteration into the next slice. The uniform combined estimate remains open.
+
+### Farey addition, nested Vernier pairs and signed crossings
+
+[Construction and audit](VernierFarey.md) · [Lean](VernierFarey.lean) · [Nucleus replay](VernierFarey.log) · [Reproduction](vf_check.py) · [Cases](vf.csv)
+
+Every reduced pair admits a Farey address. Fixed physical sums are matchings. Square centers are sparse, and even all dilated 6k±1 pairs cannot cover all but o(n) sites with O(n) total displacement. This hand obstruction concerns an unsigned cost. The signed crossing estimate and uniform independent cancellation remain open.
