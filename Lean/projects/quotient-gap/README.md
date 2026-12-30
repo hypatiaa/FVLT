@@ -215,3 +215,17 @@ The three prime membership bits of s together with the sign of λ(u) determine �
 In classHall, each interaction term belongs to a class with a common set of possible partners. Testing all sets of classes suffices for the injective assignment of terms. The deficit variant gives one global pool of k auxiliary slots. Each miss on the smaller side contributes two unmatched terms beyond the original imbalance. Different terms may still involve the same arithmetic endpoint. Distinct endpoint retirement requires a separate argument, and the uniform cancellation estimate remains open.
 
 Run the Lean 4.35.0 replay commands above with m=ResidualPhase.
+
+## Depth imbalance between square cutoffs
+
+[DepthImbalance](DepthImbalance.lean) · [Kernel replay](DepthImbalance.log)
+
+For n² ≤ x < (n+1)² let H = ⌊√(3x)⌋ and M = H − n. The upper endpoint advances by at most two from its value at n², so at most one new odd site enters. If one signed list extends the other by a final entry, synchronized removal of adjacent opposite signs preserves this relation through every pass. The longer side can change.
+
+In the upper product band a fixed row changes by at most seven under motion of the two cutoffs. At fixed support limit H this costs at most 7M. A change at a single final site under the stated zero-tail condition costs at most 2M. The transport bound is 9M.
+
+To interpret the scalar comparisons, let B denote the full extra band, I its within-removal-layer contribution, T the survivors’ extra band and C their constant triangle. In the removal accounting the mixed imbalance summed over depths is B − T − I. Adding the surviving contribution T + C gives B − I + C. The drift and jointDrift lemmas bound changes of these expressions by 22M and 14M respectively under their explicit component bounds. Those lemmas take the component bounds as inputs.
+
+The generic squareReduction theorem assumes a motion estimate and a bound at every positive square. It does not establish the bound at squares. The ownerIff equivalence is for an unrestricted pool of signed integer payments against one net balance. It does not require prefix availability or incidence with a charged interaction. The uniform cancellation problem remains open.
+
+Run the Lean 4.35.0 replay commands above with m=DepthImbalance.
