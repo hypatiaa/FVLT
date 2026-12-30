@@ -671,3 +671,9 @@ Every reduced pair admits a Farey address. Fixed physical sums are matchings. Sq
 [Proof and scope](FareyCuts.md) · [Lean](FareyCuts.lean) · [Nucleus replay](FareyCuts.log) · [Reproduction](cut_check.py) · [Cases](cuts.csv)
 
 Mediant addresses cannot be adjacent to one another. Parent edges can give complete matching at a fixed order. An exact prefix criterion optimizes the peak for maximum pairings. On all twelve tested bands coprime swaps realize the same optimum. At n = 184020 even a perfect matching leaves the full signed sum in the crossing term. Balanced substitute signs on the same sites show why geometry alone is insufficient. The Möbius estimate stays open.
+
+### Moving reciprocal boundaries and the 3/4 Farey matching
+
+[Proof and limits](Boundary34.md) · [Lean](Boundary34.lean) · [Nucleus replay](Boundary34.log) · [Reproduction](bdy_check.py) · [Exact cases](bdy.csv)
+
+The determinant condition |4a−3b| = 1 pairs distinct sites without reuse. Aligning the two cuts costs at most one per pair. The interval [1.31n,1.32n] evades every sublinear raw-cut alignment strategy of this type. Its internal contribution is twice a signed square. Compensation with the remaining terms stays open.
