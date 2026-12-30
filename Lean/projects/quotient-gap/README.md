@@ -887,3 +887,9 @@ For the full Möbius input the hand proof uses Matomäki–Radziwiłł to save a
 [Report](RankTail.md) · [Lean](RankTail.lean) · [Nucleus replay](RankTail.log) · [Cases](rank80.csv) · [Reproduction](rank80_check.py)
 
 The hand argument bounds the refresh change by O(n (log n)^(99/100)). Lean verifies the conditional rank and summation steps. The full form and uniform linear bound remain open.
+
+### Signed cut flow across widths
+
+[Report](CutFlow.md) · [Lean](CutFlow.lean) · [Nucleus replay](CutFlow.log) · [Cases](cut81.csv) · [Reproduction](cut81_check.py)
+
+Sorted opposite endpoints realize the minimum total span D. The refresh change is bounded by 96n + 4D, uniformly over physical translations. Linear growth of D for the full input and the bound on the initial form remain open.
