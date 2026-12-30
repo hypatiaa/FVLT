@@ -911,3 +911,9 @@ For fold sizes at least n exp(−c (log n / log log n)^(1/3)), a hand argument c
 [Report](SharpPhase.md) · [Lean](SharpPhase.lean) · [Nucleus replay](SharpPhase.log) · [Cases](sharp84.csv) · [Reproduction](sharp84_check.py)
 
 A hand estimate truncates to frequencies through n with error at most 3D per normalized fold, where D counts active sites. A consecutive band costs at most 6D in truncation error. The residual target is a signed sum of complex squares together with the constant.
+
+### Low-frequency stability under disjoint refreshes
+
+[Report](LowRefresh.md) · [Lean](LowRefresh.lean) · [Nucleus replay](LowRefresh.log) · [Cases](low85.csv) · [Reproduction](low85_check.py)
+
+Below n^(2/3−ε), the absolute weighted change in the complex squares saves every fixed power of log n against n by a hand argument. The signed value before removal still needs an independent estimate.
