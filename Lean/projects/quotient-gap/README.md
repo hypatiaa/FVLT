@@ -245,3 +245,17 @@ The correction is bounded by twice the size of the support set. The sameOwners l
 If |B+C| ≤ A and m²+u² > 2A+k+m, then X must be negative. A uniform bound at squares is still open. The example at n = 66 checks a band sum of 14 and a signed total of −8 on literal signed inputs. Their arithmetic provenance is a separate sieve calculation.
 
 Run the Lean 4.35.0 replay commands above with m=SquareOffset.
+
+## Signed gaps and the phase response
+
+[CrossingPhase](CrossingPhase.lean) · [Kernel replay](CrossingPhase.log)
+
+At x = n² take r active sites with unit signs and k active middle sites. For each pair d < e use its signed product multiplied by one plus the indicator of 3n²/2 < de ≤ 2n². Write V for this full upper-pair sum, including the constant contribution. The square expression from SquareOffset is W = 2X + m² + u² = (r + k) + 2V. This uses the two off-diagonal square expansions. The target lemma takes the equality as a hypothesis.
+
+For each positive gap g = e − d, sum the pair contributions at that gap. Keep multiples of q and pass to qp. A gap leaves when q divides it but qp does not. It cannot return at any later multiple. For a prime step p such as two or three the defined weights are the Ramanujan values on g/q. The response equals p times the new mass minus the old mass. The finite identities use the stated weights. Starting at one with final modulus above all gaps counts each gap once.
+
+Count the diagonal and each doubled signed group separately. A charge b uses ⌈|b|/6⌉ slots. Consecutive disjoint slot intervals assign each pooled owner at most once. No incidence condition is imposed. The certificate assumes that the sum of rounded requirements fits the available pool. It does not establish this arithmetic hypothesis uniformly.
+
+At n = 66 the supplied charges 20, 52, 12 and 12 total 96 but separately require 17 slots. At n = 36 the supplied magnitude 49 already exceeds 48. Lean verifies the displayed numerical comparisons only. Their arithmetic provenance is separate. The uniform cancellation question remains open.
+
+Run the Lean 4.35.0 replay commands above with m=CrossingPhase.
