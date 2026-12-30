@@ -749,3 +749,9 @@ Disjoint opposite pairs with signed prefix height h change the full grid form by
 [Analysis](TwinRise.md) · [Lean](TwinRise.lean) · [Nucleus replay](TwinRise.log) · [Reproduction](twin_check.py) · [Cases](twin.csv)
 
 On the sharp product strip, synchronized lower and upper steps have boundary energy at most D even with unbounded height. Lower steps alone can cost at least c n h² at the same height. The signed remainder estimate stays open.
+
+### Successive synchronized bands
+
+[Report](WindowGate.md) · [Lean](WindowGate.lean) · [Nucleus replay](WindowGate.log) · [Cases](gate.csv) · [Reproduction](gate_check.py) · [Independent test](gate_direct.py)
+
+Only a narrow row interval sees deletions. Total slot and row incidences bound the change in W. Disjoint endpoints can still yield cubic boundary energy. The uniform signed residual estimate is open.
