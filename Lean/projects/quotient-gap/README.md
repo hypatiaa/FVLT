@@ -695,3 +695,9 @@ Every original ordered product is charged at its first retirement. A level with 
 [Analysis](DepthVernier.md) · [Lean](DepthVernier.lean) · [Nucleus replay](DepthVernier.log) · [Reproduction](depth_check.py) · [Cases](depth.csv)
 
 The remote cells have total absolute contribution at most 24G/2^L for a depth gap greater than L. Choosing 2^L D at least G leaves an adaptive band containing the open signed estimate. The band width is not known to be bounded.
+
+### Connecting Vernier x-axis cancellation to the depth response
+
+[Bridge and phase test](AxisDepth.md) · [Lean](AxisDepth.lean) · [Nucleus replay](AxisDepth.log) · [Reproduction](axis_check.py) · [Cases](axis.csv)
+
+The original FourierHelix and ThreeToothVernierBridge modules feed a common measurement. It gives exactly four times W at zero phase. The new third-turn filter isolates the lags divisible by three. Uniform cancellation remains open.
