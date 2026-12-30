@@ -869,3 +869,9 @@ Averaging every digit on one common grid leaves a single joint error. Aligning o
 [Report](WideCollar.md) · [Lean](WideCollar.lean) · [Nucleus replay](WideCollar.log) · [Cases](wide77.csv) · [Reproduction](wide77_check.py)
 
 Enlarging the two boundary cells destroys the matching property. The widened region still costs at most three times the occupied population. The constant and interior remain open.
+
+### The removed square over every refresh
+
+[Report](RemovedBand.md) · [Lean](RemovedBand.lean) · [Nucleus replay](RemovedBand.log) · [Cases](drop78.csv) · [Reproduction](drop78_check.py)
+
+The removed square costs at most 96n on every translated strip and 192n on any consecutive conductor band. This includes interactions across different widths. The combination of the full form and mixed term remains open.
