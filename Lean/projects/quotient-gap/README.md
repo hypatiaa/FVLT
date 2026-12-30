@@ -875,3 +875,9 @@ Enlarging the two boundary cells destroys the matching property. The widened reg
 [Report](RemovedBand.md) · [Lean](RemovedBand.lean) · [Nucleus replay](RemovedBand.log) · [Cases](drop78.csv) · [Reproduction](drop78_check.py)
 
 The removed square costs at most 96n on every translated strip and 192n on any consecutive conductor band. This includes interactions across different widths. The combination of the full form and mixed term remains open.
+
+### Short intervals and adaptive mixed terms
+
+[Report](MixedShift.md) · [Lean](MixedShift.lean) · [Nucleus replay](MixedShift.log) · [Cases](shift79.csv) · [Reproduction](shift79_check.py)
+
+For the full Möbius input the hand proof uses Matomäki–Radziwiłł to save a power of the logarithm in the cost of changing to refreshed survivors. Lean verifies finite estimates. The linear bound and the full form remain open.
