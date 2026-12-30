@@ -833,3 +833,9 @@ For unrestricted real signals on the full arithmetic support, removing sublinear
 [Report](SparseStrip.md) · [Lean](SparseStrip.lean) · [Nucleus replay](SparseStrip.log) · [Cases](sparse71.csv) · [Reproduction](sparse71_check.py)
 
 An adaptive construction keeps at most two weighted sites per cell and preserves the total signed mass exactly. With square-root cell width the form changes by at most 12n over the entire sweep. Cancellation on the weighted representatives remains open.
+
+### Exact bilinear compression of every active conductor
+
+[Report](FoldLedger.md) · [Lean](FoldLedger.lean) · [Nucleus replay](FoldLedger.log) · [Cases](fold72.csv) · [Reproduction](fold72_check.py)
+
+Two integer weighted lists reproduce every signed conductor total on the original clock. For polynomial clock size each needs only O(log² n) distinct sites. The mixed signed estimate remains open.

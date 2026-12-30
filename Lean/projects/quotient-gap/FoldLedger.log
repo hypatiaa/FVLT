@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+26c0cdd68fcf42c77bc645bad03be15834dd0572dd6fd60813f4cd4dc3f495cc  SparseStrip.lean
+a868855ef2319a66f832a1aac7201b4dde9cfe694bf0520722e61049513c47a5  FoldLedger.lean
+'FoldLedger.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldLedger.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldLedger.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldLedger.legal' depends on axioms: [propext, Quot.sound]
+'FoldLedger.drop' depends on axioms: [propext, Quot.sound]
+'FoldLedger.twoPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldLedger.detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldLedger.polar' depends on axioms: [propext]
+replaying FoldLedger
+PASS
