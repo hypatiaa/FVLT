@@ -384,3 +384,27 @@ Lean checks the finite identities including the conditional cut certificate, the
 At n=2,000,000 the local sort gives 221,716 pairs (15,192 with k>1), 1,600 singles, L=439,304 and W=−40,578. The extra 108 deterministic tests have median L/n about 0.272 and maximum 0.897. The original n=1,000 test gives 1.202. These samples do not prove a constant. The missing analytic estimate is uniform L(n)=O(n), sufficient but potentially stronger than the signed target. One possible split is to bound total level width and average absolute cut imbalance each by O(√n). These are unproved diagnostics. Prefix magnitudes alone could already require deep cancellation. A bound on the integrated imbalance directly would avoid demanding worst-case bounds at every level.
 
 Run nearby_check.py and stress.py with Python, NumPy and SciPy. The graph algorithm may choose a different maximum matching among ties. For Lean on Nucleus, compile D56Coupling.lean from signed-orders first, then NearbyMultipliers.lean with the directory of its dependency on LEAN_PATH.
+
+### Threshold overlap in the Möbius polynomial band
+
+[Lean](ThresholdOverlap.lean) · [Nucleus replay](ThresholdOverlap.log) · [Python and NumPy](overlap_check.py) · [Measurements](overlap.csv)
+
+The uniform linear estimate remains open. The following sufficient test allows reinforcement between rows. It uses no principal window, RH or GRH.
+
+For positive n put H = floor(sqrt(3n²)) and let U(t) sum μ up to t on integers coprime to 6. Use every squarefree d in (n,H] coprime to 6, once, in bin floor(16(d−n)/n). The response from the preceding polynomial band is
+
+    F(d) = U(H) − U(n) + U(min(H, floor(2n²/d))) − U(max(n, floor(3n²/(2d)))).
+
+Within each bin take integer cuts t from the minimum of zero and all responses up to but excluding their maximum with zero. Write T for the total number of cuts across bins. At each cut form Δ = Σ μ(d)([F(d) ≤ t] − [0 ≤ t]) over that bin. Then W = −Σ Δ and L = Σ |Δ|. To realize L, sort the positive and negative Möbius lists of responses separately within each bin and pad the shorter list with zeros. At every cut the ordered pairs cross in just one direction and their crossing count equals |Δ|. Summing distances therefore charges every real endpoint exactly once, including unmatched rows. This permits shared multiplier 1.
+
+Squaring gives E = Σ Δ² = D + X_cut, where D = Σ |F(d)|. Each row pulse has squared sum |F(d)|. Two pulses on opposite sides of zero have disjoint support. Otherwise they overlap for the smaller absolute response. Hence
+
+    X_cut = Σ μ(d) μ(e) (|F(d)| + |F(e)| − |F(d) − F(e)|)
+
+over d < e in the same bin. These products measure interference. Only the sorted matching spends endpoints. Cauchy over the disjoint bin and cut indices gives |W| ≤ L ≤ min(D, sqrt(T E)). Thus T E = O(n²) suffices.
+
+At n = 41 the pair 59 and 61 has signs −1 and responses −7. It contributes +14, raising E from 65 to 79. At n = 2,000,000 the aggregate cross term is −48,885,582 and L = 439,304. Of 2,119 cutoffs in the CSV, 658 reinforce, 1,415 suppress and 46 have zero cross term. The frozen control changes the assignment of signs while preserving counts and levels.
+
+Two sufficient inequalities selected after inspection are X_cut ≤ 2D and T D ≤ 6n². Together they imply L ≤ sqrt(18)n ≤ 5n. Both hold in the CSV. Running the script without arguments reproduces the CSV. The separate --short scan tests only E ≤ 3D through n = 30,000. Its largest ratio for D positive is 119050/47804 at n = 12,397, with L = 4,862. These constants are provisional. Neither inequality is necessary for linear cost.
+
+Lean checks the finite pulse and energy algebra, explicit small witness calculations and conditional budgets. The arithmetic scans and matching replay are separate computational evidence. A uniform arithmetic proof of the budget or direct control of L is still needed.
