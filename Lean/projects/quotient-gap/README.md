@@ -821,3 +821,9 @@ For disjoint blocks with s active sites each, the nonconstant periods through N/
 [Report](PrimeTail.md) · [Lean](PrimeTail.lean) · [Nucleus replay](PrimeTail.log) · [Cases](tail69.csv) · [Reproduction](tail69_check.py)
 
 For sufficiently large n the common primes from n divided by floor(log₂ n) up to n have linear aggregate cost including the constant and every conductor. Smaller blocks of primes have a tapered period allowance. The global estimate remains open.
+
+### Signed strips and the number of linear measurements
+
+[Report](ProbeRank.md) · [Lean](ProbeRank.lean) · [Nucleus replay](ProbeRank.log) · [Cases](rank70.csv) · [Reproduction](rank70_check.py)
+
+For unrestricted real signals on the full arithmetic support, removing sublinearly many linear measurements leaves unbounded strip Rayleigh quotients of both signs. Fixed-width bin sums give a matching linear-order upper construction. Actual Möbius cancellation remains open.
