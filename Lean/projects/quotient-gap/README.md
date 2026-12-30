@@ -815,3 +815,9 @@ Higher conductors reinforce the square at 900 and overshoot it at 200000. Large 
 [Report](OccupancyBand.md) · [Lean](OccupancyBand.lean) · [Nucleus replay](OccupancyBand.log) · [Cases](occupancy68.csv) · [Reproduction](occupancy68_check.py)
 
 For disjoint blocks with s active sites each, the nonconstant periods through N/s cost at most one unit per site on the original clock. The total square, later periods and outside interactions remain open together.
+
+### All conductors on the large-prime tail
+
+[Report](PrimeTail.md) · [Lean](PrimeTail.lean) · [Nucleus replay](PrimeTail.log) · [Cases](tail69.csv) · [Reproduction](tail69_check.py)
+
+For sufficiently large n the common primes from n divided by floor(log₂ n) up to n have linear aggregate cost including the constant and every conductor. Smaller blocks of primes have a tapered period allowance. The global estimate remains open.
