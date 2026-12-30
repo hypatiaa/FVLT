@@ -665,3 +665,9 @@ The first mixed Ω slice has a signed contribution of order n with positive asym
 [Construction and audit](VernierFarey.md) · [Lean](VernierFarey.lean) · [Nucleus replay](VernierFarey.log) · [Reproduction](vf_check.py) · [Cases](vf.csv)
 
 Every reduced pair admits a Farey address. Fixed physical sums are matchings. Square centers are sparse, and even all dilated 6k±1 pairs cannot cover all but o(n) sites with O(n) total displacement. This hand obstruction concerns an unsigned cost. The signed crossing estimate and uniform independent cancellation remain open.
+
+### Farey adjacency and the minimum signed crossing peak
+
+[Proof and scope](FareyCuts.md) · [Lean](FareyCuts.lean) · [Nucleus replay](FareyCuts.log) · [Reproduction](cut_check.py) · [Cases](cuts.csv)
+
+Mediant addresses cannot be adjacent to one another. Parent edges can give complete matching at a fixed order. An exact prefix criterion optimizes the peak for maximum pairings. On all twelve tested bands coprime swaps realize the same optimum. At n = 184020 even a perfect matching leaves the full signed sum in the crossing term. Balanced substitute signs on the same sites show why geometry alone is insufficient. The Möbius estimate stays open.
