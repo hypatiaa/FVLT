@@ -845,3 +845,9 @@ Two integer weighted lists reproduce every signed conductor total on the origina
 [Report](MatchingArc.md) · [Lean](MatchingArc.lean) · [Nucleus replay](MatchingArc.log) · [Cases](arc73.csv) · [Reproduction](arc73_check.py)
 
 A distribution of actual matchings keeps every score within twelve of the uniform matching mean. Its expected nonconstant conductor readings have total absolute error at most four in matching units. The construction uses the mean. Its independent arithmetic bound remains open.
+
+### Local switches and the total square
+
+[Report](LocalRound.md) · [Lean](LocalRound.lean) · [Nucleus replay](LocalRound.log) · [Cases](local74.csv) · [Reproduction](local74_check.py)
+
+A tournament of disjoint rounds uses relative score changes and rounded errors. Its final matching is within five of the mean. The higher bands can increase or decrease the constant term. The uniform arithmetic estimate remains open.
