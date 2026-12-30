@@ -43,7 +43,6 @@ def audit(n):
     p=[s-t for s,t in zip(f,g)]
     assert sorted(j for i,k,_ in pairs for j in (i,k))==[i for i,v in enumerate(p) if v]
     assert sum(p)==0
-    def K(i,j):return int(3*n*n<2*V[i]*V[j]<=2*n*n)
     def form(a,b):
         pref=list(accumulate(b,initial=0))
         return sum(a)*sum(b)+sum(x*(pref[bisect_right(V,2*n*n//v)]-
