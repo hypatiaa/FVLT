@@ -349,3 +349,38 @@ Thus one can take m proportional to n. Place signs x,−x,y,−y on the four blo
 #### Evidence boundary
 
 Lean checks sign and pairing identities, the finite row partition, the conditional budget, the kernel rectangle, the mixed difference and its lower bound, and a separate minority bound. The interval supply and assembly argument above is on paper. Python independently evaluates the full signed matrix by exact integer range sums. The last four placement columns pp, pm, mp, mm in the control experiment are synthetic. With n=2,000,000 the actual within total +91,275,859,372 and between total −91,275,899,950 leave −40,578. At n=1,000,000 the actual total is −115,046. No extrapolation from these samples is used.
+
+### Nearby multipliers and Möbius polynomial thresholds
+
+[Lean](NearbyMultipliers.lean) · [Nucleus replay](NearbyMultipliers.log) · [Imported D56Coupling](../signed-orders/D56Coupling.lean) · [Graph and transport](nearby_check.py) · [Measurements](nearby.csv) · [Additional cut tests](stress.py) · [108 cutoffs](stress.csv)
+
+**Open.** At x=n² the target is |W|=O(n) uniformly. No principal-window estimate, RH or GRH is used. This checks two different pairing rules. The full small-multiplier graph cannot cover primes. The broader construction matches nearby rows after observing their values. Its uniform cost is unknown.
+
+#### Finite polynomial bridge
+
+Write H=floor(√3 n). Use the squarefree sites coprime to six in (n,H]. Let U(t) be the μ prefix coprime to six. Let P(t) sum μ(j) over 1 ≤ j ≤ t with 3 not dividing j. This is the integer coefficient sum of the [Möbius polynomial](https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/CountZDetect.lean#L20-L40) at s=0 with the principal character mod 3. This algebraic specialization is separate from invoking a principal-window bound. Lean starts with the integer sum and imports D56Coupling. It checks
+
+    P(t) = V(t) = U(t) − U(floor(t/2))
+    U(t) = Σ_{0≤i<j} P(floor(t/2^i))   when 2^j > t.
+
+Set F(d)=U(H)−U(n)+U(min(H,floor(2n²/d)))−U(max(n,floor(3n²/(2d)))). These are the clipped endpoints of the extra product band. W=Σ μ(d)F(d), including diagonal and both orders. Opposite endpoints d=ak and e=bk pay μ(d)(F(d)−F(e)). Only the two strips at the moving boundaries survive. The node's length bound alone gives no useful strip estimate.
+
+#### Shared factors and nonreuse
+
+Use the ratio cap max(d,e)/min(d,e) ≤ 101/95. Reduce by k=gcd(d,e). For k>1 a prime endpoint forces its multiplier to be one. The ratio cap forces the other multiplier to be one too. Therefore no prime endpoint has a distinct partner under this rule, even without a multiplier cap. This obstructs coverage, not signed compensation among the leftovers.
+
+At n=2,000,000 the full population has 445,032 rows including 98,881 primes. With reduced multipliers at most 101 the maximum matching has 28,345 pairs. Raising the cap to 1,001 gives 86,840 pairs and 271,352 singles. For each graph the script constructs a matching and a vertex cover of equal size, checks every edge and uses each row at most once. Its absolute cost is for one maximum matching, not a cost minimum.
+
+#### A sufficient estimate allowing k=1
+
+Group rows by floor(16(d−n)/n). Within a bin the ratio cap holds. Sort the positive and negative Möbius lists separately by F, padding the smaller side with zeros. Pair in order. A dummy partner pays the entire unmatched row. Distinct rows are charged once even though their values read the common population. No owner is used twice. No claim of an online search rule is made.
+
+For each bin b and integer cut t put Δ(b,t) equal to the difference between the two padded counts at levels ≤ t. The signed charge is minus the sum of the imbalances. Each pair pays one per threshold crossed. At a fixed cut, both sorted lists have an initial segment below that cut, so crossings go only one way. This attains the lower bound for that cut for every matching of these lists. Thus the cost is optimal within these bins and equals
+
+    L(n) = Σ_b Σ_t |Δ(b,t)|,     |W| ≤ L(n).
+
+Lean checks the finite identities including the conditional cut certificate, the signed transfer and the uncrossing inequality. The concrete sorted-list construction, graph cover checks and data are separate. The global unrestricted sort in the CSV may violate the ratio cap and is only a lower benchmark.
+
+At n=2,000,000 the local sort gives 221,716 pairs (15,192 with k>1), 1,600 singles, L=439,304 and W=−40,578. The extra 108 deterministic tests have median L/n about 0.272 and maximum 0.897. The original n=1,000 test gives 1.202. These samples do not prove a constant. The missing analytic estimate is uniform L(n)=O(n), sufficient but potentially stronger than the signed target. One possible split is to bound total level width and average absolute cut imbalance each by O(√n). These are unproved diagnostics. Prefix magnitudes alone could already require deep cancellation. A bound on the integrated imbalance directly would avoid demanding worst-case bounds at every level.
+
+Run nearby_check.py and stress.py with Python, NumPy and SciPy. The graph algorithm may choose a different maximum matching among ties. For Lean on Nucleus, compile D56Coupling.lean from signed-orders first, then NearbyMultipliers.lean with the directory of its dependency on LEAN_PATH.
