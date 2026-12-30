@@ -191,3 +191,15 @@ For squarefree a and b the product of the Möbius signs equals the Liouville val
 For upper and lower readings a and b and terminal term t, define the saving as |a|+|b|+|t|−|a−b+t|. The prefixTest theorem characterizes the three-unit budget on any finite set of merges. The savings must cover the excess of the separate magnitudes over three times the owner count, including the rounding cost (−|a−b+t|) mod 3 at each step. This equivalence does not supply enough savings or prove that all prefixes satisfy it.
 
 The sieveLower lemma derives a lower count under explicit coverage and exclusion bounds. Its hypotheses are not established here. For replay use the Lean 4.35.0 commands above with m=ChannelAlignment.
+
+## Complementary radical phases
+
+[ComplementPhase](ComplementPhase.lean) · [Kernel replay](ComplementPhase.log)
+
+For a squarefree shell Q and a product m = de, write s = gcd(m,Q), t = Q/s and u = m/s. The factor u may still contain primes dividing Q. The module defines the reading value(s,t) = φ(s)λ(t), using the squarefree Ramanujan formula. It proves an identity for these defined readings. It does not derive the formula from an exponential sum.
+
+For squarefree endpoints in two pairs with products su and tv, the product of the four Möbius signs is λ(st)λ(uv). When the shell has an odd number of prime factors and u = v, the two arithmetic signs cancel. The corresponding shell readings can have unequal magnitudes. With different remaining factors even the arithmetic signs can reinforce if λ(uv) = −1.
+
+An exact match requires both su and tu to lie in (3x/2, 2x]. This forces 3t < 4s and 3s < 4t. Shell 385 admits no such split. For 1085 only 31 and 35 are possible up to reversal. These restrictions do not guarantee that the required pairs occur in the population or that enough can be assigned without endpoint reuse. Independent cancellation remains open.
+
+The nine results use Mathlib with Lean 4.35.0. Run the replay commands above with m=ComplementPhase.
