@@ -181,3 +181,13 @@ done
 ```
 
 The five adjacent logs include source hashes, reports for all 52 theorems and kernel replay results. SurvivorBand imports UpperRegion. ReciprocalCuts and Rectangles each import SurvivorBand.
+
+## Radical addresses and exact rounding
+
+[ChannelAlignment](ChannelAlignment.lean) · [Kernel replay](ChannelAlignment.log) · [Boundary comparison](../rule30-phase/README.md)
+
+For squarefree a and b the product of the Möbius signs equals the Liouville value of ab. In the product band (3x/2, 2x], a coprime pair has squarefree product m. Every positive product with the same radical is a multiple of m. The upper cutoff excludes all larger multiples. Consequently all pairs of squarefree factors at this address have the same sign. This argument leaves the interaction among other addresses open. The numerical witness checks products, gcds, endpoint distinctness, inequalities and a displayed parity identity only.
+
+For upper and lower readings a and b and terminal term t, define the saving as |a|+|b|+|t|−|a−b+t|. The prefixTest theorem characterizes the three-unit budget on any finite set of merges. The savings must cover the excess of the separate magnitudes over three times the owner count, including the rounding cost (−|a−b+t|) mod 3 at each step. This equivalence does not supply enough savings or prove that all prefixes satisfy it.
+
+The sieveLower lemma derives a lower count under explicit coverage and exclusion bounds. Its hypotheses are not established here. For replay use the Lean 4.35.0 commands above with m=ChannelAlignment.
