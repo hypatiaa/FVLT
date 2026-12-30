@@ -857,3 +857,9 @@ A tournament of disjoint rounds uses relative score changes and rounded errors. 
 [Report](PhysicalFold.md) · [Lean](PhysicalFold.lean) · [Nucleus replay](PhysicalFold.log) · [Cases](phase75.csv) · [Reproduction](phase75_check.py)
 
 Each leading conductor has an exact product test on a sufficiently refined clock. The highest conductor agrees across order-preserving clocks. The next one can change. The constant and the leading signed tests still need a joint bound.
+
+### One dyadic grid and disjoint boundary corrections
+
+[Report](BoundaryPath.md) · [Lean](BoundaryPath.lean) · [Nucleus replay](BoundaryPath.log) · [Cases](path76.csv) · [Reproduction](path76_check.py)
+
+Averaging every digit on one common grid leaves a single joint error. Aligning one boundary puts that error on disjoint pairs and singletons. The signed interior estimate remains open.
