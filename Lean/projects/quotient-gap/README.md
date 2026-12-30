@@ -809,3 +809,9 @@ An order-preserving choice of ticks controls a growing band simultaneously for t
 [Report](PrimeDescent.md) · [Lean](PrimeDescent.lean) · [Nucleus replay](PrimeDescent.log) · [Cases](descent67.csv) · [Reproduction](descent67_check.py)
 
 Higher conductors reinforce the square at 900 and overshoot it at 200000. Large common primes give disjoint smaller forms with contracting normalized weights. The signed remainder estimate remains open.
+
+### A conductor cutoff for each prime block
+
+[Report](OccupancyBand.md) · [Lean](OccupancyBand.lean) · [Nucleus replay](OccupancyBand.log) · [Cases](occupancy68.csv) · [Reproduction](occupancy68_check.py)
+
+For disjoint blocks with s active sites each, the nonconstant periods through N/s cost at most one unit per site on the original clock. The total square, later periods and outside interactions remain open together.
