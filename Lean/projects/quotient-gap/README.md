@@ -273,3 +273,17 @@ A pooled owner pays for three units of undoubled mass, hence six after doubling.
 The conditional certificate starts at modulus two. It assumes a fitting move by a factor of two, three or six at every admissible nonterminal modulus, eventual zero mass, the decomposition W = D + 2A(2) and enough initial room for the reserve and D. Under these hypotheses |W| ≤ 6n. Uniform arithmetic viability remains open.
 
 Run the Lean 4.35.0 replay commands above with m=JointRefinement.
+
+## Carrying unused capacity between refinements
+
+[CarryForward](CarryForward.lean) · [Kernel replay](CarryForward.log)
+
+A leg with undoubled signed bill b spends ceil(|b|/3) owner slots. Its floor is the minimum number of owners to retain after that step. The initial capacity needed by a route is the largest cumulative fee plus the corresponding floor over all prefixes, with zero for the empty route. Each leg uses a separate interval of the owner list. No incidence condition is imposed.
+
+For multipliers 2, 3 and 6, the charge of moving from q to t is the fee for A(q) − A(t) plus the larger of the floor at t and the proposed continuation cost P(t). The optimum theorem identifies the minimum starting budget under the stated Bellman bounds, attainability and terminal conditions.
+
+When every floor is at most n, existence of admissible routes with peak O(n) is equivalent to existence of routes with total fees O(n). The constant in the reverse direction can increase by one. This comparison does not establish either estimate.
+
+The final certificate assumes a funded continuation from 2, terminal vanishing of mass and potential, the identity W = D + 2A(2), and a pool of at most n owners. Then |W| ≤ 6n. The uniform arithmetic bound for actual Möbius weights remains open.
+
+Run the Lean 4.35.0 replay commands above with m=CarryForward.
