@@ -344,7 +344,7 @@
           <button id="cursor-next" title="successor s+1" style="flex: 0 0 auto; font-size: 12px; padding: 2px 8px; cursor: pointer;">+</button>
         </div>
         <section id="atom-export" style="margin:8px 0;padding:8px;border:1px solid var(--color-border-tertiary,#bbb);border-radius:6px;font-size:11px;line-height:1.4;overflow-wrap:anywhere">
-          <label for="atom-table" style="font-size:12px;font-weight:600">Atom permutations Â· <span id="atom-source"></span></label>
+          <label for="atom-table" style="font-size:12px;font-weight:600">Atom permutations · <span id="atom-source"></span></label>
           <select id="atom-table" style="display:block;width:100%;margin:5px 0;padding:5px;font-size:12px">
             <option value="seats">All labelled seat permutations</option>
             <option value="unique">Distinct exponent assignments</option>
@@ -2432,12 +2432,12 @@
       const limit = size > 100 || f.length > 12 ? 1000n : 40320n;
       const pages = (total + limit - 1n) / limit;
       current = {id,groups:atlasState.groups,f,N,profile,family,seats,multiplicity,total,view,limit,pages};
-      el('source').textContent = size < 30 ? 'Div(' + N + ')' : 'Div(N) Â· ' + size + ' digits';
+      el('source').textContent = size < 30 ? 'Div(' + N + ')' : 'Div(N) · ' + size + ' digits';
       el('source').title = String(N);
       el('info').textContent = view === 'family'
-        ? profile + ' Â· ' + total.toLocaleString() + ' atoms in ' + atlasState.Nmin + 'â€“' + atlasState.Nmax +
+        ? profile + ' · ' + total.toLocaleString() + ' atoms in ' + atlasState.Nmin + '–' + atlasState.Nmax +
           (total ? '. Includes different prime bases.' : '. Scan a wider range to include this profile.')
-        : all.toLocaleString() + ' seat orders Â· ' + distinct.toLocaleString() + ' distinct values. ' +
+        : all.toLocaleString() + ' seat orders · ' + distinct.toLocaleString() + ' distinct values. ' +
           'Each row reorders prime powers and also assigns their exponents to the original primes.';
       part.value = '1';
       el('pages').hidden = pages <= 1n;
@@ -2453,7 +2453,7 @@
       el('next').disabled = !valid || page >= pages;
       const count = page === pages ? total - (page-1n)*limit : limit;
       save.textContent = !total ? 'No matching atoms' : !valid ? 'Enter a valid part number' :
-        'Download CSV Â· ' + count.toLocaleString() + (count === 1n ? ' row' : ' rows');
+        'Download CSV · ' + count.toLocaleString() + (count === 1n ? ' row' : ' rows');
       return page;
     }
     // Skip whole lexicographic subtrees for direct access to any part.
@@ -2508,7 +2508,7 @@
         (pages>1n ? '-part-'+page : '') + '.csv';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url),60000);
-      el('status').textContent = 'CSV prepared Â· rows ' + (lo+1n) + 'â€“' + hi + ' of ' + total + '.';
+      el('status').textContent = 'CSV prepared · rows ' + (lo+1n) + '–' + hi + ' of ' + total + '.';
     }
     mode.addEventListener('change',() => refresh(true));
     part.addEventListener('input',label);
