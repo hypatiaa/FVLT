@@ -785,3 +785,9 @@ Finite secants, signed area and the trace obstruction for common positive envelo
 [Report](SharedPrice.md) · [Lean](SharedPrice.lean) · [Nucleus replay](SharedPrice.log) · [Cases](price.csv) · [Reproduction](price_check.py)
 
 A sharp triangle cost and an obstruction for arbitrary disjoint opposite-pair removals from the full Möbius population. The prescribed sweep and the undeleted form remain open.
+
+### Oriented pairs and the exact six-sector clock
+
+[Construction and proof](OrientedClock.md) · [Lean](OrientedClock.lean) · [Nucleus replay](OrientedClock.log) · [Cases](clock.csv) · [Reproduction](clock_check.py)
+
+Directed displacements leave an obstruction under arbitrary moves. The ranked clock preserves both product cuts. High modes have a linear bound. The signed low-frequency estimate remains open.
