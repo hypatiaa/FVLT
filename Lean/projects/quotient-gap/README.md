@@ -565,3 +565,27 @@ Take 4a sites per interval. Put respectively (3a,0,3a) or (4a,2a,0) positive sig
 **Scope.** Lean checks the product regrouping, partner uniqueness, interval classification, block compression, signed forms and stability under the stated linear error. The density and alternating-complement arguments above are hand deductions. Python checks 107 cutoffs with interval sums and independently groups products for the first 100. At n = 184020 all three assignments on 40950 sites admit 20475 disjoint opposite-sign pairs, with zero total. Actual W = −12778 versus +11693050 and −15595998 in the controls. This matching certifies owner balance only. It does not realize the full quadratic form as a vertex-disjoint sum.
 
 The missing arithmetic estimate is joint compensation of T² and the restricted Liouville sum at O(n). Estimating each separately is stronger. No principal-window estimate, RH or GRH enters the argument. The uniform bound for genuine Möbius signs remains open.
+
+### Transferring a prime estimate to the signed strip
+
+[Lean](PrimeTransfer.lean) · [Nucleus replay](PrimeTransfer.log) · [Reproduction](prime_check.py) · [Exact cases](prime.csv)
+
+For the preceding global strip form write K(d,e) = 1 + [3n² < 2de ≤ 4n²]. For each active row d choose its least prime factor p and write d = pu. Let P(u) be the resulting set of primes for each cofactor. Since all sites are squarefree and coprime to six,
+
+    W = −Σ_u μ(u) Σ_e μ(e) Σ_{p in P(u)} K(pu,e).
+
+Each row has one owner. Individual e can recur in the double sum. This index change creates no new matching capacity. Both coefficient signs occur, so a generic one-sided upper estimate for the inner prime sum alone does not control the outer signed sum.
+
+**A loss that survives exact prime summation.** Let n = 100t. Select squarefree u in (25t,26t] coprime to 30 and active e in (125t,130t]. Then 5u is active, 5 is its least prime and 7u exceeds the band. Thus P(u) = {5}. Every selected product lies in the strip. For the strip indicator alone the signed rectangle is −(Σ μ(u))(Σ μ(e)). Its termwise absolute cost after the prime summation equals the product of the two set sizes. The full kernel doubles both numbers.
+
+The cost is quadratic by a hand count. In an interval of length b below 130t there are at least 8b/30 − 8 integers coprime to 30. Removing multiples of j² for 7 ≤ j ≤ √(130t) costs at most b/6 + √(130t) by telescoping 1/(j(j−1)). Both intervals therefore have linearly many eligible sites. At n = 200000 the indicator gives 832 versus 1539252 in absolute values. The full W is −4276. Python checked the exact regrouping at 55 cutoffs. This obstruction concerns applying absolute values separately for each (u,e). It leaves joint estimates open.
+
+**Which lattice information survives?** In the low and high intervals of the preceding three-box test the two-site matrix is [[1,2],[2,1]]. Its value at (1,−1) is −2. A single positive Gram representation on the same coordinates is impossible. Also, for any diagonal sign matrix S, x ↦ Sx permutes the integer lattice. K and SKS have identical sets of values on the whole lattice. The arithmetic quantity is the value at a distinguished vector. A comparison using only invariants unchanged by that sign switch cannot distinguish the balanced controls.
+
+**Conditional comparison.** For positive r with r ≤ D ≤ 2r, A+L ≥ 0 and nonnegative L,I, assume
+
+    D(A−3L) ≤ r(A−mR+L) + 2DI.
+
+Subtracting on that same family gives mR ≤ 8L+4I. A second comparison with −R gives m|R| ≤ 8L+4I for m ≥ 0. This abstracts the scalar comparison in Liu, Proposition 5.3, and Sernau's MainInequality.lean. It supplies neither the input inequalities nor an identification of their prime remainder with W. For R = W/n², m ≥ n and bounded normalized losses this would suffice. The missing input is an arithmetic construction retaining the distinguished vector, controlling both signs and accounting for all costs without repeated endpoint credit.
+
+Lean verifies the rectangle inequalities, Möbius identities, Gram test, integer range and conditional comparison. The density count and least-prime regrouping are hand arguments. No external RH claim, principal-window bound, RH or GRH is used. The independent uniform bound remains open.
