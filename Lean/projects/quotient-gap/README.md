@@ -737,3 +737,9 @@ The two local odd projectors restore relative residue orientation. Two nonnegati
 [Analysis](CrossSquare.md) · [Lean](CrossSquare.lean) · [Nucleus replay](CrossSquare.log) · [Reproduction](cross_check.py) · [Cases](cross.csv)
 
 Eight disjoint multiplier ranges produce opposite arithmetic squares. The equal-cofactor slice is a matching. A separate finite Fourier reduction retains the complex square and the main term. The full estimate remains open.
+
+### Signed phase boundary
+
+[Analysis](EdgeFilter.md) · [Lean](EdgeFilter.lean) · [Nucleus replay](EdgeFilter.log) · [Reproduction](edge_check.py) · [Cases](edge.csv)
+
+Disjoint opposite pairs with signed prefix height h change the full grid form by at most 4hD. Clipping minimizes the number of remaining sites at that height. The uniform signed residual estimate stays open.
