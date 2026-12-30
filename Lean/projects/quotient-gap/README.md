@@ -917,3 +917,9 @@ A hand estimate truncates to frequencies through n with error at most 3D per nor
 [Report](LowRefresh.md) · [Lean](LowRefresh.lean) · [Nucleus replay](LowRefresh.log) · [Cases](low85.csv) · [Reproduction](low85_check.py)
 
 Below n^(2/3−ε), the absolute weighted change in the complex squares saves every fixed power of log n against n by a hand argument. The signed value before removal still needs an independent estimate.
+
+### Zero density and refresh stability
+
+[Hand argument](DensityBand.md) · [Lean](DensityBand.lean) · [Nucleus replay](DensityBand.log) · [Cases](density86.csv) · [Reproduction](density86_check.py)
+
+The proposed Mellin argument extends stability of the weighted change to each fixed exponent below 13/15. Lean verifies the finite budget steps under their hypotheses. Uniform cancellation of the original signed modes and constant remains open.
