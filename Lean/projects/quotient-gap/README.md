@@ -259,3 +259,17 @@ Count the diagonal and each doubled signed group separately. A charge b uses ⌈
 At n = 66 the supplied charges 20, 52, 12 and 12 total 96 but separately require 17 slots. At n = 36 the supplied magnitude 49 already exceeds 48. Lean verifies the displayed numerical comparisons only. Their arithmetic provenance is separate. The uniform cancellation question remains open.
 
 Run the Lean 4.35.0 replay commands above with m=CrossingPhase.
+
+## Joint refinement at conductors two, three and six
+
+[JointRefinement](JointRefinement.lean) · [Kernel replay](JointRefinement.log)
+
+Group the current signed mass by the six residue classes of the gap divided by q. Summing the four responses at 1, 2, 3 and 6 gives six times the mass retained at 6q. On arbitrary signed packets no universal decoder can recover this joint mass from the first three responses alone. The net signed change is the same in either prime order.
+
+Even the four responses leave deeper costs undetermined. Two explicit splits have the same packet responses and later costs four and three. A separate numerical check illustrates how paying less for the first step can lead to a larger total. Lean verifies the literal examples. Arithmetic provenance is separate.
+
+A pooled owner pays for three units of undoubled mass, hence six after doubling. Each step spends an interval of the remaining reserve. Successive intervals are disjoint and a direct joint step can cost less than two separate steps. No incidence condition is imposed.
+
+The conditional certificate starts at modulus two. It assumes a fitting move by a factor of two, three or six at every admissible nonterminal modulus, eventual zero mass, the decomposition W = D + 2A(2) and enough initial room for the reserve and D. Under these hypotheses |W| ≤ 6n. Uniform arithmetic viability remains open.
+
+Run the Lean 4.35.0 replay commands above with m=JointRefinement.
