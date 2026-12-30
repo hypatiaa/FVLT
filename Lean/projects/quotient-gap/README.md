@@ -803,3 +803,9 @@ The half-turn differences can reinforce or oppose each other. An aggregate gain 
 [Argument and example](GainBand.md) · [Lean](GainBand.lean) · [Kernel replay](GainBand.log) · [Exact calculations](gainband.csv) · [Reproduction](gainband_check.py)
 
 An order-preserving choice of ticks controls a growing band simultaneously for the full and refreshed populations. The complement with the total square remains open.
+
+### Higher conductors and prime cofactor descent
+
+[Report](PrimeDescent.md) · [Lean](PrimeDescent.lean) · [Nucleus replay](PrimeDescent.log) · [Cases](descent67.csv) · [Reproduction](descent67_check.py)
+
+Higher conductors reinforce the square at 900 and overshoot it at 200000. Large common primes give disjoint smaller forms with contracting normalized weights. The signed remainder estimate remains open.

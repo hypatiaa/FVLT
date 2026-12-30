@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+62f889b78ac3513470515c949ca05f719cc7882f57dfe14094237e2f6d045db0  GainBand.lean
+3d03135bced6db3e32c6e87ad5fdec13e6f532060d843c1072c6dc8eeb601a09  PrimeDescent.lean
+'PrimeDescent.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDescent.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDescent.reverse' depends on axioms: [propext, Quot.sound]
+'PrimeDescent.defect' depends on axioms: [propext]
+'PrimeDescent.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDescent.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDescent.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeDescent.closeBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrimeDescent
+PASS
