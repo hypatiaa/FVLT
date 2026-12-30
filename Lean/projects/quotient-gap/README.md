@@ -701,3 +701,9 @@ The remote cells have total absolute contribution at most 24G/2^L for a depth ga
 [Bridge and phase test](AxisDepth.md) · [Lean](AxisDepth.lean) · [Nucleus replay](AxisDepth.log) · [Reproduction](axis_check.py) · [Cases](axis.csv)
 
 The original FourierHelix and ThreeToothVernierBridge modules feed a common measurement. It gives exactly four times W at zero phase. The new third-turn filter isolates the lags divisible by three. Uniform cancellation remains open.
+
+### Alpöge parity averaging and the Helix bridge
+
+[Transfer audit](GaussShift.md) · [Lean](GaussShift.lean) · [Nucleus replay](GaussShift.log) · [Reproduction](gauss_check.py) · [Cases](gauss.csv)
+
+The even character average gives the diagonal. Each signed ratio class contributes at most 2D in magnitude. The nonprincipal even sum cannot vanish for the chosen moduli. Its discrepancy from the diagonal main term remains open at linear scale.
