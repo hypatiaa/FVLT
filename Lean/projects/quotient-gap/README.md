@@ -520,25 +520,24 @@ For n disjoint blocks of two fresh packets, (65,65) and (65,−65) both yield (2
 
 A separate signed measurement gives (S+t)² − (S−t)² = 4tS. The CSV evaluates both energies at t = 1 on the same stored sum. They are two evaluations of one datum and carry no extra matching credit. Opposite unit totals give energies (4,0) and (0,4). A uniform estimate still requires arithmetic control of the signed contributions across distinct owners. No principal-window estimate, RH or GRH enters these results. Independent cancellation remains open.
 
-### Mixed25 recovers the row margin and loses the signed total
+### Two-polarity Vernier across rows
 
-[Lean](MixedProbe.lean) · [Nucleus replay](MixedProbe.log) · [Reproduction](mixed_check.py) · [Rows](mixed.csv)
+[Lean](PolarRows.lean) · [Nucleus replay](PolarRows.log) · [Reproduction](polar_check.py) · [Exact cases](polar.csv)
 
-For a packet word in clock order count absolute values in (16,32] by A, in (32,64] by B and above 32 by M. These are local threshold counts. The positive forward reading F adds 2A + 8B + 5 at each high event using earlier counts. R uses the reversed list. The signed middle term uses the negative of this convention.
+At x = n² put H = floor(√3 n). Take the r active sites n < d ≤ H with signs s(d) = μ(d) restricted to units modulo six. Let T be their sum. Put I(d,e) = 1 when 3x < 2de ≤ 4x and zero otherwise. Let k count active sites with I(d,d) = 1.
 
-The Mixed25 identity gives F + R = 2AM + 10M + 8(M−1)B. Put D = F(word followed by 65) − F(word). The extra event is virtual and consumes no arithmetic endpoint. Then 8B = M(D+5) − F − R and 2A = D − 8B − 5. This gives the exact margin A² − 4B² even for M = 0. Before probing, rows 165329 and 166255 give (2,18,10) with opposite margins. D separates them as 9 and 13.
+Store b(d) = s(d) Σ_{e>d} s(e) I(d,e), and define z(d) = s(d) Σ_{e>d} s(e) + b(d). Each off-diagonal pair has a unique smaller owner. The two probes evaluate the same stored row at references +1 and −1. No new vertex enters the sum.
 
-At x = 27916488675 and H = floor(sqrt(3x)) = 289395, the reproduction enumerates squarefree d coprime to six in (H/2,H] with nonempty clocks exactly 3 through 6. At clock k sum the restricted Möbius weights over max(d, floor(H/d), k, floor(6x/(d(k+1)))) < e ≤ min(H, floor(6x/(dk))). Multiply by μ(d) for signed packets. Zero padding does not affect the readings. The CSV contains the 117 matches to the initial triple plus two further rows. It records raw differences before the row sign.
+    E± = Σ (z(d) ± 1)²
+    E+ − E− = 4 Σ z(d) = 2(T² − r + 2 Σ b(d))
+    W = r + k + (E+ − E−)/2 = T² + k + 2 Σ b(d)
 
-| d | μ(d) | raw differences | classes | M,F,R,D | signed sum |
-|---|---|---|---|---|---|
-|156593|−1|16,9,−54,78|0023|2,18,10,13|−49|
-|166255|−1|64,−68,−14,12|2300|2,18,10,13|6|
-|165413|1|40,−30,−72,63|2132|3,35,33,23|1|
-|165419|1|41,−32,−69,59|2132|3,35,33,23|−1|
+The unweighted triangle alone gives (T² − r)/2, on any interval. An O(n) aggregate there already requires T = O(√n) for r = O(n). The full square-cutoff question allows global compensation. Its exact budget |W| ≤ Cn places the energy difference within 2Cn of −2(r+k). This equivalence supplies no independent inequality. The candidate GLn analogy motivates retaining a main term. No external theorem, principal-window estimate, RH or GRH is used.
 
-The last two rows agree even on their entire class word and row weight. Each row is evaluated separately. Half-open intervals partition its eligible pairs without reusing (d,e), with d < e. Distinct rows may share e. No disjoint matching of individual vertices is asserted. Python checks the arithmetic origin. Lean checks the list calculations and general identities.
+**Disjoint row owners.** Scan in order. Push each site unless it opposes the top sign, in which case pop and pair the two positions. The intervening sites were already paired, so their mass vanishes. The original plain charges of this pair add to −1 exactly. Strip charges stay attached to the original owners. Every surviving position has the same sign. Write P and N for positive and absolute negative totals of paired strip charges, and U for the signed strip total on survivors. Then
 
-For n disjoint blocks of two fresh packets, (65,65) and (65,−65) both yield (2n,10n,10n,5), with totals 130n and zero. This excludes a square-root bound from these readings and disjointness alone for arbitrary signed lifts. It does not show that the coherent family occurs in divisor arithmetic.
+    W = T² + k + 2(P − N + U).
 
-A separate signed measurement gives (S+t)² − (S−t)² = 4tS. The CSV evaluates both energies at t = 1 on the same stored sum. They are two evaluations of one datum and carry no extra matching credit. Opposite unit totals give energies (4,0) and (0,4). A uniform estimate still requires arithmetic control of the signed contributions across distinct owners. No principal-window estimate, RH or GRH enters these results. Independent cancellation remains open.
+The Lean deletion relation proves the owner, diagonal and charge identities for every such deletion trace, including deletions with unbalanced interiors when plain charges are recomputed. The local −1 assertion for original rows requires balanced interiors. Disjointness applies to row positions in the matching. Individual e may occur in different products. This is no certificate of a vertex-disjoint matching of all products.
+
+**Arithmetic checks.** Python checked 516 cutoffs, with a direct double sum through n = 512. At n = 900 both energies equal 18137 and W = 254, entirely diagonal. At n = 1000000 there are 111230 disjoint pairs and 58 single owners. P = 101375, N = 189373, U = 0 and W = −115046. Lean checks the general list algebra. Python supplies arithmetic instantiation and the stack traces. Arbitrary coherent signs give a quadratic target even without the strip. This does not refute cancellation for actual Möbius weights. The unresolved task is to control the signed strip jointly with the survivor square across all cutoffs.
