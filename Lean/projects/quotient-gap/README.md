@@ -713,3 +713,9 @@ The even character average gives the diagonal. Each signed ratio class contribut
 [Analysis](ConductorFold.md) · [Lean](ConductorFold.lean) · [Nucleus replay](ConductorFold.log) · [Reproduction](fold_check.py) · [Cases](fold.csv)
 
 Each off-diagonal response sums to −1 over the complementary shells. The late reflections form a matching with linear cost after summation. The earlier signed sum remains open.
+
+### Transverse Vernier symmetry
+
+[Analysis](Transverse.md) · [Lean](Transverse.lean) · [Nucleus replay](Transverse.log) · [Reproduction](trans_check.py) · [Cases](trans.csv)
+
+Mixed dyadic and triadic signs give one partner at a fixed large product. Different scales collide at 919. The global early estimate remains open.
