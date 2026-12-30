@@ -541,3 +541,27 @@ The unweighted triangle alone gives (T² − r)/2, on any interval. An O(n) aggr
 The Lean deletion relation proves the owner, diagonal and charge identities for every such deletion trace, including deletions with unbalanced interiors when plain charges are recomputed. The local −1 assertion for original rows requires balanced interiors. Disjointness applies to row positions in the matching. Individual e may occur in different products. This is no certificate of a vertex-disjoint matching of all products.
 
 **Arithmetic checks.** Python checked 516 cutoffs, with a direct double sum through n = 512. At n = 900 both energies equal 18137 and W = 254, entirely diagonal. At n = 1000000 there are 111230 disjoint pairs and 58 single owners. P = 101375, N = 189373, U = 0 and W = −115046. Lean checks the general list algebra. Python supplies arithmetic instantiation and the stack traces. Arbitrary coherent signs give a quadratic target even without the strip. This does not refute cancellation for actual Möbius weights. The unresolved task is to control the signed strip jointly with the survivor square across all cutoffs.
+
+### Global product-strip test and fixed-product reinforcement
+
+[Lean](StripTest.lean) · [Nucleus replay](StripTest.log) · [Reproduction](strip_check.py) · [Exact controls](strip.csv)
+
+For x = n² take the squarefree sites U coprime to six in (n, floor(√3 n)]. Put T = Σ μ(d) on U. Let r(k) count ordered factorizations de = k in U × U. Grouping the global form gives
+
+    W = T² + Σ_{3n² < 2k ≤ 4n²} λ(k) r(k).
+
+Here λ(k) = (−1)^Ω(k) counts prime factors with multiplicity in the exponent. On squarefree inputs λ equals μ. Complete multiplicativity therefore fixes every sign at a given product, including shared-prime cases. The diagonal remains present. Distinct unordered pairs with the same product are vertex-disjoint because a positive factor determines its partner. A diagonal contributes once and each strict pair has algebraic weight two. Across products a site can recur, so summing these matchings as independent endpoint capacity would be invalid.
+
+At n = 1000 the product 1616615 has the four strict pairs (1001,1615), (1045,1547), (1105,1463), (1235,1309). All eight endpoints are eligible and distinct. The strip contribution is +8. Compensation among strict pairs requires different products.
+
+**A test that keeps total sign balance.** Set n = 20t. Take three disjoint intervals (21t,22t], (25t,26t], (33t,34t]. For any selected sites there, with signed block sums L, M, H, the global kernel 1 + [3n² < 2de ≤ 4n²] gives
+
+    (L+M+H)² + M² + 2LH.
+
+Take 4a sites per interval. Put respectively (3a,0,3a) or (4a,2a,0) positive signs in them and make the others negative. Both selections have 6a disjoint opposite-sign pairs. The two forms are 24a² and −32a². These are reassigned signs. They are controls for a proof relying on the kernel, support and matching alone.
+
+**Extension to every site, by hand.** Give all remaining sites alternating signs in increasing order. Their total and every interval sum have magnitude at most one. Each strip row meets the remaining sites in an interval in that order. With r sites overall and b selected, the remaining square and strip terms cost at most 1 + (r−b) + 2b ≤ 2n, since r < n. The total imbalance is at most one. In each length-t block at least t/3 − 2 integers are coprime to six. Exclude multiples of j² for 5 ≤ j ≤ √(34t). The exclusions are at most t/4 + √(34t), by summing 1/j² ≤ 1/(j−1) − 1/j. Thus a can grow linearly in t on the actual support. The two reassigned responses grow quadratically in opposite directions.
+
+**Scope.** Lean checks the product regrouping, partner uniqueness, interval classification, block compression, signed forms and stability under the stated linear error. The density and alternating-complement arguments above are hand deductions. Python checks 107 cutoffs with interval sums and independently groups products for the first 100. At n = 184020 all three assignments on 40950 sites admit 20475 disjoint opposite-sign pairs, with zero total. Actual W = −12778 versus +11693050 and −15595998 in the controls. This matching certifies owner balance only. It does not realize the full quadratic form as a vertex-disjoint sum.
+
+The missing arithmetic estimate is joint compensation of T² and the restricted Liouville sum at O(n). Estimating each separately is stronger. No principal-window estimate, RH or GRH enters the argument. The uniform bound for genuine Möbius signs remains open.
