@@ -1,0 +1,16 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+39fe84d236030890b9b335bc126ad8e130460758131fad53ea2208253a734414  Transverse.lean
+d0e3e03ec9b29a9e7a095bf4f504c39127e4b5f5890c5b1f0c32547e120a7e87  SmallGrid.lean
+'SmallGrid.initial' depends on axioms: [propext]
+'SmallGrid.expired' depends on axioms: [propext, Quot.sound]
+'SmallGrid.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.absoluteFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallGrid.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SmallGrid
+PASS

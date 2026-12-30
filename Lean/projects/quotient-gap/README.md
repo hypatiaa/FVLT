@@ -719,3 +719,9 @@ Each off-diagonal response sums to −1 over the complementary shells. The late 
 [Analysis](Transverse.md) · [Lean](Transverse.lean) · [Nucleus replay](Transverse.log) · [Reproduction](trans_check.py) · [Cases](trans.csv)
 
 Mixed dyadic and triadic signs give one partner at a fixed large product. Different scales collide at 919. The global early estimate remains open.
+
+### Small-product Ramanujan interference
+
+[Analysis](SmallGrid.md) · [Lean](SmallGrid.lean) · [Nucleus replay](SmallGrid.log) · [Reproduction](grid_check.py) · [Cases](grid.csv)
+
+On each complete active rectangle the full response vanishes and the complementary coefficient is −1. The signed estimate remains open.
