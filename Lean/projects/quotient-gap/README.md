@@ -689,3 +689,9 @@ Consecutive exchanges on three ordered lists bound the two second-odd contributi
 [Analysis](PairCascade.md) · [Lean](PairCascade.lean) · [Nucleus replay](PairCascade.log) · [Reproduction](cascade_check.py) · [Cases](cascade.csv)
 
 Every original ordered product is charged at its first retirement. A level with N live blocks of size b costs at most 24b²N. A fourfold drop in block count can still accumulate logarithmically. The estimate for actual Möbius signs remains open.
+
+### Vernier interference between retirement depths
+
+[Analysis](DepthVernier.md) · [Lean](DepthVernier.lean) · [Nucleus replay](DepthVernier.log) · [Reproduction](depth_check.py) · [Cases](depth.csv)
+
+The remote cells have total absolute contribution at most 24G/2^L for a depth gap greater than L. Choosing 2^L D at least G leaves an adaptive band containing the open signed estimate. The band width is not known to be bounded.
