@@ -677,3 +677,9 @@ Mediant addresses cannot be adjacent to one another. Parent edges can give compl
 [Proof and limits](Boundary34.md) · [Lean](Boundary34.lean) · [Nucleus replay](Boundary34.log) · [Reproduction](bdy_check.py) · [Exact cases](bdy.csv)
 
 The determinant condition |4a−3b| = 1 pairs distinct sites without reuse. Aligning the two cuts costs at most one per pair. The interval [1.31n,1.32n] evades every sublinear raw-cut alignment strategy of this type. Its internal contribution is twice a signed square. Compensation with the remaining terms stays open.
+
+### A second exchange and the surviving signed form
+
+[Proof and source audit](SecondSwap.md) · [Lean](SecondSwap.lean) · [Nucleus replay](SecondSwap.log) · [Reproduction](swap_check.py) · [Cases](swap.csv)
+
+Consecutive exchanges on three ordered lists bound the two second-odd contributions together in absolute value by 6D. Even after removing the mean, the joint even space supports large readings of either sign for general test vectors. The uniform Möbius estimate remains open.
