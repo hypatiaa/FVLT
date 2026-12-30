@@ -589,3 +589,30 @@ The cost is quadratic by a hand count. In an interval of length b below 130t the
 Subtracting on that same family gives mR ≤ 8L+4I. A second comparison with −R gives m|R| ≤ 8L+4I for m ≥ 0. This abstracts the scalar comparison in Liu, Proposition 5.3, and Sernau's MainInequality.lean. It supplies neither the input inequalities nor an identification of their prime remainder with W. For R = W/n², m ≥ n and bounded normalized losses this would suffice. The missing input is an arithmetic construction retaining the distinguished vector, controlling both signs and accounting for all costs without repeated endpoint credit.
 
 Lean verifies the rectangle inequalities, Möbius identities, Gram test, integer range and conditional comparison. The density count and least-prime regrouping are hand arguments. No external RH claim, principal-window bound, RH or GRH is used. The independent uniform bound remains open.
+
+### Sign-sensitive lattice amplification audit
+
+[Lean](MarkedLift.lean) · [Nucleus replay](MarkedLift.log) · [Reproduction](lift_check.py) · [Exact cases](lift.csv)
+
+At the square cutoff write d for the number of active sites, s for their column of unit Möbius signs, K for the preceding symmetric kernel with entries 1 and 2, and W = sᵀKs. The intended normalized error is W/n². The Liu–Sernau scalar comparison would need a gain of order n with bounded normalized losses. This audit tests one proposed realization. It makes no claim about the validity of an external proof.
+
+**Exact constraints.** In the band alone no site and prime multiple coexist. On its full divisor closure the relations y(pu) = −y(u) fix y(u) = μ(u)y(1) by induction on the number of prime factors. This gives a single free direction. Both global orientations give the same quadratic value.
+
+**Relaxation.** For integer q ≥ 2 take Λ = ℤs + qℤᵈ. Choose a pivot 0 and columns s and cⱼs + q eⱼ for j ≠ 0, where cⱼ = ±1. Subtracting the marked copies gives the triangular basis. It generates Λ because s₀ is a unit and q e₀ is recovered from qs and the other q eⱼ. The index is q^(d−1). For any vector in the lattice with nonzero marked residue modulo q, every coordinate is nonzero. Thus at most one such vector can have its own disjoint set of active sites. Independence of columns cannot be spent as independence of endpoints.
+
+**Relax the ownership requirement to test the best case.** For the metric aI−bK with b ≥ 0, positivity on the ones vector forces a ≥ bd. Hence the normalized linear coefficient of W relative to ad is at most 1/d² when ad > 0. Relative to W/n² the coefficient is at most (n/d)², bounded at positive density. This addresses the linear term in this metric, without a claim about arbitrary nonlinear heights.
+
+For each σ = ±1 take H = 4dI−σK. It is positive definite since |xᵀKx| ≤ 2d‖x‖². Let G = (det(H) q^(2(d−1)))^(1/d). The ordinary coordinate Hadamard bound gives G ≤ (4d+2)q². In the lifted basis the exact squared column norms are Bⱼ−σW, where
+
+    B₀ = 4d²
+    Bⱼ = 4d² + q² Hⱼⱼ + 2q cⱼ (Hs)ⱼ   for j ≠ 0.
+
+Choose the shorter orientation in every column. Since |(Hs)ⱼ| ≤ 6d, the nonpivot Bⱼ are at least 4d² + (4d−2)q² − 12dq. If 8q ≤ d and 4q² ≤ d, even the smallest Bⱼ satisfies Bⱼ−G ≥ 2d², including the pivot. Thus the comparison
+
+    G^d ≤ ∏ⱼ (Bⱼ−w)
+
+accepts every candidate w = σW with |w| ≤ 2d², the entire trivial range, holding the other terms fixed. It imposes no further restriction by itself. This does not establish impossibility for other metrics, additional arithmetic restrictions on the Bⱼ or different lifts.
+
+**Audit boundary.** Lean checks the basis determinant, support obstruction, scalar positivity and multiplier bounds, conditional dimension accounting and the scalar product inequality under the displayed bounds. The divisor induction, identification of the lattice, metric expansion and application of Hadamard above are hand deductions. Python checks 13 cutoffs in both directions with q = floor(√d/2), including direct integer determinants and column evaluations at the five smallest cutoffs. At n = 184020, d = 40950, q = 101 and W = −12778. The certified lower bound on min Bⱼ − G in both directions is 5036665798, above the trivial budget 3353805000. The full-rank experiment reuses sites and earns no disjoint matching credit.
+
+No principal-window estimate, RH or GRH is used. A successful transfer would need a separate arithmetic mechanism that puts the multiplicity into the gain per independent direction without copying signed owners. Uniform square-root cancellation remains open.
