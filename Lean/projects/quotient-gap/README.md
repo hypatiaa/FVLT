@@ -683,3 +683,9 @@ The determinant condition |4a−3b| = 1 pairs distinct sites without reuse. Alig
 [Proof and source audit](SecondSwap.md) · [Lean](SecondSwap.lean) · [Nucleus replay](SecondSwap.log) · [Reproduction](swap_check.py) · [Cases](swap.csv)
 
 Consecutive exchanges on three ordered lists bound the two second-odd contributions together in absolute value by 6D. Even after removing the mean, the joint even space supports large readings of either sign for general test vectors. The uniform Möbius estimate remains open.
+
+### Successive averaging and first retirement
+
+[Analysis](PairCascade.md) · [Lean](PairCascade.lean) · [Nucleus replay](PairCascade.log) · [Reproduction](cascade_check.py) · [Cases](cascade.csv)
+
+Every original ordered product is charged at its first retirement. A level with N live blocks of size b costs at most 24b²N. A fourfold drop in block count can still accumulate logarithmically. The estimate for actual Möbius signs remains open.
