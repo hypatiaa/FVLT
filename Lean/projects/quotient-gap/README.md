@@ -321,3 +321,31 @@ The five exceptional matchings of six seats each give three two-label outer cell
 For n = 40,000,000 and q = 2 the script relabels the six seats by primes 337,349,373,397,409,421. Each selected triple product e is paired with its own smaller squarefree d with three prime factors. All twenty endpoints are distinct, coprime to six and in (n,√3 n]. For ζ = exp(πi/3) use the coefficient of ζ in μ(d)μ(e)(1+b)ζ^((e−d)/2), where b indicates 3n² < 2de ≤ 4n². All ten coefficients are positive, eight ones and two twos. Every allowed matching preserves +12 with no internal cancellation. This constructed packet tests a local sign implication only. It is neither a canonical partition nor a full cutoff counterexample.
 
 Lean proves the two named cycle implications, sign and regrouping identities, and the bound n for weights of magnitude at most two with an injective assignment of both ends into n slots. The script independently checks incidence and arithmetic. Neither the full population nor the variation over successive refinements has such an assignment here. The uniform estimate remains open. No principal window, RH or GRH input is used.
+
+### Profile interference at square cutoffs
+
+[Lean](ProfileInterference.lean) · [Nucleus replay](ProfileInterference.log) · [full population test](profile_check.py) · [measurements](profile.csv)
+
+At x=n² use all squarefree d coprime to 6 in (n,√3 n]. For this population the sorted multiplicity profile consists of k ones. The sign is (−1)^k. Put K(d,e)=1+[3n²<2de≤4n²]. The target W is the ordered sum of μ(d)μ(e)K(d,e), including the diagonal. This is the earlier m²+u²+2X. The goal |W|=O(n) remains open, independently of the principal window, RH and GRH.
+
+Within a profile every entry reinforces. Between profiles, equal parities reinforce and different parities subtract. Each d owns one row, and each row is assigned to its profile once. Column values are observations, never a second supply of owners. Grouping rows gives an exact accounting identity, not a proof that a linear absolute budget holds.
+
+#### A disjoint arithmetic pairing
+
+Take squarefree k coprime to 6·95·101 with both endpoints in range. Since 95=5·19 and 101 is prime, μ(95k)=μ(k) and μ(101k)=−μ(k). These endpoint pairs are disjoint: the first side is divisible by five and the second is not, and each multiplier is injective. For a fixed column e the contribution is μ(k)μ(e)(K(95k,e)−K(101k,e)). Only rows straddling a band boundary survive, at unit cost per such column. Summing the surviving strips and the unused rows uniformly remains necessary. At n=2,000,000 there are 3,155 pairs, with signed row contribution −11,428 and remainder −29,150.
+
+#### Why even region-by-profile counts are insufficient
+
+The following is an elementary argument about counterfactual label placements. It does not assign alternative Möbius values to the true arithmetic population for the purpose of proving or disproving the target.
+
+Keep each actual position and the full profile histogram separately in the low, middle and high regions divided at √(3/2)n and √2 n. Take m slots in each of four intervals, in units of n, open left and closed right:
+
+    A=(1.04,1.08]  B=(1.20,1.22]  C=(1.46,1.50]  D=(1.68,1.72].
+
+There are linearly many eligible slots in each interval. In an interval of length L the count coprime to six is L/3+O(1). Excluding all multiples of j² for j≥5 loses at most L/4+O(√n) by the integral bound on the tail of the sum of inverse squares. Both signs also have linear supply separately in the low and high regions. Use the pairs 95k,101k with k/n in (1/95,1.22/101] or (1.42/95,1.72/101], respectively. Each interval has positive length. Coprimality to 6·95·101 leaves density (1/3)(4/5)(18/19)(100/101)>1/6 by periodic counting. Removing multiples of j² for j≥7 costs at most 1/6 of the length plus O(√n). This leaves a positive linear count of squarefree k in both intervals.
+
+Thus one can take m proportional to n. Place signs x,−x,y,−y on the four blocks. Swap whole labels between A and B or C and D to change x or y, leaving all other positions fixed. Each assignment uses each label exactly once. The cross kernel from A,B to C,D has rows (2,2),(2,1). Both orders contribute −2m²xy. Everything else is constant or linear in x,y. The mixed difference of W across four alternatives is −8m², so some absolute value is at least 2m². Therefore no bound valid for all placements consistent with these regional profile counts can be O(n). The four alternatives are separate tests, never added as resources.
+
+#### Evidence boundary
+
+Lean checks sign and pairing identities, the finite row partition, the conditional budget, the kernel rectangle, the mixed difference and its lower bound, and a separate minority bound. The interval supply and assembly argument above is on paper. Python independently evaluates the full signed matrix by exact integer range sums. The last four placement columns pp, pm, mp, mm in the control experiment are synthetic. With n=2,000,000 the actual within total +91,275,859,372 and between total −91,275,899,950 leave −40,578. At n=1,000,000 the actual total is −115,046. No extrapolation from these samples is used.
