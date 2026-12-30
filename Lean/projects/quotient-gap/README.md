@@ -761,3 +761,9 @@ Only a narrow row interval sees deletions. Total slot and row incidences bound t
 [Report](RatioCycle.md) · [Lean](RatioCycle.lean) · [Nucleus replay](RatioCycle.log) · [Cases](ratio.csv) · [Reproduction](ratio_check.py)
 
 Two substrip ratios permit disjoint allocation throughout the band. The hand proof uses short interval estimates to reach any fixed coverage tolerance. Every fixed width leaves linearly many isolated sites. Uniform signed cancellation remains open.
+
+### Isolated sites across successive widths
+
+[Analysis](FirstContact.md) · [Lean](FirstContact.lean) · [Nucleus replay](FirstContact.log) · [Cases](contact.csv) · [Reproduction](contact_check.py)
+
+One sweep with frozen nearest distances has linear boundary energy and linear cost across all widths. Recomputing distances incurs a new budget. The terminal signed estimate is open.
