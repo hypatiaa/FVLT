@@ -647,3 +647,9 @@ For exact valuation gain g−e at a prime, an integer image must be divisible to
 [Viewer algorithm and proof](AtomFromFourier.md) · [Lean](RadicalProbe.lean) · [Nucleus replay](RadicalProbe.log) · [Reproduction](probe_check.py) · [Exact cases](probe.csv)
 
 The common radical separates the seven level-three channels of 900. It gives φ(d) on squarefree conductors. Equal readings allow disjoint opposite-sign matches such as 41 and 55. A class of positive ordered terms escapes even matching by equal amplitude product. Its unsigned mass is not uniformly O(n). Cross-class compensation in the signed strip remains open. The viewer guide separates the elementary hand argument from the formal checks.
+
+### Coprime and shared off-diagonal terms
+
+[Argument and scope](GcdRay.md) · [Lean](GcdRay.lean) · [Nucleus replay](GcdRay.log) · [Integer reproduction](ray_check.py) · [Cases](ray.csv)
+
+For D active sites with upper endpoint H, off-diagonal pairs with gcd greater than H/35 contribute positively and at most 40D in total. This uses one bounded charge per row. At n = 900 their contribution is 200. The remaining shared terms give 224 and the coprime terms give −424. The uniform signed comparison for smaller gcds is open.
