@@ -725,3 +725,9 @@ Mixed dyadic and triadic signs give one partner at a fixed large product. Differ
 [Analysis](SmallGrid.md) · [Lean](SmallGrid.lean) · [Nucleus replay](SmallGrid.log) · [Reproduction](grid_check.py) · [Cases](grid.csv)
 
 On each complete active rectangle the full response vanishes and the complementary coefficient is −1. The signed estimate remains open.
+
+### Joint odd characters and two positive tests
+
+[Analysis](OddJoint.md) · [Lean](OddJoint.lean) · [Nucleus replay](OddJoint.log) · [Reproduction](odd_check.py) · [Cases](odd.csv)
+
+The two local odd projectors restore relative residue orientation. Two nonnegative energies share a main term. A uniform bound on their excess remains open.
