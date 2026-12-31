@@ -1454,3 +1454,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Sparse signed area correction
 
 [Sparse area](SparseArea.md) verifies linear root mean square error with one sampled internal pair per nontrivial cube-root block. The sum itself remains open. [Lean](SparseArea.lean) and [Nucleus replay](SparseArea.log).
+
+### Centered product strip
+
+[Rough strip](RoughStrip.md) removes large collisions with a power-saving error. The centered sum remains open. [Lean](RoughStrip.lean) and [Nucleus replay](RoughStrip.log).

@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f1ad8b38a4fe47431fca087d1ca3cb555a4de966dab8eb92869a9f35d422bf73  RoughStrip.lean
+'RoughStrip.distinct' depends on axioms: [propext, Quot.sound]
+'RoughStrip.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughStrip.replaceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughStrip.dropCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughStrip.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker RoughStrip
+PASS
