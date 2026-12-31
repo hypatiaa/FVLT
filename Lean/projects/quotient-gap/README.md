@@ -1282,3 +1282,9 @@ Protected extremes prevent new complementary pairs after purely complementary de
 [CutOrder](CutOrder.md) · [Lean](CutOrder.lean) · [Nucleus replay](CutOrder.log) · [Integer experiment](order144.py)
 
 After moving ordinary deletions first, complementary pairs still avoid every site on the central diagonal interval. Signed quartets preserve three zone totals. Endpoint counts do not bound signed costs.
+
+### Periodic samples and position
+
+[ZoneAlias](ZoneAlias.md) · [Lean](ZoneAlias.lean) · [Nucleus replay](ZoneAlias.log) · [Integer controls](alias145.py)
+
+Disjoint directed swaps preserve all sampled zone phases but can change the product form quadratically. The first moment detects these particular controls. The actual arithmetic estimate remains open.
