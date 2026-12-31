@@ -1482,3 +1482,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed return
 
 [Which population offsets the bias?](SignedReturn.md) separates the leading terms from the unresolved remainder. [Lean](SignedReturn.lean) and [Nucleus replay](SignedReturn.log).
+
+### Cube-root cutoff
+
+[Composite controls](CubeCut.md) test how far fresh prime flips determine the signs. The full arithmetic estimate remains open. [Lean](CubeCut.lean) and [Nucleus replay](CubeCut.log).
