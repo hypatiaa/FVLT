@@ -1230,3 +1230,7 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### Fourier transform of the Möbius growth law
 
 [GrowthPen](GrowthPen.md) derives the same-parent main term on the actual squarefree band. [Lean](GrowthPen.lean) and [Nucleus replay](GrowthPen.log) verify the convolution, weighted transform and finite transfers. The unconditional analytic argument is by hand. Different parents offset the leading term in each channel, with no uniform linear remainder yet established.
+
+### Centering on an integer clock
+
+[CenterGrid](CenterGrid.md) moves the common prime-density reference onto a ranked grid and rounds cumulative mass with linear error. [Lean](CenterGrid.lean) and [Nucleus replay](CenterGrid.log) check the finite inequalities. The reference correction and the remaining low modes still require a joint signed estimate.
