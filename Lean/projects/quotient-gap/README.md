@@ -1129,3 +1129,18 @@ At 1800 the rotating sum vanishes on three disjoint edges with scalar mass −6.
 [Lean](SpinReturn.lean) · [Replay](SpinReturn.log) · [Return theorem](SpinReturn.md)
 
 Every word in the two tested rotors that returns a unit product to the phase plane gives an old third-turn position. The global estimate remains open.
+
+### Six-slot bounds on the integer frequency grid
+
+[LaneContrast](LaneContrast.lean) · [LaneContrast replay](LaneContrast.log) · [Folded](Folded.lean) · [Folded replay](Folded.log)
+
+LaneContrast connects [six-slot energy](FockResidual.md) to the twisted Möbius lanes. Its grid transfer requires a bound for every admissible interval and both residue classes at each sampled integer frequency. Folded bounds the residual using upper bounds on signed slot norms and lower bounds on the conductor 2, 3 and 6 energies. It also proves an eight-point interpolation error bound. To use this smaller budget, apply [LaneGrid](LaneGrid.md) directly to the resulting lane inequality. Uniform control of the early split costs and residual remains open.
+
+The replay logs record Lean 4.35.0 and leanchecker. To repeat with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679, build LaneGrid and FockResidual with their dependencies on LEAN_PATH, then run the following in this directory with the directory itself on LEAN_PATH.
+
+```sh
+lean -o LaneContrast.olean LaneContrast.lean
+leanchecker LaneContrast
+lean -o Folded.olean Folded.lean
+leanchecker Folded
+```
