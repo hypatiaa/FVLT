@@ -1406,3 +1406,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Deep physical differences
 
 [Deep digits](DeepDigits.md) gives a full-band threshold near 0.32221 and a combined deep absolute threshold near 0.43381 outside boundedly many exceptional depths. Hand proof for review. Uniform linear cancellation stays open.
+
+### A selected tail below linear size
+
+[Selected tail](SelectedTail.md) controls absolute variation after a small multiplier choice and retains the sparse exceptional polynomial on the original grid. Hand proof for review. The full linear target remains open.
