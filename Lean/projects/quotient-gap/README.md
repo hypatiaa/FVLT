@@ -959,3 +959,9 @@ The rolling sign identity is exact. The transfer requires separate spectral powe
 [Report](ExactDFT.md) · [Lean](ExactDFT.lean) · [Nucleus replay](ExactDFT.log) · [Test](exact92_check.py) · [Table](exact92.csv)
 
 The exact cyclic multiplier and high-frequency estimate leave a low arc power hypothesis. The earlier logarithmic approximation question remains separate.
+
+### Ternary carrier and dyadic refinement
+
+[Report](TernaryArc.md) · [Lean](TernaryArc.lean) · [Replay](TernaryArc.log) · [Test](tern93_check.py) · [Table](tern93.csv)
+
+The combined cost is exactly three times the separate low-frequency power. The analytic bound remains open.
