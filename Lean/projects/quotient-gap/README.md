@@ -971,3 +971,9 @@ The combined cost is exactly three times the separate low-frequency power. The a
 [Report and external argument](ShortArc.md) · [Lean](ShortArc.lean) · [Replay](ShortArc.log) · [Test](short94_check.py) · [Table](short94.csv)
 
 The all-depth bound follows from a short moment estimate. The analytic theorem is external. The uniform signed bound remains open.
+
+### Unit cells for both residue classes
+
+[Report](CellArc.md) · [Lean](CellArc.lean) · [Replay](CellArc.log) · [Check](cell95_check.py) · [Table](cell95.csv)
+
+RealStarts implies ShortMoment with one exceptional set shared by both channels. The short-interval theorem remains external.
