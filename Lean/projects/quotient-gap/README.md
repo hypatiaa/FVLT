@@ -1049,3 +1049,9 @@ The unresolved energy after J splits is at most the reciprocal of the current mo
 [Lean](LaneAbel.lean) · [Replay](LaneAbel.log) · [Two-way comparison](LaneAbel.md)
 
 The unresolved lane energy is nonnegative. On dyadic intervals the maximal normalized twisted prefix and maximal reciprocal lane are comparable within a factor of three. The arithmetic prefix saving is still needed.
+
+### Two twisted prefixes for both lanes
+
+[Lean](LanePeel.lean) · [Replay](LanePeel.log) · [Finite threshold calculation](LanePeel.md)
+
+LanePeel.source transfers prefix estimates for the ordinary twist and the real character modulo three to both mod-six lanes. Each triadic depth carries an explicit threshold cost. The two arithmetic bounds are hypotheses.
