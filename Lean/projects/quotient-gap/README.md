@@ -1402,3 +1402,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Short contour detours
 
 [Local detours](LocalDetours.md) improves the exponential threshold for the full physical sum to about 0.28926. Hand proof for review. The uniform linear target remains open.
+
+### Deep physical differences
+
+[Deep digits](DeepDigits.md) gives a full-band threshold near 0.32221 and a combined deep absolute threshold near 0.43381 outside boundedly many exceptional depths. Hand proof for review. Uniform linear cancellation stays open.
