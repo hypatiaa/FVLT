@@ -1246,3 +1246,9 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### A continuous integral for the odd character grid
 
 [TwinSine](TwinSine.md) bounds the variation among shifted samples on the full Möbius band by n times any fixed inverse power of log n. [Lean](TwinSine.lean) and [Nucleus replay](TwinSine.log) verify the trigonometric identities, integration and conditional transfers. The analytic estimate is by hand using an external theorem. The common value remains open.
+
+### Positivity on disjoint intervals
+
+[LiftCost](LiftCost.md) · [Lean](LiftCost.lean) · [Nucleus replay](LiftCost.log) · [Block check](lift140.py)
+
+A balanced contrast forces a quadratic diagonal bill even with a free constant mode. The actual signed sums allow a cheaper correlated test in examples. Uniform arithmetic control remains open.
