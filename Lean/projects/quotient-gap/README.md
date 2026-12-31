@@ -1242,3 +1242,7 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### A single primitive clock and the character of discriminant minus 24
 
 [CharClock](CharClock.md) keeps the mass square in two translated masks on the original physical sites. [Lean](CharClock.lean) and [Nucleus replay](CharClock.log) check the finite mask, character arithmetic and conditional error bounds. A hand argument replaces the ranked clock by a sharp sum of logarithmic phases through n up to O(n). The signed character estimate stays open.
+
+### A continuous integral for the odd character grid
+
+[TwinSine](TwinSine.md) bounds the variation among shifted samples on the full Möbius band by n times any fixed inverse power of log n. [Lean](TwinSine.lean) and [Nucleus replay](TwinSine.log) verify the trigonometric identities, integration and conditional transfers. The analytic estimate is by hand using an external theorem. The common value remains open.
