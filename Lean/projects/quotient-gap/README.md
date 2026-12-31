@@ -1198,3 +1198,9 @@ Different signed totals can share both nonconstant extension readings. Fixed-ste
 [Lean](IsolatedClock.lean) · [Replay](IsolatedClock.log) · [Clock example](IsolatedClock.md)
 
 On a fully occupied strip rectangle with no extensions the combined nonconstant part equals half the constant contribution. Global compensation remains open.
+
+### Prime shifts and the actual Möbius sum
+
+[Lean](PrimeBridge.lean) · [Replay](PrimeBridge.log) · [Proof assembly and open estimates](PrimeBridge.md)
+
+The reflected discrete lift lives at composite products. Prime reindexing preserves the exact mass and fixes the sign within each cofactor. Both signed main term and accumulated replacement error remain open.
