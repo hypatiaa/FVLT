@@ -1226,3 +1226,7 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### Prime growth, Clifford exchange and weighted classes
 
 [PrimeFold](PrimeFold.md) describes the unordered phase pair and the two strip responses. [Lean](PrimeFold.lean) and [Nucleus replay](PrimeFold.log) check the seam algebra, uniqueness on squarefree inputs, the truncated law and conditional class identities. The quotient topology and arithmetic applications are hand deductions. Uniform cancellation remains open.
+
+### Fourier transform of the Möbius growth law
+
+[GrowthPen](GrowthPen.md) derives the same-parent main term on the actual squarefree band. [Lean](GrowthPen.lean) and [Nucleus replay](GrowthPen.log) verify the convolution, weighted transform and finite transfers. The unconditional analytic argument is by hand. Different parents offset the leading term in each channel, with no uniform linear remainder yet established.
