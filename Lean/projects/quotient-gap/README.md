@@ -1258,3 +1258,9 @@ A balanced contrast forces a quadratic diagonal bill even with a free constant m
 [LogContrast](LogContrast.md) · [Lean](LogContrast.lean) · [Replay](LogContrast.log) · [Example](bias141.py)
 
 Equal widths retain a prime-density bias. Log weighting cancels the continuous bias, with a second prefix term on restoration. The uniform bound remains open.
+
+### Local inheritance across Ω levels
+
+[OmegaLocal](OmegaLocal.md) · [Lean](OmegaLocal.lean) · [Scout replay](OmegaLocal.log) · [Matching checks](omegaLocal.py)
+
+For any fixed radius, disjoint opposite pairs contribute only linear moving-boundary error. A positive density of isolated sites precludes paying for all survivors in absolute value. The signed residual estimate is open.
