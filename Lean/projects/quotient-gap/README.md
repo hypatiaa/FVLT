@@ -1466,3 +1466,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed cutoff tests
 
 [Adjacent blocks](SignedPair182.md) distinguish the common term from the corrected differences. The full estimate remains open. [Lean](SignedPair182.lean) and [Nucleus replay](SignedPair182.log).
+
+### A negative direction across scales
+
+[Prime trace](PrimeTrace.md) tests positivity on the span of prime controls. Actual cancellation remains open. [Lean](PrimeTrace.lean) and [Nucleus replay](PrimeTrace.log).
