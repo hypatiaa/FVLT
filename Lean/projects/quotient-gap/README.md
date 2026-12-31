@@ -1306,3 +1306,9 @@ Sparse multiplicative twists preserve fixed conductor values and first derivativ
 [PrimeGram](PrimeGram.md) · [Lean](PrimeGram.lean) · [Nucleus log](PrimeGram.log) · [Integer checks](gram148.py)
 
 Three disjoint groups with actual Möbius signs give exact balance inside a single residue class. The signed pen can vanish despite a negative self-form. Both determinant estimates remain open.
+
+### What can local projections see?
+
+[CutProbe](CutProbe.md) · [Lean](CutProbe.lean) · [Nucleus log](CutProbe.log) · [Integer checks](probe149.py)
+
+Short equal-phase pairs control the added determinant squares. Identical projections can coexist with quadratic totals under altered signs. The actual signed estimate remains open.
