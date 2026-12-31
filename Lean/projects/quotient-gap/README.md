@@ -1450,3 +1450,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Five signed lanes
 
 [Five lanes](FiveLane.md) retains signed cross-block area and bounds the omitted part by block width times population divided by four. Full saving open. [Lean](FiveLane.lean) and [Nucleus replay](FiveLane.log).
+
+### Sparse signed area correction
+
+[Sparse area](SparseArea.md) verifies linear root mean square error with one sampled internal pair per nontrivial cube-root block. The sum itself remains open. [Lean](SparseArea.lean) and [Nucleus replay](SparseArea.log).
