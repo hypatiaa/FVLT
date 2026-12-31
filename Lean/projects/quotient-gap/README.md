@@ -977,3 +977,9 @@ The all-depth bound follows from a short moment estimate. The analytic theorem i
 [Report](CellArc.md) · [Lean](CellArc.lean) · [Replay](CellArc.log) · [Check](cell95_check.py) · [Table](cell95.csv)
 
 RealStarts implies ShortMoment with one exceptional set shared by both channels. The short-interval theorem remains external.
+
+### Fixed-residue short intervals and three scales
+
+[Comparison](CompareArc.md) · [Lean](CompareArc.lean) · [Replay](CompareArc.log) · [Three scales](ScaleArc.lean) · [Scale replay](ScaleArc.log) · [Hand proof](RealStartsAudit.md) · [Companion proofs](CompanionProofs.md)
+
+The constant-factor Type I estimate is unconditional. The full comparison and the pointwise bound remain open in Lean.
