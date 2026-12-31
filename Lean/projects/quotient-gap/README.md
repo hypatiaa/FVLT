@@ -1354,3 +1354,9 @@ Two disjoint balanced exchanges preserve every complete lane total yet give a la
 [HiddenCuts](HiddenCuts.md) · [Lean](HiddenCuts.lean) · [Nucleus replay](HiddenCuts.log) · [Exact checks](cuts156.py)
 
 For a subexponential range of sample counts M, the best worst-case ambiguity from signed prefix grids has order n²/M under sign controls. The hand construction starts at the actual Möbius assignment. The controls break multiplication.
+
+### Raw reciprocal cutoffs and disjoint Farey contacts
+
+[RawCut](RawCut.md) · [Lean](RawCut.lean) · [Nucleus replay](RawCut.log) · [Exact experiment](raw157.py)
+
+A shared cutoff forces |4a−3b|=1. A separate application of short interval estimates saves arbitrary fixed logarithmic powers on the large mesh correction for actual Möbius signs. The linear bound remains open.
