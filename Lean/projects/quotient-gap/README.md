@@ -1270,3 +1270,9 @@ For any fixed radius, disjoint opposite pairs contribute only linear moving-boun
 [CutTwin](CutTwin.md) · [Lean](CutTwin.lean) · [Nucleus replay](CutTwin.log) · [Integer experiment](cut142.py)
 
 Four distant endpoints can cancel exactly against every current row. A first removal can enable a later cancellation. The uniform multiscale estimate remains open.
+
+### Pure complementary cascades
+
+[CutCore](CutCore.md) · [Lean](CutCore.lean) · [Nucleus replay](CutCore.log) · [Experiment](core143.py)
+
+Protected extremes prevent new complementary pairs after purely complementary deletions. A hand argument leaves at least 91.88% asymptotically on the full band. Paid local passes change the question. Uniform signed control remains open.
