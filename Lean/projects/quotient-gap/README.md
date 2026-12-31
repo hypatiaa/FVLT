@@ -941,3 +941,9 @@ The prime and five-times-prime sites expose compensation in a genuine tile. Mult
 [Proof and input](TileMean.md) · [Lean](TileMean.lean) · [Nucleus replay](TileMean.log)
 
 TileMean.fromMajorArc derives the O(n / log⁴ n) normalized mean from an explicit external Möbius progression hypothesis. The proof includes exceptional centers. The input and the global uniform estimate remain open in this formalization.
+
+### One fixed length suffices for the major arc input
+
+[Analytic sources](AnalyticSources.md) · [Reduction](BlockArc.md) · [Lean](BlockArc.lean) · [Replay](BlockArc.log)
+
+BlockArc.major and BlockArc.mean are conditional on FixedMean. The analytic saving in that premise remains unproved in Lean.
