@@ -1294,3 +1294,9 @@ Disjoint directed swaps preserve all sampled zone phases but can change the prod
 [ZoneCube](ZoneCube.md) · [Lean](ZoneCube.lean) · [Nucleus log](ZoneCube.log) · [Integer controls](cube146.py)
 
 On the original sites, alternative signs preserve all zone samples and first derivatives at roots of unity dividing 96 while changing the product response. Fixed higher orders are treated by hand. This does not refute a bound for actual Möbius signs.
+
+### Which prime signs can escape the cascade?
+
+[PrimeCube](PrimeCube.md) · [Lean](PrimeCube.lean) · [Nucleus log](PrimeCube.log) · [Integer controls](cube147.py)
+
+Sparse multiplicative twists preserve fixed conductor values and first derivatives across zones. The hand counting argument separates this control class from actual Möbius growth. Uniform cancellation remains open.
