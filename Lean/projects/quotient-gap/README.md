@@ -1222,3 +1222,7 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### Divisor height and the two Fourier channels
 
 [PhaseSix](PhaseSix.md) separates signed rotation from an antipodal shift. [Lean](PhaseSix.lean) and [kernel replay](PhaseSix.log) cover the monomial, the Div(900) projection and the finite Fourier identities. The ranked application and sign controls are hand arguments. Complete unweighted lag sums cannot force a linear bound. The actual weighted Möbius estimate remains open.
+
+### Prime growth, Clifford exchange and weighted classes
+
+[PrimeFold](PrimeFold.md) describes the unordered phase pair and the two strip responses. [Lean](PrimeFold.lean) and [Nucleus replay](PrimeFold.log) check the seam algebra, uniqueness on squarefree inputs, the truncated law and conditional class identities. The quotient topology and arithmetic applications are hand deductions. Uniform cancellation remains open.
