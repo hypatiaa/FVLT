@@ -1438,3 +1438,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed edge obstruction
 
 [Signed edges](SignedEdges.md) proposes a necessary zero-free condition for a fixed power saving in the single signed reconstruction. Hand proof for review. No existence of near-line zeros or arithmetic saving is claimed.
+
+### Signed edge formalization, partial
+
+[Lean](SignedEdges.lean) and [Nucleus replay](SignedEdges.log) verify six declarations. [The analytic argument](SignedEdges.md) remains a hand proof. The contour-to-witness implication spectralInput and its instantiation for the actual sum remain open in Lean. No power saving is proved.

@@ -66,3 +66,13 @@ Different doubled carriers have diverging differences. Integrating the squared m
 ## Interpretation
 
 The hypothetical zeros are not asserted to exist. The result tests the actual signed combination even if different rotations almost completely cancel. The unequal edge weights prevent complete suppression of a bounded group of near-line poles over an entire dyadic block. The argument uses a bounded pole count only at fixed multiples of the indicated width. Extending this compactness step to a growing number of poles would require new quantitative estimates. No fixed saving or uniform linear estimate is established.
+
+## Formal status
+
+[Nucleus Lean source](SignedEdges.lean) and [replay log](SignedEdges.log). Six declarations checked. No estimate of arithmetic cancellation is used in the finite identity. For h = sqrt(3)n and r = 2n/sqrt(3), B the sum on (n,h] and A on (r,h], let H(l,p) be the weighted sum on x,y>l with xy<=p. On the same finite support with arbitrary real weights,
+
+    W = 2 B^2 - A^2 + H(r,2n^2) - H(n,3n^2/2).
+
+The pairwise split and its sum are splitPair and triangles. This counts kernel contributions and supplies no matching credit. leading verifies the unequal edge coefficient inequality. recombine transfers a supplied pointwise polynomial error to the signed finite sum. incompatible proves the exponential scale contradiction. zeroFree proves the final implication for normalized sequences under explicit spectralInput, reconstruction error and power saving hypotheses.
+
+The analytic implication from arbitrarily high near-line zeros to large normalized witnesses (spectralInput) is **unproved in Lean**. The contour estimates, grouped profile limit, application to the actual Mobius sum, and polynomial approximation still require formal proofs. The saving is a premise of the necessary-condition theorem, never its conclusion.
