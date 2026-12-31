@@ -1434,3 +1434,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### What the narrow band costs
 
 [Corner tail](CornerTail.md) recovers a fixed power saving for ordinary Mobius prefixes from the logarithmic band alone. Hand proof of equivalence for review. The original sum alone is a separate question.
+
+### Signed edge obstruction
+
+[Signed edges](SignedEdges.md) proposes a necessary zero-free condition for a fixed power saving in the single signed reconstruction. Hand proof for review. No existence of near-line zeros or arithmetic saving is claimed.
