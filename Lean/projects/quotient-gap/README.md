@@ -1218,3 +1218,7 @@ At 216 two disjoint pairs cancel across every conductor. Their common determinan
 ### [Three-tick Fourier minimum](TickTriple.md) · [Lean](TickTriple.lean) · [Replay](TickTriple.log)
 
 The mean-preserving minimum is the sum of the absolute totals of the three sorted columns. At 900 an active negative real coefficient obstructs direct ordinary autocorrelation. Uniform cancellation is open.
+
+### Divisor height and the two Fourier channels
+
+[PhaseSix](PhaseSix.md) separates signed rotation from an antipodal shift. [Lean](PhaseSix.lean) and [kernel replay](PhaseSix.log) cover the monomial, the Div(900) projection and the finite Fourier identities. The ranked application and sign controls are hand arguments. Complete unweighted lag sums cannot force a linear bound. The actual weighted Möbius estimate remains open.
