@@ -1061,3 +1061,9 @@ LanePeel.source transfers prefix estimates for the ordinary twist and the real c
 [Lean](LaneGrid.lean) · [Replay](LaneGrid.log) · [Proof and scope](LaneGrid.md) · [Multiprime comparison](PrimeLanes.md)
 
 The two prefix inputs on the nonnegative integer grid through K suffice for both real-frequency lanes on the symmetric band. The loss is one plus half the natural logarithm of two. The grid estimates are still required.
+
+### Checking prefix gaps from both ends
+
+[Lean](LaneMesh.lean) · [Replay](LaneMesh.log) · [Scope and numerical comparison](LaneMesh.md)
+
+A squarefree mass test fills gaps between sampled prefix endpoints. The diagnostic at 900 agrees with enumeration in floating point. The cutoff allowance is provably too large to supply the product saving there.
