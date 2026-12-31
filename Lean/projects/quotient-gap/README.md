@@ -1378,3 +1378,9 @@ The hand argument saves arbitrary logarithmic powers on signed dyadic averages o
 [ShortOffset](ShortOffset.md) · [Lean](ShortOffset.lean) · [Nucleus replay](ShortOffset.log) · [Sliding windows](short160.py)
 
 A short-interval hand transfer controls signed averages above a square-root window length with logarithmic overhead. The pointwise problem remains open.
+
+### Fourier twists on shorter averaging windows
+
+[TwistOffset](TwistOffset.md) · [Lean](TwistOffset.lean) · [Nucleus replay](TwistOffset.log) · [Frequency checks](twist161.py)
+
+The hand argument uses polynomial phases to reach windows above the cube-root scale uniformly over linear twists of the averaging variable. A single cutoff remains open.
