@@ -1081,3 +1081,9 @@ A three-site Möbius witness defeats every clipped order at a local budget. Keep
 [Lean](SlotPower.lean) · [Replay](SlotPower.log) · [Scale and budget](SlotPower.md)
 
 The product cutoff fits inside U²ᵖ when H ≥ R⁹ and R²¹ ≤ X ≤ Uᵖ. The analytic fine-slot bound remains an input.
+
+### Signed blocks across all conductor depths
+
+[Lean](StarLane.lean) · [Replay](StarLane.log) · [External input and worked lattice](StarLane.md)
+
+A common progression bound E controls every contiguous signed block without a depth factor. The analytic input remains external.
