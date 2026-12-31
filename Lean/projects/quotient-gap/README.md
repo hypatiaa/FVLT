@@ -1105,3 +1105,9 @@ Counting removes the thin cases from VK. A separate unconditional estimate bound
 [Lean](SkyLift.lean) · [Replay](SkyLift.log) · [Two-frequency comparison and limitations](SkyLift.md)
 
 The disk map preserves orientation across the seam. Keeping both Möbius signs gives a fourth-order phase error on the unit circle. In the interior, radial loss must also be paid. Uniform cancellation remains open.
+
+### Mirrored flow and endpoint separation
+
+[Lean](SkyMirror.lean) · [Replay](SkyMirror.log) · [Mirrored products](SkyMirror.md)
+
+A product reflection separates the two sides of one match. Two matches can still use the same site. The global bound remains open.
