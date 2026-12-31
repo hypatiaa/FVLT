@@ -1214,3 +1214,7 @@ Mirror winding counts recover the strip product with its gcd. Pairing shared end
 ### [Signed mirror intersections](OrbitSign.md) · [Lean](OrbitSign.lean) · [Replay](OrbitSign.log)
 
 At 216 two disjoint pairs cancel across every conductor. Their common determinant and tick sum cannot recover the opposite signs. The signed remainder remains open.
+
+### [Three-tick Fourier minimum](TickTriple.md) · [Lean](TickTriple.lean) · [Replay](TickTriple.log)
+
+The mean-preserving minimum is the sum of the absolute totals of the three sorted columns. At 900 an active negative real coefficient obstructs direct ordinary autocorrelation. Uniform cancellation is open.
