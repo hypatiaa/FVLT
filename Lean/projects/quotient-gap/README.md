@@ -1099,3 +1099,9 @@ The progression estimate VK is an explicit hypothesis. It supplies the logarithm
 [Lean](ThinVK.lean) · [Replay](ThinVK.log) · [Proof and limitations](ThinVK.md)
 
 Counting removes the thin cases from VK. A separate unconditional estimate bounds the absolute costs of any finite selection of late splits. Each ordered pair separates at most once. Endpoint-disjoint matching remains open.
+
+### Flat-sky phases and the cusp
+
+[Lean](SkyLift.lean) · [Replay](SkyLift.log) · [Two-frequency comparison and limitations](SkyLift.md)
+
+The disk map preserves orientation across the seam. Keeping both Möbius signs gives a fourth-order phase error on the unit circle. In the interior, radial loss must also be paid. Uniform cancellation remains open.
