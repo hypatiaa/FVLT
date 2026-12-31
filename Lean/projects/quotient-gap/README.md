@@ -1043,3 +1043,9 @@ Every distinct pair in one lane separates once. Equal spacing allows either sign
 [Lean](LaneTail.lean) · [Replay](LaneTail.log) · [Proof and 900 example](LaneTail.md)
 
 The unresolved energy after J splits is at most the reciprocal of the current modulus plus the reciprocal of the first possible site. LaneTail.source requires only an upper estimate on the early signed sum under the stated scale conditions.
+
+### Reciprocal weights and early interference
+
+[Lean](LaneAbel.lean) · [Replay](LaneAbel.log) · [Two-way comparison](LaneAbel.md)
+
+The unresolved lane energy is nonnegative. On dyadic intervals the maximal normalized twisted prefix and maximal reciprocal lane are comparable within a factor of three. The arithmetic prefix saving is still needed.
