@@ -1150,3 +1150,9 @@ leanchecker Folded
 [Lean](OddTurn.lean) · [Replay](OddTurn.log) · [Parity argument](OddTurn.md)
 
 Adjacent mirrors with both denominators drawn from odd sites above n cannot connect two odd product addresses.
+
+### Successive conductor differences
+
+[Lean](CrossFold.lean) · [Replay](CrossFold.log) · [Signed transfer](CrossFold.md)
+
+The complete signed scan recovers six times the product of the two lane sums. The lane squares remain open.
