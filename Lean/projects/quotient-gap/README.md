@@ -935,3 +935,9 @@ Balanced changes preserve the initial residue totals but can force a large refre
 [Report](PrimeTwist.md) · [Lean](PrimeTwist.lean) · [Nucleus replay](PrimeTwist.log) · [Cases](twist88.csv) · [Reproduction](twist88_check.py)
 
 The prime and five-times-prime sites expose compensation in a genuine tile. Multiplicative controls can still have large refreshed sums when prime signs can change with the cutoff. The genuine global bound remains open.
+
+### Mean of the upper crossing, conditional on a short-interval estimate
+
+[Proof and input](TileMean.md) · [Lean](TileMean.lean) · [Nucleus replay](TileMean.log)
+
+TileMean.fromMajorArc derives the O(n / log⁴ n) normalized mean from an explicit external Möbius progression hypothesis. The proof includes exceptional centers. The input and the global uniform estimate remain open in this formalization.
