@@ -1348,3 +1348,9 @@ Real sign characters stabilize modulo 24. The hand argument extends relative com
 [LaneSwap](LaneSwap.md) · [Lean](LaneSwap.lean) · [Nucleus replay](LaneSwap.log) · [Exact experiment](swap155.py)
 
 Two disjoint balanced exchanges preserve every complete lane total yet give a large mixed difference in the product strip. The changed signs are controls. Uniform Möbius cancellation remains open.
+
+### What can sampled lane prefixes miss?
+
+[HiddenCuts](HiddenCuts.md) · [Lean](HiddenCuts.lean) · [Nucleus replay](HiddenCuts.log) · [Exact checks](cuts156.py)
+
+For a subexponential range of sample counts M, the best worst-case ambiguity from signed prefix grids has order n²/M under sign controls. The hand construction starts at the actual Möbius assignment. The controls break multiplication.
