@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+08c125a8c67d84e39ea63af96ce5b8ee00db23b1b44e56a825d061224570b413  RowMirror.lean
+cea1d69664fe9c082934f18023ec9bdfb44e5f2534d7ba741043dec1d0976366  OrbitSign.lean
+'OrbitSign.orient' depends on axioms: [propext, Quot.sound]
+'OrbitSign.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSign.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSign.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitSign.blind' depends on axioms: [propext, Quot.sound]
+'OrbitSign.annihilate' depends on axioms: [propext, Quot.sound]
+'OrbitSign.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OrbitSign
+PASS

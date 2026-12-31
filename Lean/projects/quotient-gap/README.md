@@ -1210,3 +1210,7 @@ The reflected discrete lift lives at composite products. Prime reindexing preser
 [Path and obligations](FVLTPath.md) · [Lean](RowMirror.lean) · [Replay](RowMirror.log) · [Worked examples](RowMirror.md)
 
 Mirror winding counts recover the strip product with its gcd. Pairing shared endpoint responses gives a conditional replacement bound. The uniform arithmetic estimates remain open.
+
+### [Signed mirror intersections](OrbitSign.md) · [Lean](OrbitSign.lean) · [Replay](OrbitSign.log)
+
+At 216 two disjoint pairs cancel across every conductor. Their common determinant and tick sum cannot recover the opposite signs. The signed remainder remains open.
