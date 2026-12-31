@@ -1478,3 +1478,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### The large prime and its cofactor
 
 [Retained sites](Retain.md) survive the separated convolution on a positive fraction of the band. Signed cancellation remains open. [Lean](Retain.lean) and [Nucleus replay](Retain.log).
+
+### Signed return
+
+[Which population offsets the bias?](SignedReturn.md) separates the leading terms from the unresolved remainder. [Lean](SignedReturn.lean) and [Nucleus replay](SignedReturn.log).
