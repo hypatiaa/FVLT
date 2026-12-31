@@ -1025,3 +1025,9 @@ The weighted integral over all frequencies costs at most three times the dyadic 
 [Lean](Moving.lean) · [Replay](Moving.log) · [Argument and scope](Moving.md)
 
 Moving.movingWindow verifies the earlier hand transfer for arbitrary finite real coefficients on positive integers. Moving.noOverspend bounds normalized site incidence. Moving.product still requires the arithmetic source and saving. The global signed estimate remains open.
+
+### Which cutoffs can supply the moving-window saving?
+
+[Lean](LaneScale.lean) · [Replay](LaneScale.log) · [Scope](LaneScale.md)
+
+The singleton prime 31 rules out the stated source and saving together at cutoff 30 for N at least 31, R at least two and F at least one. The growing-cutoff transfer assumes the local twisted Möbius estimate.
