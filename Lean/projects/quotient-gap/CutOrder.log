@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+730e9d71648d1330a9bc55030c9696e6cb5345e389a98e83aab0cf5f0ddf23bc  CutCore.lean
+f770e5fd9cf5a4ea7802c165973c55d3220273485ba50dc8ccbb57a222b52bea  CutOrder.lean
+'CutOrder.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutOrder.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CutOrder
+PASS

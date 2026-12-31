@@ -1276,3 +1276,9 @@ Four distant endpoints can cancel exactly against every current row. A first rem
 [CutCore](CutCore.md) · [Lean](CutCore.lean) · [Nucleus replay](CutCore.log) · [Experiment](core143.py)
 
 Protected extremes prevent new complementary pairs after purely complementary deletions. A hand argument leaves at least 91.88% asymptotically on the full band. Paid local passes change the question. Uniform signed control remains open.
+
+### Mixed cascades and three signed zones
+
+[CutOrder](CutOrder.md) · [Lean](CutOrder.lean) · [Nucleus replay](CutOrder.log) · [Integer experiment](order144.py)
+
+After moving ordinary deletions first, complementary pairs still avoid every site on the central diagonal interval. Signed quartets preserve three zone totals. Endpoint counts do not bound signed costs.
