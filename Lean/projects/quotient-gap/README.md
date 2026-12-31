@@ -1470,3 +1470,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### A negative direction across scales
 
 [Prime trace](PrimeTrace.md) tests positivity on the span of prime controls. Actual cancellation remains open. [Lean](PrimeTrace.lean) and [Nucleus replay](PrimeTrace.log).
+
+### The common row
+
+[Four-step contraction](CommonRow.md) relates a separate row saving to ordinary prefix cancellation. The combined signed estimate remains open. [Lean](CommonRow.lean) and [Nucleus replay](CommonRow.log).
