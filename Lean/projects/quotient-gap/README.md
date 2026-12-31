@@ -1192,3 +1192,9 @@ The adjacent signed rows distinguish isolated edges from masked extensions. The 
 [Lean](ChainSplit.lean) · [Replay](ChainSplit.log) · [Two families](ChainSplit.md)
 
 Different signed totals can share both nonconstant extension readings. Fixed-step matchings provide no common budget across steps.
+
+### Isolated clock rectangle
+
+[Lean](IsolatedClock.lean) · [Replay](IsolatedClock.log) · [Clock example](IsolatedClock.md)
+
+On a fully occupied strip rectangle with no extensions the combined nonconstant part equals half the constant contribution. Global compensation remains open.
