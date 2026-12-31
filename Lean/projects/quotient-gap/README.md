@@ -1394,3 +1394,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Uniform full-band estimate with two twists
 
 [Two twists](TwoTwists.md) derives a stronger exponential constant than a single rectangular prefix estimate using the same zero-free region. Hand proof only. The uniform linear target remains open.
+
+### Sparse exceptional harmonics
+
+[Sparse twists](SparseTwists.md) uses a separate contour height for each harmonic. The hand proof improves the exponential threshold for the full population to about 0.19472. Uniform linear cancellation remains open.
