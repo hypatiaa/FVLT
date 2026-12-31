@@ -1312,3 +1312,9 @@ Three disjoint groups with actual Möbius signs give exact balance inside a sing
 [CutProbe](CutProbe.md) · [Lean](CutProbe.lean) · [Nucleus log](CutProbe.log) · [Integer checks](probe149.py)
 
 Short equal-phase pairs control the added determinant squares. Identical projections can coexist with quadratic totals under altered signs. The actual signed estimate remains open.
+
+### How many rows can miss a prime sign change?
+
+[RowShadow](RowShadow.md) · [Lean](RowShadow.lean) · [Nucleus log](RowShadow.log) · [Integer checks](shadow150.py)
+
+Sparse multiplicative controls can preserve a prescribed high fraction of rows and fixed conductor readings. The asymptotic construction is a hand argument. Actual Möbius cancellation remains open.
