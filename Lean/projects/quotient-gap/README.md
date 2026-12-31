@@ -947,3 +947,9 @@ TileMean.fromMajorArc derives the O(n / log⁴ n) normalized mean from an explic
 [Analytic sources](AnalyticSources.md) · [Reduction](BlockArc.md) · [Lean](BlockArc.lean) · [Replay](BlockArc.log)
 
 BlockArc.major and BlockArc.mean are conditional on FixedMean. The analytic saving in that premise remains unproved in Lean.
+
+### Dual Fourier test for FixedMean
+
+[Derivation](DualBand.md) · [Lean](DualBand.lean) · [Replay](DualBand.log) · [Tests](dual91_check.py) · [Table](dual91.csv)
+
+The rolling sign identity is exact. The transfer requires separate spectral power and approximation inputs. Finite truncation errors are large.
