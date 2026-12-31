@@ -1426,3 +1426,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Pointwise gain on selected ranges
 
 [Scale blocks](ScaleBlocks.md) improves the exponent for every cutoff in selected power ranges. Hand proof for review. The uniform linear estimate remains open.
+
+### A logarithmic band of product rotations
+
+[Product arc](ProductArc.md) prices the transfer from a logarithmic band and shows the wider test is equivalent to a fixed power saving for ordinary Mobius prefixes. Hand proof for review. Neither saving has been established.
