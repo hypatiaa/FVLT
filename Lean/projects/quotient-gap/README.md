@@ -1342,3 +1342,9 @@ Classical estimates give a leading signed cancellation pattern for the prime fam
 [RealLift](RealLift.md) · [Lean](RealLift.lean) · [Nucleus log](RealLift.log) · [Integer checks](lift154.py)
 
 Real sign characters stabilize modulo 24. The hand argument extends relative compensation to a growing range of dyadic–triadic moduli. The signed remainder at linear scale stays open.
+
+### Balanced exchanges across the conductor grid
+
+[LaneSwap](LaneSwap.md) · [Lean](LaneSwap.lean) · [Nucleus replay](LaneSwap.log) · [Exact experiment](swap155.py)
+
+Two disjoint balanced exchanges preserve every complete lane total yet give a large mixed difference in the product strip. The changed signs are controls. Uniform Möbius cancellation remains open.
