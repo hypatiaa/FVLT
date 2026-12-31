@@ -995,3 +995,9 @@ A truncated convolution reconstructs each Möbius coefficient above the cutoff. 
 [Lean](PartnerBand.lean) · [Replay](PartnerBand.log) · [Derivation](PartnerBand.md) · [External analytic input](PartnerSource.md)
 
 A common dyadic residue bound V gives both twisted factors a bound of 2 L² V. The short-interval comparison and global cancellation remain open.
+
+### The square-root boundary in Type II
+
+[Lean](ScaleSplit.lean) · [Replay](ScaleSplit.log) · [Argument and checks](ScaleSplit.md)
+
+The ordered pairs of the large term have a disjoint block assignment even when both factors exceed the square root. The block mean-square estimate remains open.
