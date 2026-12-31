@@ -1123,3 +1123,9 @@ The direct half-turn mirror misses the interval. The translated mirror has a res
 [Lean](SpinOrbit.lean) · [Replay](SpinOrbit.log) · [Worked triple](SpinOrbit.md)
 
 At 1800 the rotating sum vanishes on three disjoint edges with scalar mass −6. The global bound remains open.
+
+### Noncommuting rotations and product returns
+
+[Lean](SpinReturn.lean) · [Replay](SpinReturn.log) · [Return theorem](SpinReturn.md)
+
+Every word in the two tested rotors that returns a unit product to the phase plane gives an old third-turn position. The global estimate remains open.
