@@ -1073,3 +1073,5 @@ A squarefree mass test fills gaps between sampled prefix endpoints. The diagnost
 [Lean](SixGrid.lean) · [Replay](SixGrid.log) · [Accounting and open sample bound](SixGrid.md)
 
 A three-site Möbius witness defeats every clipped order at a local budget. Keeping negative splits repairs the witness. The uniform signed grid budget remains open.
+
+[Analytic supplement](SixGridAnalytic.md) gives a hand argument for inverse-log budgets on polynomial frequency bands using external zero-free estimates. Formalization and unrestricted transfer remain open.
