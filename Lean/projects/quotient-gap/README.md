@@ -1001,3 +1001,9 @@ A common dyadic residue bound V gives both twisted factors a bound of 2 L² V. T
 [Lean](ScaleSplit.lean) · [Replay](ScaleSplit.log) · [Argument and checks](ScaleSplit.md)
 
 The ordered pairs of the large term have a disjoint block assignment even when both factors exceed the square root. The block mean-square estimate remains open.
+
+### Frequency comparison on all three short-interval scales
+
+[Lean](FreqGate.lean) · [Replay](FreqGate.log) · [Argument and outstanding inputs](FreqGate.md)
+
+Retaining TH/X in the target covers every block up to the square root at the chosen lengths. The mean-value and dyadic Möbius bounds are hypotheses.
