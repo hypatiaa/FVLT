@@ -1,0 +1,65 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+80177685b25f2b836883be8a311216520c20b73c512cfc13824389432135c946  ../LaneGrid.lean
+7eb93c080e607dbebf33f82e9747a2a64fda9e83479cdf11f52c670e20a9c0e7  AdaptiveLanes.lean
+6b013b006eaa486b28009e7a7a08aec728a5fca76455674bc782443444b42cc2  FockResidual.lean
+892c016f30440b31696501d68fabdaa11c0d13127d265710ee8d0282e779a135  PrimeLanes.lean
+'PrimeLanes.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLanes.order_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLanes.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLanes.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLanes.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLanes.binary_catches_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrimeLanes
+'AdaptiveLanes.adaptive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.best_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.noClipping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.strict_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.support_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.adaptive_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveLanes.fixed_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AdaptiveLanes
+'FockResidual.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.partialBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.q6_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.group_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockResidual.best_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FockResidual
+PASS
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+80177685b25f2b836883be8a311216520c20b73c512cfc13824389432135c946  ../LaneGrid.lean
+7eb93c080e607dbebf33f82e9747a2a64fda9e83479cdf11f52c670e20a9c0e7  AdaptiveLanes.lean
+6b013b006eaa486b28009e7a7a08aec728a5fca76455674bc782443444b42cc2  FockResidual.lean
+892c016f30440b31696501d68fabdaa11c0d13127d265710ee8d0282e779a135  PrimeLanes.lean
+6d5053a4590ef062bd69187010eb63a768199de438e3d343b82baf3673858d85  SixGrid.lean
+'SixGrid.signedBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.signedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.slackCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.shortExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.disjointSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.witnessLane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.witnessFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.cellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.slackPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.floorEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.laneBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.unique' does not depend on any axioms
+'SixGrid.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.exactBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixGrid.exactBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SixGrid
+PASS
