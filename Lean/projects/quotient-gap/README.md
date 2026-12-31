@@ -953,3 +953,9 @@ BlockArc.major and BlockArc.mean are conditional on FixedMean. The analytic savi
 [Derivation](DualBand.md) · [Lean](DualBand.lean) · [Replay](DualBand.log) · [Tests](dual91_check.py) · [Table](dual91.csv)
 
 The rolling sign identity is exact. The transfer requires separate spectral power and approximation inputs. Finite truncation errors are large.
+
+### Exact additive Fourier alternative
+
+[Report](ExactDFT.md) · [Lean](ExactDFT.lean) · [Nucleus replay](ExactDFT.log) · [Test](exact92_check.py) · [Table](exact92.csv)
+
+The exact cyclic multiplier and high-frequency estimate leave a low arc power hypothesis. The earlier logarithmic approximation question remains separate.
