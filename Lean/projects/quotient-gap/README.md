@@ -1018,7 +1018,7 @@ LogMean.actual proves both mean values for the clipped factors. LogMean.dyadic r
 
 [Lean](TailPower.lean) · [Replay](TailPower.log) · [Derivation and hand proof](TailPower.md)
 
-The weighted integral over all frequencies costs at most three times the dyadic budget. The final log-coordinate transfer to additive intervals is a hand proof awaiting formalization.
+The weighted integral over all frequencies costs at most three times the dyadic budget. [Moving.movingWindow](Moving.lean) now verifies the log-coordinate transfer to additive intervals.
 
 ### Moving intervals and Plancherel
 
@@ -1087,3 +1087,9 @@ The product cutoff fits inside U²ᵖ when H ≥ R⁹ and R²¹ ≤ X ≤ Uᵖ. 
 [Lean](StarLane.lean) · [Replay](StarLane.log) · [External input and worked lattice](StarLane.md)
 
 A common progression bound E controls every contiguous signed block without a depth factor. The analytic input remains external.
+
+### From the progression estimate to a moving mean square
+
+[Lean](AnalyticPass.lean) · [Replay](AnalyticPass.log) · [Scope and remaining input](AnalyticPass.md)
+
+The progression estimate VK is an explicit hypothesis. It supplies the logarithmic savings for the signed path, both factors, weighted product and moving-window mean square under the stated ranges. The global pointwise bound remains open.

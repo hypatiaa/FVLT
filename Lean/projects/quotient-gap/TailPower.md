@@ -21,7 +21,7 @@ For the clipped product under [LogMean.dyadic](LogMean.lean), TailPower.product 
 $$
 \int_{\mathbb R}\frac{1+Y^2|e^{ist}-1|^2}{1+t^2}|A(t)|^2\,dt\le 5B .
 $$
-Lean also checks the log shift, endpoint identity and intermediate-point inequality below. The following integration argument remains a hand proof.
+Lean also checks the log shift, endpoint identity and intermediate-point inequality below. The following integration argument has since been formalized in [Moving.movingWindow](Moving.lean). See the [replay](Moving.log).
 
 ## Hand proof of the additive transfer
 
