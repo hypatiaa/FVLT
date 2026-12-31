@@ -1252,3 +1252,9 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 [LiftCost](LiftCost.md) · [Lean](LiftCost.lean) · [Nucleus replay](LiftCost.log) · [Block check](lift140.py)
 
 A balanced contrast forces a quadratic diagonal bill even with a free constant mode. The actual signed sums allow a cheaper correlated test in examples. Uniform arithmetic control remains open.
+
+### Prime contrast and restoration
+
+[LogContrast](LogContrast.md) · [Lean](LogContrast.lean) · [Replay](LogContrast.log) · [Example](bias141.py)
+
+Equal widths retain a prime-density bias. Log weighting cancels the continuous bias, with a second prefix term on restoration. The uniform bound remains open.
