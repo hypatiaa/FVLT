@@ -1288,3 +1288,9 @@ After moving ordinary deletions first, complementary pairs still avoid every sit
 [ZoneAlias](ZoneAlias.md) · [Lean](ZoneAlias.lean) · [Nucleus replay](ZoneAlias.log) · [Integer controls](alias145.py)
 
 Disjoint directed swaps preserve all sampled zone phases but can change the product form quadratically. The first moment detects these particular controls. The actual arithmetic estimate remains open.
+
+### Signed cubes and phase derivatives
+
+[ZoneCube](ZoneCube.md) · [Lean](ZoneCube.lean) · [Nucleus log](ZoneCube.log) · [Integer controls](cube146.py)
+
+On the original sites, alternative signs preserve all zone samples and first derivatives at roots of unity dividing 96 while changing the product response. Fixed higher orders are treated by hand. This does not refute a bound for actual Möbius signs.

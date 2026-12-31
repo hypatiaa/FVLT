@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+a47b9b9900492887b5e7c6052d45b777ae38ecbba4d2645c9f3f90881faac427  ZoneAlias.lean
+da7c70056e62b39ac1ba4b54b19ed7ba800aadabe24c7588db949a5ee94a6302  ZoneCube.lean
+'ZoneCube.factor' depends on axioms: [propext, Quot.sound]
+'ZoneCube.moments' depends on axioms: [propext]
+'ZoneCube.second' depends on axioms: [propext]
+'ZoneCube.missLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZoneCube.missRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZoneCube.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZoneCube.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZoneCube.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ZoneCube
+PASS
