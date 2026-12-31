@@ -1013,3 +1013,9 @@ Retaining TH/X in the target covers every block up to the square root at the cho
 [Lean](LogMean.lean) · [Replay](LogMean.log) · [Proof and endpoint accounting](LogMean.md)
 
 LogMean.actual proves both mean values for the clipped factors. LogMean.dyadic retains the dyadic Möbius input. Individual divisor endpoints may recur and their multiplicity is charged.
+
+### Weighted spectrum and moving endpoints
+
+[Lean](TailPower.lean) · [Replay](TailPower.log) · [Derivation and hand proof](TailPower.md)
+
+The weighted integral over all frequencies costs at most three times the dyadic budget. The final log-coordinate transfer to additive intervals is a hand proof awaiting formalization.
