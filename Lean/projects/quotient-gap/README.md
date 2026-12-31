@@ -1162,3 +1162,9 @@ The complete signed scan recovers six times the product of the two lane sums. Th
 [Lean](JointFold.lean) · [Replay](JointFold.log) · [Worked lattice](JointFold.md)
 
 The terminal squared cost is at most four times the square of the scale. The sum of positive whole-level charges remains open.
+
+### Interval costs on the frequency grid
+
+[IntervalBudget](IntervalBudget.lean) | [Replay](IntervalBudget.log) | [Finite scan and scope](IntervalBudget.md)
+
+Two primes force early cost for every refinement ending at 1260. The finite subinterval scan leaves the growing-band estimate open.
