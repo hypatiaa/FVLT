@@ -983,3 +983,9 @@ RealStarts implies ShortMoment with one exceptional set shared by both channels.
 [Comparison](CompareArc.md) · [Lean](CompareArc.lean) · [Replay](CompareArc.log) · [Three scales](ScaleArc.lean) · [Scale replay](ScaleArc.log) · [Hand proof](RealStartsAudit.md) · [Companion proofs](CompanionProofs.md)
 
 The constant-factor Type I estimate is unconditional. The full comparison and the pointwise bound remain open in Lean.
+
+### Type II product fidelity
+
+[Report](TypeTwo.md) · [Lean](TypeTwo.lean) · [Replay](TypeTwo.log) · [Test](type97_check.py) · [Data](type97.csv)
+
+A truncated convolution reconstructs each Möbius coefficient above the cutoff. The analytic character bounds remain open.
