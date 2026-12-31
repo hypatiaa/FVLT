@@ -1336,3 +1336,9 @@ An actual population with zero residue sums at six has a positive self-form quad
 [PrimeReturn](PrimeReturn.md) · [Lean](PrimeReturn.lean) · [Nucleus log](PrimeReturn.log) · [Cross terms](return153.py) · [Mass check](mass153.py)
 
 Classical estimates give a leading signed cancellation pattern for the prime families, also on polylogarithmic residue classes. The finite prefix transfer is formalized. The linear error remains open.
+
+### Real characters and the conductor range
+
+[RealLift](RealLift.md) · [Lean](RealLift.lean) · [Nucleus log](RealLift.log) · [Integer checks](lift154.py)
+
+Real sign characters stabilize modulo 24. The hand argument extends relative compensation to a growing range of dyadic–triadic moduli. The signed remainder at linear scale stays open.

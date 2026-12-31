@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+a7dc8cc247f5354690fe8249fbbacf8edd7edd922391df462f9af0e56fa7c0fa  PrimeReturn.lean
+ad37f4d28621c0c52fafe139145c0a5eb23337a9aa21b222c71ddf870f23d3ad  RealLift.lean
+'RealLift.next' depends on axioms: [propext]
+'RealLift.step' depends on axioms: [propext, Quot.sound]
+'RealLift.lift' depends on axioms: [propext, Quot.sound]
+'RealLift.unitSquare' depends on axioms: [propext, Quot.sound]
+'RealLift.realUnit' depends on axioms: [propext, Quot.sound]
+'RealLift.factor' depends on axioms: [propext, Quot.sound]
+'RealLift.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealLift.lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealLift.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RealLift
+PASS
