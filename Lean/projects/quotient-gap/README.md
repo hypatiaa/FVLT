@@ -1474,3 +1474,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### The common row
 
 [Four-step contraction](CommonRow.md) relates a separate row saving to ordinary prefix cancellation. The combined signed estimate remains open. [Lean](CommonRow.lean) and [Nucleus replay](CommonRow.log).
+
+### The large prime and its cofactor
+
+[Retained sites](Retain.md) survive the separated convolution on a positive fraction of the band. Signed cancellation remains open. [Lean](Retain.lean) and [Nucleus replay](Retain.log).
