@@ -1414,3 +1414,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prime starts below the square root
 
 [Prime starts](PrimeStart.md) proves a sublinear mean absolute tail for primes in a range below the square root. Hand argument for review. The complementary harmonics and constant remain unpaid.
+
+### Two signed edges on the full strip
+
+[Strip residues](StripResidues.md) isolates same-side nearby zero clusters with exponential threshold 0.42516 for the remainder only. Hand argument for review. The full estimate remains open.
