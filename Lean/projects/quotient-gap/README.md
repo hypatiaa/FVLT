@@ -1204,3 +1204,9 @@ On a fully occupied strip rectangle with no extensions the combined nonconstant 
 [Lean](PrimeBridge.lean) · [Replay](PrimeBridge.log) · [Proof assembly and open estimates](PrimeBridge.md)
 
 The reflected discrete lift lives at composite products. Prime reindexing preserves the exact mass and fixes the sign within each cofactor. Both signed main term and accumulated replacement error remain open.
+
+### FVLT path to independent square-root cancellation
+
+[Path and obligations](FVLTPath.md) · [Lean](RowMirror.lean) · [Replay](RowMirror.log) · [Worked examples](RowMirror.md)
+
+Mirror winding counts recover the strip product with its gcd. Pairing shared endpoint responses gives a conditional replacement bound. The uniform arithmetic estimates remain open.
