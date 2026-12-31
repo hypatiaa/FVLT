@@ -989,3 +989,9 @@ The constant-factor Type I estimate is unconditional. The full comparison and th
 [Report](TypeTwo.md) · [Lean](TypeTwo.lean) · [Replay](TypeTwo.log) · [Test](type97_check.py) · [Data](type97.csv)
 
 A truncated convolution reconstructs each Möbius coefficient above the cutoff. The analytic character bounds remain open.
+
+### Twisted factors and the cofactor cutoff
+
+[Lean](PartnerBand.lean) · [Replay](PartnerBand.log) · [Derivation](PartnerBand.md) · [External analytic input](PartnerSource.md)
+
+A common dyadic residue bound V gives both twisted factors a bound of 2 L² V. The short-interval comparison and global cancellation remain open.
