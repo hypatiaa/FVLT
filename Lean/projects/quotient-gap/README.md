@@ -1186,3 +1186,9 @@ Gcd-tagged Farey paths visit arithmetic progressions. Lifted column independence
 [Lean](ChainPhase.lean) · [Replay](ChainPhase.log) · [Second Vernier measurement](ChainPhase.md)
 
 The adjacent signed rows distinguish isolated edges from masked extensions. The estimate across progressions remains open.
+
+### Signed extension classes
+
+[Lean](ChainSplit.lean) · [Replay](ChainSplit.log) · [Two families](ChainSplit.md)
+
+Different signed totals can share both nonconstant extension readings. Fixed-step matchings provide no common budget across steps.
