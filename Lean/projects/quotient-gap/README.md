@@ -1075,3 +1075,9 @@ A squarefree mass test fills gaps between sampled prefix endpoints. The diagnost
 A three-site Möbius witness defeats every clipped order at a local budget. Keeping negative splits repairs the witness. The uniform signed grid budget remains open.
 
 [Analytic supplement](SixGridAnalytic.md) gives a hand argument for inverse-log budgets on polynomial frequency bands using external zero-free estimates. Formalization and unrestricted transfer remain open.
+
+### Polynomial slot bounds to weighted product energy
+
+[Lean](SlotPower.lean) · [Replay](SlotPower.log) · [Scale and budget](SlotPower.md)
+
+The product cutoff fits inside U²ᵖ when H ≥ R⁹ and R²¹ ≤ X ≤ Uᵖ. The analytic fine-slot bound remains an input.
