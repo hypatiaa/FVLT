@@ -1111,3 +1111,9 @@ The disk map preserves orientation across the seam. Keeping both Möbius signs g
 [Lean](SkyMirror.lean) · [Replay](SkyMirror.log) · [Mirrored products](SkyMirror.md)
 
 A product reflection separates the two sides of one match. Two matches can still use the same site. The global bound remains open.
+
+### Half-turn and mod-six reflection
+
+[Lean](MirrorSix.lean) · [Replay](MirrorSix.log) · [Residue test](MirrorSix.md)
+
+The direct half-turn mirror misses the interval. The translated mirror has a residue obstruction at every higher dyadic refinement of six. The global bound remains open.
