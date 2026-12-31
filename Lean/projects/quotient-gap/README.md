@@ -1372,3 +1372,9 @@ Four affine families give a density formula. The hand transfer of logarithmic El
 [OffsetMean](OffsetMean.md) · [Lean](OffsetMean.lean) · [Nucleus replay](OffsetMean.log) · [Integer checks](offset159.py)
 
 The hand argument saves arbitrary logarithmic powers on signed dyadic averages of shared and lone corrections, retaining the inner signs. The coarse term and uniform linear bound remain open.
+
+### Local signed means of weighted corrections
+
+[ShortOffset](ShortOffset.md) · [Lean](ShortOffset.lean) · [Nucleus replay](ShortOffset.log) · [Sliding windows](short160.py)
+
+A short-interval hand transfer controls signed averages above a square-root window length with logarithmic overhead. The pointwise problem remains open.
