@@ -1446,3 +1446,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Constant signed reconstruction cost
 
 [Signed arc](SignedArc.md) verifies a uniform absolute error of at most two at logarithmic depth for the actual ordered sum. The signed combination remains to be bounded. [Lean](SignedArc.lean) and [Nucleus replay](SignedArc.log).
+
+### Five signed lanes
+
+[Five lanes](FiveLane.md) retains signed cross-block area and bounds the omitted part by block width times population divided by four. Full saving open. [Lean](FiveLane.lean) and [Nucleus replay](FiveLane.log).
