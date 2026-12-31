@@ -1055,3 +1055,9 @@ The unresolved lane energy is nonnegative. On dyadic intervals the maximal norma
 [Lean](LanePeel.lean) · [Replay](LanePeel.log) · [Finite threshold calculation](LanePeel.md)
 
 LanePeel.source transfers prefix estimates for the ordinary twist and the real character modulo three to both mod-six lanes. Each triadic depth carries an explicit threshold cost. The two arithmetic bounds are hypotheses.
+
+### From integer frequencies to the real band
+
+[Lean](LaneGrid.lean) · [Replay](LaneGrid.log) · [Proof and scope](LaneGrid.md) · [Multiprime comparison](PrimeLanes.md)
+
+The two prefix inputs on the nonnegative integer grid through K suffice for both real-frequency lanes on the symmetric band. The loss is one plus half the natural logarithm of two. The grid estimates are still required.
