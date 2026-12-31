@@ -1442,3 +1442,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed edge formalization, partial
 
 [Lean](SignedEdges.lean) and [Nucleus replay](SignedEdges.log) verify six declarations. [The analytic argument](SignedEdges.md) remains a hand proof. The contour-to-witness implication spectralInput and its instantiation for the actual sum remain open in Lean. No power saving is proved.
+
+### Constant signed reconstruction cost
+
+[Signed arc](SignedArc.md) verifies a uniform absolute error of at most two at logarithmic depth for the actual ordered sum. The signed combination remains to be bounded. [Lean](SignedArc.lean) and [Nucleus replay](SignedArc.log).
