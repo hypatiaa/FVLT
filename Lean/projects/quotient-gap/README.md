@@ -1238,3 +1238,7 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### Remove the constant mode with disjoint auxiliary pairs
 
 [ZeroPair](ZeroPair.md) gives a bounded integer zero-sum extension on squareful reference sites with linear change in the product form. [Lean](ZeroPair.lean) and [Nucleus replay](ZeroPair.log) check the scalar, crossing and bilinear lemmas. The construction is a hand transfer. Uniform cancellation for the resulting nonconstant modes remains open.
+
+### A single primitive clock and the character of discriminant minus 24
+
+[CharClock](CharClock.md) keeps the mass square in two translated masks on the original physical sites. [Lean](CharClock.lean) and [Nucleus replay](CharClock.log) check the finite mask, character arithmetic and conditional error bounds. A hand argument replaces the ranked clock by a sharp sum of logarithmic phases through n up to O(n). The signed character estimate stays open.
