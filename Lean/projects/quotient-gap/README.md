@@ -1462,3 +1462,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Separated product factors
 
 [One product](OneProduct.md) absorbs the constant into one factor and restores its reciprocal prefix. The retained sum remains open. [Lean](OneProduct.lean) and [Nucleus replay](OneProduct.log).
+
+### Signed cutoff tests
+
+[Adjacent blocks](SignedPair182.md) distinguish the common term from the corrected differences. The full estimate remains open. [Lean](SignedPair182.lean) and [Nucleus replay](SignedPair182.log).
