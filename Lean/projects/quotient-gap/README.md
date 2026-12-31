@@ -1117,3 +1117,9 @@ A product reflection separates the two sides of one match. Two matches can still
 [Lean](MirrorSix.lean) · [Replay](MirrorSix.log) · [Residue test](MirrorSix.md)
 
 The direct half-turn mirror misses the interval. The translated mirror has a residue obstruction at every higher dyadic refinement of six. The global bound remains open.
+
+### Farey mirrors and quaternion rotations
+
+[Lean](SpinOrbit.lean) · [Replay](SpinOrbit.log) · [Worked triple](SpinOrbit.md)
+
+At 1800 the rotating sum vanishes on three disjoint edges with scalar mass −6. The global bound remains open.
