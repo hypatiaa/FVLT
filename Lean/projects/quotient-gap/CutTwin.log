@@ -1,0 +1,33 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+5e4accf11cd22c5210e917bd757fb4cafeca70130ba5c599d6c3186c3193496d  OmegaLocal.lean
+c33eb65677898c83b42d45b4f37613f2fd4b5b5beeac7c2c123fc0e75473bc26  CutTwin.lean
+'OmegaLocal.blocked' depends on axioms: [propext, Quot.sound]
+'OmegaLocal.isolated' depends on axioms: [propext, Quot.sound]
+'OmegaLocal.noPartner' depends on axioms: [propext, Quot.sound]
+'OmegaLocal.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaLocal.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaLocal.inherited' depends on axioms: [propext, Quot.sound]
+'OmegaLocal.alternating' depends on axioms: [propext, Quot.sound]
+'OmegaLocal.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaLocal.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaLocal.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaLocal.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmegaLocal.transfer' depends on axioms: [propext, Quot.sound]
+replaying OmegaLocal
+BEGIN-TWIN
+'CutTwin.symmetry' depends on axioms: [propext]
+'CutTwin.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.addRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.lone' depends on axioms: [propext, Quot.sound]
+'CutTwin.exceptionRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.obstruction' does not depend on any axioms
+'CutTwin.afterPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutTwin.fourLone' depends on axioms: [propext, Quot.sound]
+'CutTwin.fourCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CutTwin
+PASS

@@ -1264,3 +1264,9 @@ Equal widths retain a prime-density bias. Log weighting cancels the continuous b
 [OmegaLocal](OmegaLocal.md) · [Lean](OmegaLocal.lean) · [Scout replay](OmegaLocal.log) · [Matching checks](omegaLocal.py)
 
 For any fixed radius, disjoint opposite pairs contribute only linear moving-boundary error. A positive density of isolated sites precludes paying for all survivors in absolute value. The signed residual estimate is open.
+
+### Isolated sites and complementary cuts
+
+[CutTwin](CutTwin.md) · [Lean](CutTwin.lean) · [Nucleus replay](CutTwin.log) · [Integer experiment](cut142.py)
+
+Four distant endpoints can cancel exactly against every current row. A first removal can enable a later cancellation. The uniform multiscale estimate remains open.
