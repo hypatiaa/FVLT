@@ -1418,3 +1418,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Two signed edges on the full strip
 
 [Strip residues](StripResidues.md) isolates same-side nearby zero clusters with exponential threshold 0.42516 for the remainder only. Hand argument for review. The full estimate remains open.
+
+### Opposite signs around large excursions
+
+[Excursion turns](ExcursionTurns.md) bounds signed interval sums and forces comparable opposite signs on both sides of any sufficiently large excursion. Hand argument for review. No existence claim or individual linear bound.
