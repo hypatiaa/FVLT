@@ -1360,3 +1360,9 @@ For a subexponential range of sample counts M, the best worst-case ambiguity fro
 [RawCut](RawCut.md) · [Lean](RawCut.lean) · [Nucleus replay](RawCut.log) · [Exact experiment](raw157.py)
 
 A shared cutoff forces |4a−3b|=1. A separate application of short interval estimates saves arbitrary fixed logarithmic powers on the large mesh correction for actual Möbius signs. The linear bound remains open.
+
+### Contact density and logarithmically averaged signs
+
+[ContactMean](ContactMean.md) · [Lean](ContactMean.lean) · [Nucleus replay](ContactMean.log) · [Integer checks](mean158.py)
+
+Four affine families give a density formula. The hand transfer of logarithmic Elliott gives equal averaged sign-pattern shares in each fixed cutoff class. The residual-weighted form is open.
