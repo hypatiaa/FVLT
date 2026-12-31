@@ -1,0 +1,151 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>3D divisor atoms · FVLT</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1460px;background:#0b1721;color:#e9f1f1;font:15px/1.55 system-ui;padding:20px 4% 36px}h1,h2,p{margin:0}h1{font:clamp(38px,5vw,64px) Georgia;margin:12px 0}h2{font:26px Georgia}a{color:#82decf;text-decoration:none}a:hover{text-decoration:underline}small,p{color:#b7c9d3}small{font-size:13px}.row,nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between}nav,.cap{color:#84dacb;text-transform:uppercase;letter-spacing:1.5px;font:12px monospace}button,select,input{font:inherit;cursor:pointer}button,select{background:#193042;color:#e9f1f1;padding:7px 12px;border:1px solid #446175;border-radius:7px}button:hover,select:hover{border-color:#fad58b}.active,#play{background:#ffda93;color:#112531;border-color:transparent}.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:14px;margin-top:18px}article,aside{background:#102333;border:1px solid #294457;padding:18px;border-radius:16px;min-width:0}svg{width:100%;display:block;overflow:visible}#map{touch-action:none;cursor:grab}#collapse{accent-color:#82decf;vertical-align:middle}#mix{width:100%;accent-color:#ffda93}aside>*+*{margin-top:12px}b{color:#ffda93}#stats{color:#a4c1ce;font:14px/1.6 monospace}#seat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#seat div{border-radius:8px;padding:6px 4px;background:#182f40;text-align:center}#seat svg{margin:auto;max-width:93px}#seat small{display:block}#stack{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px;max-height:120px;overflow:auto}#stack button{padding:3px 8px}#walk button{font:14px monospace;padding:5px 7px}#map text,#seat text{font-family:monospace;pointer-events:none}.node{cursor:pointer}.node:hover circle{stroke:white;stroke-width:3}#why{border-top:1px solid #355062;margin-top:18px;padding-top:15px}#why p{margin-top:8px}summary{cursor:pointer}#mix{margin:13px 0}#status{font-size:14px} @media(max-width:830px){main{grid-template-columns:1fr}article,aside{padding:12px}nav{font-size:10px}#map{margin:10px 0}}
+</style>
+<nav><a href="fvlt_transform_lattice.html">← Transform lattice</a><span>FVLT &nbsp; / &nbsp; exponent geometry</span><a href="fvlt_signed_clock.html">Signed clock →</a></nav>
+<header class=row><h1>3D divisor atoms</h1><div id=presets class=tools></div></header>
+<p>Follow the prime steps from 1. Each step turns one hand and lifts the point by one level. Drag to orbit the atom.</p>
+<main><article>
+<div class=row><div class=tools><button id=play>▶ Build</button><button id=reset>Levels</button><button id=finish>3D atom</button></div><div class=tools><label>Ω <select id=level></select></label><label><input id=edges type=checkbox checked> Edges</label><label><input type=checkbox id=comb> Comb</label></div></div>
+<svg id=map viewBox="0 0 760 585" aria-label="Divisor lattice and its complex projection"></svg>
+<div class=row><small>Divisor lattice</small><b id=amount></b><small>3D atom</small></div><input type=range min=0 max=1000 value=0 id=mix aria-label="Move between lattice and 3D atom">
+<div class=row><label>Collapse Ω &nbsp;<input id=collapse type=range value=0 min=0 max=100 aria-label="Compress height"></label><div class=tools><button id=top>Top view</button><button id=home>3D reset</button><button id=grow>Grow levels</button></div></div><div id=stats></div>
+</article><aside>
+<div class=row><h2 id=title></h2><select id=select aria-label="Choose a divisor"></select></div>
+<p id=profile></p>
+<div class=cap>Prime clocks · selected divisor</div><div id=seat></div>
+<div id=address></div>
+<div id="combinfo"></div><div class=cap>One prime step at a time</div><div class=tools id=walk></div>
+<div class=cap>Coincident addresses at this compression</div><div id=stack></div>
+<p id=status></p>
+<div class=tools><button id=mirror>Winding mirror</button><button id=spin>Global mirror</button></div>
+<small>The winding mirror reverses each clock. The global mirror reverses the anchors as well.</small>
+</aside></main>
+<details id=why open><summary>The algebra behind the crystal</summary>
+<p><b>Fourier hand.</b> For prime pᵢ with exponent aᵢ in N, set Q = aᵢ + 1. The original normalized pen with t₁ = 0, t₂ = 2, c = +1 and s = bᵢ gives exp(2π i bᵢ/Q). The combined instrument’s quotient with unit radius gives the same hand. The hollow circle marks the starting position.</p>
+<p><b>M4 · exact addresses.</b> Each divisor has a tuple b of prime exponents. Its clocks live in the product of cyclic groups of orders aᵢ + 1. With m primes, the horizontal displacement for positive winding is</p>
+<p><b>Δᵢ = exp(2π i i₀/m) · (exp(2π i bᵢ/Q) − 1) / Q</b> &nbsp; where i₀ is the zero-based prime index.</p>
+<p><b>M7 · divisor order.</b> A Hasse edge increments one exponent without wrapping. Every path of covers from 1 to d takes ∑ bᵢ steps. That is Ω(d). Counting those paths’ endpoint addresses once gives the level polynomial ∏(1 + x + … + x<sup>aᵢ</sup>). Gcd and lcm take the coordinatewise minimum and maximum.</p>
+<p><b>Collapse Hierarchy.</b> Place the sum of the displacements at height Ω(d). The comb keeps all addresses differing from the selection in at most one coordinate. Rank compression scales the centered height by 1 − compression. It preserves the addresses and the graph. The slider between Levels and 3D atom interpolates drawings. Coincidences use tolerance 10⁻⁸ in the final geometry.</p>
+<p><b>Where Ω comes from.</b> Write d as a monomial in formal prime variables. Substitute the same phase w for every variable. The monomial becomes w<sup>Ω(d)</sup>. Its derivative at w = 1 reads out the rank, and its value at w = −1 is the Liouville sign. For squarefree divisors that is also the Möbius sign. Counting before wrapping matters because the cyclic clocks forget completed turns.</p>
+<p><b>Why the ends coincide.</b> For 900 the three anchors are 1, ω and ω² with ω = exp(2π i/3). The addresses 1, 30 and 900 have equal exponents across all three primes. Their horizontal displacements share the factor 1 + ω + ω² = 0. Their heights are 0, 3 and 6, respectively.</p>
+<p>At 900, select 30. With Ω open, four middle-level divisors meet there. At full compression two more join them. The complex projection loses height while the stored exponents keep it.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/main/viewers_latest/CollapseHierarchyFVLT_v11.21.3.html">Collapse Hierarchy source</a> · <a href="atom_four_views_v0_6.html">Atom Four Views</a> · <a href="https://github.com/hypatiaa/FVLT/blob/main/viewers_latest/fourier_viewer_comb-hopf_v0_4_19.html">Fourier panels source</a> · <a href="combined-oracle.html">Combined formula</a></p>
+</details>
+<script>
+const $=s=>document.getElementById(s),tau=2*Math.PI,colors=['#62d6c8','#fb9679','#aca5ff','#94ce74','#ec92c2','#7cbeff','#dcbf90'],examples=[900,30030,720,72,360,44100,7560,21600,83160],gcd=(a,b)=>b?gcd(b,a%b):a;
+let N,P,D,E,chosen,t=0,sgn=1,rot=0,lev=-1,raf=0;
+function init(n){
+ t=0;cancel();compression=0;zoom=1;$('collapse').value=0;N=n;sgn=1;rot=0;lev=-1;P=[];D=[{d:1,b:[],o:0}];E=[];
+ for(let p=2;n>1;p++)if(n%p===0){let a=0;while(n%p===0){n/=p;a++}P.push([p,a]);D=D.flatMap(v=>Array.from({length:a+1},(_,i)=>({d:v.d*p**i,b:[...v.b,i],o:v.o+i})))}
+ D.sort((u,v)=>u.d-v.d);let max=D.at(-1).o;
+ for(let l=0;l<=max;l++){let row=D.filter(v=>v.o==l);row.forEach((v,i)=>{v.x=380+(i-(row.length-1)/2)*Math.min(92,655/Math.max(row.length-1,1));v.y=535-490*l/max;
+ P.forEach(([p,a],k)=>{if(v.b[k])E.push([D.find(z=>z.d==v.d/p),v,k])})})}
+ $('level').innerHTML='<option value="-1">All</option>'+Array.from({length:max+1},(_,i)=>'<option>'+i+'</option>').join('');
+ $('select').innerHTML=D.map(v=>'<option>'+v.d+'</option>').join('');
+ $('presets').innerHTML=examples.map(x=>'<button data-n="'+x+'" class="'+(x===N?'active':'')+'">'+x+'</button>').join('');
+ chosen=D.find(v=>v.d===30)||D[Math.floor(D.length/2)];layout();render()
+}
+  function divisorPosition(d, fac, chirality) {
+    chirality = chirality || 'positive';
+    const m = fac.length;
+    let x = 0, y = 0, z = 0;
+    // Per-prime winding sign: +1 (original) or -1 (either reversal).
+    const wSign = (chirality === 'positive') ? +1 : -1;
+    // Azimuthal anchor sign: +1 (original or winding-only) or -1 (global).
+    const aSign = (chirality === 'global') ? -1 : +1;
+    for (let i = 0; i < fac.length; i++) {
+      const n = fac[i].a + 1;
+      const r = 1 / n;
+      const e = d.exps[i];
+      const phi = (m > 1) ? (2 * Math.PI * i) / m : 0;
+      const phiUsed = aSign * phi;
+      const ang = wSign * (2 * Math.PI * e) / n + phiUsed;
+      x += r * (Math.cos(ang) - Math.cos(phiUsed));
+      y += r * (Math.sin(ang) - Math.sin(phiUsed));
+      z += e;
+    }
+    return [x, y, z];
+  }
+
+let yaw=.56,pitch=.48,compression=0,zoom=1,drag=null,growing=0,cut=Infinity;
+function layout(){
+ let fac=P.map(([p,a])=>({p,a}));
+ for(let v of D){
+  v.raw=divisorPosition({exps:v.b},fac,rot?'global':sgn===1?'positive':'winding');
+  v.z=v.raw.slice(0,2);
+  v.hands=P.map(([p,a],i)=>{let h=(rot?-1:1)*tau*i/P.length,u=h+sgn*tau*v.b[i]/(a+1);return [0,0,u,h]})
+ }
+ group()
+}
+function group(){
+ for(let v of D)v.stack=D.filter(w=>Math.hypot(w.z[0]-v.z[0],w.z[1]-v.z[1],(w.o-v.o)*(1-compression))<1e-8)
+}
+function project(){
+ let C=Math.cos(yaw),S=Math.sin(yaw),U=Math.cos(pitch),V=Math.sin(pitch),H=D.at(-1).o;
+ function point(x,y,z){let r=S*x+C*y,h=(z-H/2)*(1-compression);return [C*x-S*y,-V*r-U*h,-U*r+V*h]}
+ let A=[...D.map(v=>point(...v.raw)),point(0,0,0),point(0,0,H)],xx=A.map(a=>a[0]),yy=A.map(a=>a[1]),l=Math.min(...xx),r=Math.max(...xx),b=Math.min(...yy),u=Math.max(...yy);
+ let scale=zoom*Math.min(655/Math.max(.5,r-l),482/Math.max(.5,u-b));
+ function pos(v){return [380+scale*(v[0]-(l+r)/2),292+scale*(v[1]-(b+u)/2),v[2]]}
+ D.forEach((v,i)=>{[v.X,v.Y,v.depth]=pos(A[i])});
+ return [pos(A.at(-2)),pos(A.at(-1))]
+}
+const ln=(x,y,a,b,c,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',circle=(x,y,r,c,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>',txt=(x,y,s,c='#b4c8cf',r=14)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+r+'">'+s+'</text>';
+function chain(){let a=[1];P.forEach(([p],i)=>{for(let j=0;j<chosen.b[i];j++)a.push(a.at(-1)*p)});return a}
+function near(v){return v.b.filter((e,i)=>e!==chosen.b[i]).length<=1}
+$('comb').onchange=()=>{lev=-1;render()};
+function draw(){
+ let [base,tip]=project(),a=chain(),S='',full=lev<0,show=v=>v.o<=cut&&(full||v.o==lev)&&(!$('comb').checked||near(v));
+ D.forEach(v=>{v.u=v.x*(1-t)+t*v.X;v.v=v.y*(1-t)+t*v.Y});
+ S+='<g opacity="'+t+'">'+ln(...base.slice(0,2),...tip.slice(0,2),'#758896',1,.6)+txt(tip[0],tip[1]-36,compression===1?'Ω collapsed':'Ω ↑')+'</g>';
+ if(t<1)S+='<g opacity="'+(1-t)+'">'+Array.from({length:D.at(-1).o+1},(_,i)=>txt(21,540-i*490/D.at(-1).o,'Ω'+i)).join('')+'</g>';
+ if($('edges').checked)for(let [u,v,i] of E){if(v.o>cut||($('comb').checked&&(!near(v)||!near(u))))continue;let on=a.includes(u.d)&&a.includes(v.d),focus=chosen===u||chosen===v;S+=ln(u.u,u.v,v.u,v.v,on?'#ffda93':colors[i],on?3:focus?2:1.1,full?(on||focus?.95:D.length>70?.19:.44):.055)}
+ let seen=new Set();
+ for(let v of [...D.filter(u=>u!==chosen).sort((x,y)=>x.depth-y.depth),chosen]){
+ if(!show(v))continue;
+ let group=t===1?v.stack.filter(show):[v];if(seen.has(group[0]))continue;seen.add(group[0]);
+ let active=group.includes(chosen),multi=group.length>1,x=v.u,y=v.v,r=multi?12:active?9:D.length>90?3.7:5.4;
+ S+='<g class="node" data-id="'+(active?chosen.d:v.d)+'"><title>'+group.map(z=>z.d).join(' · ')+'</title>'+circle(x,y,r+5,'transparent')+circle(x,y,r,active?'#ffda93':multi?'#263e52':'#99e7db',multi?'#ffe1a9':'#0e2032',2);
+ if(multi)S+=txt(x,y+4,group.length,active?'#102333':'#fff',13);
+ if(active||(!multi&&(D.length<40||!full)&&(t==0||t==1)))S+=txt(x,y-r-7,active?chosen.d:v.d,active?'#ffda93':'#c8dfe5',active?18:14);
+ S+='</g>'}
+ $('map').innerHTML=S;$('amount').textContent=Math.round(t*100)+'%';$('mix').value=t*1000;
+ let shown=D.filter(show);$('stats').textContent=D.length+' addresses  ·  '+E.length+' edges  ·  '+shown.length+' shown  →  '+new Set(shown.map(v=>v.stack[0])).size+' distinct spatial positions'
+}
+function render(){
+ $('select').value=chosen.d;$('level').value=lev;$('title').textContent='Div('+N+')';
+ $('profile').textContent='Profile ('+P.map(a=>a[1]).join(', ')+') · clock orders '+P.map(a=>a[1]+1).join(' × ');
+ $('seat').innerHTML=P.map(([p,a],i)=>{let u=chosen.hands[i][2],c=colors[i];return '<div><b style="color:'+c+'">'+p+'<sup>'+chosen.b[i]+'</sup></b><svg viewBox="0 0 84 84">'+circle(42,42,31,'none','#557080')+Array.from({length:a+1},(_,j)=>{let v=u+tau*(j-chosen.b[i])/(a+1);return circle(42+31*Math.cos(v),42-31*Math.sin(v),j==chosen.b[i]?5:3,j==chosen.b[i]?c:'#bbccda')}).join('')+ln(42,42,42+31*Math.cos(u),42-31*Math.sin(u),c,2.5)+circle(42,42,3,c)+circle(42+31*Math.cos(chosen.hands[i][3]),42-31*Math.sin(chosen.hands[i][3]),5,'none','#ffda93',1.5)+'</svg><small>'+ (a+1)+' positions</small></div>'}).join('');
+ let [x,y]=chosen.z,f=z=>+z.toFixed(5);
+ let tick=Number(param.get('s')??1);if(!Number.isSafeInteger(tick)||tick<0)tick=1;
+ let shell=chosen.b.reduce((total,b,i)=>{if(!b)return total;let p=P[i][0],r=p**b;return total*((tick%r===0?r:0)-(tick%(r/p)===0?r/p:0))},1);$('address').innerHTML='<b>d = '+chosen.d+'</b> &nbsp; · &nbsp; Ω = '+chosen.o+' &nbsp; · &nbsp; μ = '+(chosen.b.some(b=>b>1)?0:(-1)**chosen.o)+'<br>z = '+f(x)+(f(y)<0?' − ':' + ')+Math.abs(f(y))+'i<br>Rank Ω = '+chosen.o+' · scaled rank '+f(chosen.o*(1-compression))+'<br>Shell at s = '+tick+' &nbsp;·&nbsp; <b>'+shell+'</b>';
+ $('combinfo').innerHTML='<small>Comb at '+chosen.d+' · '+D.filter(near).length+' addresses = 1 + Ω('+N+').<br>Level sizes · '+[...Array(D.at(-1).o+1)].map((_,i)=>D.filter(v=>v.o===i).length).join(' · ')+'</small>';
+ let a=chain();$('walk').innerHTML=a.map((k,i)=>(i?'<small>×'+k/a[i-1]+'</small>':'')+'<button data-go="'+k+'">'+k+'</button>').join('');
+ $('stack').innerHTML=chosen.stack.filter(v=>(lev<0||v.o===lev)&&(!$('comb').checked||near(v))).map(v=>'<button data-go="'+v.d+'" class="'+(v===chosen?'active':'')+'">'+v.d+'</button>').join('');
+ $('status').textContent=chosen.stack.filter(v=>(lev<0||v.o===lev)&&(!$('comb').checked||near(v))).length+' shown here · '+chosen.stack.length+' at this position across all levels. Each retains its own address.';draw()
+}
+function choose(d){let v=D.find(x=>x.d===+d);if(v){if(lev>=0&&v.o!==lev)lev=-1;chosen=v;render()}}
+function cancel(){clearInterval(growing);cut=Infinity;cancelAnimationFrame(raf);raf=0;$('play').textContent=t===1?'▶ Unfold':'▶ Build'}
+$('level').onchange=e=>{lev=+e.target.value;if(lev>=0&&chosen.o!==lev)chosen=D.find(v=>v.o===lev);render()};
+$('select').onchange=e=>choose(e.target.value);
+document.onclick=e=>{let b=e.target.closest('[data-go],[data-id],[data-n]');if(!b)return;if(b.dataset.n)init(+b.dataset.n);else choose(b.dataset.go||b.dataset.id)};
+$('mirror').onclick=()=>{rot=0;sgn*=-1;layout();t=1;cancel();render()};
+$('spin').onclick=()=>{rot=1-rot;sgn=rot?-1:1;layout();t=1;cancel();render()};
+function set(v){t=v;cancel();draw()}
+$('mix').oninput=e=>set(e.target.value/1000);$('reset').onclick=()=>set(0);$('finish').onclick=()=>set(1);
+$('play').onclick=()=>{if(raf)return cancel();let a=t,z=t===1?0:1,start=performance.now();$('play').textContent='Pause';function frame(now){let f=Math.min(1,(now-start)/3600);t=f===1?z:a+(z-a)*f*f*(3-2*f);draw();if(f<1)raf=requestAnimationFrame(frame);else cancel()}raf=requestAnimationFrame(frame)};
+
+$('collapse').oninput=e=>{cancel();t=1;compression=e.target.value/100;group();render()};
+$('top').onclick=()=>{yaw=0;pitch=Math.PI/2;zoom=1;set(1)};
+$('home').onclick=()=>{yaw=.56;pitch=.48;zoom=1;compression=0;$('collapse').value=0;lev=-1;sgn=1;rot=0;layout();set(1);render()};
+$('grow').onclick=()=>{cancel();$('comb').checked=false;t=1;lev=-1;cut=0;render();growing=setInterval(()=>{cut++;draw();if(cut>=D.at(-1).o){cancel();draw()}},720)};
+let moved=false;
+$('map').onpointerdown=e=>{moved=false;drag=[e.clientX,e.clientY,yaw,pitch];};
+window.addEventListener('pointermove',e=>{if(!drag)return;let x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.hypot(x,y)<4&&!moved)return;moved=true;cancel();t=1;yaw=drag[2]+.009*x;pitch=drag[3]+.009*y;draw()});
+window.addEventListener('pointerup',()=>drag=null);window.addEventListener('pointercancel',()=>drag=null);
+$('map').addEventListener('click',e=>{if(moved)e.stopPropagation()},true);
+$('map').addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(4,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));set(1)},{passive:false});
+const param=new URLSearchParams(location.search),startN=Number(param.get('n'));
+init(Number.isInteger(startN)&&startN>=2&&startN<=50000?startN:900);
+choose(param.get('d'));set(1);
+</script></html>

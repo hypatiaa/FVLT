@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror intersections · FVLT</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--blue:#64e2de;--orange:#ffa479;--gold:#ffe395;--faint:#a4b2c7;--line:#29354a;--bg:#090e19}
+body{margin:0;color:#eef3fa;background:radial-gradient(ellipse at top left,#132336,transparent 52%),var(--bg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1420px;margin:auto;padding:26px 4vw 44px}
+h1{font:normal clamp(32px,4vw,52px)/1.1 Georgia,serif;margin:6px 0 9px;letter-spacing:-.035em}
+header,nav,form,.row,.between,.time,.chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+small,.kicker,output,.formula,.number{font:13px/1.55 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:bold}
+.kicker b,.pos{color:var(--blue)}.neg{color:var(--orange)}.gold{color:var(--gold)}
+p{margin:0;color:var(--faint)}nav{margin:18px 0;justify-content:space-between}
+button,input,select{font:inherit;color:inherit;accent-color:var(--blue)}
+button,input[type=number],select{background:#141e30;border:1px solid #35435a;border-radius:7px;padding:7px 11px;font-size:13px}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#18363e;border-color:#5ccfc9;color:#affffa}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+input[type=number]{width:68px;padding:7px}
+form label{color:var(--faint);font-style:italic}
+.panels{display:grid;grid-template-columns:1.58fr 1fr;gap:14px}
+article,.dock,.metric{border:1px solid var(--line);background:#0d1524;border-radius:14px;overflow:hidden}
+article{display:flex;flex-direction:column;padding:17px 19px 13px;position:relative}
+article:first-child{background:radial-gradient(ellipse,#122638,#0c1422 74%)}
+canvas{width:100%;height:clamp(300px,31vw,426px);display:block}
+#torus{touch-action:none;cursor:grab}
+#torus:active{cursor:grabbing}
+h2{font-size:16px;margin:0;font-weight:550}
+.chips{font-size:13px}
+.end{color:var(--faint);font-size:12px;margin-top:auto;min-height:25px}
+#home{padding:3px 8px}
+.dock{padding:15px 19px;margin:14px 0}
+.time{margin-top:12px}
+#slider{flex:1;min-width:100px}
+#play{min-width:76px;background:var(--blue);color:#071519;font-weight:600}
+#story{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.metric{text-align:left;padding:13px 18px;display:flex;align-items:center;gap:15px}
+.metric strong{font:32px Georgia,serif;color:var(--gold)}
+.metric span{display:block;color:var(--faint);font-size:12px}
+.metric b{display:block;font-size:14px;font-weight:550}
+.metric i{margin-left:auto;font-style:normal;color:var(--faint)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.notes section{border-top:1px solid var(--line);padding-top:14px}
+.formula{font-size:15px;display:block;margin:8px 0}
+.notes p{font-size:14px}
+#error{color:var(--orange)}
+@media(max-width:850px){.panels,.notes{grid-template-columns:1fr}.stats{gap:5px}.metric{padding:10px;display:block}.metric i{display:none}.metric strong{font-size:25px}.metric b{font-size:12px}.chips{font-size:12px}main{padding:18px 3vw}article{padding:13px}#slider{order:5;flex-basis:100%}canvas{height:300px}.dock{padding:12px}.time{gap:6px}}
+</style></head>
+<body><main>
+<header><div><div class="kicker"><a style="color:inherit" href="fvlt_transform_lattice.html">← FVLT lattice</a> &nbsp; / &nbsp; Clifford lift &nbsp; / &nbsp; Orbit lab</div>
+<h1>Mirror intersections</h1><p>When the two readings agree, do the pens actually meet?</p></div>
+<div class="kicker" id="wind"></div></header>
+<nav><div class="row"><button data-pair="47,55">47 × 55</button><button data-pair="5,7">5 × 7</button><button data-pair="5,11">5 × 11</button><button data-pair="35,55">35 × 55</button><button data-pair="47,53">47 × 53</button><button data-pair="329,331">329 × 331</button><button data-pair="305,355">305 × 355</button></div>
+<form id="pair"><label>a <input type="number" min="1" max="360" id="a" value="47" required></label><label>b <input type="number" min="2" max="361" id="b" value="55" required></label><button>Apply pair</button></form></nav>
+<div id="error" role="alert"></div>
+<div class="panels">
+<article><div class="between"><h2>Lifted orbits</h2><div class="chips"><span class="pos" id="plus"></span><span class="neg" id="minus"></span></div></div>
+<canvas id="torus" aria-label="Two mirror windings on a torus"></canvas>
+<div class="between end"><span>Drag to orbit · Scroll to zoom</span><label><input type="checkbox" id="points"> All intersections</label><button id="home">Reset view</button></div></article>
+<article><div class="between"><h2>Lissajous projection</h2><small class="gold">x = y</small></div>
+<canvas id="curve" aria-label="Lissajous projection and diagonal"></canvas>
+<div class="between end"><small class="pos" id="x"></small><small class="neg" id="y"></small><small id="gap"></small></div></article>
+</div>
+<div class="dock">
+<div class="between"><strong id="status" class="gold"></strong><output id="turn"></output></div>
+<p id="story"></p>
+<div class="time"><button id="play">▶ Play</button><input aria-label="Orbit position" id="slider" type="range" min="0" step="1"><button id="prev" aria-label="Previous event">←</button>
+<select id="mode" aria-label="Event family"><option value="extra">Projection only</option><option value="same">Same time</option><option value="all">Independent times</option></select><button id="next" aria-label="Next event">→</button></div>
+</div>
+<div class="stats">
+<button class="metric" id="extra"><strong id="d"></strong><div><b>Diagonal hits</b><span id="extraText"></span></div><i>↗</i></button>
+<button class="metric" id="same"><strong id="m"></strong><div><b>Same-time meetings</b><span>M = 2q</span></div><i>↗</i></button>
+<button class="metric" id="all"><strong id="i"></strong><div><b>Image intersections</b><span>Separate clocks · 2pq</span></div><i>↗</i></button>
+</div>
+<div class="notes">
+<section><div class="kicker">01 &nbsp; / &nbsp; Recover the product</div><div id="recover" class="formula"></div>
+<p>For g = gcd(a,b), use p = (b+a)/(2g) and q = (b−a)/(2g). Each input must be squarefree and coprime to six, with 1 ≤ a &lt; b ≤ 361. The torus is an ordinary 3D model of the two winding coordinates.</p></section>
+<section><div class="kicker">02 &nbsp; / &nbsp; Two kinds of sign</div><div id="sign" class="formula"></div>
+<p>In longitude–meridian order, the oriented determinant of (p,q) and (p,−q) is always negative. Reversing one traversal changes its sign. The arithmetic sign comes separately from the prime factors. Compare 329 × 331 and 305 × 355. Both give determinant −660 and summed rank tick 262 mod 768 on the n = 216 grid, with opposite arithmetic signs. <a style="color:var(--blue)" href="fvlt_signed_clock.html">Signed clock</a></p></section>
+<section><div class="kicker">03 &nbsp; / &nbsp; One clock</div><div class="formula">x − y = 2 sin(u) sin(v)</div>
+<p>Read s in turns, with u = 2πps and v = 2πqs. The projections x = cos(u−v) and y = cos(u+v) agree when either sine vanishes. Only sin(v) = 0 puts both pens together. The two time grids share 0 and ½, giving D = 2p + 2q − 2. Counts refer to one traversal, excluding the repeated end.</p></section>
+<section><div class="kicker">04 &nbsp; / &nbsp; Two clocks</div><div class="formula">p(s − r) ∈ ℤ &nbsp; · &nbsp; q(s + r) ∈ ℤ</div>
+<p>Choose independent times to visit all 2pq common points. The second pen jumps to the unique matching turn r. The projection stays on the first clock s to show how the simultaneous reading differs. The 2q same-time events are included. Neither count proves cancellation.</p></section>
+</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), tau=2*Math.PI,C=Math.cos,S=Math.sin,blue='#64e2de',orange='#ffa479',gold='#ffe395';
+let p,q,g,N,m=0,sets={},other=[],timer=0,az=.92,el=.54,zoom=1,drag,tor,lis,track,diagram;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function mu(a){let x=1;for(let k=2;k*k<=a;k++)if(a%k===0){a/=k;if(a%k===0)return 0;x=-x}return a>1?-x:x}
+function setup(a,b){
+ if(!(Number.isInteger(a)&&Number.isInteger(b)&&a>0&&a<b&&b<=361&&gcd(a*b,6)==1&&mu(a)*mu(b))){$('error').textContent='Choose squarefree sites coprime to six, with 1 ≤ a < b ≤ 361.';return}
+ stop();$('error').textContent='';$('a').value=a;$('b').value=b;
+ document.querySelectorAll('[data-pair]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.pair===a+','+b));
+ g=gcd(a,b);p=(a+b)/(2*g);q=(b-a)/(2*g);N=2*p*q;
+ sets={extra:[],same:[],all:[]};other=[];
+ let lookup=new Map();
+ for(let k=0;k<N;k++){lookup.set((k%(2*q))*2*p+k%(2*p),k);sets.all.push(k);if(k%p===0)sets.same.push(k);else if(k%q===0)sets.extra.push(k)}
+ for(let k=0;k<N;k++)other.push(lookup.get((k%(2*q))*2*p+(N-k)%(2*p)));
+ let D=2*p+2*q-2,M=2*q;
+ $('d').textContent=D;$('m').textContent=M;$('i').textContent=N;$('extraText').textContent='D = '+D+' · '+(D-M)+' only in projection';
+ $('wind').textContent='g = '+g+'   /   p = '+p+'   /   q = '+q;
+ $('plus').textContent='● ('+p+', +'+q+')';$('minus').textContent='● ('+p+', −'+q+')';
+ $('recover').textContent='g²(D + 2 − 2M)(D + 2)/4 = '+a*b;
+ $('sign').textContent='det = −'+N+'    /    μ('+a+') μ('+b+') = '+(mu(a)*mu(b)>0?'+1':'−1');
+ m=sets.extra[Math.max(0,Math.round(p/(4*q))-1)];$('mode').value='extra';resize()
+}
+function surface(s,dir){
+ let u=tau*p*s+az,v=dir*tau*q*s,R=1+.392*C(v),y=R*S(u),z=.392*S(v);
+ return [R*C(u),y*S(el)-z*C(el),y*C(el)+z*S(el)]
+}
+function makeCanvas(el){
+ let c=document.createElement('canvas'),r=Math.min(2,devicePixelRatio||1),w=el.clientWidth,h=el.clientHeight;
+ c.width=el.width=Math.round(w*r);c.height=el.height=Math.round(h*r);
+ let x=c.getContext('2d');x.scale(r,r);x.translate(w/2,h/2);
+ return {c,x,w,h}
+}
+function line(x,a,b,col,width=1){x.strokeStyle=col;x.lineWidth=width;x.beginPath();x.moveTo(...a.slice(0,2));x.lineTo(...b.slice(0,2));x.stroke()}
+function dot(x,a,r,col,ring=false){x.beginPath();x.arc(a[0],a[1],r,0,tau);x.fillStyle=col;x.fill();if(ring){x.strokeStyle='#09101e';x.lineWidth=2;x.stroke();x.beginPath();x.arc(a[0],a[1],r+3,0,tau);x.strokeStyle=col;x.lineWidth=1.5;x.stroke()}}
+function xy(s){return [C(tau*(p-q)*s)*lis.scale,-C(tau*(p+q)*s)*lis.scale]}
+function project(s,d){return surface(s,d).map(x=>x*tor.scale)}
+function buildTorus(){
+ tor=makeCanvas($('torus'));let {w,h,x}=tor;tor.scale=zoom*Math.min(w*.332,h/(1.1+2*Math.abs(S(el))));
+ const L=p*84,segments=[];
+ for(let dir of [1,-1]){
+ let a=project(0,dir);
+ for(let j=1;j<=L;j++){let b=project(j/L,dir);segments.push([(a[2]+b[2])/2,a,b,dir>0?blue:orange]);a=b}}
+ segments.sort((a,b)=>a[0]-b[0]);x.lineCap='round';
+ for(let [z,a,b,col] of segments){x.globalAlpha=.48+.44*z/tor.scale/1.4;line(x,a,b,col,p>80?1.15:p>25?1.65:2.45)}
+ x.globalAlpha=1;
+ if($('points').checked)for(let j=0;j<N;j++)dot(x,project(j/N,1),N>1000?.9:2,gold)
+}
+function resize(){
+ buildTorus();lis=makeCanvas($('curve'));let {x,w,h}=lis,l=lis.scale=Math.min(w,h)*.435;
+ for(let j=-2;j<=2;j++){let t=l*j/2;line(x,[t,-l],[t,l],'#28364c');line(x,[-l,t],[l,t],'#28364c')}
+ x.strokeStyle='#7898b9';x.globalAlpha=.58;x.lineWidth=p>75?.55:p>25?.85:1.6;x.beginPath();
+ for(let j=0;j<=p*90;j++)x.lineTo(...xy(j/(p*180)));x.stroke();x.globalAlpha=1;
+ line(x,[-l,l],[l,-l],gold,1.25);x.font='12px monospace';x.fillStyle=blue;x.fillText('x',l+8,4);x.fillStyle=orange;x.fillText('y',-4,-l-7);
+ draw()
+}
+function context(el,obj){
+ let x=el.getContext('2d');x.resetTransform();x.clearRect(0,0,el.width,el.height);x.drawImage(obj.c,0,0);x.setTransform(obj.x.getTransform());return x
+}
+function frac(k){let d=gcd(k,N);return k?k/d+'/'+N/d:'0'}
+function draw(){
+ let mode=$('mode').value,split=mode==='all',j=split?other[m]:m,s=m/N,t=j/N,meet=m%p===0,diag=meet||m%q===0;
+ let tx=context($('torus'),tor),lx=context($('curve'),lis);
+ let A=project(s,1),B=project(t,-1),P=xy(s);
+ if(meet||split)dot(tx,A,7,gold,true);else{tx.setLineDash([3,4]);line(tx,A,B,'#c7d3e5');tx.setLineDash([]);dot(tx,A,6,blue,true);dot(tx,B,6,orange,true)}
+ line(lx,P,[P[0],lis.scale],blue,1.5);line(lx,P,[-lis.scale,P[1]],orange,1.5);dot(lx,P,5,diag?gold:'#fff',true);
+ let x=P[0]/lis.scale,y=-P[1]/lis.scale;
+ $('x').textContent='x '+x.toFixed(4);$('y').textContent='y '+y.toFixed(4);$('gap').textContent='|x−y| '+Math.abs(x-y).toFixed(4);
+ $('turn').textContent='s = '+frac(m)+(split?'  ·  r = '+frac(j):'')+' turns';
+ $('status').textContent=meet?'Same-time meeting':split?'Different turns, same point':diag?'Only the projection agrees':'Separate readings';
+ $('story').textContent=meet?'Both pens meet on the surface and the projection hits the diagonal.':split?'The amber pen uses r to meet the teal pen. The chart keeps both readings at s.':diag?'The chart lands on the diagonal. The two lifted pens are still apart.':'The two pens have different readings on the same clock.';
+ $('slider').max=N-1;$('slider').value=m;
+ for(let k of Object.keys(sets))$(k).setAttribute('aria-pressed',mode===k)
+}
+function step(dir){let a=sets[$('mode').value];m=dir>0?a.find(k=>k>m)??a[0]:a.findLast(k=>k<m)??a.at(-1);draw()}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='▶ Play'}
+function pick(k){stop();$('mode').value=k;if(k==='all')m=1;else if(k==='same')m=p;else m=sets.extra[Math.max(0,Math.round(p/(4*q))-1)];draw()}
+for(let k of ['extra','same','all'])$(k).onclick=()=>pick(k);
+$('mode').onchange=e=>pick(e.target.value);
+$('slider').oninput=e=>{stop();m=+e.target.value;draw()};
+$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Ⅱ Pause';step(1);timer=setInterval(()=>step(1),430)};
+$('pair').onsubmit=e=>{e.preventDefault();setup(+$('a').value,+$('b').value)};
+document.querySelectorAll('[data-pair]').forEach(t=>t.onclick=()=>setup(...t.dataset.pair.split(',').map(Number)));
+let canvas=$('torus');
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;az=drag[2]+(e.clientX-drag[0])*.009;el=drag[3]+(e.clientY-drag[1])*.009;buildTorus();draw()};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));buildTorus();draw()};
+$('home').onclick=()=>{az=.92;el=.54;zoom=1;buildTorus();draw()};
+$('points').onchange=()=>{buildTorus();draw()};
+window.addEventListener('resize',resize);setup(47,55)
+</script></body></html>

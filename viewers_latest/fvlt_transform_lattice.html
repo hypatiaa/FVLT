@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a Fourier pen to a divisor lattice · FVLT</title>
+<style>
+:root{color-scheme:dark;--bg:#0a101c;--panel:#101a29;--border:#29394e;--teal:#7de7d5;--gold:#fdd58b;--faint:#a6b5cb;--pink:#ff9d94}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#173045,transparent 51%),var(--bg);color:#f1f6ff;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1660px;margin:auto;padding:24px 3.25vw 38px}
+.eyebrow,.count,small,output,.math{font:13px/1.55 ui-monospace,Consolas,monospace}
+.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-size:11px;color:var(--faint)}
+h1{font:normal clamp(29px,3vw,49px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:6px 0}
+p{color:var(--faint);margin:0}
+a,.teal{color:var(--teal)}a{text-underline-offset:4px}
+.gold{color:var(--gold)}.pink{color:var(--pink)}
+header,.row,.spread,nav,.controls,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread,nav{justify-content:space-between}
+nav{margin:15px 0}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal);max-width:100%}
+button,select,input[type=number]{background:#172537;border:1px solid #354b63;border-radius:7px;padding:7px 10px;font-size:13px}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#1c3a40;border-color:#63c8bf;color:#abffef}
+:focus-visible{outline:2px solid var(--gold)}label{color:var(--faint);font-size:13px}input[type=number]{width:78px}
+#build{background:var(--teal);color:#08151a;font-weight:600;min-width:128px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.steps button{text-align:left;padding:10px 12px;font-weight:550}
+.steps b{color:var(--teal);margin-right:10px;font:12px Consolas,monospace}
+#story{min-height:56px;padding:12px 1px 10px;color:#d8e3f3;font-size:14px}
+.pair{display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr);gap:14px}
+article,.bar{border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:14px 16px}
+article{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse,#132638,#0d1524 75%)}
+h2{font-size:15px;font-weight:560;margin:0}
+canvas{display:block;width:100%;height:100%}
+.planeWrap{height:clamp(260px,24vw,390px);margin:auto 0}
+.graphWrap{height:clamp(346px,30vw,480px);overflow:auto;margin:4px -8px}
+#graph{cursor:crosshair}
+#legend{display:flex;flex-wrap:wrap;gap:9px;font:12px ui-monospace,monospace}
+#legend button{padding:3px 7px;font-size:12px}
+.math{font-size:14px;margin:4px 0}
+.controls{margin-top:10px;gap:7px}
+#scrub{flex:1;min-width:90px}
+.hint{color:var(--faint);font-size:12px}
+.bar{margin-top:14px}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.days section{padding:15px 0}
+#level{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#level button{min-width:50px;font:13px/1.3 Consolas,monospace}
+#level b{display:block;margin-top:5px}
+#alert{color:var(--pink)}
+details{border-top:1px solid var(--border);padding-top:12px}
+summary{cursor:pointer;font-weight:550}
+details p{margin:9px 0}
+code{font:14px/1.6 Consolas,monospace;color:var(--teal)}
+pre{background:#080e18;padding:12px;border-radius:8px;white-space:pre-wrap}
+#legend .key{display:inline-block;border-top:2px solid currentColor;width:12px;vertical-align:middle;margin-right:5px}
+@media(max-width:900px){.pair,.days{grid-template-columns:1fr}.days{gap:0}.steps button{padding:7px;text-align:center;font-size:12px}.steps b{display:block;margin:0}.graphWrap{height:385px}.planeWrap{height:250px}main{padding:16px 3vw}.pair article:first-child{order:2}.row{gap:6px}.steps{gap:4px}article,.bar{padding:12px}.count{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body>
+<main>
+<header><div><div class="eyebrow"><span class="teal">FVLT</span> &nbsp; / &nbsp; Transform lab &nbsp; / &nbsp; Divisor atoms</div>
+<h1>From a Fourier pen to a divisor lattice</h1></div>
+<div class="row"><a id="wild" href="fvlt_wild_atoms.html">Open 3D atom ↗</a> &nbsp; <a href="fvlt_signed_clock.html">Signed clock ↗</a> &nbsp; <a href="fvlt_mirror_intersections.html">Mirror orbits ↗</a></div></header>
+<nav><div class="row"><label>Grid N <select id="size"><option>12</option><option>36</option><option>60</option><option selected>900</option><option>30030</option><option>44100</option><option value="">Custom</option></select></label>
+<form id="custom"><input type="number" id="n" value="900" min="2" max="50000" required aria-label="Grid length"><button>Load</button></form><small id="factors" class="gold"></small></div>
+<div class="row"><button id="csv">Export table ↓</button><button id="build">▶ Build lattice</button></div></nav>
+<div role="alert" id="alert"></div>
+<div class="steps" id="stages"><button><b>01</b>Modes</button><button><b>02</b>Periods</button><button><b>03</b>Prime edges</button><button><b>04</b>Shell sums</button><button><b>05</b>Reciprocity</button></div>
+<div id="story"></div>
+<div class="pair">
+<article><div class="spread"><h2>Complex plane</h2><small class="teal" id="penTag"></small></div>
+<div class="planeWrap"><canvas id="plane" aria-label="Unit circle with the selected Fourier mode and all members of its shell"></canvas></div>
+<div class="math">zₖ(s) = exp(2π i ks/N)</div>
+<div class="hint" id="phase"></div>
+<form class="controls" id="modeForm"><label>Mode k <input type="number" id="k" min="0" required></label><button>Trace</button><button type="button" id="nextK">Next in shell</button></form>
+<div class="controls"><button id="run">▶ Tick</button><button id="back">−</button><input id="scrub" type="range" min="0" step="1" aria-label="Integer tick"><button id="forward">+</button><label>s <input id="s" type="number" min="0" value="30"></label></div>
+<div class="controls"><button id="zero">s = 0</button><button id="one">s = 1</button><button id="rad"></button></div>
+</article>
+<article><div class="spread"><h2 id="graphTitle">Divisor lattice</h2><div class="count" id="counts"></div></div>
+<div class="graphWrap" id="viewport"><canvas id="graph" aria-label="Fourier modes grouped by conductor and linked by prime multiplication"></canvas></div>
+<div class="spread"><div id="legend"></div><span id="graphHint" class="hint">Select any node to trace its modes.</span></div></article>
+</div>
+<div class="bar">
+<div class="spread"><div class="row"><label>Conductor d <select id="d"></select></label><small id="identity"></small></div><strong class="gold" id="reading"></strong></div>
+<div id="level"></div>
+<p class="hint" id="levelText"></p>
+</div>
+<div class="days">
+<section><div class="eyebrow">Shell subtraction</div><div id="formula" class="math"></div><p id="meaning"></p></section>
+<section><div class="spread"><div class="eyebrow">Reciprocal readout</div><div class="row"><label>Second site e <select id="e"></select></label><button id="swap">Swap</button></div></div><div id="pairFormula" class="math"></div><p id="pairInfo"></p></section>
+</div>
+<details><summary>Construction algorithm and scope</summary>
+<pre><code>for k = 0, …, N − 1
+    d ← N / gcd(k, N)
+    shell[d].append(k)
+for d in ascending order
+    level[d] ← number of prime factors counted with repetition
+    for each distinct prime p dividing d
+        draw an edge d/p → d labelled p
+    complete ← d if d divides s, otherwise 0
+    c[d] ← complete − sum(c[a] for every proper divisor a of d)</code></pre>
+<p>All mode labels are generated before any sums. A mode returns to 1 at the first positive tick d for which N divides kd. Modes with period dividing d form the subgroup of multiples of N/d. Subgroup inclusion gives divisibility, and a cover increments one prime exponent. Ω counts those increments. The input signal is the complete labelled grid with unit amplitudes.</p>
+<p>The drawing uses floating-point trigonometry. Shell counts, signed readings, gcds and reciprocal products use exact integers. Overlapping dots in the plane can represent many modes. Zero at a tick leaves the shell intact. The right-hand mode display spreads modes on their own circle at tick one to preserve their addresses.</p>
+<p>The reciprocal identity recovers the product of Möbius signs for squarefree sites. Two readings describe one ordered term. Neither the graph nor the identity proves a uniform cancellation bound. The linked signed clock uses a different grid built from ranked arithmetic sites.</p>
+</details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),T=2*Math.PI,blue='#7de7d5',gold='#fdd58b',pink='#ff9d94',gray='#a6b5cb',palette=['#64dfda','#ffab79','#b9a2ff','#f5d360','#90c6ff','#fa8fad','#9dda8c'];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function factors(n){let f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p}if(n>1)f.push(n);return f}
+function factorLabel(f){return [...new Set(f)].map(p=>{let j=f.filter(x=>x===p).length;return p+(j===1?'':String(j).split('').map(u=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+u]).join(''))}).join(' × ')||'1'}
+function mu(f){return f.length===new Set(f).size?(f.length%2?-1:1):0}
+function phi(n){for(let p of new Set(factors(n)))n=n/p*(p-1);return n}
+function sign(x){return x>0?'+'+x:String(x).replace('-','−')}
+function colour(x){return x>0?blue:x<0?pink:gray}
+const stories=[
+'At tick 1 each mode k occupies one Nth root of unity. Follow the gold pen on the left. Its first return to 1 gives its period.',
+'Move every root to its least period d = N / gcd(k,N). Each group contains φ(d) modes. Labels survive even where dots overlap.',
+'Replace each group by one vertex. A colored edge multiplies a period by one prime. Every route from 1 to d takes Ω(d) steps.',
+'Read every shell at the same tick s. Teal is positive, coral negative and gray zero. Try s = 1, then the radical to see which signs and magnitudes separate.',
+'Probe d at tick e and e at tick d. Gold marks d, violet marks e. The common factor controls the scale. The arithmetic signs come from the two shell readings.'
+];
+let N,V,P,R,levels,edges,byK,d,e,k,s,stage=3,anim=null,clock=null,pos=3,boxes=[],frozen=false;
+const buttons=[...$('stages').children];
+function init(n){
+ if(!Number.isInteger(n)||n<2||n>50000)return;
+ pause();cancelBuild();N=n;V=new Map();levels=[];edges=[];byK=[];
+ P=[...new Set(factors(n))];R=P.reduce((x,y)=>x*y,1);
+ for(let i=0;i<N;i++){
+  const h=N/gcd(i,N);byK.push(h);
+  if(!V.has(h)){let f=factors(h);V.set(h,{d:h,f,level:f.length,modes:[],parents:[],proper:[],v:0})}
+  V.get(h).modes.push(i)
+ }
+ V=new Map([...V].sort((a,b)=>a[0]-b[0]));
+ for(let [h,v] of V){
+  (levels[v.level]??=[]).push(v);
+  for(let p of new Set(v.f)){v.parents.push(h/p);edges.push([V.get(h/p),v,p])}
+  v.proper=[...V.values()].filter(u=>h>u.d&&h%u.d===0);
+  if(v.modes.length!==phi(h)||v.proper.reduce((a,u)=>a+u.modes.length,v.modes.length)!==h)throw Error('Period histogram failed')
+ }
+ d=N===900?30:N===44100?28:N===30030?105:N===12?6:N===36?12:N===60?15:R;
+ e=N===900?15:N===44100?45:N===30030?385:Math.max(1,R/P[0]);k=V.get(d).modes[0];s=R;
+ $('n').value=N;$('size').value=[...$('size').options].some(o=>+o.value===N)?N:'';
+ $('factors').textContent=N+' = '+factorLabel(factors(n));
+ $('rad').textContent='rad = '+R;
+ $('k').max=$('scrub').max=N-1;$('s').max=N;
+ for(let id of ['d','e'])$(id).innerHTML=[...V.keys()].map(h=>'<option>'+h+'</option>').join('');
+ $('counts').textContent=N+' modes · '+V.size+' nodes · '+edges.length+' edges';
+ $('legend').innerHTML=P.map((p,i)=>'<span style="color:'+palette[i]+'"><span class="key"></span>×'+p+'</span>').join('');
+ $('alert').textContent='';layout();choose(3)
+}
+function shell(h,t){let r=0;for(let j of V.get(h).modes)r+=Math.cos(T*(j*t%N)/N);return Math.round(r)}
+function read(t){for(let [h,v] of V)v.v=(t%h===0?h:0)-v.proper.reduce((r,u)=>r+u.v,0)}
+function probe(h,t){let x=1;for(let p of new Set(V.get(h).f)){let b=V.get(h).f.filter(z=>z===p).length,m=p**b;x*=(t%m===0?m:0)-(t%(m/p)===0?m/p:0)}return x}
+function update(){
+ $('wild').href='fvlt_wild_atoms.html?n='+N+'&d='+d+'&s='+s;
+ read(s);
+ $('d').value=d;$('e').value=e;$('k').value=k;$('s').value=s;$('scrub').value=s%N;
+ let v=V.get(d),w=V.get(e),r=(s%d===0?d:0),other=r-v.v;
+ $('penTag').textContent='k = '+k+'  /  d = '+d;
+ const rem=k*s%N,h=gcd(rem,N);
+ $('phase').textContent='Phase '+(rem?rem/h+'/'+N/h:'0')+' turn · first return at s = '+d;
+ $('identity').textContent='Ω = '+v.level+'   ·   ω = '+new Set(v.f).size+'   ·   φ = '+v.modes.length+'   ·   μ = '+sign(mu(v.f))+'   ·   '+d+' = '+factorLabel(v.f);
+ $('reading').textContent='c₍'+d+'₎('+s+') = '+sign(v.v);$('reading').style.color=colour(v.v);
+ let l=levels[v.level];$('level').innerHTML=l.map(u=>'<button data-d="'+u.d+'" aria-pressed="'+(d===u.d)+'">'+u.d+'<b style="color:'+colour(u.v)+'">'+sign(u.v)+'</b></button>').join('');
+ $('levelText').textContent='Ω = '+v.level+'  ·  '+new Set(l.map(u=>u.v)).size+' distinct readings among '+l.length+' shells at tick '+s+'. Level sizes from 1 to '+N+' are '+levels.map(u=>u.length).join(' · ')+'.';
+ $('formula').textContent='c('+d+', '+s+') = '+r+' − ('+other+') = '+v.v;
+ $('meaning').textContent='The complete subgroup contributes '+r+'. Subtract the readings of all '+v.proper.length+' smaller divisor shells. '+(s===1?'At tick 1 every channel reads its Möbius value.':s%N===0?'Every mode has returned to 1.':v.v===0?'These modes cancel at this tick.':'The remaining sum comes from exactly '+v.modes.length+' modes.');
+ let a=probe(d,e),b=probe(e,d),g=gcd(d,e),f=phi(g),ok=mu(v.f)*mu(w.f)!==0;
+ $('pairFormula').textContent='c('+d+', '+e+') = '+a+'   ·   c('+e+', '+d+') = '+b;
+ $('pairInfo').textContent=ok?'gcd = '+g+'. Divide the product by φ('+g+')² = '+f*f+'. The result is '+sign(a*b/(f*f))+', exactly μ('+d+')μ('+e+').':'The reciprocal sign rule requires two squarefree sites. Choose a different pair to use it.';
+ if(ok&&a*b!==f*f*mu(v.f)*mu(w.f))throw Error('Reciprocal identity failed');
+ plane();graph(pos)
+}
+function canvas(id){
+ let el=$(id),w=el.clientWidth,h=el.clientHeight,r=Math.min(devicePixelRatio||1,2);
+ if(el.width!==Math.round(w*r)||el.height!==Math.round(h*r)){el.width=Math.round(w*r);el.height=Math.round(h*r)}
+ let c=el.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);c.textAlign='center';c.textBaseline='middle';c.font='12px Consolas,monospace';
+ return {c,w,h}
+}
+function line(c,x,y,u,v,col,width=1){c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,T);c.fill()}
+function text(c,x,y,str,col){c.fillStyle=col;c.fillText(str,x,y)}
+function plane(){
+ let {c,w,h}=canvas('plane'),r=Math.min(w,h)*.395,X=w/2,Y=h/2;
+ c.translate(X,Y);
+ line(c,-r-12,0,r+12,0,'#465870');line(c,0,-r-12,0,r+12,'#465870');
+ c.strokeStyle='#5d7792';c.beginPath();c.arc(0,0,r,0,T);c.stroke();
+ text(c,r+18,0,'1',gray);text(c,0,-r-15,'i',gray);text(c,-r-20,0,'−1',gray);text(c,0,r+16,'−i',gray);
+ let point=(z,t)=>[r*Math.cos(T*(z*t%N)/N),-r*Math.sin(T*(z*t%N)/N)];
+ if(N<200)for(let i=0;i<N;i++)dot(c,...point(i,1),1.5,'#7892a9');
+ let v=V.get(d);
+ let pts=new Set(v.modes.map(z=>z*s%N));
+ for(let z of pts){let [x,y]=point(z,1);if(pts.size<=48)line(c,0,0,x,y,'#345f68');dot(c,x,y,pts.size>180?1.4:3.6,blue)}
+ let L=Math.min(16,s);
+ for(let j=1;j<=L;j++){let u=s-L+j;line(c,...point(k,u-1),...point(k,u),'rgba(249,202,125,'+(.1+.55*j/L)+')',1.3)}
+ let [x,y]=point(k,s);line(c,0,0,x,y,gold,2.5);dot(c,0,0,3,gold);dot(c,x,y,7,'#0a101c');dot(c,x,y,5,gold);
+ text(c,-X+34,-Y+12,'Im ↑',gray);text(c,X-30,Y-12,'Re →',gray)
+}
+</script>
+<script>
+function layout(){
+ let W=Math.max(...levels.map(v=>v.length)),el=$('graph');
+ el.style.minWidth=(42+W*(N>9999?52:45))+'px';el.style.minHeight=(levels.length*52)+'px';
+ let w=el.clientWidth,h=el.clientHeight,available=w-50;
+ levels.forEach((row,i)=>row.forEach((v,j)=>{
+  v.w=Math.min(66,available/row.length-5);
+  v.x=39+available/2+(j-(row.length-1)/2)*Math.min(available/row.length,available/(1+.5*(W-1)));
+  v.y=25+i*(h-50)/(levels.length-1)
+ }));
+}
+const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function graph(t){
+ let {c,w,h}=canvas('graph'),a=smooth(t),b=smooth(t-1),z=smooth(t-2);
+ boxes=[];
+ let radius=Math.min(w,h)*.394;
+ if(a<1){
+  c.globalAlpha=1-a;line(c,w/2-radius-16,h/2,w/2+radius+16,h/2,'#48607b');line(c,w/2,h/2-radius-16,w/2,h/2+radius+16,'#48607b');
+  text(c,w/2,h/2-12,N+' roots',blue);text(c,w/2,h/2+11,'s = 1',gray);
+  c.globalAlpha=1
+ }
+ if(a>0){
+  c.globalAlpha=a;
+  for(let [i,row] of levels.entries()){let y=row[0].y;line(c,35,y,w-5,y,'#223349');text(c,17,y,'Ω'+i,gray)}
+  c.globalAlpha=1
+ }
+ if(b<1){
+  c.globalAlpha=1-b;
+  for(let j=0;j<N;j++){
+   let v=V.get(byK[j]),angle=T*j/N;
+   let x=(w/2+radius*Math.cos(angle))*(1-a)+a*(v.x+16*Math.cos(angle));
+   let y=(h/2-radius*Math.sin(angle))*(1-a)+a*(v.y-16*Math.sin(angle));
+   let selected=v.d===d;
+   dot(c,x,y,j===k?5:selected?3:N>200?.95:2.4,j===k?gold:selected?blue:palette[v.level%palette.length]);
+   if(N<=36&&a<.25)text(c,w/2+(radius+17)*Math.cos(angle),h/2-(radius+17)*Math.sin(angle),j,gray)
+  }
+  if(a>.72)for(let v of V.values())text(c,v.x,v.y+1,v.d,v.d===d?gold:'#f3f6ff');
+  c.globalAlpha=1
+ }
+ if(b>0){
+  for(let active of [false,true])for(let [u,v,p] of edges){
+   let on=d%v.d===0||u.d===d;
+   if(active!==on)continue;
+   let portion=smooth(b*levels.length-v.level+1);
+   c.globalAlpha=(on?.98:.31)*b;
+   line(c,u.x,u.y,u.x+(v.x-u.x)*portion,u.y+(v.y-u.y)*portion,palette[P.indexOf(p)],on?2.35:1.05)
+  }
+ }
+ if(a>.75)for(let v of V.values()){
+  let {x,y,w:width}=v;
+  boxes.push(v);
+  if(b<=0)continue;
+  c.globalAlpha=b;
+  let border=v.d===d?gold:t>=3.65&&v.d===e?'#caabff':d%v.d===0?blue:'#455d76';
+  let height=26+13*z;
+  c.beginPath();c.roundRect(x-width/2,y-height/2,width,height,7);
+  c.fillStyle=v.d===d?'#372f23':t>=3.65&&v.d===e?'#30284a':'#101d2d';c.fill();c.strokeStyle=border;c.lineWidth=v.d===d||v.d===e&&t>=3.65?2:1;c.stroke();
+  c.font='bold 12px Consolas,monospace';text(c,x,y-7*z,v.d,v.d===d?gold:'#edf6ff');
+  c.font='12px Consolas,monospace';c.globalAlpha=z; text(c,x,y+8,sign(v.v),colour(v.v))
+ }
+ c.globalAlpha=1;
+ if(t>=3.65&&d!==e){
+  let A=V.get(d),B=V.get(e);c.setLineDash([4,5]);c.lineWidth=1.8;c.strokeStyle='#dfb6ff';c.beginPath();c.moveTo(A.x,A.y-20);c.quadraticCurveTo((A.x+B.x)/2+Math.min(75,Math.abs(A.y-B.y)/2),Math.max(3,Math.min(A.y,B.y)-65),B.x,B.y-20);c.stroke();c.setLineDash([]);
+ }
+}
+function stageText(j){
+ stage=j;buttons.forEach((bt,i)=>bt.setAttribute('aria-pressed',i===j));
+ $('story').textContent=stories[j];$('graphTitle').textContent=['The complete Fourier grid','Exact-period groups','Divisor covers','Signed shell readings','Two reciprocal probes'][j];
+ $('legend').style.visibility=j<2?'hidden':'visible';
+ $('graphHint').textContent=['One root per mode at tick 1','A group retains all of its modes','Select a node to reveal its divisor paths','Top = d · bottom = c(d,s)','Bottom = c(d,s) · paired readings below'][j]
+}
+function choose(j){cancelBuild();pos=j;stageText(j);update()}
+function cancelBuild(){if(anim!==null)cancelAnimationFrame(anim);anim=null;$('build').textContent='▶ Build lattice'}
+function pause(){clearInterval(clock);clock=null;$('run').textContent='▶ Tick'}
+function setD(x,index){d=x;k=index??V.get(d).modes[0];update()}
+function tick(x){if(!Number.isInteger(x)||x<0||x>N)return;s=x;update()}
+function activate(j){pause();choose(j)}
+$('build').onclick=()=>{
+ if(anim!==null){cancelBuild();choose(Math.round(pos));return}
+ pause();let start=performance.now();$('build').textContent='Ⅱ Pause';
+ function frame(now){
+  let u=(now-start)/2300,j=Math.min(4,Math.floor(u));pos=j===4?4:j+smooth((u-j-.47)/.53);
+  let id=Math.round(pos);if(id!==stage)stageText(id);
+  graph(pos);if(j===4)cancelBuild();else anim=requestAnimationFrame(frame)
+ }
+ anim=requestAnimationFrame(frame)
+};
+buttons.forEach((bt,i)=>bt.onclick=()=>activate(i));
+$('size').onchange=()=>{if(+$('size').value)init(+$('size').value);else $('n').focus()};
+$('custom').onsubmit=event=>{event.preventDefault();init(+$('n').value)};
+$('d').onchange=event=>setD(+event.target.value);
+$('e').onchange=event=>{e=+event.target.value;activate(4)};
+$('swap').onclick=()=>{[d,e]=[e,d];k=V.get(d).modes[0];activate(4)};
+$('level').onclick=event=>{let bt=event.target.closest('button');if(bt)setD(+bt.dataset.d)};
+$('graph').onclick=event=>{
+ let v=boxes.find(u=>Math.abs(event.offsetX-u.x)<u.w/2&&Math.abs(event.offsetY-u.y)<21);
+ if(v)setD(v.d);
+ else if(pos===0){
+  let x=event.offsetX-$('graph').clientWidth/2,y=$('graph').clientHeight/2-event.offsetY;
+  let i=(Math.round(Math.atan2(y,x)*N/T)+N)%N;setD(byK[i],i)
+ }
+};
+$('modeForm').onsubmit=event=>{event.preventDefault();let i=+$('k').value;setD(byK[i],i);pause();tick(0);$('run').click()};
+$('nextK').onclick=()=>{let arr=V.get(d).modes;k=arr[(arr.indexOf(k)+1)%arr.length];update()};
+$('run').onclick=()=>{
+ if(clock!==null)return pause();$('run').textContent='Ⅱ Stop';
+ clock=setInterval(()=>{tick(s>=N?1:s+1);if(s%d===0)pause()},210)
+};
+for(let [id,fn] of Object.entries({back:()=>(s+N-1)%N,forward:()=>(s+1)%N,zero:()=>0,one:()=>1,rad:()=>R}))$(id).onclick=()=>{pause();tick(fn())};
+$('s').onchange=()=>{pause();tick(+$('s').value);$('s').value=s};
+$('scrub').oninput=()=>{pause();tick(+$('scrub').value)};
+$('csv').onclick=()=>{
+ const rows=['N,d,prime_multiset,Omega,omega,mode_count,parents,tick,signed_reading'];
+ for(let [h,v] of V)rows.push([N,h,v.f.join(' '),v.level,new Set(v.f).size,v.modes.length,v.parents.join(' '),s,v.v].join(','));
+ let url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'}));
+ let a=document.createElement('a');a.href=url;a.download='fvlt-'+N+'-tick-'+s+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+};
+window.onresize=()=>{layout();plane();graph(pos)};init(900);
+</script>
+</body></html>
