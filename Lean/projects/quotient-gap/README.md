@@ -1324,3 +1324,9 @@ Sparse multiplicative controls can preserve a prescribed high fraction of rows a
 [PrimeRead](PrimeRead.md) · [Lean](PrimeRead.lean) · [Nucleus log](PrimeRead.log) · [Integer checks](read151.py)
 
 A centered large-prime measurement detects the previous controls. Cofactor lanes recover a reversal hidden at six. Visibility alone gives no uniform estimate.
+
+### Can a zero at six hide a positive product sum?
+
+[PrimePack](PrimePack.md) · [Lean](PrimePack.lean) · [Nucleus log](PrimePack.log) · [Integer checks](pack152.py)
+
+An actual population with zero residue sums at six has a positive self-form quadratic in the number of prime families. The full signed estimate remains open.
