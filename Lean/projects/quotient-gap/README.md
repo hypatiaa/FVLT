@@ -1156,3 +1156,9 @@ Adjacent mirrors with both denominators drawn from odd sites above n cannot conn
 [Lean](CrossFold.lean) · [Replay](CrossFold.log) · [Signed transfer](CrossFold.md)
 
 The complete signed scan recovers six times the product of the two lane sums. The lane squares remain open.
+
+### Joint endpoint and product refinement
+
+[Lean](JointFold.lean) · [Replay](JointFold.log) · [Worked lattice](JointFold.md)
+
+The terminal squared cost is at most four times the square of the scale. The sum of positive whole-level charges remains open.
