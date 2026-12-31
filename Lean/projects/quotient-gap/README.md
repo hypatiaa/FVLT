@@ -1430,3 +1430,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### A logarithmic band of product rotations
 
 [Product arc](ProductArc.md) prices the transfer from a logarithmic band and shows the wider test is equivalent to a fixed power saving for ordinary Mobius prefixes. Hand proof for review. Neither saving has been established.
+
+### What the narrow band costs
+
+[Corner tail](CornerTail.md) recovers a fixed power saving for ordinary Mobius prefixes from the logarithmic band alone. Hand proof of equivalence for review. The original sum alone is a separate question.
