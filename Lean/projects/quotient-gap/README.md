@@ -1093,3 +1093,9 @@ A common progression bound E controls every contiguous signed block without a de
 [Lean](AnalyticPass.lean) · [Replay](AnalyticPass.log) · [Scope and remaining input](AnalyticPass.md)
 
 The progression estimate VK is an explicit hypothesis. It supplies the logarithmic savings for the signed path, both factors, weighted product and moving-window mean square under the stated ranges. The global pointwise bound remains open.
+
+### Thin progressions and the absolute cost of late splits
+
+[Lean](ThinVK.lean) · [Replay](ThinVK.log) · [Proof and limitations](ThinVK.md)
+
+Counting removes the thin cases from VK. A separate unconditional estimate bounds the absolute costs of any finite selection of late splits. Each ordered pair separates at most once. Endpoint-disjoint matching remains open.
