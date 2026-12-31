@@ -1144,3 +1144,9 @@ leanchecker LaneContrast
 lean -o Folded.olean Folded.lean
 leanchecker Folded
 ```
+
+### Odd products sharpen the Farey lift
+
+[Lean](OddTurn.lean) · [Replay](OddTurn.log) · [Parity argument](OddTurn.md)
+
+Adjacent mirrors with both denominators drawn from odd sites above n cannot connect two odd product addresses.
