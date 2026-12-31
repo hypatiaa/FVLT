@@ -1007,3 +1007,9 @@ The ordered pairs of the large term have a disjoint block assignment even when b
 [Lean](FreqGate.lean) · [Replay](FreqGate.log) · [Argument and outstanding inputs](FreqGate.md)
 
 Retaining TH/X in the target covers every block up to the square root at the chosen lengths. The mean-value and dyadic Möbius bounds are hypotheses.
+
+### Product and companion mean values proved
+
+[Lean](LogMean.lean) · [Replay](LogMean.log) · [Proof and endpoint accounting](LogMean.md)
+
+LogMean.actual proves both mean values for the clipped factors. LogMean.dyadic retains the dyadic Möbius input. Individual divisor endpoints may recur and their multiplicity is charged.
