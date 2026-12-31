@@ -1318,3 +1318,9 @@ Short equal-phase pairs control the added determinant squares. Identical project
 [RowShadow](RowShadow.md) · [Lean](RowShadow.lean) · [Nucleus log](RowShadow.log) · [Integer checks](shadow150.py)
 
 Sparse multiplicative controls can preserve a prescribed high fraction of rows and fixed conductor readings. The asymptotic construction is a hand argument. Actual Möbius cancellation remains open.
+
+### Can the next conductor see a reversed prime?
+
+[PrimeRead](PrimeRead.md) · [Lean](PrimeRead.lean) · [Nucleus log](PrimeRead.log) · [Integer checks](read151.py)
+
+A centered large-prime measurement detects the previous controls. Cofactor lanes recover a reversal hidden at six. Visibility alone gives no uniform estimate.
