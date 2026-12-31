@@ -1180,3 +1180,9 @@ The finite two-sign crossing test has exactly the strength of a linear signed bo
 [Lean](FareyRank.lean) · [Replay](FareyRank.log) · [Lift and projection](FareyRank.md)
 
 Gcd-tagged Farey paths visit arithmetic progressions. Lifted column independence permits reuse of original sites. The uniform signed estimate remains open.
+
+### Phase and extension on Farey paths
+
+[Lean](ChainPhase.lean) · [Replay](ChainPhase.log) · [Second Vernier measurement](ChainPhase.md)
+
+The adjacent signed rows distinguish isolated edges from masked extensions. The estimate across progressions remains open.
