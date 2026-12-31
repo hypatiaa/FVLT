@@ -965,3 +965,9 @@ The exact cyclic multiplier and high-frequency estimate leave a low arc power hy
 [Report](TernaryArc.md) · [Lean](TernaryArc.lean) · [Replay](TernaryArc.log) · [Test](tern93_check.py) · [Table](tern93.csv)
 
 The combined cost is exactly three times the separate low-frequency power. The analytic bound remains open.
+
+### From short windows to arc power
+
+[Report and external argument](ShortArc.md) · [Lean](ShortArc.lean) · [Replay](ShortArc.log) · [Test](short94_check.py) · [Table](short94.csv)
+
+The all-depth bound follows from a short moment estimate. The analytic theorem is external. The uniform signed bound remains open.
