@@ -1330,3 +1330,9 @@ A centered large-prime measurement detects the previous controls. Cofactor lanes
 [PrimePack](PrimePack.md) · [Lean](PrimePack.lean) · [Nucleus log](PrimePack.log) · [Integer checks](pack152.py)
 
 An actual population with zero residue sums at six has a positive self-form quadratic in the number of prime families. The full signed estimate remains open.
+
+### Where does the positive prime contribution go?
+
+[PrimeReturn](PrimeReturn.md) · [Lean](PrimeReturn.lean) · [Nucleus log](PrimeReturn.log) · [Cross terms](return153.py) · [Mass check](mass153.py)
+
+Classical estimates give a leading signed cancellation pattern for the prime families, also on polylogarithmic residue classes. The finite prefix transfer is formalized. The linear error remains open.
