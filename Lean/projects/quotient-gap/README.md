@@ -1234,3 +1234,7 @@ The mean-preserving minimum is the sum of the absolute totals of the three sorte
 ### Centering on an integer clock
 
 [CenterGrid](CenterGrid.md) moves the common prime-density reference onto a ranked grid and rounds cumulative mass with linear error. [Lean](CenterGrid.lean) and [Nucleus replay](CenterGrid.log) check the finite inequalities. The reference correction and the remaining low modes still require a joint signed estimate.
+
+### Remove the constant mode with disjoint auxiliary pairs
+
+[ZeroPair](ZeroPair.md) gives a bounded integer zero-sum extension on squareful reference sites with linear change in the product form. [Lean](ZeroPair.lean) and [Nucleus replay](ZeroPair.log) check the scalar, crossing and bilinear lemmas. The construction is a hand transfer. Uniform cancellation for the resulting nonconstant modes remains open.
