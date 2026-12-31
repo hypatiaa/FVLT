@@ -1174,3 +1174,9 @@ Two primes force early cost for every refinement ending at 1260. The finite subi
 [Lean](WeilMasks.lean) · [Replay](WeilMasks.log) · [Source trace and worked examples](WeilMasks.md)
 
 The finite two-sign crossing test has exactly the strength of a linear signed bound. Balanced masks show why any independent rank or height estimate must exploit more than zero mean.
+
+### Farey contacts and incidence rank
+
+[Lean](FareyRank.lean) · [Replay](FareyRank.log) · [Lift and projection](FareyRank.md)
+
+Gcd-tagged Farey paths visit arithmetic progressions. Lifted column independence permits reuse of original sites. The uniform signed estimate remains open.
