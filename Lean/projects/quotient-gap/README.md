@@ -1390,3 +1390,7 @@ The hand argument uses polynomial phases to reach windows above the cube-root sc
 [FloorPhase](FloorPhase.md) · [Lean](FloorPhase.lean) · [Nucleus replay](FloorPhase.log) · [Quadratic experiment](phase162.py)
 
 An integer translation recovers the polynomial phase at a rounded argument. The short-window analytic transfer remains a hand proof.
+
+### Uniform full-band estimate with two twists
+
+[Two twists](TwoTwists.md) derives a stronger exponential constant than a single rectangular prefix estimate using the same zero-free region. Hand proof only. The uniform linear target remains open.
