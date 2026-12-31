@@ -1019,3 +1019,9 @@ LogMean.actual proves both mean values for the clipped factors. LogMean.dyadic r
 [Lean](TailPower.lean) · [Replay](TailPower.log) · [Derivation and hand proof](TailPower.md)
 
 The weighted integral over all frequencies costs at most three times the dyadic budget. The final log-coordinate transfer to additive intervals is a hand proof awaiting formalization.
+
+### Moving intervals and Plancherel
+
+[Lean](Moving.lean) · [Replay](Moving.log) · [Argument and scope](Moving.md)
+
+Moving.movingWindow verifies the earlier hand transfer for arbitrary finite real coefficients on positive integers. Moving.noOverspend bounds normalized site incidence. Moving.product still requires the arithmetic source and saving. The global signed estimate remains open.
