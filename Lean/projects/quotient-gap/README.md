@@ -1422,3 +1422,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Opposite signs around large excursions
 
 [Excursion turns](ExcursionTurns.md) bounds signed interval sums and forces comparable opposite signs on both sides of any sufficiently large excursion. Hand argument for review. No existence claim or individual linear bound.
+
+### Pointwise gain on selected ranges
+
+[Scale blocks](ScaleBlocks.md) improves the exponent for every cutoff in selected power ranges. Hand proof for review. The uniform linear estimate remains open.
