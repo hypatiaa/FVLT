@@ -1300,3 +1300,9 @@ On the original sites, alternative signs preserve all zone samples and first der
 [PrimeCube](PrimeCube.md) · [Lean](PrimeCube.lean) · [Nucleus log](PrimeCube.log) · [Integer controls](cube147.py)
 
 Sparse multiplicative twists preserve fixed conductor values and first derivatives across zones. The hand counting argument separates this control class from actual Möbius growth. Uniform cancellation remains open.
+
+### Can complementary blocks bound both signs?
+
+[PrimeGram](PrimeGram.md) · [Lean](PrimeGram.lean) · [Nucleus log](PrimeGram.log) · [Integer checks](gram148.py)
+
+Three disjoint groups with actual Möbius signs give exact balance inside a single residue class. The signed pen can vanish despite a negative self-form. Both determinant estimates remain open.
