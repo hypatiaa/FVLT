@@ -1366,3 +1366,9 @@ A shared cutoff forces |4a−3b|=1. A separate application of short interval est
 [ContactMean](ContactMean.md) · [Lean](ContactMean.lean) · [Nucleus replay](ContactMean.log) · [Integer checks](mean158.py)
 
 Four affine families give a density formula. The hand transfer of logarithmic Elliott gives equal averaged sign-pattern shares in each fixed cutoff class. The residual-weighted form is open.
+
+### Signed averages of residual-weighted contacts
+
+[OffsetMean](OffsetMean.md) · [Lean](OffsetMean.lean) · [Nucleus replay](OffsetMean.log) · [Integer checks](offset159.py)
+
+The hand argument saves arbitrary logarithmic powers on signed dyadic averages of shared and lone corrections, retaining the inner signs. The coarse term and uniform linear bound remain open.
