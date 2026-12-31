@@ -1037,3 +1037,9 @@ The singleton prime 31 rules out the stated source and saving together at cutoff
 [Lean](LaneFold.lean) · [Replay](LaneFold.log) · [Worked pairs](LaneFold.md)
 
 Every distinct pair in one lane separates once. Equal spacing allows either sign. The criterion for the source is exact and the uniform arithmetic estimate remains open.
+
+### Truncating the lane splits
+
+[Lean](LaneTail.lean) · [Replay](LaneTail.log) · [Proof and 900 example](LaneTail.md)
+
+The unresolved energy after J splits is at most the reciprocal of the current modulus plus the reciprocal of the first possible site. LaneTail.source requires only an upper estimate on the early signed sum under the stated scale conditions.
