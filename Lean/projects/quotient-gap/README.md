@@ -1031,3 +1031,9 @@ Moving.movingWindow verifies the earlier hand transfer for arbitrary finite real
 [Lean](LaneScale.lean) · [Replay](LaneScale.log) · [Scope](LaneScale.md)
 
 The singleton prime 31 rules out the stated source and saving together at cutoff 30 for N at least 31, R at least two and F at least one. The growing-cutoff transfer assumes the local twisted Möbius estimate.
+
+### Signed interference between successive lane refinements
+
+[Lean](LaneFold.lean) · [Replay](LaneFold.log) · [Worked pairs](LaneFold.md)
+
+Every distinct pair in one lane separates once. Equal spacing allows either sign. The criterion for the source is exact and the uniform arithmetic estimate remains open.
