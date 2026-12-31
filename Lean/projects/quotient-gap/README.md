@@ -1458,3 +1458,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Centered product strip
 
 [Rough strip](RoughStrip.md) removes large collisions with a power-saving error. The centered sum remains open. [Lean](RoughStrip.lean) and [Nucleus replay](RoughStrip.log).
+
+### Separated product factors
+
+[One product](OneProduct.md) absorbs the constant into one factor and restores its reciprocal prefix. The retained sum remains open. [Lean](OneProduct.lean) and [Nucleus replay](OneProduct.log).
