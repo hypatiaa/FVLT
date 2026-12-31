@@ -1398,3 +1398,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Sparse exceptional harmonics
 
 [Sparse twists](SparseTwists.md) uses a separate contour height for each harmonic. The hand proof improves the exponential threshold for the full population to about 0.19472. Uniform linear cancellation remains open.
+
+### Short contour detours
+
+[Local detours](LocalDetours.md) improves the exponential threshold for the full physical sum to about 0.28926. Hand proof for review. The uniform linear target remains open.
