@@ -1410,3 +1410,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### A selected tail below linear size
 
 [Selected tail](SelectedTail.md) controls absolute variation after a small multiplier choice and retains the sparse exceptional polynomial on the original grid. Hand proof for review. The full linear target remains open.
+
+### Prime starts below the square root
+
+[Prime starts](PrimeStart.md) proves a sublinear mean absolute tail for primes in a range below the square root. Hand argument for review. The complementary harmonics and constant remain unpaid.
