@@ -1384,3 +1384,9 @@ A short-interval hand transfer controls signed averages above a square-root wind
 [TwistOffset](TwistOffset.md) · [Lean](TwistOffset.lean) · [Nucleus replay](TwistOffset.log) · [Frequency checks](twist161.py)
 
 The hand argument uses polynomial phases to reach windows above the cube-root scale uniformly over linear twists of the averaging variable. A single cutoff remains open.
+
+### Fixed-degree phases at the integer cutoff
+
+[FloorPhase](FloorPhase.md) · [Lean](FloorPhase.lean) · [Nucleus replay](FloorPhase.log) · [Quadratic experiment](phase162.py)
+
+An integer translation recovers the polynomial phase at a rounded argument. The short-window analytic transfer remains a hand proof.
