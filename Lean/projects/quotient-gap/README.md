@@ -1632,3 +1632,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### One sibling across six placements
 
 [Signed row estimate and independent overlap control](OneSibling.md).
+
+### Prime children and the cubic offset
+
+[Prime floor and leading compensation](PrimeFloor.md).
