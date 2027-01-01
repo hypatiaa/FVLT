@@ -1672,3 +1672,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Averaging both cofactor coordinates
 
 [Retaining both averages in the signed estimate](TwinMean.md).
+
+### Paired rotations and a low frequency square
+
+[Paired shifts with a sharp reduced cutoff](PhasePair.md).
