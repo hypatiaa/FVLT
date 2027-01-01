@@ -1522,3 +1522,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Global divisor Gram test
 
 [Both signs and exact reconstruction](WeilGram.md) from the full inverse identity. The small-index estimate remains open. [Lean](WeilGram.lean) and [Nucleus replay](WeilGram.log).
+
+### Start at the original GeoGebra pens
+
+[Factorial Oracle to 3D atoms, the inverse and the strip](OraclePath.md). [What the global determinant would prove](GramReturn.md) is a hand argument for review. [Lean](GramReturn.lean) and [Nucleus replay](GramReturn.log).
