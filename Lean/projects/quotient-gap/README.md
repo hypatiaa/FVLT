@@ -1538,3 +1538,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed pulse interference
 
 [Pulse replacement, joint readings and overlapping bands](Pulse.md).
+
+### Prime reversals and exact hits
+
+[Counting adaptive hits with the original complex pen](PrimeWalk.md).
