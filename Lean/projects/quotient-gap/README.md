@@ -1558,3 +1558,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Opposite singleton signs at two scales
 
 [Scaled prime addresses and the surviving imaginary channel](SingletonGap.md).
+
+### Adaptive hits and sliding windows
+
+[Signed fourth moments and a conditional transfer](HitGrid.md).
