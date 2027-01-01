@@ -1506,3 +1506,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed scale averages
 
 [Scale and direction](ScaleTone.md) improve the pointwise exponential constant and locate small values in every long window. Hand proof for review. No fixed power saving. [Lean algebra](ScaleTone.lean) and [Nucleus replay](ScaleTone.log).
+
+### Nearby frequencies and a converse
+
+[Grouped near-one frequencies](NearTone.md) test a necessary zero-free consequence of a full power saving. Proposed hand argument for review. [Lean algebra](NearTone.lean) and [Nucleus replay](NearTone.log).
