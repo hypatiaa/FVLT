@@ -1542,3 +1542,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prime reversals and exact hits
 
 [Counting adaptive hits with the original complex pen](PrimeWalk.md).
+
+### Two prime actions and local pairing
+
+[Disjoint opposite signs within prime and residue cells](PrimePair.md).
