@@ -1502,3 +1502,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Sparse grouped residues
 
 [Grouped near-one poles](SparseTone.md) retain the signed low boxes with a power saving on the discarded terms only. Hand proof for review. [Lean algebra](SparseTone.lean) and [Nucleus replay](SparseTone.log).
+
+### Signed scale averages
+
+[Scale and direction](ScaleTone.md) improve the pointwise exponential constant and locate small values in every long window. Hand proof for review. No fixed power saving. [Lean algebra](ScaleTone.lean) and [Nucleus replay](ScaleTone.log).
