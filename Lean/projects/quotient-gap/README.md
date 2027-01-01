@@ -1692,3 +1692,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### One signed budget across the tree
 
 [A telescoping reversal estimate and weighted rank test](TreePen.md).
+
+### Pointwise rank gain and a prime-preserving control
+
+[Pointwise decay and the limits of small prime actions](RankPoint.md).
