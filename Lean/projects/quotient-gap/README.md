@@ -1612,3 +1612,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Shifted windows and the Fourier pen
 
 [Taper transfer and finite Fourier error](ShiftPen.md).
+
+### Four quarter turns on the frequency diagonal
+
+[A frequency diagonal with no zero or opposite pair](BlockPen.md).
