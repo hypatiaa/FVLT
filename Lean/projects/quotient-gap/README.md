@@ -1494,3 +1494,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Active twists
 
 [Active prime twists](ActiveTwist.md) balance residue contrasts while leaving the common signed sum open. [Lean](ActiveTwist.lean) and [Nucleus replay](ActiveTwist.log).
+
+### Double frequency
+
+[Leading oscillation](DoubleTone.md) tests a hypothetical finite set of exceptional zeros in the full strip. Conditional hand theorem only. [Lean algebra](DoubleTone.lean) and [Nucleus replay](DoubleTone.log).
