@@ -1582,3 +1582,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prime dilation and the short repeated label
 
 [Real boundaries and a conditional prime dilation contraction](PrimeDilate.md).
+
+### Four distinct prime labels
+
+[Lossless comparison of running fourth moments and the signed Q maximum](PrimeLift.md).
