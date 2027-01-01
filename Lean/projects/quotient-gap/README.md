@@ -1604,3 +1604,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prime labels above a growing threshold
 
 [Prime-weighted Fourier rows and the averaged endpoint estimate](LabelTail.md).
+
+### Six turns and four distinct prime parents
+
+[Disjoint physical sites and distinct prime labels by six-turn projection](LabelSix.md).
