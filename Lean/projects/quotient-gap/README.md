@@ -1600,3 +1600,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Six edges and the single legal pairing
 
 [All six gcd restrictions and the fourth moment](PairSix.md).
+
+### Prime labels above a growing threshold
+
+[Prime-weighted Fourier rows and the averaged endpoint estimate](LabelTail.md).
