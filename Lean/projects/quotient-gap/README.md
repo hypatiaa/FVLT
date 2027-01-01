@@ -1596,3 +1596,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Three pairings and one charge
 
 [Logarithmic saving on the signed blocked configurations](PairCover.md).
+
+### Six edges and the single legal pairing
+
+[All six gcd restrictions and the fourth moment](PairSix.md).
