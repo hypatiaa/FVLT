@@ -1,0 +1,142 @@
+Audit.lean: OK
+Bridge.lean: OK
+Infinity.lean: OK
+Inspect.lean: OK
+MarkedGeometry.lean: OK
+Orders.lean: OK
+PoleGenus.lean: OK
+Projective.lean: OK
+Relations.lean: OK
+ScoutGeometry.lean: OK
+Spaces.lean: OK
+assemble.py: OK
+audit.py: OK
+exact.py: OK
+verify.py: OK
+Join.txt: OK
+replay.sh: OK
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+35 theorem queries
+PASS affine points, 40401 signed products, pole orders 2..10000, marked gap 1
+line 8 {1: 2, 3: 2, 5: 2, 6: 2}
+C3 20 {1: 10, 2: 10}
+[[4, 15], [8, 30], [9, 10], [12, 45], [16, 60], [18, 20], [24, 90], [36, 40], [48, 180], [72, 80]]
+C4 inverse marks 24 {1: 18, 2: 6}
+C2 x C2 24 {1: 18, 2: 6}
+six phases 6 {4: 2, 5: 2, 6: 2}
+phase sum = 2 - 2z, norm squared 12
+PASS
+92 theorems
+lean -DwarningAsError=true -o ScoutGeometry.olean ScoutGeometry.lean
+leanchecker ScoutGeometry
+PASS ScoutGeometry
+lean -DwarningAsError=true -o Projective.olean Projective.lean
+leanchecker Projective
+PASS Projective
+lean -DwarningAsError=true -o Spaces.olean Spaces.lean
+leanchecker Spaces
+PASS Spaces
+lean -DwarningAsError=true -o Bridge.olean Bridge.lean
+leanchecker Bridge
+PASS Bridge
+lean -DwarningAsError=true -o Orders.olean Orders.lean
+leanchecker Orders
+PASS Orders
+lean -DwarningAsError=true -o Infinity.olean Infinity.lean
+leanchecker Infinity
+PASS Infinity
+'FVLT.Marked.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.principalBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.box720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.thirdMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.clockAtDegreeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.inverseMarks' depends on axioms: [propext, Quot.sound]
+'FVLT.Marked.sameFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.quotientImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.recover720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Marked.recoverHidden' depends on axioms: [propext, Quot.sound]
+'FVLT.Geometry.elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.pReg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.qReg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.pNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.qNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.negP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.allPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.twiceP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.threeP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.classCalc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.principal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.basis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Poles.orderThree' depends on axioms: [propext, Quot.sound]
+'FVLT.Poles.allOrders' depends on axioms: [propext, Quot.sound]
+'FVLT.Poles.gaps' depends on axioms: [propext, Quot.sound]
+'FVLT.Poles.gapGenus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Poles.genusBound' depends on axioms: [propext, Quot.sound]
+'FVLT.Geometry.firstPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.secondPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.concreteBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.markedGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.finite_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.chart_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.same_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.norm_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.xwt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.ywt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.chart_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.same_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.Xdiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.Ydiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.projectiveBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.finite_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.well_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.dim_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.odd_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.gap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.unique_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.div_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.marked_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.integral_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.rrDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.onePointRR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.addOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.fractionOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.actual_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.allGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.actual_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.gapCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.applyGenus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.genus_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.wt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.ultrametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.equationR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.zOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.atO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.genericPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.principal_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Geometry.gap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 92 axiom reports
+REPLAY PASS

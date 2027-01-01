@@ -1,0 +1,53 @@
+namespace FVLT.Geometry
+open FVLT.Poles
+
+def markedRelations : AddSubgroup Trip where
+  carrier := {t | Principal t.1 t.2.1 t.2.2}
+  zero_mem' := by
+    change Principal 0 0 0
+    rw [principal_iff]
+    decide
+  add_mem' := by
+    rintro ⟨a,b,c⟩ ⟨d,e,f⟩ h k
+    change Principal a b c at h
+    change Principal d e f at k
+    change Principal (a+d) (b+e) (c+f)
+    rw [principal_iff] at h k ⊢
+    omega
+  neg_mem' := by
+    rintro ⟨a,b,c⟩ h
+    change Principal a b c at h
+    change Principal (-a) (-b) (-c)
+    rw [principal_iff] at h ⊢
+    omega
+
+theorem firstPrincipal : moveA ∈ markedRelations := by
+  change Principal (-2) 1 1
+  rw [principal_iff]
+  decide
+
+theorem secondPrincipal : moveB ∈ markedRelations := by
+  change Principal 1 (-2) 1
+  rw [principal_iff]
+  decide
+
+theorem concreteBasis (a b c : ℤ) :
+    Principal a b c ↔ ∃ m n : ℤ, FVLT.Marked.Coords a b c m n := by
+  refine FVLT.Marked.principalBasis Principal ?_ a b c
+  exact principal_iff
+
+theorem markedGaps :
+    {n : ℕ | 0 < n ∧ ¬ Supported markedRelations n} = {1} := by
+  apply Set.Subset.antisymm
+  · exact gaps markedRelations firstPrincipal secondPrincipal
+      {n | Supported markedRelations n} (fun _ h => h)
+  · intro n hn
+    change n = 1 at hn
+    subst n
+    refine ⟨by decide, ?_⟩
+    rintro ⟨b,c,hb,hc,hm⟩
+    change Principal (-1) b c at hm
+    rw [principal_iff] at hm
+    omega
+
+end FVLT.Geometry
