@@ -1640,3 +1640,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Excursions and the reset count
 
 [Logarithmic savings for actual hits using the maximal input](HitStarts.md).
+
+### Two height phases and actual resets
+
+[Exact dyadic count and a low-frequency reduction](HitLens.md).
