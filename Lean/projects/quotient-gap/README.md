@@ -1648,3 +1648,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Crossing gaps and one triangular width
 
 [Reciprocal length and a signed triangular test](GapMean.md).
+
+### Reversals on adjacent halves
+
+[A sparse one-sided test for actual hits](TurnCost.md).
