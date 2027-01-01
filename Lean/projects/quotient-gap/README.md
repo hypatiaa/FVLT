@@ -1562,3 +1562,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Adaptive hits and sliding windows
 
 [Signed fourth moments and a conditional transfer](HitGrid.md).
+
+### Dyadic hit ownership and prime families
+
+[Disjoint hits and mixed prime families](HitTree.md).
