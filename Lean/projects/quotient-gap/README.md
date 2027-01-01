@@ -1652,3 +1652,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Reversals on adjacent halves
 
 [A sparse one-sided test for actual hits](TurnCost.md).
+
+### Reduced distances across adjacent halves
+
+[A summable error for reduced distances across cuts](CutRatio.md).
