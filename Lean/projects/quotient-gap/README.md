@@ -1574,3 +1574,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prime depth and the Fourier diagonal
 
 [Exact prime depth and RMS reconstruction](PrimeDepth.md).
+
+### Shared prime overlaps
+
+[Degree moments and signed disjointness of large prime factors](PrimeOverlap.md).
