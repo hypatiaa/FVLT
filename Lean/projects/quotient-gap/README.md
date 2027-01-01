@@ -1578,3 +1578,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Shared prime overlaps
 
 [Degree moments and signed disjointness of large prime factors](PrimeOverlap.md).
+
+### Prime dilation and the short repeated label
+
+[Real boundaries and a conditional prime dilation contraction](PrimeDilate.md).
