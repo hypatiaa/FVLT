@@ -1530,3 +1530,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Formalization ledger
 
 [Gram and zeta proof coverage](GramLedger.md) records the checked implications and remaining converse.
+
+### Signed dilations
+
+[Signed interference and prime coefficient cost](SignedLift.md).
