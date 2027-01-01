@@ -1534,3 +1534,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed dilations
 
 [Signed interference and prime coefficient cost](SignedLift.md).
+
+### Signed pulse interference
+
+[Pulse replacement, joint readings and overlapping bands](Pulse.md).
