@@ -1590,3 +1590,5 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Complementary pairs with a power cutoff
 
 [Disjoint physical quadruples and the signed two-prime correction](PairCut.md).
+
+[Power saving for the shared-site correction](PairRows.md).
