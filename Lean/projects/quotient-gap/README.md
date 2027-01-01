@@ -1664,3 +1664,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Summing the common divisor first
 
 [A power saving for the density replacement error](CommonCut.md).
+
+### Signed savings at a power cutoff
+
+[A signed estimate via cofactor intervals and Ramachandra (11)](SignedCut.md).
