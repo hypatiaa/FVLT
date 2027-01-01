@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+de2b649e48f2d1a6675b12f64c7b8ac98603ff8f9dea60e8275b1a94229a5797  SingletonGap.lean
+'SingletonGap.separate' depends on axioms: [propext, Quot.sound]
+'SingletonGap.channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingletonGap.phaseLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingletonGap.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingletonGap.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingletonGap.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingletonGap.sign' depends on axioms: [propext]
+'SingletonGap.unchanged' depends on axioms: [propext, Quot.sound]
+'SingletonGap.uniqueLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker SingletonGap
+PASS

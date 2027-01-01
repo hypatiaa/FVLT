@@ -1554,3 +1554,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Semiprime siblings and large prime gaps
 
 [Sublinear uncovered sibling energy on short runs](SiblingGap.md).
+
+### Opposite singleton signs at two scales
+
+[Scaled prime addresses and the surviving imaginary channel](SingletonGap.md).
