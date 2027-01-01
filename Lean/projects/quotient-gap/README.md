@@ -1526,3 +1526,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Start at the original GeoGebra pens
 
 [Factorial Oracle to 3D atoms, the inverse and the strip](OraclePath.md). [What the global determinant would prove](GramReturn.md) is a hand argument for review. [Lean](GramReturn.lean) and [Nucleus replay](GramReturn.log).
+
+### Formalization ledger
+
+[Gram and zeta proof coverage](GramLedger.md) records the checked implications and remaining converse.
