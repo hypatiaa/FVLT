@@ -1546,3 +1546,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Two prime actions and local pairing
 
 [Disjoint opposite signs within prime and residue cells](PrimePair.md).
+
+### Signed interference across parents
+
+[Parent interference and short-run spacing](ParentMix.md).
