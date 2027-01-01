@@ -1644,3 +1644,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Two height phases and actual resets
 
 [Exact dyadic count and a low-frequency reduction](HitLens.md).
+
+### Crossing gaps and one triangular width
+
+[Reciprocal length and a signed triangular test](GapMean.md).
