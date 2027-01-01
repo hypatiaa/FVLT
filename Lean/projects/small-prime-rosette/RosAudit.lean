@@ -1,0 +1,112 @@
+import RosZero
+import RosEta
+import RosIntegral
+import ShuffleRing
+import WheelGap
+import RingWave
+import RingBound
+import HalfRing
+import RingTotals
+
+#print axioms RosZero.center
+#print axioms RosZero.center_eq
+#print axioms RosZero.jump
+#print axioms RosZero.jumps
+#print axioms RosZero.jumps_eq
+#print axioms RosZero.reconstruct
+#print axioms RosZero.inverse
+#print axioms RosZero.pen
+#print axioms RosZero.arrow
+#print axioms RosZero.arrow_eq
+#print axioms RosZero.from_clock
+#print axioms RosZero.term
+#print axioms RosZero.pair
+#print axioms RosZero.eta
+#print axioms RosZero.pair_bound
+#print axioms RosZero.eta_diff
+#print axioms RosZero.eta_right
+#print axioms RosZero.eta_strip
+#print axioms RosZero.paired_zero
+#print axioms RosZero.clock_zero
+#print axioms RosZero.paired_summable
+#print axioms RosZero.prime_log
+#print axioms RosZero.prime_arrow
+#print axioms RosZero.white
+#print axioms RosZero.white_step
+#print axioms RosZero.CenterGrowth
+#print axioms RosZero.centerIntegral
+#print axioms RosZero.moebiusCoeff
+#print axioms RosZero.trivial_bound
+#print axioms RosZero.center_euler
+#print axioms RosZero.center_reciprocal
+#print axioms RosZero.centerIntegral_analytic
+#print axioms RosZero.regularizedZeta
+#print axioms RosZero.regularizedZeta_one
+#print axioms RosZero.regularizedZeta_germ
+#print axioms RosZero.regularizedZeta_analytic
+#print axioms RosZero.extended_product
+#print axioms RosZero.centerIntegral_one
+#print axioms RosZero.extended_euler
+#print axioms RosZero.right_zero_free_of_center
+#print axioms RosZero.riemannHypothesis_of_right_zero_free
+#print axioms RosZero.riemannHypothesis_of_center
+#print axioms ShuffleRing.cross
+#print axioms ShuffleRing.energy
+#print axioms ShuffleRing.relabel
+#print axioms ShuffleRing.diagonal
+#print axioms ShuffleRing.offDiagonal
+#print axioms ShuffleRing.mean_square
+#print axioms RosZero.period_growth
+#print axioms RosZero.period_235
+#print axioms RosZero.wheel_min
+#print axioms RosZero.total_digits
+#print axioms RosZero.frequency_gap
+#print axioms RosZero.wave
+#print axioms RosZero.orthRing
+#print axioms RosZero.complex_parseval
+#print axioms RosZero.window
+#print axioms RosZero.window_wave
+#print axioms RosZero.chord
+#print axioms RosZero.gear_phase
+#print axioms RosZero.geometric_power
+#print axioms RosZero.sine_gap
+#print axioms RosZero.gain_cap
+#print axioms RosZero.centered_shift
+#print axioms RosZero.cloud
+#print axioms RosZero.cloud_zero
+#print axioms RosZero.power
+#print axioms RosZero.spectrum
+#print axioms RosZero.angle
+#print axioms RosZero.spectral_sine
+#print axioms RosZero.moving_energy
+#print axioms RosZero.cap
+#print axioms RosZero.shuffle
+#print axioms RosZero.ratio
+#print axioms RosZero.ratio_family
+#print axioms RosZero.ratio_thirty
+#print axioms RosZero.Half.period_twelve
+#print axioms RosZero.Half.table
+#print axioms RosZero.Half.row
+#print axioms RosZero.Half.coeff
+#print axioms RosZero.Half.moving
+#print axioms RosZero.Half.six
+#print axioms RosZero.Half.block
+#print axioms RosZero.Half.quarter
+#print axioms RosZero.Half.eighth
+#print axioms RosZero.Half.third
+#print axioms RosZero.Half.middle
+#print axioms RosZero.Half.decomposition
+#print axioms RosZero.Half.halfway
+#print axioms RosZero.Half.middle_norm
+#print axioms RosZero.Half.complement
+#print axioms RosZero.Half.mean_square
+#print axioms RosZero.Half.energy
+#print axioms RosZero.Half.shuffle_value
+#print axioms RosZero.Half.actual_white
+#print axioms RosZero.Half.oddPart
+#print axioms RosZero.Half.remaining_four
+#print axioms RosZero.actual_shuffle
+#print axioms RosZero.root_average
+#print axioms RosZero.all_lengths
+#print axioms RosZero.shuffle_lengths
+#print axioms RosZero.white_scale

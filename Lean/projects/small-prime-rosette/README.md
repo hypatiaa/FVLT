@@ -1,5 +1,7 @@
 # Small-prime rosette and the Riemann hypothesis
 
+[From the rosette to zeta zeros and the white-ring comparison](RingProof.md) · [Nucleus replay](RosAudit.log)
+
 One turn of the rosette gives a polynomial whose coefficient at each retained divisor index $d$ is $M(\lfloor X/d\rfloor)$. Keep all $1\le d\le X$ whose prime factors are at most $\sqrt X$. A point is loud when the squared magnitude of this polynomial exceeds the specified threshold.
 
 ## What remains open
