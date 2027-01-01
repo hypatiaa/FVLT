@@ -1514,3 +1514,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Two moving edges
 
 [Exact scale shift](EdgeShift.md) retains both prefix squares. [Lean](EdgeShift.lean) and [Nucleus replay](EdgeShift.log). Full cancellation remains open.
+
+### Prefix interference control
+
+[Control with fixed prime flips](PrefixTrap.md) separates a small prefix difference from full strip cancellation. Hand argument for review. [Lean lemmas](PrefixTrap.lean) and [Nucleus replay](PrefixTrap.log).
