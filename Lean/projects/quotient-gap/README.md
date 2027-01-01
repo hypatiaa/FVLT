@@ -1680,3 +1680,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Diagonal shifts at linear cost
 
 [A shrinking diagonal strip at linear cost](DiagStrip.md).
+
+### Pooling exact common divisors
+
+[A signed estimate through the reciprocal spacing transition](PoolCut.md).
