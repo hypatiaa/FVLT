@@ -1656,3 +1656,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Reduced distances across adjacent halves
 
 [A summable error for reduced distances across cuts](CutRatio.md).
+
+### A sieve at the coarse cuts
+
+[Logarithmic extensions for prime and rough entries](RoughCut.md).
