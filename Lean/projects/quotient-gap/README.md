@@ -1676,3 +1676,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Paired rotations and a low frequency square
 
 [Paired shifts with a sharp reduced cutoff](PhasePair.md).
+
+### Diagonal shifts at linear cost
+
+[A shrinking diagonal strip at linear cost](DiagStrip.md).
