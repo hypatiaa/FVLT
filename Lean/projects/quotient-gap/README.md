@@ -1510,3 +1510,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Nearby frequencies and a converse
 
 [Grouped near-one frequencies](NearTone.md) test a necessary zero-free consequence of a full power saving. Proposed hand argument for review. [Lean algebra](NearTone.lean) and [Nucleus replay](NearTone.log).
+
+### Two moving edges
+
+[Exact scale shift](EdgeShift.md) retains both prefix squares. [Lean](EdgeShift.lean) and [Nucleus replay](EdgeShift.log). Full cancellation remains open.
