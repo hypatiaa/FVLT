@@ -1616,3 +1616,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Four quarter turns on the frequency diagonal
 
 [A frequency diagonal with no zero or opposite pair](BlockPen.md).
+
+### One local pair coefficient
+
+[One local pair mode with shared endpoints removed](CellPair.md).
