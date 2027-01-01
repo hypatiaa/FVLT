@@ -1688,3 +1688,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Fourier readings over disjoint cuts
 
 [Aggregate signed readings at twelve rational turns](GridPen.md).
+
+### One signed budget across the tree
+
+[A telescoping reversal estimate and weighted rank test](TreePen.md).
