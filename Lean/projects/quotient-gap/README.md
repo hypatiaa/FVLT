@@ -1586,3 +1586,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Four distinct prime labels
 
 [Lossless comparison of running fourth moments and the signed Q maximum](PrimeLift.md).
+
+### Complementary pairs with a power cutoff
+
+[Disjoint physical quadruples and the signed two-prime correction](PairCut.md).
