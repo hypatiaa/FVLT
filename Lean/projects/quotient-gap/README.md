@@ -1486,3 +1486,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Cube-root cutoff
 
 [Composite controls](CubeCut.md) test how far fresh prime flips determine the signs. The full arithmetic estimate remains open. [Lean](CubeCut.lean) and [Nucleus replay](CubeCut.log).
+
+### Four cube-root cutoffs
+
+[Disjoint populations](Tooth.md) isolate a signed strip response with zero total mass. Recombined cancellation remains open. [Lean](Tooth.lean) and [Nucleus replay](Tooth.log).
