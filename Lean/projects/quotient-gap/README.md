@@ -1660,3 +1660,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### A sieve at the coarse cuts
 
 [Logarithmic extensions for prime and rough entries](RoughCut.md).
+
+### Summing the common divisor first
+
+[A power saving for the density replacement error](CommonCut.md).
