@@ -1624,3 +1624,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Adjacent halves and prime conflicts
 
 [Adjacent cofactor products and rectangular endpoint subtraction](CrossHalf.md).
+
+### Two sibling pairs at one moving cut
+
+[Independent estimate on two prime sibling pairs](SiblingBox.md).
