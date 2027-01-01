@@ -1636,3 +1636,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prime children and the cubic offset
 
 [Prime floor and leading compensation](PrimeFloor.md).
+
+### Excursions and the reset count
+
+[Logarithmic savings for actual hits using the maximal input](HitStarts.md).
