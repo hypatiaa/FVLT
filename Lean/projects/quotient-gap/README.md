@@ -1668,3 +1668,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Signed savings at a power cutoff
 
 [A signed estimate via cofactor intervals and Ramachandra (11)](SignedCut.md).
+
+### Averaging both cofactor coordinates
+
+[Retaining both averages in the signed estimate](TwinMean.md).
