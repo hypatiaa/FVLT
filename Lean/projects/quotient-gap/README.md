@@ -1570,3 +1570,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Four distinct prime families
 
 [A prime spacing bound and a four-family tail test](PrimeBlock.md).
+
+### Prime depth and the Fourier diagonal
+
+[Exact prime depth and RMS reconstruction](PrimeDepth.md).
