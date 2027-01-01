@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+03d0922eefc7da4f014d878cd41d850ddc063f2727ff3eca9191cb7ca345d5f4  ActiveTwist.lean
+'ActiveTwist.rankTest' depends on axioms: [propext]
+'ActiveTwist.law' does not depend on any axioms
+'ActiveTwist.obstruction' does not depend on any axioms
+'ActiveTwist.witness' depends on axioms: [propext]
+'ActiveTwist.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveTwist.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveTwist.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveTwist.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker ActiveTwist
+PASS

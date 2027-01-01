@@ -1490,3 +1490,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Four cube-root cutoffs
 
 [Disjoint populations](Tooth.md) isolate a signed strip response with zero total mass. Recombined cancellation remains open. [Lean](Tooth.lean) and [Nucleus replay](Tooth.log).
+
+### Active twists
+
+[Active prime twists](ActiveTwist.md) balance residue contrasts while leaving the common signed sum open. [Lean](ActiveTwist.lean) and [Nucleus replay](ActiveTwist.log).
