@@ -1566,3 +1566,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Dyadic hit ownership and prime families
 
 [Disjoint hits and mixed prime families](HitTree.md).
+
+### Four distinct prime families
+
+[A prime spacing bound and a four-family tail test](PrimeBlock.md).
