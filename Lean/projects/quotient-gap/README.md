@@ -1684,3 +1684,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Pooling exact common divisors
 
 [A signed estimate through the reciprocal spacing transition](PoolCut.md).
+
+### Fourier readings over disjoint cuts
+
+[Aggregate signed readings at twelve rational turns](GridPen.md).
