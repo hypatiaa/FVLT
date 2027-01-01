@@ -1620,3 +1620,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### One local pair coefficient
 
 [One local pair mode with shared endpoints removed](CellPair.md).
+
+### Adjacent halves and prime conflicts
+
+[Adjacent cofactor products and rectangular endpoint subtraction](CrossHalf.md).
