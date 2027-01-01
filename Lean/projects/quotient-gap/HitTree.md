@@ -49,3 +49,20 @@ Run each Python script with NumPy and redirect stdout to its matching CSV. Windo
 * [Tree](tree208.py) and [counts](tree208.csv). At n=8000000 the actual 32 hits, including two short ones, have an upper certificate of 160 for all hits, versus over 11000 for short hits in the previous sliding test. Permuted and clustered walks give 41 of 182 and 200 of 261. This improvement is finite.
 * [Two thirds](mix208.py) and [data](mix208.csv). At n=1000000 and L=8192 the actual D is 4084624334 against M=17278536184250.
 * [Three quarters](triple208.py) and [data](triple208.csv). At the same parameters R=17275112907336 against B=67108864000000. The clustered R exceeds 10^18. Across all 36 rows the full moments agree exactly with [HitGrid data](grid207.csv). The two partitions are alternative measurements.
+
+## Strength audit by disjoint tiling
+
+The proposed fourth moment has a strong necessary consequence. Here is a direct hand proof, with no assumption that the consequence or the antecedent is already known.
+
+Assume M ≤ C n L² at the largest power of two L strictly below h² for every n≥2. For any subinterval of the band, group all contained windows by starting residue modulo L. Within one residue they are disjoint. Some residue costs at most C n L in fourth powers. Use only that residue. At most two end fragments of length less than L remain, including the case of no complete window. Hölder with at most n/L windows gives
+
+    |sum f| ≤ 2L + (n/L)^(3/4) (C n L)^(1/4)
+            = 2L + C^(1/4) n / √L = O_C(n^(2/3)).
+
+Here n^(2/3)/2 ≤ L < 4 n^(2/3). Starting at an integer X take n=ceil(2X/3), so X≤floor(√3 n), and repeat below n until bounded. Summing the geometric costs proves the same bound for F(X), the full prefix of μ restricted to integers coprime to six. For the ordinary prefix use exactly
+
+    sum_{m≤X} μ(m) = F(X) − F(X/2) − F(X/3) + F(X/6).
+
+The four physical classes are disjoint by divisibility by 2 and 3 on squarefree support. Thus the proposed estimate would imply a zero-free half-plane Re(s)>2/3. Indeed partial summation makes the Möbius Dirichlet series holomorphic there by the absolutely convergent integral of s times the prefix against x^(−s−1). Its product with ζ is 1 for Re(s)>1 by divisor inversion. The identity extends off the pole at 1 since ζ continues there by s/(s−1) minus s times the integral of the fractional part of x against x^(−s−1) from 1 to infinity. This implication neither assumes RH nor proves the antecedent impossible. A prefix bound by itself gives no reverse estimate in this calculation.
+
+A proposed recursion over small primes has not established uniform contraction. The proposed strict comparison L/p < p^(−1/3) ceil(cuberoot(floor(n/p)))² fails at n=126, p=5 and dyadic L=32<36. The left side is 6.4 and the right is 9 divided by the cube root of 5. There is also an edge issue. For a supported example take n=68 and child 115 mapping to 23, outside (13,floor(√3·13)] despite 115≤floor(√3·68). A uniform transfer must budget these end fragments as well as repeated exclusions of the same prime. No recursive contraction is used above.
