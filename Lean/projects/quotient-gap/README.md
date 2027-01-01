@@ -1696,3 +1696,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Pointwise rank gain and a prime-preserving control
 
 [Pointwise decay and the limits of small prime actions](RankPoint.md).
+
+### Inverse defects on rough parents
+
+[Prime coverage and sparse inverse failures](RoughParent.md).
