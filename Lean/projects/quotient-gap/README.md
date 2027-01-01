@@ -1592,3 +1592,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 [Disjoint physical quadruples and the signed two-prime correction](PairCut.md).
 
 [Power saving for the shared-site correction](PairRows.md).
+
+### Three pairings and one charge
+
+[Logarithmic saving on the signed blocked configurations](PairCover.md).
