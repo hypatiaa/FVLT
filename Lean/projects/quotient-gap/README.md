@@ -1628,3 +1628,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Two sibling pairs at one moving cut
 
 [Independent estimate on two prime sibling pairs](SiblingBox.md).
+
+### One sibling across six placements
+
+[Signed row estimate and independent overlap control](OneSibling.md).
