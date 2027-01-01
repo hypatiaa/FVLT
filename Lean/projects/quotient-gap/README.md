@@ -1518,3 +1518,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Prefix interference control
 
 [Control with fixed prime flips](PrefixTrap.md) separates a small prefix difference from full strip cancellation. Hand argument for review. [Lean lemmas](PrefixTrap.lean) and [Nucleus replay](PrefixTrap.log).
+
+### Global divisor Gram test
+
+[Both signs and exact reconstruction](WeilGram.md) from the full inverse identity. The small-index estimate remains open. [Lean](WeilGram.lean) and [Nucleus replay](WeilGram.log).
