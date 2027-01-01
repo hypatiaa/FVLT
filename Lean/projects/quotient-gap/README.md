@@ -1608,3 +1608,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Six turns and four distinct prime parents
 
 [Disjoint physical sites and distinct prime labels by six-turn projection](LabelSix.md).
+
+### Shifted windows and the Fourier pen
+
+[Taper transfer and finite Fourier error](ShiftPen.md).
