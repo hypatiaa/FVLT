@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What’s new · FVLT Fourier Tools</title>
+<meta name="description" content="Explore the FVLT Fourier MCP toolkit, including the Lean theorem translator, Möbius shell matching, and Fourier viewers.">
+<style>
+:root{color-scheme:dark;--bg:#101317;--panel:#171d23;--line:#38434a;--fg:#f2eee4;--sub:#bbc7c9;--gold:#e7c889;--blue:#a9c7ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.57 "Source Sans 3",system-ui,sans-serif}main,nav,footer{max-width:66rem;margin:auto;padding:1.1rem clamp(1rem,5vw,3rem)}nav,footer{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap;margin-top:2rem}a{color:var(--blue);text-underline-offset:.2em}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.11}h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:.25em 0}h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:.2em 0 .45em}header{padding:2rem 0 1.8rem}.version,figcaption,.small{color:var(--sub);font-size:.91rem}p{max-width:68ch}.actions{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin:1.25rem 0}.primary{display:inline-block;background:var(--gold);color:#191912;text-decoration:none;padding:.55rem 1rem;border-radius:.32rem;font-weight:650}section{padding:2rem 0;border-top:1px solid var(--line)}.experiment{display:grid;grid-template-columns:1fr minmax(16rem,.8fr);gap:2rem;align-items:center}figure{background:var(--panel);border:1px solid var(--line);border-radius:.55rem;margin:0;padding:1.1rem}figcaption{margin-bottom:1.2rem}fieldset{min-width:0;border:0;padding:0;margin:0}legend{font-weight:600}label{display:inline-block;padding:.3rem .6rem .3rem 0;cursor:pointer}input{accent-color:var(--gold)}.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0 .5rem;padding:0;list-style:none}.bars li{display:flex;align-items:center;flex-direction:column;gap:.2rem}.track{width:100%;height:5rem;border-bottom:1px solid var(--line);display:flex;align-items:flex-end}.fill{width:100%;height:100%;background:var(--gold)}figure:has(#out:checked) .fill{height:25%;background:var(--blue)}figure:has(#out:checked) li:first-child .fill{height:0}.outval,figure:has(#out:checked) .inval{display:none}figure:has(#out:checked) .outval{display:inline}.bars small{color:var(--sub)}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid var(--line)}code{font:.92em "IBM Plex Mono",monospace;color:var(--gold)}@media(max-width:46rem){.experiment{grid-template-columns:1fr;gap:1rem}th,td{font-size:.89rem;padding:.45rem .25rem}header{padding-top:1rem}}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.5rem 2rem}.module-grid dd{margin:0 0 .8rem;color:var(--sub)}#virasoro pre{overflow-x:auto;padding:1rem;background:var(--panel)}
+
+header{padding-bottom:.8rem}
+.toolkit-actions{margin-bottom:.35rem}
+#latest-tools{padding-top:1.3rem}
+.latest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.latest-grid article{min-width:0;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:.55rem}
+.latest-grid h3{margin:0 0 .5rem;font-size:1.15rem;line-height:1.35}
+pre{max-width:100%;overflow-x:auto}
+.latest-grid pre{padding:.65rem;background:var(--bg);border-radius:.3rem}
+.latest-grid p:last-child{margin-bottom:0}
+
+:root{--bg:#101512;--panel:#171f1a;--line:#334039;--fg:#f3f7f0;--sub:#bdc9c1;--gold:#c2e99d;--blue:#bde99e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;margin:0}
+body .menu,body main,body footer{max-width:1120px;width:92%;padding:0;margin:auto}
+body .menu,body footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;padding:14px 0;font-size:14px}
+body .menu{border-bottom:1px solid var(--line)}
+a,.menu a,footer a{color:var(--blue);text-underline-offset:3px}
+a:hover,a:focus-visible{color:white}
+.menu a.brand{color:var(--fg);font-size:19px;font-weight:700;letter-spacing:-.5px;text-decoration:none;margin-right:auto}
+body footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 32px;color:var(--sub)}
+footer span{width:100%}
+body h1{font:700 clamp(24px,4vw,34px)/1.2 system-ui;letter-spacing:-.8px;margin:24px 0 16px}
+body :target{scroll-margin-top:22px}
+.module-grid dt{scroll-margin-top:100px}
+.module-grid dt:target,.module-grid dt:target+dd{background:#233825;outline:5px solid #233825}
+.module-grid dt:target a{color:white}
+.module-grid dt,.module-grid dd,body code{overflow-wrap:anywhere}
+@media(max-width:620px){.menu a.brand{width:100%}body .menu{gap:6px 13px;font-size:13px}body .menu a{padding:2px 0}}
+body h2{font:650 21px/1.28 system-ui;letter-spacing:-.35px;margin:0 0 12px}body section{padding:20px 0}body h3{font-size:17px;color:var(--gold)}.module-grid h3{margin:0 0 10px}.module-grid dl{margin:0}.module-grid dt{font-weight:650}.module-grid dd{font-size:15px}.module-grid{gap:20px 32px}#modules{padding-top:14px}body .menu{justify-content:flex-start}</style></head><body><nav class="menu" aria-label="Fourier toolkit"><a class="brand" href="index.html">FVLT Fourier Tools</a><a href="news.html">What’s new</a><a href="guide.html">Guide</a><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/">Arithmetic Atlas</a><a href="../../">FVLT Home</a></nav><main><h1>What’s new</h1><section id="combined-instrument"><h2>New in 0.29.0 · Zeta and Ramanujan shells</h2><p><a href="../../viewers_latest/combined-oracle.html#phasor">Open the new tab</a> or run <code>{"operation":"phasor","Q":12}</code> in tool 50. Use <code>{"operation":"coherent","B":6,"X":30}</code> for exact rational energy.</p>
+<p><a href="guide.html#tool-CombinedFourierInstrument"><strong>CombinedFourierInstrument</strong></a> follows three rotating vectors from a flat Lissajous figure through the Clifford torus to the Hopf sphere. Compare their summed energy with the reflected and doubled signals.</p>
+<p>Try <code>{"Q":6,"t2":5,"s":0.5,"weightMode":"mobius"}</code>. The signed energy defect is −4√3. Change the weight mode to <code>mertens</code> with <code>N=30</code> and it becomes +8√3.</p>
+<p><a href="guide.html#tool-OrbitGuard"><strong>OrbitGuard</strong></a> checks whether one rotation can align all the chosen frequencies. <strong>JEPA</strong> now checks typed constraints, uses eligible prior trials for prediction and reports evidence checks separately.</p>
+<div class="actions"><a class="primary" href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/COMBINED.md">Try the three pens</a><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/ORBIT_GUARD.md">Check an orbit</a><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/TYPED.md">Run a typed trial</a></div></section>
+<section id="signed-energy"><h2>Signed energy and proof budgets</h2><p>Measure how signed sums change as intervals merge. Separate interactions by conductor or prime occupation and check which assumptions a bound depends on. The uniform cancellation estimate remains open.</p><div class="actions"><a class="primary" href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/SIGNED_TOOLS.md">Try the three examples</a><a href="guide.html#tool-MultiscaleSignedEnergy">See the new tools</a></div></section>
+<section id="rule30"><h2>Rule 30 ternary derivative pen</h2><p>Explore 325 finite scans and replay eleven parity forecasts. Eventual periodicity remains open.</p><div class="actions"><a class="primary" href="rule30.html">Open the pen</a><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/RULE30.md">Use the MCP tool</a></div></section>
+<section id="comparator"><h2>17 Comparator challenges</h2><p>JEPA can check structured definitions before you freeze a prediction. Two cubic challenges use Lean 4.35 and Mathlib. One tests a conditional coordinate identity. The original 0.25.3 challenge remains frozen. A later Lean development proves <a href="https://github.com/hypatiaa/FVLT/blob/597cef81cddbcfc576bb6618d1a2a581b8bbab4e/Lean/projects/dyadic-thinning/ledger/Cert31/PriorityA/CubicIngham253.lean">cubicIngham under its stated hypotheses</a>. See the <a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/index.html#est?node=cubic253cubicIngham">proof and remaining assumptions</a>. SageBatch is available separately for trusted sessions. <a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/JEPA.md">Setup and proof requirements</a></p></section>
+<section id="definition-fidelity"><h2>Check the definition before freezing</h2><p>At x = 62, row 7 contains 11 and 13. Requiring each entry to divide 62 removes both. JEPA and Comparator now catch that extra restriction. This finite check leaves general equivalence open.</p><p><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#est?node=jpFidelity">See the Lean witness</a> · <a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/JEPA.md">Run the check</a></p></section><section id="jepa"><h2>Discovery mode</h2><p>Set <code>discovery=true</code> and omit the target. After freezing, supply the measurement, source and SHA-256 digest. Verify that evidence independently.</p><h2>JEPA · Predict before revealing</h2>
+<p>How much can you infer about a signed sum without seeing the answer? In the same-sign experiment, the visible data guaranteed four negative totals out of eight. After the reveal, six totals were negative. Two were positive.</p>
+<div class="actions"><a class="primary" href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/portable/JEPA.md">JEPA guide</a><a href="https://github.com/hypatiaa/FVLT/tree/fvlt-fourier-v0.29.0/Lean/projects/phase-jepa/">Lean proofs and results</a><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#est?node=jpMask">Full atlas</a><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/liu-minimal/#node?id=jpMask&amp;route=route_phase_jepa">Minimal atlas</a></div>
+<p>Call <code>JEPA</code> with <code>{"operation":"mask","cutoffs":[1418]}</code>. Observe the inputs, predict with <code>reading</code> set to <code>KnotPhase.positive_excess/v1</code> and run <code>fidelity</code> with that reading. Freeze with the reading and <code>fidelity_receipt</code>, then reveal and score. Use <code>audit</code> to review the sequence. <code>formalize</code> returns a sample statement for Lean. A general proof requires a separate argument.</p>
+<p>Keep the ledger private. The protocol records commitments and stores targets locally in clear text. It uses no neural training. Both stable downloads include all 50 tools.</p></section>
+<section id="latest-tools" aria-labelledby="latest-tools-heading">
+<h2 id="latest-tools-heading">Latest tools</h2>
+<div class="latest-grid">
+<article id="evidence-auditor"><h3>FVLT Evidence Auditor MCP</h3><p>Seven tools for models. Use <code>match_generator</code> to look for exact Rule 30 dice or center sequences and fitted NumPy matches. Results need independent verification and cannot establish misconduct or AI use.</p><p><a href="https://hypatiaa.github.io/fvlt-auditor-mcp/FVLT-Evidence-Auditor-MCP-0.3.0.zip">Download MCP 0.3.0</a> · <a href="https://github.com/hypatiaa/hypatiaa.github.io/tree/main/fvlt-auditor-mcp">Setup and disclaimer</a> · <a href="https://hypatiaa.github.io/five-age-sequences/">Compare five age sequences</a></p></article>
+<article><h3>Where does the Möbius sum cancel?</h3><p>At cutoff 101, the face containing 55, 77, and 101 has signs +1, +1, and −1. One pair cancels and +1 survives. Follow that question across faces, rows, and Fourier conductors. The Riemann work asks how large the signed remainder can grow across cutoffs.</p><p><a href="guide.html#tool-VernierCrossSpectrum">VernierCrossSpectrum</a> · <a href="guide.html#tool-CrystalClip">CrystalClip</a> · <a href="guide.html#tool-MinimumRouting">MinimumRouting</a></p></article>
+<article><h3>Follow the Lean evidence</h3><p>Look up stageIdentification in the dependency graph, check the saved evidence, and test how a formula binds its variables. A fresh Lean run requires an explicitly configured runner.</p><p><a href="guide.html#tool-StageReplay">StageReplay</a> · <a href="guide.html#tool-FormulaAudit">FormulaAudit</a> · <a href="guide.html#tool-DagExport">DagExport</a></p></article>
+
+<article id="long-core-charge">
+<h3><code>LongCoreCharge</code> · overlapping Hall cuts</h3>
+<p>Ergo’s update accepts overlapping and nested cores. The joint cut counts each demand shell and neighbor once.</p>
+<pre><code>{
+  "mode": "check",
+  "cutoff": 3000,
+  "cores": [
+    {
+      "startProduct": "3017165",
+      "endProduct": "4915085"
+    },
+    {
+      "startProduct": "5377757",
+      "endProduct": "6594623"
+    }
+  ],
+  "includeCertificate": true
+}</code></pre>
+<p>At <var>X</var> = 3,000 this call finds one shared neighbor. The joint cut has 32 demand shells and 33 distinct neighbors, giving a deficit of −1. Read <code>joint.fixedCoreCharge</code> for the union and <code>totals</code> for the individual core ledgers.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/LONG_CORE_CHARGE.md">Tool guide and Lean replay</a> · <a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#hall-overlap">Checked example in the Proof Atlas</a></p>
+</article>
+<article id="rank-shell-transport">
+<h3><code>RankShellTransport</code></h3>
+<p>Policy 3 also lets positive rank 10 match negative rank 8. The tight archived cutoff gives a Hall deficiency of 3,031 and an absolute unpaid weight of 12,530, including the boundary.</p>
+<pre><code>{"cutoff":259573633,"policy":3,"operation":"scaled_sqrt_cutoff"}</code></pre>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/rank_transport_replay.md">Run the policy 3 replay</a></p>
+</article>
+<article id="signed-cofactor-readout">
+<h3><code>SignedCofactorReadout</code></h3>
+<p>Compare the short and long signed sums for both centerings. Exact rational interval endpoints show the rounding bound. The archive includes the Möbius band excursion with signed sum −2,739.</p>
+<pre><code>{"x":73791943,"mode":"fixture"}</code></pre>
+<p><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/principal-window/#cofactor-scan">Read the identities and finite scan</a></p>
+</article>
+
+<article id="lean-translator">
+<h3><code>LeanVectorTranslator</code></h3>
+<p>Renders Lean theorem statements in English for Science and Technology (EST). It keeps variables, assumptions, and conclusions in Lean order and includes the formal statement and any recorded kernel replay. Use <code>"register":"ste"</code> for shorter, STE-inspired sentences.</p>
+<pre><code>{"operation":"translate","corpus":"dice","theorem":"FVLT.DiceExactV1.fair_pick_exact"}</code></pre>
+<p>The example gives the modeled probability of face <var>n</var> as 1/<var>M</var> when 0 &lt; <var>n</var> ≤ <var>M</var>. Choose a bundled Init or Dice theorem, or pass declaration packets exported from your own compiled Lean library.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/README.md#translate-a-lean-library-into-theorem-prose">Run the translator and export Lean declarations</a></p>
+<p class="examples"><a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/#est?node=liuEq26Coordinates">Read an example in the full Proof Atlas</a> · <a href="https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/liu-minimal/#node?id=liu_eq26_marked">Minimal Proof Atlas</a></p>
+</article>
+<article id="mobius-shells">
+<h3>Möbius shell matching</h3>
+<p><code>EvenShellImbalance</code> compares the signed remainder with the absolute weight left unmatched. <code>RankShellTransport</code> finds the minimum matching radius for a specified residual budget. The Node.js solvers cover cutoffs up to 80 million. Policy 3 also includes archived large-cutoff results through 500 million.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/README.md#even-shell-imbalance">Replay the excursion in EvenShellImbalance</a> · <a href="https://github.com/hypatiaa/FVLT/blob/fvlt-fourier-v0.29.0/tools/fvlt-fourier/README.md#rank-constrained-transport">Measure the critical distance in RankShellTransport</a></p>
+</article>
+</div>
+<div class="actions" aria-label="Explore more tools"><a href="conductor_transfer.html">Open the Fourier viewer</a><a href="garcia_torus.html">Explore the García torus in 3D</a><a href="guide.html#virasoro">Try VirasoroReadout</a><a href="guide.html#principal3">Smoothed Möbius sums in Sage</a><a href="guide.html#chi4">The χ₄ twist</a><a href="guide.html#local-norm-fibre">Local norm fibres</a><a href="guide.html#rosette">How the rosette predicts a step</a></div>
+</section>
+</main><footer><span>Robin Miller’s Factorial Oracle began in GeoGebra. FVLT grew out of work with Gemini, Claude, and ChatGPT.</span><a href="../../papers/isp-reply.html">Four-slot companion paper</a><a href="../../">FVLT home</a><a href="https://github.com/hypatiaa/FVLT/tree/main/tools/fvlt-fourier">Toolkit on GitHub</a><a href="../../LICENSE.txt">Apache 2.0</a><a href="../../NOTICE.txt">Notices</a>
+</footer></body></html>
