@@ -1498,3 +1498,7 @@ An integer translation recovers the polynomial phase at a rounded argument. The 
 ### Double frequency
 
 [Leading oscillation](DoubleTone.md) tests a hypothetical finite set of exceptional zeros in the full strip. Conditional hand theorem only. [Lean algebra](DoubleTone.lean) and [Nucleus replay](DoubleTone.log).
+
+### Sparse grouped residues
+
+[Grouped near-one poles](SparseTone.md) retain the signed low boxes with a power saving on the discarded terms only. Hand proof for review. [Lean algebra](SparseTone.lean) and [Nucleus replay](SparseTone.log).
